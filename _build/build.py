@@ -5,6 +5,7 @@ GitHub Actions runs it on every push, so edits made in /admin go live without ma
 import json, html, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 import guides_content as GC
+import news_content as NC
 from details import DETAILS, PRIVACY
 
 DOMAIN = 'https://gobalilocal.com'
@@ -19,9 +20,14 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID'}
 
 # Dec 19: English is the main language at the root; Russian moved to /ru/. All slugs are English.
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id'}
-SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'privacy': '/privacy/'}
+SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
 GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries'}
+def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
+NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita'}
+MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'}
+def hdate(d, lang):
+    y, m, dd = d.split('-'); return f"{int(dd)} {MONTHS[lang].split()[int(m) - 1]} {y}"
 def gpath(g): return f"{PFX[g['lang']]}/guides/{GSLUG[g['group']]}/"
 # Old addresses -> (page, language). The build writes a redirect page at each one.
 OLD = {'/prava/': ('prava', 'ru'), '/uslugi/': ('services', 'ru'), '/o-nas/': ('about', 'ru'), '/voprosy/': ('faq', 'ru'), '/kontakty/': ('contact', 'ru'),
@@ -147,7 +153,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": DOMAIN + u} for i, (n, u) in enumerate(crumbs)]})
     ldtxt = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     credits = ', '.join(f'{PHOTOS[k][1]}' for k in PHOTOS if have(k))
-    ft_links = lambda keys: ''.join(f'<li><a href="{url(k, lang)}">{esc(dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys)
+    ft_links = lambda keys: ''.join(f'<li><a href="{url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys)
     crumb_html = ''
     if crumbs and len(crumbs) > 1:
         crumb_html = '<nav class="crumbs" aria-label="' + (tr('Навигация', 'Breadcrumb')) + '">' + '<span>/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page" style="margin:0">{esc(n)}</span>' for i, (n, u) in enumerate(crumbs)) + '</nav>'
@@ -194,7 +200,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <div class="cols">
 <div><a class="logo" href="{url("home", lang)}"><i></i>BaliLocal</a><p style="margin-top:16px;max-width:36ch">{esc(t["footer_note"])}</p></div>
 <div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "services"])}</ul></div>
-<div><h4>{t["learn"]}</h4><ul>{ft_links(["guides", "faq"])}</ul></div>
+<div><h4>{t["learn"]}</h4><ul>{ft_links(["guides", "news", "faq"])}</ul></div>
 <div><h4>BaliLocal</h4><ul>{ft_links(["about", "contact"])}</ul></div>
 </div>
 <div class="legal"><span>© BaliLocal · <a href="{url("privacy", lang)}">{PRIVACY[lang][0]}</a></span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
@@ -530,9 +536,54 @@ def guides_index(lang):
 <p class="lead" data-enter="2">{tr("Коротко и по делу: что можно туристу, какие штрафы и где действуют индонезийские права.", "What tourists can legally ride, the fines, and where your Indonesian SIM works.")}</p></div></section>
 <section class="sec tight"><div class="wrap"><div class="art-list">{"".join(f'<a href="{gpath(g)}" data-reveal><h3>{esc(g["h1"])}</h3><span>{esc(g["lead"])}</span></a>' for g in gs)}</div>
 <p class="other-langs" style="margin-top:32px;display:flex;gap:24px;flex-wrap:wrap">{"".join(f'<a class="link arrow" href="{url("guides", l)}" hreflang="{l}" lang="{l}">{GUIDES_IN[l]}</a>' for l in LANGS if l != lang)}</p></div></section>
+<section class="sec tight"><div class="wrap"><h2>{NEWS_T[lang]["h1"]}</h2>{news_list_html(lang, news_sorted()[:3])}<p style="margin-top:16px"><a class="link arrow" href="{url("news", lang)}">{NEWS_T[lang]["all"]}</a></p></div></section>
 {cta_html(lang)}'''
     write(path, page(lang, 'guides', path, tr('Статьи о правах на Бали — BaliLocal', 'Bali Driving Guides for Foreigners | BaliLocal'),
           tr('Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.', 'IDP vs local SIM, police fines in Bali and ASEAN recognition, explained by people who do this daily.'), body, crumbs=crumbs))
+
+NEWS_T = {
+ 'ru': dict(h1='Новости: права и дороги Бали', lead='Рейды, штрафы и правила для иностранцев за рулём на Бали. Только то, что подтверждено источником, со ссылкой.', title='Новости о правах и рейдах на Бали — BaliLocal', desc='Свежие новости для иностранцев на Бали: рейды полиции, штрафы, правила вождения и права. Со ссылками на источники.', guide='По теме', cta='Права за один визит в полицию', pay='оплата после получения.', all='Все новости'),
+ 'en': dict(h1='Bali road news for foreigners', lead='Police operations, fines and riding rules in Bali, in plain words. Every item links to its source.', title='Bali Traffic & Licence News for Foreigners | BaliLocal', desc='Latest Bali news for foreign riders: police raids, fines, licence and IDP rules. Each story with its source.', guide='Related guide', cta='Your licence in one police visit', pay='pay after you get it.', all='All news'),
+ 'uk': dict(h1='Новини: права і дороги Балі', lead='Рейди, штрафи і правила для іноземців за кермом на Балі. Тільки підтверджене, з посиланням на джерело.', title='Новини про права і рейди на Балі — BaliLocal', desc='Свіжі новини для іноземців на Балі: рейди поліції, штрафи, правила та права. З посиланнями на джерела.', guide='На тему', cta='Права за один візит до поліції', pay='оплата після отримання.', all='Усі новини'),
+ 'id': dict(h1='Berita lalu lintas Bali untuk WNA', lead='Razia, tilang dan aturan berkendara bagi WNA di Bali. Setiap berita disertai sumbernya.', title='Berita Razia & SIM WNA di Bali | BaliLocal', desc='Berita terbaru untuk WNA di Bali: razia polisi, tilang, aturan SIM. Lengkap dengan sumber.', guide='Artikel terkait', cta='SIM dalam satu kunjungan', pay='dibayar setelah SIM terbit.', all='Semua berita'),
+}
+def news_sorted(): return sorted(NC.N, key=lambda n: n['date'], reverse=True)
+def news_list_html(lang, items):
+    return '<div class="art-list">' + ''.join(f'<a href="{npath(n, lang)}" data-reveal><h3>{esc(n[lang]["h1"])}</h3><span>{hdate(n["date"], lang)} · {esc(n[lang]["lead"])}</span></a>' for n in items) + '</div>'
+
+def news_item(n, lang):
+    t = T[lang]; x = n[lang]; nt = NEWS_T[lang]; path = npath(n, lang)
+    crumbs = [(t['home'], url('home', lang)), (NEWS_L[lang], url('news', lang)), (x['h1'], path)]
+    alt = {l: npath(n, l) for l in LANGS if l in n}
+    rel = [g for g in guides_of(lang) if g['group'] == n.get('guide')]
+    others = [o for o in news_sorted() if o['slug'] != n['slug'] and lang in o][:4]
+    src = '; '.join(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(nm)}</a>' for nm, u in n['sources'])
+    body = f"""
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{esc(x["h1"])}</h1><p class="lead" data-enter="2">{esc(x["lead"])}</p></div></section>
+<section class="sec tight"><div class="wrap split" style="align-items:start">
+<article class="prose"><p class="byline"><time datetime="{n["date"]}">{hdate(n["date"], lang)}</time> · BaliLocal</p>
+{"".join(block(k, v) for k, v in x["body"])}
+<p class="sources">{t["sources"]}: {src}</p>
+<div class="side-cta"><h2>{nt["cta"]}</h2><p>SIM C / SIM A — {money(1500000, lang)} IDR ({usd(1500000)}), {nt["pay"]}</p><div class="btns">{chat_buttons(lang, sm=True, payload="news_" + lang)}</div><p style="margin-top:12px"><a class="link arrow" href="{url("prava", lang)}">{esc(svc_of(lang)["title"])}</a></p></div>
+</article>
+<aside data-reveal style="position:sticky;top:110px">
+{f'<h3 style="margin:0 0 8px">{nt["guide"]}</h3><div class="art-list">' + "".join(f'<a href="{gpath(g)}"><h3>{esc(g["h1"])}</h3></a>' for g in rel) + '</div>' if rel else ''}
+<h3 style="margin:32px 0 8px">{NEWS_L[lang]}</h3><div class="art-list">{"".join(f'<a href="{npath(o, lang)}"><h3>{esc(o[lang]["h1"])}</h3><span>{hdate(o["date"], lang)}</span></a>' for o in others)}<a href="{url("news", lang)}"><span class="link arrow" style="color:var(--ink)">{nt["all"]}</span></a></div></aside>
+</div></section>"""
+    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": x["title"][:110], "description": x["desc"], "inLanguage": lang, "datePublished": n["date"], "dateModified": n.get("updated", n["date"]),
+          "author": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + "/"}, "publisher": {"@id": DOMAIN + "/#org"}, "mainEntityOfPage": DOMAIN + path, "image": DOMAIN + "/assets/photos/traffic-1200.jpg", "isBasedOn": [u for _, u in n["sources"]]}
+    write(path, page(lang, 'news', path, x['title'], x['desc'], body, alt=alt, ld=[ld], crumbs=crumbs))
+
+def news_index(lang):
+    t = T[lang]; nt = NEWS_T[lang]; path = url('news', lang)
+    crumbs = [(t['home'], url('home', lang)), (NEWS_L[lang], path)]
+    items = [n for n in news_sorted() if lang in n]
+    body = f"""
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{nt["h1"]}</h1><p class="lead" data-enter="2">{nt["lead"]}</p></div></section>
+<section class="sec tight"><div class="wrap">{news_list_html(lang, items)}
+<p class="other-langs" style="margin-top:32px;display:flex;gap:24px;flex-wrap:wrap"><a class="link arrow" href="{url("guides", lang)}">{t["all_guides"]}</a><a class="link arrow" href="{url("prava", lang)}">{esc(svc_of(lang)["title"])}</a></p></div></section>
+{cta_html(lang)}"""
+    write(path, page(lang, 'news', path, nt['title'], nt['desc'], body, crumbs=crumbs))
 
 def privacy(lang):
     t = T[lang]; h1, lead, body_blocks = PRIVACY[lang]
@@ -556,7 +607,9 @@ SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
         CUR = lang
-        home(lang); prava(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang); privacy(lang)
+        home(lang); prava(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang); news_index(lang); privacy(lang)
+        for n in NC.N:
+            if lang in n: news_item(n, lang)
     for g in GC.G:
         CUR = g['lang']; guide(g)
     CUR = 'en'; notfound()
