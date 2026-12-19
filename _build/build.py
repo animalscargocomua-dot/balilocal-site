@@ -444,7 +444,7 @@ def notfound():
     body = '''<section class="phead"><div class="wrap"><h1>Страница не найдена</h1><p class="lead">Page not found.</p><div class="btns"><a class="btn red" href="/">На главную</a><a class="btn ghost" href="/en/">English</a></div></div></section>'''
     open('404.html', 'w').write(page('ru', '404', '/404.html', 'Страница не найдена — BaliLocal', 'Страница не найдена', body, alt={'ru': '/404.html'}))
 
-VERSION = '20261219'
+VERSION = '20261219b'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in ('ru', 'en'):
