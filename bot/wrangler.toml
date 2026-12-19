@@ -1,0 +1,16 @@
+name = "balilocal-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Create with: npx wrangler kv namespace create KV   (paste the id below)
+[[kv_namespaces]]
+binding = "KV"
+id = "PASTE_KV_ID"
+
+[vars]
+SITE_URL = "https://animalscargocomua-dot.github.io/balilocal-site/"
+GOOGLE_REVIEW_URL = ""
+
+# Reminders and review requests run every 15 minutes
+[triggers]
+crons = ["*/15 * * * *"]
