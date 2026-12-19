@@ -24,14 +24,25 @@ function makeClient() {
 
 export async function loginTelegram() {
   const client = makeClient();
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const tty = process.stdin.isTTY;
+  const rl = tty ? readline.createInterface({ input: process.stdin, output: process.stdout }) : null;
+  // Without a terminal (remote setup) the code is read from data/tg.code once someone writes it there.
+  const fromFile = async (name, label) => {
+    const f = path.join(DATA, name);
+    console.log(`Жду ${label}: запишите его в ${f}`);
+    for (let i = 0; i < 600; i++) {
+      if (fs.existsSync(f)) { const v = fs.readFileSync(f, "utf8").trim(); fs.rmSync(f); if (v) return v; }
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    throw new Error("timeout waiting for " + label);
+  };
   await client.start({
     phoneNumber: process.env.PHONE,
-    phoneCode: () => rl.question("Код из Telegram: "),
-    password: () => rl.question("Пароль двухэтапной проверки (если есть): "),
+    phoneCode: () => (tty ? rl.question("Код из Telegram: ") : fromFile("tg.code", "код из Telegram")),
+    password: () => (tty ? rl.question("Пароль двухэтапной проверки: ") : fromFile("tg.password", "пароль двухэтапной проверки")),
     onError: (e) => console.error(e.message),
   });
-  rl.close();
+  rl?.close();
   fs.writeFileSync(SESSION, client.session.save(), { mode: 0o600 });
   const me = await client.getMe();
   console.log(`Telegram: вошли как ${me.firstName} (+${me.phone})`);

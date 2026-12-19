@@ -39,7 +39,7 @@ export async function loginWhatsApp() {
       if (!askedCode && !sock.authState.creds.registered) {
         askedCode = true;
         const code = await sock.requestPairingCode(process.env.PHONE.replace(/\D/g, "")).catch(() => null);
-        if (code) console.log(`Или «Привязать по номеру телефона» и введите код: ${code}\n`);
+        if (code) { console.log(`Или «Привязать по номеру телефона» и введите код: ${code}\n`); fs.writeFileSync(path.join(DATA, "wa-pairing-code.txt"), code + "\n"); }
       }
     });
     const result = await new Promise((resolve) => {
