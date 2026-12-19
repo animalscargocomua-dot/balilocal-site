@@ -10,21 +10,24 @@ DOMAIN = 'https://gobalilocal.com'
 S = json.load(open('data/site.json'))
 V = json.load(open('data/services.json'))
 esc = lambda s: html.escape(str(s or ''), quote=True)
-LANGS = ('ru', 'en', 'uk', 'id')
+LANGS = ('en', 'ru', 'uk', 'id')
 UPDATED = '2026-12-19'
 UPDATED_H = {'ru': '19 декабря 2026', 'en': '19 December 2026', 'uk': '19 грудня 2026', 'id': '19 Desember 2026'}
 OG_LOCALE = {'ru': 'ru_RU', 'en': 'en_US', 'uk': 'uk_UA', 'id': 'id_ID'}
 LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID'}
 
-R = {  # page key -> path per language
-    'home':     {'ru': '/', 'en': '/en/', 'uk': '/uk/', 'id': '/id/'},
-    'prava':    {'ru': '/prava/', 'en': '/en/prava/', 'uk': '/uk/prava/', 'id': '/id/sim/'},
-    'services': {'ru': '/uslugi/', 'en': '/en/services/', 'uk': '/uk/posluhy/', 'id': '/id/layanan/'},
-    'about':    {'ru': '/o-nas/', 'en': '/en/about/', 'uk': '/uk/pro-nas/', 'id': '/id/tentang/'},
-    'faq':      {'ru': '/voprosy/', 'en': '/en/faq/', 'uk': '/uk/pytannia/', 'id': '/id/faq/'},
-    'contact':  {'ru': '/kontakty/', 'en': '/en/contact/', 'uk': '/uk/kontakty/', 'id': '/id/kontak/'},
-    'guides':   {'ru': '/guides/', 'en': '/guides/index-en.html', 'uk': '/guides/index-uk.html', 'id': '/guides/index-id.html'},
-}
+# Dec 19: English is the main language at the root; Russian moved to /ru/. All slugs are English.
+PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id'}
+SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/'}
+R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
+GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries'}
+def gpath(g): return f"{PFX[g['lang']]}/guides/{GSLUG[g['group']]}/"
+# Old addresses -> (page, language). The build writes a redirect page at each one.
+OLD = {'/prava/': ('prava', 'ru'), '/uslugi/': ('services', 'ru'), '/o-nas/': ('about', 'ru'), '/voprosy/': ('faq', 'ru'), '/kontakty/': ('contact', 'ru'),
+       '/en/': ('home', 'en'), '/en/prava/': ('prava', 'en'), '/en/services/': ('services', 'en'), '/en/about/': ('about', 'en'), '/en/faq/': ('faq', 'en'), '/en/contact/': ('contact', 'en'),
+       '/uk/prava/': ('prava', 'uk'), '/uk/posluhy/': ('services', 'uk'), '/uk/pro-nas/': ('about', 'uk'), '/uk/pytannia/': ('faq', 'uk'), '/uk/kontakty/': ('contact', 'uk'),
+       '/id/sim/': ('prava', 'id'), '/id/layanan/': ('services', 'id'), '/id/tentang/': ('about', 'id'), '/id/kontak/': ('contact', 'id'),
+       '/guides/index-en.html': ('guides', 'en'), '/guides/index-uk.html': ('guides', 'uk'), '/guides/index-id.html': ('guides', 'id')}
 url = lambda key, lang: R[key][lang]
 GUIDES_IN = {'ru': 'Статьи на русском', 'en': 'Guides in English', 'uk': 'Статті українською', 'id': 'Artikel bahasa Indonesia'}
 
@@ -132,7 +135,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     t = T[lang]
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{p}">' for l, p in alt.items())
-    if 'en' in alt or 'ru' in alt: alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alt.get("ru") or alt["en"]}">'
+    if 'en' in alt or 'ru' in alt: alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alt.get("en") or alt["ru"]}">'
     nav = ''.join(f'<a href="{url(k, lang)}"{" aria-current=page" if k == key else ""}>{esc(n)}</a>' for k, n in t['nav'])
     langs = ''.join(f'<a href="{alt.get(l, url("home", l))}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in LANGS)
     lds = list(ld)
@@ -234,9 +237,9 @@ def articles_html(lang):
     gs = guides_of(lang); t = T[lang]
     if not gs: return ''
     main, rest = gs[0], gs[1:]
-    return (f'<div class="articles"><a class="art-main" href="/guides/{main["slug"]}.html" data-reveal>{picture("rice", lang, "photo zoom", "(max-width:900px) 100vw, 55vw")}'
+    return (f'<div class="articles"><a class="art-main" href="{gpath(main)}" data-reveal>{picture("rice", lang, "photo zoom", "(max-width:900px) 100vw, 55vw")}'
             f'<h3>{esc(main["h1"])}</h3><p class="muted">{esc(main["lead"])}</p><span class="link arrow">{T[lang]["read"]}</span></a>'
-            f'<div class="art-list" data-reveal>' + ''.join(f'<a href="/guides/{g["slug"]}.html"><h3>{esc(g["h1"])}</h3><span>{esc(g["lead"])}</span></a>' for g in rest) +
+            f'<div class="art-list" data-reveal>' + ''.join(f'<a href="{gpath(g)}"><h3>{esc(g["h1"])}</h3><span>{esc(g["lead"])}</span></a>' for g in rest) +
             f'<a href="{url("guides", lang)}"><span class="link arrow" style="color:var(--ink)">{t["all_guides"]}</span></a></div></div>')
 
 def soon_html(lang):
@@ -447,9 +450,9 @@ def block(kind, v):
     return ''
 
 def guide(g):
-    lang = g['lang']; ru = lang == 'ru'; t = T[lang]; path = f'/guides/{g["slug"]}.html'
+    lang = g['lang']; ru = lang == 'ru'; t = T[lang]; path = gpath(g)
     crumbs = [(t['home'], url('home', lang)), (t['guides'], url('guides', lang)), (g['h1'], path)]
-    alt = {x['lang']: f'/guides/{x["slug"]}.html' for x in GC.G if x['group'] == g['group']}
+    alt = {x['lang']: gpath(x) for x in GC.G if x['group'] == g['group']}
     src = SRC.get(g['group'], [])
     others = [x for x in guides_of(lang) if x['slug'] != g['slug']]
     body = f'''
@@ -461,7 +464,7 @@ def guide(g):
 <div class="side-cta"><h2>{tr("Права за один визит в полицию", "Your licence in one police visit")}</h2><p>{"SIM C / SIM A — " + money(1500000, lang) + " IDR (" + usd(1500000) + "), " + tr("оплата после получения.", "pay after you get it.")}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
 </article>
 <aside data-reveal style="position:sticky;top:110px">{picture("rice" if lang in ("ru", "uk") else "temple", lang, "photo")}
-<h3 style="margin:32px 0 8px">{tr("Ещё по теме", "More guides")}</h3><div class="art-list">{"".join(f'<a href="/guides/{o["slug"]}.html"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{tr("Цены и шаги", "Prices and steps")}</span></a></div></aside>
+<h3 style="margin:32px 0 8px">{tr("Ещё по теме", "More guides")}</h3><div class="art-list">{"".join(f'<a href="{gpath(o)}"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{tr("Цены и шаги", "Prices and steps")}</span></a></div></aside>
 </div></section>'''
     art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": lang, "author": {"@type": "Organization", "name": "BaliLocal"}, "datePublished": "2026-12-19", "dateModified": UPDATED[0], "mainEntityOfPage": DOMAIN + path}
     write(path, page(lang, 'guide', path, g['title'], g['desc'], body, alt=alt, ld=[art], crumbs=crumbs))
@@ -473,17 +476,22 @@ def guides_index(lang):
     body = f'''
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Статьи о правах на Бали", "Riding in Bali: guides")}</h1>
 <p class="lead" data-enter="2">{tr("Коротко и по делу: что можно туристу, какие штрафы и где действуют индонезийские права.", "What tourists can legally ride, the fines, and where your Indonesian SIM works.")}</p></div></section>
-<section class="sec tight"><div class="wrap"><div class="art-list">{"".join(f'<a href="/guides/{g["slug"]}.html" data-reveal><h3>{esc(g["h1"])}</h3><span>{esc(g["lead"])}</span></a>' for g in gs)}</div>
+<section class="sec tight"><div class="wrap"><div class="art-list">{"".join(f'<a href="{gpath(g)}" data-reveal><h3>{esc(g["h1"])}</h3><span>{esc(g["lead"])}</span></a>' for g in gs)}</div>
 <p class="other-langs" style="margin-top:32px;display:flex;gap:24px;flex-wrap:wrap">{"".join(f'<a class="link arrow" href="{url("guides", l)}" hreflang="{l}" lang="{l}">{GUIDES_IN[l]}</a>' for l in LANGS if l != lang)}</p></div></section>
 {cta_html(lang)}'''
     write(path, page(lang, 'guides', path, tr('Статьи о правах на Бали — BaliLocal', 'Bali Driving Guides for Foreigners | BaliLocal'),
           tr('Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.', 'IDP vs local SIM, police fines in Bali and ASEAN recognition, explained by people who do this daily.'), body, crumbs=crumbs))
 
-def notfound():
-    body = '''<section class="phead"><div class="wrap"><h1>Страница не найдена</h1><p class="lead">Page not found.</p><div class="btns"><a class="btn red" href="/">На главную</a><a class="btn ghost" href="/en/">English</a></div></div></section>'''
-    open('404.html', 'w').write(page('ru', '404', '/404.html', 'Страница не найдена — BaliLocal', 'Страница не найдена', body, alt={'ru': '/404.html'}))
+def redirect(old, new):
+    f = old.lstrip('/'); f = f + 'index.html' if f.endswith('/') else f
+    os.makedirs(os.path.dirname(f) or '.', exist_ok=True)
+    open(f, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>BaliLocal</title><meta name="robots" content="noindex"><link rel="canonical" href="{DOMAIN}{new}"><meta http-equiv="refresh" content="0; url={new}"><script>location.replace("{new}"+location.hash)</script></head><body><a href="{new}">{DOMAIN}{new}</a></body></html>')
 
-VERSION = '20261219j'
+def notfound():
+    body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
+    open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
+
+VERSION = '20261219k'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
@@ -491,7 +499,10 @@ if __name__ == '__main__':
         home(lang); prava(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang)
     for g in GC.G:
         CUR = g['lang']; guide(g)
-    CUR = 'ru'; notfound()
+    CUR = 'en'; notfound()
+    old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G}
+    for old, new in list({o: url(k, l) for o, (k, l) in OLD.items()}.items()) + list(old_guides.items()):
+        redirect(old, new)
     open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{DOMAIN}{p}</loc><lastmod>{UPDATED}</lastmod></url>\n' for p in SITEMAP) + '</urlset>\n')
     print('built', len(SITEMAP), 'pages')

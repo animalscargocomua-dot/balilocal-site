@@ -12,9 +12,7 @@
 - Вручную: `python3 _build/build.py` из корня, затем commit и push.
 
 ## Адреса
-RU: `/`, `/prava/`, `/uslugi/`, `/o-nas/`, `/voprosy/`, `/kontakty/`, `/guides/`.
-EN: `/en/`, `/en/prava/`, `/en/services/`, `/en/about/`, `/en/faq/`, `/en/contact/`, `/guides/index-en.html`.
-UK: `/uk/`, `/uk/prava/`, `/uk/posluhy/`, `/uk/pro-nas/`, `/uk/pytannia/`, `/uk/kontakty/`, `/guides/index-uk.html`.
-ID: `/id/`, `/id/sim/`, `/id/layanan/`, `/id/tentang/`, `/id/faq/`, `/id/kontak/`, `/guides/index-id.html`.
+Главный язык — английский (в корне). Остальные языки в папках: `/ru/`, `/uk/`, `/id/`. Разделы везде одинаковые: `/license/`, `/services/`, `/about/`, `/faq/`, `/contact/`, `/guides/` (статьи: `/guides/<slug>/`).
+Со старых адресов (`/prava/`, `/voprosy/`, `/en/...`, `/guides/*.html` и т.д.) стоят страницы-переадресации, их создаёт `build.py` (словарь `OLD`).
 
-Тексты страниц пишутся в `_build/build.py` как `tr("по-русски", "in English")`; украинский и индонезийский берутся из `_build/i18n.json` по русскому тексту.
+Тексты страниц пишутся в `_build/build.py` как `tr("по-русски", "in English")`; украинский и индонезийский берутся из `_build/i18n.json` по русскому тексту. У каждого языка свой текст, не перевод.

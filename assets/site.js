@@ -58,3 +58,24 @@
   }
   window.addEventListener('scroll', upd, { passive: true }); upd();
 })();
+
+// Language hint: if the browser language has its own version of this page, offer it once (no automatic redirect)
+(function () {
+  try { if (localStorage.getItem('langHint') === 'no') return; } catch (e) {}
+  var cur = document.documentElement.lang;
+  var want = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+  if (want === 'ua') want = 'uk';
+  if (!want || want === cur) return;
+  var link = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+  if (!link) return;
+  var T = { ru: ['Эта страница есть на русском', 'Открыть'], uk: ['Ця сторінка є українською', 'Відкрити'], id: ['Halaman ini tersedia dalam Bahasa Indonesia', 'Buka'], en: ['This page is available in English', 'Open'] }[want];
+  if (!T) return;
+  var bar = document.createElement('div');
+  bar.className = 'langhint'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', T[0]);
+  var p = document.createElement('span'); p.textContent = T[0];
+  var a = document.createElement('a'); a.className = 'btn red sm'; a.href = new URL(link.href).pathname; a.textContent = T[1]; a.lang = want;
+  var x = document.createElement('button'); x.type = 'button'; x.className = 'langhint-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
+  x.addEventListener('click', function () { bar.remove(); try { localStorage.setItem('langHint', 'no'); } catch (e) {} });
+  bar.appendChild(p); bar.appendChild(a); bar.appendChild(x);
+  document.body.appendChild(bar);
+})();
