@@ -186,6 +186,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 </div>
 <div class="legal"><span>© BaliLocal</span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
 </div></footer>
+<div class="mbar" aria-hidden="true">{chat_buttons(lang, sm=True).replace("<a ", "<a tabindex=\"-1\" ")}</div>
 <script src="/assets/site.js?v={VERSION}" defer></script>
 </body>
 </html>
@@ -260,7 +261,7 @@ def lic_img(): return '<img class="card-lic" src="/assets/img/sim-sample.webp" w
 # ---------- pages ----------
 def home(lang):
     ru = lang == 'ru'; s = svc_of(lang); site = S[lang]
-    h1 = tr('Местные права на Бали <em class="r">за одно утро</em>', 'Your Bali driving licence <em class="r">in one morning</em>')
+    h1 = tr('Местные права на Бали <em class="r">за один визит</em>', 'Your Bali driving licence <em class="r">in one visit</em>')
     lead = (tr('Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.', 'We get foreigners an Indonesian SIM C for a scooter and SIM A for a car, tourist visa included. We book you in, prepare the paperwork, go to the police with you and translate.'))
     facts = [(money(1500000, lang), tr('рупий', 'rupiah') + f' ({usd(1500000)}) ' + tr('за категорию, всё включено', 'per category, all included')),
              (tr('0 IDR', 'IDR 0'), tr('заранее: платите после получения', 'upfront: pay after you get it')),
@@ -291,7 +292,7 @@ def home(lang):
 <div><p class="eyebrow" style="color:#ff8a80">{tr("Почему нам доверяют", "Why people trust us")}</p><h2>{tr("Шесть лет <em class=r>одного дела</em>", "Six years of <em class=r>one job</em>")}</h2>
 <p class="muted" style="margin-top:20px;max-width:40ch">{tr("Мы не обещаем того, что нельзя проверить. Вот что можно.", "We don't promise what you can't check. Here's what you can.")}</p></div>
 <dl>
-<dt>{tr("Права выдаёт полиция", "Issued by the police")}</dt><dd>{tr("Карточку SIM печатает полиция Индонезии (POLRI). Права есть в её базе и проходят любую проверку на дороге.", "The SIM card is printed by the Indonesian police (POLRI). It is in their database and passes any roadside check.")}</dd>
+<dt>{tr("Права выдаёт полиция", "Issued by the police")}</dt><dd>{tr("Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы, его вы и показываете при проверке на дороге.", "The SIM card is printed by the Indonesian police (POLRI). It's an official document from their database, the one you show at a roadside check.")}</dd>
 <dt>{tr("Платите после получения", "Pay after you get it")}</dt><dd>{tr("Никакой предоплаты. Если права по какой-то причине не выдадут, вы ничего не платите.", "No deposit. If for any reason the licence isn't issued, you pay nothing.")}</dd>
 <dt>{"С 2020 года на Бали" if False else (tr("6 лет оформляем права", "6 years doing licences"))}</dt><dd>{tr("Знаем, какие бумаги нужны, в какое окно идти и что меняется в правилах.", "We know the paperwork, the right desk and what changes in the rules.")}</dd>
 <dt>{tr("Русский и английский", "Russian and English")}</dt><dd>{tr("Объясняем всё на понятном языке и переводим в полиции.", "We explain everything in plain words and translate at the police office.")}</dd>
@@ -319,7 +320,7 @@ def home(lang):
 </div></section>
 {cta_html(lang)}'''
     title = tr('BaliLocal: водительские права на Бали для иностранцев', 'BaliLocal: Bali driving licence for foreigners')
-    desc = (tr('Индонезийские права на Бали за одно утро: SIM C на байк и SIM A на машину, туристам тоже. От 1 500 000 рупий, оплата после получения.', 'Indonesian driving licence in Bali in one morning: SIM C for a scooter, SIM A for a car, tourists welcome. From IDR 1,500,000, pay after you get it.'))
+    desc = (tr('Индонезийские права на Бали за один визит в полицию, обычно за утро: SIM C на байк и SIM A на машину, туристам тоже. От 1 500 000 рупий, оплата после получения.', 'Indonesian driving licence in Bali in one police visit, usually a morning: SIM C for a scooter, SIM A for a car, tourists welcome. From IDR 1,500,000, pay after you get it.'))
     org = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "BaliLocal", "url": DOMAIN + url('home', lang), "areaServed": "Bali, Indonesia", "address": {"@type": "PostalAddress", "addressRegion": "Bali", "addressCountry": "ID"}, "knowsLanguage": ["ru", "en"]}
     write(url('home', lang), page(lang, 'home', url('home', lang), title, desc, body, ld=[org]))
 
@@ -457,7 +458,7 @@ def guide(g):
 <article class="prose"><p class="byline">{esc(t["by"])} {t["updated"]} {UPDATED_H[lang]}.</p>
 {"".join(block(k, v) for k, v in g["body"])}
 {f'<p class="sources">{t["sources"]}: ' + "; ".join(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(n)}</a>' for n, u in src) + '</p>' if src else ""}
-<div class="side-cta"><h2>{tr("Оформим права за одно утро", "Get your licence in one morning")}</h2><p>{"SIM C / SIM A — " + money(1500000, lang) + " IDR (" + usd(1500000) + "), " + tr("оплата после получения.", "pay after you get it.")}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
+<div class="side-cta"><h2>{tr("Права за один визит в полицию", "Your licence in one police visit")}</h2><p>{"SIM C / SIM A — " + money(1500000, lang) + " IDR (" + usd(1500000) + "), " + tr("оплата после получения.", "pay after you get it.")}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
 </article>
 <aside data-reveal style="position:sticky;top:110px">{picture("rice" if lang in ("ru", "uk") else "temple", lang, "photo")}
 <h3 style="margin:32px 0 8px">{tr("Ещё по теме", "More guides")}</h3><div class="art-list">{"".join(f'<a href="/guides/{o["slug"]}.html"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{tr("Цены и шаги", "Prices and steps")}</span></a></div></aside>
@@ -482,7 +483,7 @@ def notfound():
     body = '''<section class="phead"><div class="wrap"><h1>Страница не найдена</h1><p class="lead">Page not found.</p><div class="btns"><a class="btn red" href="/">На главную</a><a class="btn ghost" href="/en/">English</a></div></div></section>'''
     open('404.html', 'w').write(page('ru', '404', '/404.html', 'Страница не найдена — BaliLocal', 'Страница не найдена', body, alt={'ru': '/404.html'}))
 
-VERSION = '20261219g'
+VERSION = '20261219h'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

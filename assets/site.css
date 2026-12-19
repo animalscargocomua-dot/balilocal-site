@@ -268,3 +268,14 @@ a.photo:hover img,.photo.zoom:hover img{transform:scale(1.03)}
 [data-idr]{color:var(--wa);font-weight:600}
 .plan .amt .usd [data-idr],.usd-line [data-idr]{display:inline-block;background:#e3f3e9;color:#0d6e39;padding:6px 12px;border-radius:999px;font-size:16px}
 .facts span [data-idr]{display:inline}
+/* Mobile: chat buttons stay at the bottom once the hero buttons are scrolled away */
+.mbar{display:none}
+@media (max-width:900px){
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(246,240,230,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar .btn{min-height:48px;width:100%}
+  body{padding-bottom:76px}
+  .hdr.open ~ .mbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+@media (max-width:900px){.plan .btns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.plan .btns .btn{width:100%}}

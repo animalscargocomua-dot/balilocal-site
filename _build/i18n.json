@@ -75,10 +75,6 @@
   "uk": "Якщо їхати незручно, викличемо таксі на мопеді чи на машині.",
   "id": "Jika sulit ke sana, kami pesankan ojek atau taksi mobil."
  },
- "Местные права на Бали <em class=\"r\">за одно утро</em>": {
-  "uk": "Місцеві права на Балі <em class=\"r\">за один ранок</em>",
-  "id": "SIM Bali untuk WNA <em class=\"r\">dalam satu pagi</em>"
- },
  "Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.": {
   "uk": "Оформлюємо індонезійські права SIM C на байк і SIM A на машину для іноземців, зокрема з туристичною візою. Записуємо, готуємо папери, їдемо з вами до поліції й перекладаємо.",
   "id": "Kami mengurus SIM C untuk motor dan SIM A untuk mobil bagi warga asing, termasuk pemegang visa turis. Kami daftarkan, siapkan dokumen, berangkat bersama ke Polresta dan menerjemahkan."
@@ -151,9 +147,9 @@
   "uk": "Права видає поліція",
   "id": "SIM diterbitkan polisi"
  },
- "Карточку SIM печатает полиция Индонезии (POLRI). Права есть в её базе и проходят любую проверку на дороге.": {
-  "uk": "Картку SIM друкує поліція Індонезії (POLRI). Права є в її базі й проходять будь-яку перевірку на дорозі.",
-  "id": "Kartu SIM dicetak oleh Kepolisian Indonesia (POLRI). Tercatat di databasenya dan lolos pemeriksaan di jalan."
+ "Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы, его вы и показываете при проверке на дороге.": {
+  "uk": "Картку SIM друкує поліція Індонезії (POLRI). Це офіційний документ з її бази, його ви й показуєте під час перевірки на дорозі.",
+  "id": "Kartu SIM dicetak oleh Kepolisian Indonesia (POLRI). Dokumen resmi yang tercatat di databasenya, itulah yang Anda tunjukkan saat razia."
  },
  "Платите после получения": {
   "uk": "Платите після отримання",
@@ -211,9 +207,9 @@
   "uk": "BaliLocal: водійські права на Балі для іноземців",
   "id": "BaliLocal: SIM di Bali untuk warga asing"
  },
- "Индонезийские права на Бали за одно утро: SIM C на байк и SIM A на машину, туристам тоже. От 1 500 000 рупий, оплата после получения.": {
-  "uk": "Індонезійські права на Балі за один ранок: SIM C на байк і SIM A на машину, туристам теж. Від 1 500 000 рупій, оплата після отримання.",
-  "id": "SIM Indonesia di Bali dalam satu pagi: SIM C untuk motor dan SIM A untuk mobil, turis juga bisa. Mulai Rp 1.500.000, bayar setelah SIM terbit."
+ "Индонезийские права на Бали за один визит в полицию, обычно за утро: SIM C на байк и SIM A на машину, туристам тоже. От 1 500 000 рупий, оплата после получения.": {
+  "uk": "Індонезійські права на Балі за один візит до поліції, зазвичай за ранок: SIM C на байк і SIM A на машину, туристам теж. Від 1 500 000 рупій, оплата після отримання.",
+  "id": "SIM Indonesia di Bali dalam satu kunjungan ke Polresta, biasanya satu pagi: SIM C untuk motor dan SIM A untuk mobil, turis juga bisa. Mulai Rp 1.500.000, bayar setelah SIM terbit."
  },
  "Индонезийские права SIM, образец с размытыми данными": {
   "uk": "Індонезійські права SIM, зразок із розмитими даними",
@@ -407,9 +403,9 @@
   "uk": "Напишіть BaliLocal у WhatsApp або Telegram. Оформлення прав у поліції Денпасара.",
   "id": "Hubungi BaliLocal lewat WhatsApp atau Telegram. Pengurusan SIM di Polresta Denpasar."
  },
- "Оформим права за одно утро": {
-  "uk": "Оформимо права за один ранок",
-  "id": "Urus SIM dalam satu pagi"
+ "Права за один визит в полицию": {
+  "uk": "Права за один візит до поліції",
+  "id": "SIM dalam satu kunjungan ke Polresta"
  },
  "Ещё по теме": {
   "uk": "Ще на тему",
@@ -430,5 +426,9 @@
  "Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.": {
   "uk": "Корисне про водійські права на Балі: туристам, штрафи, де діють індонезійські права.",
   "id": "Info seputar SIM di Bali: untuk turis, denda, dan di mana SIM Indonesia berlaku."
+ },
+ "Местные права на Бали <em class=\"r\">за один визит</em>": {
+  "uk": "Місцеві права на Балі <em class=\"r\">за один візит</em>",
+  "id": "SIM Bali untuk WNA <em class=\"r\">dalam satu kunjungan</em>"
  }
 }

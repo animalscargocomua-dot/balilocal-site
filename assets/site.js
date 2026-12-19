@@ -45,3 +45,16 @@
       apply(rate);
     });
 })();
+
+// Mobile chat bar: show after the first screen
+(function () {
+  var bar = document.querySelector('.mbar');
+  if (!bar) return;
+  function upd() {
+    var on = window.scrollY > window.innerHeight * 0.6;
+    bar.classList.toggle('show', on);
+    bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    bar.querySelectorAll('a').forEach(function (a) { on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'); });
+  }
+  window.addEventListener('scroll', upd, { passive: true }); upd();
+})();
