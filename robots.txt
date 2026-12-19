@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://animalscargocomua-dot.github.io/balilocal-site/sitemap.xml
+Sitemap: https://gobalilocal.com/sitemap.xml
