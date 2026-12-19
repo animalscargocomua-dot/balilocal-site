@@ -44,8 +44,12 @@
   const BASE = document.body.dataset.base || '';
   const PAGE_SVC = document.body.dataset.service || '';
   const rel = u => /^(https?:|\/|#|\?)/.test(u) ? u : BASE + u;
-  let lang = 'ru';
-  try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'ru' } catch (x) {}
+  // Each language has its own URL (/ and /en/); the page says which one it is.
+  const FIXED = document.body.dataset.lang || '';
+  let lang = FIXED || 'ru';
+  if (!FIXED) try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'ru' } catch (x) {}
+  const HOME = () => lang === 'en' ? rel('en/') : (BASE || './');
+  const PAGE = p => rel((lang === 'en' ? 'en/' : '') + p);
 
   const pick = (data) => data?.[lang] || data?.ru || {};
   const t = k => T[lang][k];
@@ -69,7 +73,7 @@
     const tgUrl = tg ? 'https://t.me/' + tg : '';
     const wa = String(site.whatsapp || '').replace(/\D/g, '');
 
-    $('logo').innerHTML = e(site.brand || 'BaliLocal').replace(/^(Bali)(.+)$/, '$1<b>$2</b>'); $('logo').href = BASE || './';
+    $('logo').innerHTML = e(site.brand || 'BaliLocal').replace(/^(Bali)(.+)$/, '$1<b>$2</b>'); $('logo').href = HOME();
     $('f1').textContent = '© ' + (site.brand || 'BaliLocal');
     $('f2').textContent = site.footer || '';
     $('navtg').href = tgUrl || '#form';
@@ -77,11 +81,13 @@
     document.querySelector('#guides .guides').innerHTML = lang === 'ru' ? guidesRU : guidesEN;
     const guidesHref = rel(lang === 'ru' ? 'guides/' : 'guides/index-en.html');
     const navItems = svc
-      ? [[BASE || './', t('allServices')], ['#price', t('prices')], ['#how', t('how')], ['#faq', t('faq')], ['#form', t('book')]]
+      ? [[HOME(), t('allServices')], ['#price', t('prices')], ['#how', t('how')], ['#faq', t('faq')], ['#form', t('book')]]
       : [['#services', t('services')], [guidesHref, lang === 'ru' ? 'Статьи' : 'Guides'], ['#form', t('book')]];
     $('links').innerHTML = navItems.map(([h, l]) => `<a href="${h}">${e(l)}</a>`).join('');
     LINKS.tg = tgUrl; LINKS.wa = wa;
-    $('cta').innerHTML = `<a class="btn p" id="ctg" href="${e(tgLink(null) || '#form')}">${TG_ICON}Telegram</a><a class="btn wa" id="cwa" href="${e(waLink(null) || '#form')}">${WA_ICON}WhatsApp</a>`;
+    $('cta').innerHTML = !svc
+      ? `<a class="btn p" href="${e(PAGE('prava/'))}">${e(lang === 'ru' ? 'Оформить права' : 'Get a licence')}</a><a class="btn wa" id="cwa" href="${e(waLink(null) || '#form')}">${WA_ICON}WhatsApp</a>`
+      : `<a class="btn p" id="ctg" href="${e(tgLink(null) || '#form')}">${TG_ICON}Telegram</a><a class="btn wa" id="cwa" href="${e(waLink(null) || '#form')}">${WA_ICON}WhatsApp</a>`;
     $('fab').href = tgLink(null) || '#form'; $('fabwa').href = waLink(null) || '#form';
 
     const img = (svc && svc.image) || site.hero_image;
@@ -105,7 +111,8 @@
       document.title = (site.brand || 'BaliLocal') + ' — ' + (lang === 'ru' ? 'права, байк и жильё на Бали' : 'licence, bike and housing in Bali');
       $('h1').textContent = site.hero_title || '';
       $('lead').textContent = site.hero_text || '';
-      facts.push(lang === 'ru' ? 'Всё в одном чате' : 'Everything in one chat');
+      facts.push(lang === 'ru' ? 'Права от 1 500 000 IDR' : 'Licence from IDR 1,500,000');
+      facts.push(lang === 'ru' ? 'Оплата после получения' : 'Pay after you get it');
       $('rest').innerHTML = homeHTML(list) + contactHTML(list, null, site);
     }
     facts.push(lang === 'ru' ? 'Говорим по-русски и по-английски' : 'We speak Russian and English');
@@ -115,7 +122,7 @@
 
   function tilesHTML(all) {
     return `<ul class="tiles">` + all.filter(s => s.active !== false).map((s, i) => {
-      const href = s.soon ? '#form' : (s.page ? rel(s.page) : '?s=' + encodeURIComponent(s.id));
+      const href = s.soon ? '#form' : (s.page ? PAGE(s.page) : '?s=' + encodeURIComponent(s.id));
       return `<li${s.soon ? ' class="soon"' : ''}><a href="${e(href)}"${s.soon ? ` data-plan="${i}"` : ''}>${ICONS[s.icon] || ICONS.document}<span><b>${e(s.title)}</b><small>${e(s.soon ? t('soon') + ' · ' + t('askSoon') : (s.price_from ? t('from') + ' ' + money(s.price_from) + ' IDR' : ''))}</small></span><i aria-hidden="true">→</i></a></li>`;
     }).join('') + `</ul>`;
   }
@@ -125,7 +132,7 @@
       list.map((s, i) => {
         const inner = `${ICONS[s.icon] || ICONS.document}<h3>${e(s.title)}</h3><span class="note">${e(s.tagline)}</span>` +
           (s.soon ? `<span class="from soonb">${e(t('soon'))}</span>` : (s.price_from ? `<span class="from">${e(t('from'))} ${money(s.price_from)} IDR</span>` : ''));
-        return s.soon ? `<a class="svc soon" href="#form" data-plan="${i}">${inner}</a>` : `<a class="svc" href="${e(s.page ? rel(s.page) : '?s=' + encodeURIComponent(s.id))}">${inner}</a>`;
+        return s.soon ? `<a class="svc soon" href="#form" data-plan="${i}">${inner}</a>` : `<a class="svc" href="${e(s.page ? PAGE(s.page) : '?s=' + encodeURIComponent(s.id))}">${inner}</a>`;
       }).join('') + `</div></div></section>`;
   }
 
@@ -194,14 +201,19 @@
       $('gowa').href = waLink(CUR.p) || '#form';
       $('preview').textContent = (LINKS.tg || LINKS.wa)
         ? (lang === 'ru' ? 'Сообщение будет готово: «' : 'Your message will be ready: "') + msgText(CUR.svc, CUR.p) + (lang === 'ru' ? '»' : '"')
-        : (lang === 'ru' ? 'Кнопки заработают, как только подключим мессенджеры.' : 'Buttons will work once messengers are connected.');
+        : '';
     };
     document.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => set(+b.dataset.i)));
     document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => set(+b.dataset.plan)));
     set(0);
   }
 
-  const setLang = l => { lang = l; try { localStorage.setItem('lang', l) } catch (x) {} ; if (SITE) render() };
+  const setLang = l => {
+    try { localStorage.setItem('lang', l) } catch (x) {}
+    const alt = document.querySelector(`link[rel="alternate"][hreflang="${l}"]`);
+    if (FIXED && l !== FIXED && alt) { location.href = alt.href + location.hash; return }
+    lang = l; if (SITE) render();
+  };
   $('l-ru').addEventListener('click', () => setLang('ru'));
   $('l-en').addEventListener('click', () => setLang('en'));
 

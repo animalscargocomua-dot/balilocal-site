@@ -101,6 +101,14 @@
             "a": "Только после того, как права у вас в руках. Никакой предоплаты. Рупии, перевод на карту или USDT."
           },
           {
+            "q": "Где проходит оформление?",
+            "a": "В полиции Денпасара (Polresta Denpasar, Jl. Gunung Sanghyang). Если ехать неудобно, вызовем такси на мопеде или на машине."
+          },
+          {
+            "q": "Что если права не выдадут?",
+            "a": "Тогда вы ничего не платите. Оплата только после того, как права у вас в руках."
+          },
+          {
             "q": "Сколько действуют права?",
             "a": "5 лет. Когда срок подойдёт к концу, продлим."
           },
@@ -309,6 +317,14 @@
           {
             "q": "How do I pay?",
             "a": "Only once the licence is in your hands. No deposit. Rupiah, card transfer or USDT."
+          },
+          {
+            "q": "Where does it happen?",
+            "a": "At the Denpasar police office (Polresta Denpasar, Jl. Gunung Sanghyang). If it's hard to get there, we'll call you a bike or car taxi."
+          },
+          {
+            "q": "What if the licence isn't issued?",
+            "a": "Then you pay nothing. You pay only once the licence is in your hands."
           },
           {
             "q": "How long is it valid?",
