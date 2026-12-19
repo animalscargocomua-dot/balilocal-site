@@ -39,11 +39,11 @@
         "steps": [
           {
             "title": "Пишете нам в Telegram",
-            "text": "Скажите, какая у вас виза и какие права нужны. Если права вам не положены, скажем сразу."
+            "text": "Скажите, какие права нужны: на байк, на машину или обе."
           },
           {
-            "title": "Присылаете фото паспорта",
-            "text": "И пару данных: рост, группу крови, адрес на Бали. Группу крови не знаете — ничего страшного."
+            "title": "Присылаете фото паспорта и визы",
+            "text": "Больше ничего не нужно, остальное заполним сами."
           },
           {
             "title": "Выбираем утро",
@@ -59,26 +59,24 @@
           }
         ],
         "documents": [
-          "Фото главной страницы паспорта и визы",
-          "Рост в сантиметрах и группа крови",
-          "Полные имена родителей",
-          "Адрес дома и адрес, где живёте на Бали"
+          "Паспорт",
+          "Виза"
         ],
         "eligibility": [
           {
             "level": "ok",
+            "title": "Туристическая виза",
+            "text": "оформляем."
+          },
+          {
+            "level": "ok",
             "title": "KITAS или KITAP",
-            "text": "делаем полноценные права."
+            "text": "оформляем."
           },
           {
             "level": "check",
-            "title": "Другая долгая виза",
-            "text": "пришлите её фото, посмотрим и ответим."
-          },
-          {
-            "level": "no",
-            "title": "Туристическая виза",
-            "text": "местные права по закону не дают. Подскажем, как ездить легально."
+            "title": "Другая виза",
+            "text": "пришлите её фото, ответим за пару минут."
           }
         ],
         "faq": [
@@ -96,7 +94,7 @@
           },
           {
             "q": "У меня туристическая виза. Можно?",
-            "a": "Нет, местные права туристам не положены, и мы не будем обещать обратное. Вам нужно международное удостоверение (IDP) из своей страны с категорией A для байка."
+            "a": "Да, с туристической визой права оформляем. Пришлите фото паспорта и визы, и подберём день."
           },
           {
             "q": "Как платить?",
@@ -104,7 +102,7 @@
           },
           {
             "q": "Сколько действуют права?",
-            "a": "Пока действует ваше разрешение на пребывание. Когда придёт время, продлим их тоже."
+            "a": "Срок зависит от вашей визы. Скажем точно, когда посмотрим документы, а когда придёт время, продлим."
           }
         ],
         "why_title": "Почему с нами проще",
@@ -211,11 +209,11 @@
         "steps": [
           {
             "title": "Message us on Telegram",
-            "text": "Tell us your visa and which licence you need. If you're not eligible, we'll say so straight away."
+            "text": "Tell us which licence you need: bike, car or both."
           },
           {
-            "title": "Send a passport photo",
-            "text": "Plus a few details: height, blood type, Bali address. Don't know your blood type? That's fine."
+            "title": "Send a photo of your passport and visa",
+            "text": "That's all we need, we fill in the rest."
           },
           {
             "title": "Pick a morning",
@@ -231,26 +229,24 @@
           }
         ],
         "documents": [
-          "Photo of your passport main page and visa",
-          "Height in cm and blood type",
-          "Parents' full names",
-          "Home address and your address in Bali"
+          "Passport",
+          "Visa"
         ],
         "eligibility": [
           {
             "level": "ok",
+            "title": "Tourist visa",
+            "text": "we can do it."
+          },
+          {
+            "level": "ok",
             "title": "KITAS or KITAP",
-            "text": "we get you a full licence."
+            "text": "we can do it."
           },
           {
             "level": "check",
-            "title": "Other long-stay visa",
-            "text": "send us a photo of it and we'll check."
-          },
-          {
-            "level": "no",
-            "title": "Tourist visa",
-            "text": "the law doesn't allow a local licence. We'll tell you how to ride legally."
+            "title": "Other visa",
+            "text": "send us a photo of it and we'll reply in a couple of minutes."
           }
         ],
         "faq": [
@@ -268,7 +264,7 @@
           },
           {
             "q": "I'm on a tourist visa. Can I?",
-            "a": "No, tourists can't get a local licence, and we won't pretend otherwise. You need an International Driving Permit from your home country, with category A for a bike."
+            "a": "Yes, we get licences for tourist visa holders too. Send a photo of your passport and visa and we'll pick a day."
           },
           {
             "q": "How do I pay?",
@@ -276,7 +272,7 @@
           },
           {
             "q": "How long is it valid?",
-            "a": "As long as your stay permit. We can renew it for you later too."
+            "a": "It depends on your visa. We'll tell you exactly once we see your documents, and renew it when the time comes."
           }
         ],
         "why_title": "Why it's easier with us",
