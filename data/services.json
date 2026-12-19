@@ -51,11 +51,11 @@
           },
           {
             "title": "Едем в полицию вместе",
-            "text": "Polresta Denpasar на Jl. Gunung Sanghyang. Фото, отпечатки, подпись. Около полутора часов, мы рядом и переводим."
+            "text": "Polresta Denpasar на Jl. Gunung Sanghyang. Если нужно, вызовем вам такси или байк. Фото, отпечатки, подпись, около полутора часов, мы рядом и переводим."
           },
           {
             "title": "Права у вас на руках",
-            "text": "Обычно в тот же день, иногда на следующий. Пластиковая карточка, как у местных."
+            "text": "Обычно в тот же день, иногда на следующий. Пластиковая карточка на 5 лет, как у местных."
           }
         ],
         "documents": [
@@ -102,7 +102,11 @@
           },
           {
             "q": "Сколько действуют права?",
-            "a": "Срок зависит от вашей визы. Скажем точно, когда посмотрим документы, а когда придёт время, продлим."
+            "a": "5 лет. Когда срок подойдёт к концу, продлим."
+          },
+          {
+            "q": "Как добраться до полиции?",
+            "a": "Если неудобно ехать самому, вызовем вам такси, байк-такси или машину. Просто скажите, откуда вас забрать."
           }
         ],
         "why_title": "Почему с нами проще",
@@ -221,11 +225,11 @@
           },
           {
             "title": "We go to the police together",
-            "text": "Polresta Denpasar on Jl. Gunung Sanghyang. Photo, fingerprints, signature. About an hour and a half, we're with you and translate."
+            "text": "Polresta Denpasar on Jl. Gunung Sanghyang. We can call you a taxi or bike if needed. Photo, fingerprints, signature, about an hour and a half, we're with you and translate."
           },
           {
             "title": "Licence in your hands",
-            "text": "Usually the same day, sometimes the next. A plastic card, same as locals have."
+            "text": "Usually the same day, sometimes the next. A plastic card valid for 5 years, same as locals have."
           }
         ],
         "documents": [
@@ -272,7 +276,11 @@
           },
           {
             "q": "How long is it valid?",
-            "a": "It depends on your visa. We'll tell you exactly once we see your documents, and renew it when the time comes."
+            "a": "5 years. When it's time, we'll renew it for you."
+          },
+          {
+            "q": "How do I get to the police office?",
+            "a": "If you'd rather not ride there yourself, we'll call you a taxi, bike taxi or car. Just tell us where to pick you up."
           }
         ],
         "why_title": "Why it's easier with us",

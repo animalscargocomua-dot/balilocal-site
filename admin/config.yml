@@ -109,6 +109,16 @@ collections:
                 fields:
                   - { name: country, label: Страна, widget: string }
                   - { name: note, label: Условие (необязательно), widget: string, required: false }
+              - name: reviews
+                label: "Отзывы (только настоящие, с согласия клиента)"
+                label_singular: Отзыв
+                widget: list
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: name, label: Имя клиента, widget: string }
+                  - { name: text, label: Отзыв, widget: text }
+                  - { name: photo, label: Фото с правами (необязательно), widget: image, required: false }
               - name: faq
                 label: Вопросы и ответы
                 label_singular: Вопрос

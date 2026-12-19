@@ -89,7 +89,7 @@
       document.title = (svc.tagline || svc.title || '') + ' — ' + (site.brand || 'BaliSIM');
       const min = Math.min(...(svc.plans || []).map(p => p.price).filter(Boolean));
       if (isFinite(min)) facts.push(t('from') + ' ' + money(min) + ' IDR');
-      facts.push(lang === 'ru' ? 'Обычно за 1 день' : 'Usually in 1 day');
+      facts.push(lang === 'ru' ? 'Права на 5 лет' : 'Valid for 5 years');
       $('h1').textContent = svc.tagline || svc.title || '';
       $('lead').textContent = svc.summary || '';
       $('rest').innerHTML = serviceHTML(svc) + formHTML(list, svc, site);
@@ -133,6 +133,8 @@
       (s.why_note ? `<p class="src">${e(s.why_note)}</p>` : '') + `</div></section>`;
     if ((s.abroad || []).length) h += `<section class="band soft"><div class="in split"><div><h2>${e(s.abroad_title)}</h2><p>${e(s.abroad_text)}</p></div><ul class="list abroad">` +
       s.abroad.map(c => `<li><b>${e(c.country)}</b>${c.note ? ` <span class="small">— ${e(c.note)}</span>` : ''}</li>`).join('') + `</ul></div></section>`;
+    if ((s.reviews || []).length) h += `<section class="band" id="reviews"><div class="in"><h2>${e(lang === 'ru' ? 'Что говорят клиенты' : 'What clients say')}</h2><div class="guides">` +
+      s.reviews.map(r => `<figure class="svc" style="margin:0">${r.photo && /^(https:\/\/|\/|assets\/)/.test(r.photo) ? `<img src="${e(r.photo)}" alt="" style="width:100%;border-radius:10px;aspect-ratio:4/3;object-fit:cover">` : ''}<blockquote style="margin:0">${e(r.text)}</blockquote><figcaption class="note">${e(r.name)}</figcaption></figure>`).join('') + `</div></div></section>`;
     if ((s.faq || []).length) h += `<section class="band" id="faq"><div class="in split"><h2>${e(t('faqTitle'))}</h2><div>` +
       s.faq.map(f => `<details><summary>${e(f.q)}</summary><p>${e(f.a)}</p></details>`).join('') + `</div></div></section>`;
     return h;
