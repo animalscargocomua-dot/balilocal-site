@@ -1,7 +1,5 @@
 'use strict';
-const path = require('path');
-const express = require('express');
-const multer = require('multer');
+const { createApp } = require('./src/express-lite');
 
 const { db, getSettings, setSetting } = require('./lib/db');
 const auth = require('./lib/auth');
@@ -12,7 +10,7 @@ const { LANGS, PATHS, T, pick } = require('./lib/i18n');
 const pub = require('./views/public');
 const adm = require('./views/admin');
 
-const app = express();
+const app = createApp();
 app.disable('x-powered-by');
 if (process.env.TRUST_PROXY) app.set('trust proxy', 1);
 
@@ -23,24 +21,20 @@ app.use((req, res, next) => {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader('Content-Security-Policy',
-    "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
-  if (process.env.NODE_ENV === 'production') res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+    "default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   next();
 });
 
-app.use(express.urlencoded({ extended: false, limit: '1mb', parameterLimit: 300 }));
-app.use(express.json({ limit: '100kb' }));
-
-// ---------- Статика ----------
-const long = { maxAge: '30d', immutable: true };
-app.use('/static/fonts', express.static(path.join(__dirname, 'node_modules/@fontsource/manrope/files'), long));
-app.use('/static/fonts', express.static(path.join(__dirname, 'node_modules/@fontsource/golos-text/files'), long));
-app.use('/static', express.static(path.join(__dirname, 'public'), { maxAge: process.env.NODE_ENV === 'production' ? '1d' : 0 }));
-app.use('/media', express.static(images.UPLOAD_DIR, long));
-
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: images.MAX_BYTES, files: 20, fields: 60 },
+// Фото из базы: долгий кэш, имена файлов уникальные
+app.get('/media/:key', (req, res) => {
+  const key = req.params.key;
+  if (!/^[a-f0-9]{20}-(480|960|1600)\.webp$/.test(key)) return res.status(404).send('Не найдено');
+  const data = images.getMedia(key);
+  if (!data) return res.status(404).send('Не найдено');
+  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  let type = 'image/webp'; try { type = images.imageInfo(data).type; } catch { /* оставляем webp */ }
+  res.type(type); res.body = data; res.done = true;
 });
 
 // ---------- Общие данные публичных страниц ----------
@@ -274,13 +268,13 @@ app.get('/admin/login', (req, res) => {
   if (auth.loadSession(req)) return res.redirect('/admin/villas');
   res.type('html').send(adm.login({ next: req.query.next, configured: auth.credentialsConfigured() }));
 });
-app.post('/admin/login', (req, res) => {
+app.post('/admin/login', async (req, res) => {
   const ip = req.ip;
   const next = typeof req.body.next === 'string' && /^\/admin(\/|$)/.test(req.body.next) ? req.body.next : '/admin/villas';
   if (!auth.loginAllowed(ip)) {
     return res.status(429).type('html').send(adm.login({ error: 'Слишком много попыток. Подождите 15 минут.', next, configured: auth.credentialsConfigured() }));
   }
-  if (!auth.checkCredentials(req.body.user, req.body.password)) {
+  if (!(await auth.checkCredentials(req.body.user, req.body.password))) {
     auth.loginFailed(ip);
     return res.status(401).type('html').send(adm.login({ error: 'Неверный логин или пароль', next, configured: auth.credentialsConfigured() }));
   }
@@ -381,6 +375,7 @@ app.post('/admin/villas/:id/destroy', auth.requireAdmin, (req, res) => {
   const v = V.get(Number(req.params.id));
   if (v && v.deleted_at) {
     for (const p of V.photos(v.id)) images.removeFiles(p.file);
+    db.prepare('DELETE FROM photos WHERE villa_id = ?').run(v.id);
     db.prepare('DELETE FROM villas WHERE id = ?').run(v.id);
   }
   res.redirect('/admin/trash?ok=destroyed');
@@ -397,30 +392,27 @@ function photoJson(villaId) {
 }
 function touch(villaId) { db.prepare(`UPDATE villas SET updated_at = datetime('now') WHERE id = ?`).run(villaId); }
 
-app.post('/admin/villas/:id/photos', auth.requireSession, (req, res, next) => {
-  upload.array('photos', 20)(req, res, (err) => {
-    if (err) {
-      const msg = err.code === 'LIMIT_FILE_SIZE' ? 'Файл больше 15 МБ' : err.code === 'LIMIT_FILE_COUNT' ? 'Не больше 20 фото за раз' : 'Ошибка загрузки';
-      return res.status(400).json({ error: msg });
-    }
-    next();
-  });
-}, auth.checkCsrf, async (req, res) => {
+app.post('/admin/villas/:id/photos', auth.requireSession, auth.checkCsrf, async (req, res) => {
   const v = V.get(Number(req.params.id));
   if (!v || v.deleted_at) return res.status(404).json({ error: 'Объявление не найдено' });
+  const form = req.form;
+  const count = Math.min(20, parseInt(form && form.get('count'), 10) || 0);
   const results = [];
   let pos = db.prepare('SELECT COALESCE(MAX(position), -1) m FROM photos WHERE villa_id = ?').get(v.id).m;
   const hasCover = !!db.prepare('SELECT 1 FROM photos WHERE villa_id = ? AND is_cover = 1').get(v.id);
   let first = !hasCover;
-  for (const f of req.files || []) {
+  for (let i = 0; i < count; i++) {
+    const name = String(form.get(`p${i}_name`) || '').slice(0, 200);
     try {
-      const r = await images.processUpload(f.buffer);
+      const parts = await images.partsFromForm(form, `p${i}`);
+      if (!parts) throw new Error('Файл не получен');
+      const r = await images.processUpload(parts);
       db.prepare('INSERT INTO photos (villa_id, file, width, height, position, is_cover, original_name) VALUES (?, ?, ?, ?, ?, ?, ?)')
-        .run(v.id, r.file, r.width, r.height, ++pos, first ? 1 : 0, String(f.originalname || '').slice(0, 200));
+        .run(v.id, r.file, r.width, r.height, ++pos, first ? 1 : 0, name);
       first = false;
-      results.push({ name: f.originalname, ok: true });
+      results.push({ name, ok: true });
     } catch (e) {
-      results.push({ name: f.originalname, ok: false, error: e.message });
+      results.push({ name, ok: false, error: e.message });
     }
   }
   touch(v.id);
@@ -553,12 +545,7 @@ app.post('/admin/faq/:id/delete', auth.requireAdmin, (req, res) => {
 app.get('/admin/settings', auth.requireAdmin, (req, res) => {
   res.type('html').send(adm.settingsForm({ s: getSettings(), csrf: req.session.csrf, flash: flashFor(req) }));
 });
-app.post('/admin/settings', auth.requireSession, (req, res, next) => {
-  upload.fields([{ name: 'hero', maxCount: 1 }, { name: 'founder', maxCount: 1 }])(req, res, (err) => {
-    if (err) { req.uploadError = err.code === 'LIMIT_FILE_SIZE' ? 'Файл больше 15 МБ' : 'Ошибка загрузки'; }
-    next();
-  });
-}, auth.checkCsrf, async (req, res) => {
+app.post('/admin/settings', auth.requireSession, auth.checkCsrf, async (req, res) => {
   const b = req.body; const errors = {};
   const s = {
     whatsapp: String(b.whatsapp || '').trim().slice(0, 40),
@@ -576,11 +563,10 @@ app.post('/admin/settings', auth.requireSession, (req, res, next) => {
   if (s.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) errors.email = 'Проверьте формат email';
   if (s.telegram && !/^@?[A-Za-z0-9_]{4,32}$/.test(s.telegram.replace(/^https?:\/\/t\.me\//, ''))) errors.telegram = 'Только имя: @username';
   let heroFile = null, founderFile = null;
-  const hf = req.files && req.files.hero && req.files.hero[0];
-  const ff = req.files && req.files.founder && req.files.founder[0];
-  if (req.uploadError) errors.hero = req.uploadError;
-  if (hf && hf.size) { try { heroFile = (await images.processUpload(hf.buffer)).file; } catch (e) { errors.hero = e.message; } }
-  if (ff && ff.size) { try { founderFile = (await images.processUpload(ff.buffer)).file; } catch (e) { errors.founder = e.message; } }
+  const hp = await images.partsFromForm(req.form, 'hero');
+  const fp = await images.partsFromForm(req.form, 'founder');
+  if (hp) { try { heroFile = (await images.processUpload(hp)).file; } catch (e) { errors.hero = e.message; } }
+  if (fp) { try { founderFile = (await images.processUpload(fp)).file; } catch (e) { errors.founder = e.message; } }
   const current = getSettings();
   if (Object.keys(errors).length) {
     return res.status(422).type('html').send(adm.settingsForm({ s: { ...current, ...s }, errors, csrf: req.session.csrf }));
@@ -593,23 +579,52 @@ app.post('/admin/settings', auth.requireSession, (req, res, next) => {
   res.redirect('/admin/settings?ok=settings');
 });
 
+// ---------- Логин и пароль ----------
+app.get('/admin/password', auth.requireAdmin, (req, res) => {
+  res.type('html').send(adm.passwordForm({ user: auth.creds().user, csrf: req.session.csrf, flash: req.query.ok === 'pw' ? adm.flashBox('Пароль изменён') : '' }));
+});
+app.post('/admin/password', auth.requireAdmin, async (req, res) => {
+  const b = req.body; const errors = {};
+  const user = String(b.user || '').trim();
+  const pw = String(b.password || '');
+  if (!(await auth.checkCredentials(auth.creds().user, String(b.current || '')))) errors.current = 'Неверный текущий пароль';
+  if (!/^[A-Za-z0-9_.@-]{3,40}$/.test(user)) errors.user = 'Логин: 3-40 символов, латиница и цифры';
+  if (pw.length < 10 || pw.length > 200) errors.password = 'Не короче 10 символов';
+  if (pw !== String(b.password2 || '')) errors.password2 = 'Пароли не совпадают';
+  if (Object.keys(errors).length) return res.status(422).type('html').send(adm.passwordForm({ user, errors, csrf: req.session.csrf }));
+  auth.setCreds(user, await auth.hashPassword(pw));
+  auth.destroyAllSessions();
+  auth.createSession(res, req);
+  res.redirect('/admin/password?ok=pw');
+});
+
+// ---------- Перенос данных (одноразово, только после входа) ----------
+app.post('/admin/api/import', auth.requireAdmin, async (req, res) => {
+  const b = req.body || {};
+  if (b.kind === 'rows') {
+    const t = String(b.table);
+    if (!['villas', 'photos', 'articles', 'faq', 'settings'].includes(t)) return res.status(400).json({ error: 'table' });
+    for (const row of b.rows || []) {
+      const cols = Object.keys(row).filter((c) => /^[a-z_]+$/.test(c));
+      db.prepare(`INSERT OR REPLACE INTO ${t} (${cols.join(',')}) VALUES (${cols.map(() => '?').join(',')})`).run(...cols.map((c) => row[c]));
+    }
+    return res.json({ ok: true, n: (b.rows || []).length });
+  }
+  if (b.kind === 'media') {
+    const key = String(b.key || '');
+    if (!/^[a-f0-9]{20}-(480|960|1600)\.webp$/.test(key)) return res.status(400).json({ error: 'key' });
+    const bin = Uint8Array.from(atob(String(b.data || '')), (c) => c.charCodeAt(0));
+    try { images.imageInfo(bin); } catch (e) { return res.status(400).json({ error: e.message }); }
+    images.putRaw(key, bin);
+    return res.json({ ok: true });
+  }
+  res.status(400).json({ error: 'kind' });
+});
+
 // ---------- 404 и ошибки ----------
 app.use((req, res) => {
   if (req.path.startsWith('/admin')) return res.status(404).send('Не найдено');
-  notFound(res, req.path.startsWith('/en') ? 'en' : 'ru');
+  const m = /^\/(ru|en|uk|id)\//.exec(req.path);
+  notFound(res, m ? m[1] : 'en');
 });
-// eslint-disable-next-line no-unused-vars
-app.use((err, req, res, next) => {
-  console.error(err);
-  if (err.type === 'entity.too.large') return res.status(413).send('Слишком большой запрос');
-  res.status(500).send('Ошибка сервера');
-});
-
-const PORT = Number(process.env.PORT) || 3000;
-if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`BaliLocal: http://localhost:${PORT}`);
-    if (!auth.credentialsConfigured()) console.warn('Вход в админку не настроен: задайте ADMIN_USER и ADMIN_PASSWORD_HASH (npm run hash-password).');
-  });
-}
 module.exports = app;

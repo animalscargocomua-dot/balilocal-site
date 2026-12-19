@@ -1,0 +1,13 @@
+{
+  "name": "baliluxrealty",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./assets", "not_found_handling": "none" },
+  "durable_objects": { "bindings": [ { "name": "SITE", "class_name": "Site" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["Site"] } ],
+  "vars": { "SITE_URL": "https://baliluxrealty.com" },
+  "routes": [ { "pattern": "baliluxrealty.com", "custom_domain": true }, { "pattern": "www.baliluxrealty.com", "custom_domain": true } ],
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}

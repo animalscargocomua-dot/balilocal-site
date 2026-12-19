@@ -27,6 +27,7 @@ function layout({ title, csrf, active = '', body, flash = '' }) {
       ${link('/admin/articles', 'articles', 'Статьи', '<svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6zM9 10h6M9 14h6"/></svg>')}
       ${link('/admin/faq', 'faq', 'Вопросы', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9.5a2 2 0 1 1 3 1.7c-.7.4-1 .9-1 1.8M12 16v.01"/></svg>')}
       ${link('/admin/trash', 'trash', 'Корзина', '<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>')}
+      ${link('/admin/password', 'password', 'Пароль', '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>')}
       ${link('/admin/settings', 'settings', 'Настройки', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>')}
     </nav>
     <div class="side-foot">
@@ -433,4 +434,20 @@ function settingsForm({ s, errors = {}, csrf, flash }) {
   return layout({ title: 'Настройки', csrf, active: 'settings', body, flash });
 }
 
-module.exports = { layout, login, villasList, villaForm, trash, articlesList, articleForm, faqAdmin, settingsForm, flashBox, STATUS };
+function passwordForm({ user, errors = {}, csrf, flash }) {
+  const s = { user };
+  const body = `<form method="post" action="/admin/password" novalidate>
+    <input type="hidden" name="_csrf" value="${esc(csrf)}">
+    <header class="page-top"><div><h1>Логин и пароль</h1><p class="muted">После смены пароля все входы на других устройствах закроются.</p></div></header>
+    ${Object.keys(errors).length ? '<div class="flash flash-err" role="alert">Не сохранено: проверьте отмеченные поля.</div>' : ''}
+    <section class="panel">
+      ${field('current', 'Текущий пароль', {}, errors, { type: 'password', attrs: 'autocomplete="current-password"' })}
+      ${field('user', 'Логин', s, errors, { attrs: 'autocomplete="username" maxlength="40"' })}
+      <div class="row2">${field('password', 'Новый пароль', {}, errors, { type: 'password', hint: 'Не короче 10 символов', attrs: 'autocomplete="new-password"' })}${field('password2', 'Новый пароль ещё раз', {}, errors, { type: 'password', attrs: 'autocomplete="new-password"' })}</div>
+    </section>
+    <div class="actions-bar"><button class="btn btn-primary" type="submit">Сохранить</button></div>
+  </form>`;
+  return layout({ title: 'Пароль', csrf, active: 'password', body, flash });
+}
+module.exports = {
+  passwordForm, layout, login, villasList, villaForm, trash, articlesList, articleForm, faqAdmin, settingsForm, flashBox, STATUS };

@@ -1,6 +1,75 @@
 (function () {
   'use strict';
 
+  // ---------- Сжатие фото в браузере ----------
+  // Делает 3 копии (480, 960, 1600 px по ширине). Перерисовка через canvas удаляет EXIF и GPS.
+  var SIZES = [480, 960, 1600];
+  function loadImage(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return viaImg(file); });
+    }
+    return viaImg(file);
+  }
+  function viaImg(file) {
+    return new Promise(function (ok, fail) {
+      var url = URL.createObjectURL(file); var im = new Image();
+      im.onload = function () { ok(im); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); };
+      im.onerror = function () { URL.revokeObjectURL(url); fail(new Error('Браузер не смог открыть файл. Сохраните фото как JPG и попробуйте снова.')); };
+      im.src = url;
+    });
+  }
+  function toBlob(canvas, quality) {
+    return new Promise(function (ok) {
+      canvas.toBlob(function (b) {
+        if (b && b.type === 'image/webp') return ok(b);
+        canvas.toBlob(function (j) { ok(j); }, 'image/jpeg', quality); // Safari не умеет WebP
+      }, 'image/webp', quality);
+    });
+  }
+  function shrink(file) {
+    if (file.size > 40 * 1024 * 1024) return Promise.reject(new Error('Файл больше 40 МБ'));
+    return loadImage(file).then(function (img) {
+      var W = img.width || img.naturalWidth, H = img.height || img.naturalHeight;
+      if (W < 600 || H < 400) { if (!(H >= 600 && W >= 400)) throw new Error('Фото слишком маленькое: нужно минимум 600×400'); }
+      var out = {};
+      return SIZES.reduce(function (p, w) {
+        return p.then(function () {
+          var tw = Math.min(w, W), th = Math.round(H * tw / W);
+          var c = document.createElement('canvas'); c.width = tw; c.height = th;
+          var ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, 0, 0, tw, th);
+          var tryQ = function (q) { return toBlob(c, q).then(function (b) { if (!b) throw new Error('Не удалось сжать фото'); return b.size > 1800 * 1024 && q > 0.45 ? tryQ(q - 0.15) : b; }); };
+          return tryQ(0.82).then(function (b) { out[w] = b; });
+        });
+      }, Promise.resolve()).then(function () { if (img.close) img.close(); return out; });
+    });
+  }
+  window.blShrink = shrink;
+
+  // Настройки: фото основательницы и главной сжимаются перед отправкой
+  var sform = document.querySelector('form[action="/admin/settings"]');
+  if (sform && window.DataTransfer) {
+    sform.addEventListener('submit', function (e) {
+      if (sform.dataset.ready) return;
+      var inputs = ['hero', 'founder'].map(function (n) { return sform.querySelector('input[type=file][name="' + n + '"]'); })
+        .filter(function (i) { return i && i.files && i.files.length; });
+      if (!inputs.length) return;
+      e.preventDefault();
+      var btn = sform.querySelector('button[type=submit]'); if (btn) { btn.disabled = true; btn.textContent = 'Сжимаем фото…'; }
+      inputs.reduce(function (p, inp) {
+        return p.then(function () {
+          return shrink(inp.files[0]).then(function (parts) {
+            SIZES.forEach(function (w) {
+              var dt = new DataTransfer(); dt.items.add(new File([parts[w]], inp.name + '-' + w, { type: parts[w].type }));
+              var h = document.createElement('input'); h.type = 'file'; h.name = inp.name + '_' + w; h.hidden = true; h.files = dt.files; sform.appendChild(h);
+            });
+            inp.removeAttribute('name');
+          });
+        });
+      }, Promise.resolve()).then(function () { sform.dataset.ready = '1'; sform.submit(); })
+        .catch(function (err) { alert(err.message); if (btn) { btn.disabled = false; btn.textContent = 'Сохранить'; } });
+    });
+  }
+
   // Подтверждение опасных действий
   document.querySelectorAll('form[data-confirm]').forEach(function (f) {
     f.addEventListener('submit', function (e) { if (!window.confirm(f.dataset.confirm)) e.preventDefault(); });
@@ -110,16 +179,35 @@
   function uploadFiles(files) {
     if (!files || !files.length) return;
     var arr = Array.prototype.slice.call(files, 0, 20);
-    var bad = arr.filter(function (f) { return f.size > 15 * 1024 * 1024; });
-    var fd = new FormData();
-    arr.forEach(function (f) { if (f.size <= 15 * 1024 * 1024) fd.append('photos', f); });
-    status.innerHTML = bad.map(function (f) { return '<span class="bad">' + esc(f.name) + ': больше 15 МБ</span>'; }).join('') + '<span>Загружаем ' + (arr.length - bad.length) + ' фото…</span>';
-    if (arr.length === bad.length) return;
-    api('/admin/villas/' + villa + '/photos', fd, true).then(function (j) {
-      status.innerHTML = j.results.map(function (r) { return '<span class="' + (r.ok ? 'good' : 'bad') + '">' + esc(r.name) + ': ' + (r.ok ? 'загружено' : esc(r.error)) + '</span>'; }).join('');
-      renderPhotos(j.photos);
-    }).catch(function (e) { status.innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; });
+    var results = []; var done = 0; var lastPhotos = null;
     input.value = '';
+    function show(extra) {
+      status.innerHTML = results.map(function (r) { return '<span class="' + (r.ok ? 'good' : 'bad') + '">' + esc(r.name) + ': ' + (r.ok ? 'загружено' : esc(r.error)) + '</span>'; }).join('') +
+        (extra ? '<span>' + extra + '</span>' : '');
+    }
+    // По 3 фото за запрос
+    var batches = []; for (var i = 0; i < arr.length; i += 3) batches.push(arr.slice(i, i + 3));
+    show('Подготовка ' + arr.length + ' фото…');
+    batches.reduce(function (p, batch) {
+      return p.then(function () {
+        var fd = new FormData(); var n = 0;
+        return batch.reduce(function (q, f) {
+          return q.then(function () {
+            return shrink(f).then(function (parts) {
+              SIZES.forEach(function (w) { fd.append('p' + n + '_' + w, parts[w], 'p' + w); });
+              fd.append('p' + n + '_name', f.name); n++;
+            }).catch(function (e) { results.push({ name: f.name, ok: false, error: e.message }); });
+          });
+        }, Promise.resolve()).then(function () {
+          if (!n) return;
+          fd.append('count', String(n));
+          show('Загружаем… ' + done + ' из ' + arr.length);
+          return api('/admin/villas/' + villa + '/photos', fd, true).then(function (j) {
+            results = results.concat(j.results); lastPhotos = j.photos; renderPhotos(j.photos);
+          }).catch(function (e) { batch.forEach(function (f) { results.push({ name: f.name, ok: false, error: e.message }); }); });
+        }).then(function () { done += batch.length; show(done < arr.length ? 'Загружаем… ' + done + ' из ' + arr.length : ''); });
+      });
+    }, Promise.resolve()).then(function () { show(''); if (lastPhotos) renderPhotos(lastPhotos); });
   }
   input.addEventListener('change', function () { uploadFiles(input.files); });
   ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { if (e.dataTransfer && e.dataTransfer.types.indexOf('Files') > -1) { e.preventDefault(); drop.classList.add('is-over'); } }); });
@@ -158,4 +246,5 @@
     list.insertBefore(dragged, (e.clientX - r.left) > r.width / 2 ? over.nextSibling : over);
   });
   list.addEventListener('dragend', function () { if (!dragged) return; dragged.classList.remove('dragging'); dragged = null; saveOrder(); });
+
 })();
