@@ -92,11 +92,11 @@ def money(n, lang): return f'{n:,}'.replace(',', {'ru': ' ', 'uk': ' ', 'en': ',
 def wa_link(lang, text):
     num = re.sub(r'\D', '', S[lang].get('whatsapp') or S['ru'].get('whatsapp') or '')
     return f'https://wa.me/{num}?text={urllib.parse.quote(text)}' if num else ''
-def tg_link(lang, payload):
+def tg_link(lang, payload, text=''):
     raw = (S[lang].get('telegram') or S['ru'].get('telegram') or '').strip()
     if re.fullmatch(r'\+?[\d\s()-]{8,}', raw): return 'https://t.me/+' + re.sub(r'\D', '', raw)
-    bot = re.sub(r'[^A-Za-z0-9_]', '', raw.lstrip('@'))
-    return f'https://t.me/{bot}?start={payload}' if bot else ''
+    user = re.sub(r'[^A-Za-z0-9_]', '', raw.lstrip('@'))
+    return f'https://t.me/{user}?text={urllib.parse.quote(text)}' if user else ''
 MSG = {
  'ru': ('Здравствуйте! Хочу узнать про «{svc}». Нашёл вас на сайте.', 'Здравствуйте! Хочу оформить права {plan}. Нашёл вас на сайте.', 'Здравствуйте! Хочу оформить права на Бали. Нашёл вас на сайте.'),
  'en': ('Hi! I\'d like to ask about "{svc}". Found you on your website.', 'Hi! I\'d like to get a {plan} driving licence. Found you on your website.', 'Hi! I\'d like to get a driving licence in Bali. Found you on your website.'),
@@ -113,7 +113,7 @@ TG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
 def chat_buttons(lang, plan=None, code='x', svc=None, sm=False, payload=None):
     t = T[lang]; c = ' sm' if sm else ''
     wa = wa_link(lang, msg(lang, plan, svc)) or url('contact', lang) + '#chat'
-    tg = tg_link(lang, payload or f'sim_{code}_{lang}') or url('contact', lang) + '#chat'
+    tg = tg_link(lang, payload or f'sim_{code}_{lang}', msg(lang, plan, svc)) or url('contact', lang) + '#chat'
     return (f'<a class="btn wa{c}" href="{esc(wa)}"{" rel=noopener" if wa.startswith("http") else ""}>{WA_SVG}<span>{"WhatsApp" if sm else t["wa"]}</span></a>'
             f'<a class="btn tg{c}" href="{esc(tg)}"{" rel=noopener" if tg.startswith("http") else ""}>{TG_SVG}<span>{"Telegram" if sm else t["tg"]}</span></a>')
 
@@ -528,7 +528,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261219y'
+VERSION = '20261219z'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
