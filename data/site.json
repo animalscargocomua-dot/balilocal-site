@@ -14,7 +14,10 @@
     "usd_rate": 18450,
     "email": "hello@gobalilocal.com",
     "partner_photo": "",
-    "partner_video": ""
+    "partner_video": "",
+    "clarity_id": "",
+    "yandex_verification": "",
+    "bing_verification": ""
   },
   "en": {
     "brand": "BaliLocal",
@@ -31,7 +34,10 @@
     "usd_rate": 18450,
     "email": "hello@gobalilocal.com",
     "partner_photo": "",
-    "partner_video": ""
+    "partner_video": "",
+    "clarity_id": "",
+    "yandex_verification": "",
+    "bing_verification": ""
   },
   "uk": {
     "brand": "BaliLocal",
@@ -48,7 +54,10 @@
     "usd_rate": 18450,
     "email": "hello@gobalilocal.com",
     "partner_photo": "",
-    "partner_video": ""
+    "partner_video": "",
+    "clarity_id": "",
+    "yandex_verification": "",
+    "bing_verification": ""
   },
   "id": {
     "brand": "BaliLocal",
@@ -65,6 +74,9 @@
     "usd_rate": 18450,
     "email": "hello@gobalilocal.com",
     "partner_photo": "",
-    "partner_video": ""
+    "partner_video": "",
+    "clarity_id": "",
+    "yandex_verification": "",
+    "bing_verification": ""
   }
 }

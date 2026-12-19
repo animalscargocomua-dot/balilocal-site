@@ -114,8 +114,9 @@ def chat_buttons(lang, plan=None, code='x', svc=None, sm=False, payload=None):
     t = T[lang]; c = ' sm' if sm else ''
     wa = wa_link(lang, msg(lang, plan, svc)) or url('contact', lang) + '#chat'
     tg = tg_link(lang, payload or f'sim_{code}_{lang}', msg(lang, plan, svc)) or url('contact', lang) + '#chat'
-    return (f'<a class="btn wa{c}" href="{esc(wa)}"{" rel=noopener" if wa.startswith("http") else ""}>{WA_SVG}<span>{"WhatsApp" if sm else t["wa"]}</span></a>'
-            f'<a class="btn tg{c}" href="{esc(tg)}"{" rel=noopener" if tg.startswith("http") else ""}>{TG_SVG}<span>{"Telegram" if sm else t["tg"]}</span></a>')
+    ev = f' data-contact="{{ch}}" data-plan="{esc(code)}"'
+    return (f'<a class="btn wa{c}"{ev.format(ch="whatsapp")} href="{esc(wa)}"{" rel=noopener" if wa.startswith("http") else ""}>{WA_SVG}<span>{"WhatsApp" if sm else t["wa"]}</span></a>'
+            f'<a class="btn tg{c}"{ev.format(ch="telegram")} href="{esc(tg)}"{" rel=noopener" if tg.startswith("http") else ""}>{TG_SVG}<span>{"Telegram" if sm else t["tg"]}</span></a>')
 
 ICONS = {
  'scooter': '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="46" r="9" fill="#17130f"/><circle cx="50" cy="46" r="9" fill="#17130f"/><path d="M14 42c3-12 12-18 26-18h6l8 18H42c-2-6-6-9-12-9H24c-6 0-9 4-10 9z" fill="#c3121f"/><path d="M46 24l-6-14h6" stroke="#17130f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
@@ -155,7 +156,12 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     analytics = ''
     if re.fullmatch(r'GTM-[A-Z0-9]+', ga): analytics += f'<script async src="https://www.googletagmanager.com/gtm.js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());</script>'
     elif re.fullmatch(r'G-[A-Z0-9]+', ga): analytics += f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>'
-    if re.fullmatch(r'\d+', str(ym)): analytics += f'<script>(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym({ym},"init",{{clickmap:true,trackLinks:true,accurateTrackBounce:true}});</script>'
+    cl = S['ru'].get('clarity_id') or ''
+    if re.fullmatch(r'[a-z0-9]{6,20}', cl): analytics += f'<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{cl}");</script>'
+    for k, name in (('yandex_verification', 'yandex-verification'), ('bing_verification', 'msvalidate.01')):
+        v = S['ru'].get(k) or ''
+        if re.fullmatch(r'[A-Za-z0-9_-]{8,64}', v): analytics += f'<meta name="{name}" content="{v}">'
+    if re.fullmatch(r'\d+', str(ym)): analytics += f'<script>(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");window.ymId={ym};ym({ym},"init",{{clickmap:true,trackLinks:true,accurateTrackBounce:true}});</script>'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -545,7 +551,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261219z'
+VERSION = '20261219ga'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
