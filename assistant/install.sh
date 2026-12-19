@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install / update the BaliLocal AI assistant (Telegram + WhatsApp) on Ubuntu/Debian.
 #   curl -fsSL https://raw.githubusercontent.com/animalscargocomua-dot/balilocal-site/main/assistant/install.sh | sudo bash
-# Optional env: REF (git branch), ANTHROPIC_API_KEY, TG_API_ID, TG_API_HASH, LEADS_TO, SKIP_LOGIN=1
+# Optional env: REF (git branch), GROQ_API_KEY or ANTHROPIC_API_KEY, TG_API_ID, TG_API_HASH, LEADS_TO, SKIP_LOGIN=1
 set -euo pipefail
 REF="${REF:-main}"
 RAW="https://raw.githubusercontent.com/animalscargocomua-dot/balilocal-site/$REF/assistant"
@@ -28,11 +28,15 @@ echo "== Ставлю зависимости"
 npm install --omit=dev --no-audit --no-fund --loglevel=error
 
 if [ ! -f .env ]; then
-  [ -n "${ANTHROPIC_API_KEY:-}" ] || read -rp "Ключ Claude API (sk-ant-...): " ANTHROPIC_API_KEY </dev/tty
+  if [ -z "${GROQ_API_KEY:-}" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+    read -rp "Ключ Groq (gsk_..., console.groq.com) или Enter, чтобы ввести ключ Claude: " GROQ_API_KEY </dev/tty
+    [ -n "$GROQ_API_KEY" ] || read -rp "Ключ Claude API (sk-ant-...): " ANTHROPIC_API_KEY </dev/tty
+  fi
   [ -n "${TG_API_ID:-}" ] || read -rp "Telegram api_id: " TG_API_ID </dev/tty
   [ -n "${TG_API_HASH:-}" ] || read -rp "Telegram api_hash: " TG_API_HASH </dev/tty
   cat > .env <<ENV
-ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY
+GROQ_API_KEY=${GROQ_API_KEY:-}
+ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
 TG_API_ID=$TG_API_ID
 TG_API_HASH=$TG_API_HASH
 PHONE=+6287768992943

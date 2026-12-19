@@ -88,6 +88,7 @@ export function ownerWrote(key, text) {
 // ---------------------------------------------------------------- incoming queue
 const queues = new Map(); // key -> [{text?, photo?, media?}]
 const busy = new Set();
+let retryWarned = false;
 
 /** item: { text?: string, photo?: object (adapter ref), media?: "voice"|"video"|"file", readRef?: any } */
 export async function incoming(chat, item) {
@@ -110,12 +111,22 @@ export async function incoming(chat, item) {
     }
   } catch (e) {
     log("handle error", chat.key, e.stack || e.message);
+    if (e.retryable) {
+      // The model is out of limits: keep the client's messages and try again in 10 minutes.
+      const left = (queues.get(chat.key) || []);
+      queues.set(chat.key, [...(e.items || []), ...left]);
+      if (!retryWarned) { retryWarned = true; await notifyOwner("⚠️ Лимит ИИ исчерпан, помощник повторит ответы через 10 минут. Если клиент ждёт — ответьте сами."); setTimeout(() => { retryWarned = false; }, 3 * 3600e3); }
+      setTimeout(() => { const items = queues.get(chat.key)?.splice(0) || []; for (const it of items) incoming(getChat(chat.key), it); }, 10 * 60e3);
+    }
   } finally {
     busy.delete(chat.key);
   }
 }
 
 async function handleItems(chat, items) {
+  try { return await handleItemsInner(chat, items); } catch (e) { e.items = items; throw e; }
+}
+async function handleItemsInner(chat, items) {
   const blocks = [];
   for (const it of items) {
     if (it.photo) { chat.photos.push(it.photo); blocks.push({ type: "text", text: `[фото №${chat.photos.length}]` + (it.text ? " " + it.text : "") }); continue; }

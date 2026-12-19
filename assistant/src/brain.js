@@ -1,7 +1,8 @@
 // The assistant's "brain": Claude with a fixed business prompt and two tools (booking, call a person).
 import Anthropic from "@anthropic-ai/sdk";
 
-const client = new Anthropic(); // reads ANTHROPIC_API_KEY
+const client = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
+export const PROVIDER = process.env.PROVIDER || (process.env.GROQ_API_KEY ? "groq" : "claude");
 const MODEL = process.env.MODEL || "claude-opus-5-5";
 const BETAS = ["server-side-fallback-2026-07-01", "thinking-binding-controls-2026-08-01"];
 const BALI_OFFSET = 8 * 3600e3;
@@ -127,7 +128,7 @@ function trim(log, max = 120) {
  * `actions` = { booking(input) -> string, owner(reason) -> string }.
  * Returns the text to send to the client ("" = nothing).
  */
-export async function think(chat, incoming, actions) {
+async function thinkClaude(chat, incoming, actions) {
   chat.log.push({ role: "user", content: [{ type: "text", text: serviceNote(chat) }, ...incoming] });
   chat.log = trim(chat.log);
   let reply = "";
@@ -166,6 +167,95 @@ export async function think(chat, incoming, actions) {
     chat.log.push({ role: "user", content: results });
   }
   return reply.replace(/\*\*(.+?)\*\*/g, "$1").trim();
+}
+
+// ---------------------------------------------------------------- Groq (OpenAI-compatible) provider
+const GROQ_MODELS = (process.env.GROQ_MODEL || "openai/gpt-oss-120b,llama-3.3-70b-versatile").split(",");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Convert the stored (Anthropic-shaped) log into OpenAI chat messages.
+function toOpenAI(log) {
+  const out = [{ role: "system", content: system() }];
+  for (const e of log) {
+    const blocks = typeof e.content === "string" ? [{ type: "text", text: e.content }] : e.content;
+    if (e.role === "user") {
+      for (const b of blocks.filter((b) => b.type === "tool_result")) out.push({ role: "tool", tool_call_id: b.tool_use_id, content: String(b.content) });
+      const text = blocks.filter((b) => b.type === "text").map((b) => b.text).join("\n");
+      if (text) out.push({ role: "user", content: text });
+    } else {
+      const text = blocks.filter((b) => b.type === "text").map((b) => b.text).join("\n");
+      const calls = blocks.filter((b) => b.type === "tool_use").map((b) => ({ id: b.id, type: "function", function: { name: b.name, arguments: JSON.stringify(b.input) } }));
+      const msg = { role: "assistant", content: text || null };
+      if (calls.length) msg.tool_calls = calls;
+      if (text || calls.length) out.push(msg);
+    }
+  }
+  return out;
+}
+const OAI_TOOLS = TOOLS.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } }));
+
+async function groqCall(messages) {
+  let lastErr;
+  for (const model of GROQ_MODELS) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const r = await fetch((process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1") + "/chat/completions", {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: "Bearer " + process.env.GROQ_API_KEY },
+        body: JSON.stringify({ model, messages, tools: OAI_TOOLS, tool_choice: "auto", temperature: 0.4, max_tokens: 1500 }),
+      });
+      if (r.ok) return (await r.json()).choices[0].message;
+      const body = await r.text();
+      lastErr = new Error(`Groq ${model} ${r.status}: ${body.slice(0, 300)}`);
+      if (r.status === 429) {
+        const wait = Number(r.headers.get("retry-after") || 0);
+        if (wait && wait <= 30) { await sleep((wait + 1) * 1000); continue; }
+        break; // daily limit on this model: try the next one
+      }
+      if (r.status >= 500) { await sleep(3000); continue; }
+      break;
+    }
+  }
+  lastErr.retryable = true;
+  throw lastErr;
+}
+
+async function thinkGroq(chat, incoming, actions) {
+  const before = chat.log.length;
+  chat.log.push({ role: "user", content: [{ type: "text", text: serviceNote(chat) }, ...incoming] });
+  chat.log = trim(chat.log, 60);
+  let reply = "";
+  try {
+    for (let step = 0; step < 5; step++) {
+      const m = await groqCall(toOpenAI(chat.log));
+      const content = [];
+      if (m.content) content.push({ type: "text", text: m.content });
+      for (const c of m.tool_calls || []) {
+        let input = {};
+        try { input = JSON.parse(c.function.arguments || "{}"); } catch { /* bad JSON: empty input */ }
+        content.push({ type: "tool_use", id: c.id, name: c.function.name, input });
+      }
+      chat.log.push({ role: "assistant", content });
+      if (m.content) reply = reply ? reply + "\n\n" + m.content.trim() : m.content.trim();
+      const calls = content.filter((b) => b.type === "tool_use");
+      if (!calls.length) break;
+      const results = [];
+      for (const call of calls) {
+        let out;
+        try { out = call.name === "create_booking" ? await actions.booking(call.input) : await actions.owner(call.input.reason || ""); }
+        catch (e) { out = "Ошибка: " + e.message; }
+        results.push({ type: "tool_result", tool_use_id: call.id, content: out });
+      }
+      chat.log.push({ role: "user", content: results });
+    }
+  } catch (e) {
+    if (!reply) chat.log.length = Math.min(chat.log.length, before); // keep the client's message for a retry
+    throw e;
+  }
+  return reply.replace(/\*\*(.+?)\*\*/g, "$1").trim();
+}
+
+export function think(chat, incoming, actions) {
+  return PROVIDER === "groq" ? thinkGroq(chat, incoming, actions) : thinkClaude(chat, incoming, actions);
 }
 
 // Fixed texts for owner commands (no model call needed).

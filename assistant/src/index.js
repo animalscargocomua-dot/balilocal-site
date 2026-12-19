@@ -4,7 +4,7 @@ import { startScheduler } from "./core.js";
 const on = (v) => v !== "0" && v !== "false" && v !== "";
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 
-if (!process.env.ANTHROPIC_API_KEY) { console.error("ANTHROPIC_API_KEY is not set (.env)"); process.exit(1); }
+if (!process.env.ANTHROPIC_API_KEY && !process.env.GROQ_API_KEY) { console.error("Set GROQ_API_KEY or ANTHROPIC_API_KEY in .env"); process.exit(1); }
 let started = 0;
 if (on(process.env.TELEGRAM ?? "1")) {
   try { await (await import("./telegram.js")).startTelegram(); started++; } catch (e) { log("Telegram not started:", e.message); }
