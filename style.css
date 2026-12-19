@@ -110,3 +110,15 @@ footer p{margin:0}
 .band.footer{padding-block:32px}
 .abroad{columns:2;column-gap:32px}.abroad li{break-inside:avoid}@media(max-width:480px){.abroad{columns:1}}
 .row h3{white-space:nowrap}
+.art{max-width:760px}
+.art h2{font-size:clamp(24px,3vw,32px);margin-top:1.4em}
+.art .lead{font-size:20px;color:var(--mut)}
+.art-list{padding-left:22px}.art-list li{margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.art-cta{background:var(--soft);border-radius:14px;padding:28px;margin:40px 0}
+.art-cta h2{margin-top:0}
+.fab{position:fixed;right:18px;bottom:18px;z-index:8;width:58px;height:58px;border-radius:50%;background:#2aabee;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0004;transition:transform .15s}
+.fab:hover{transform:scale(1.06)}.fab svg{width:28px;height:28px}
+.guides{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}

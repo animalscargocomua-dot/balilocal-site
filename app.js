@@ -3,7 +3,7 @@
   const T = {
     ru: { prices: 'Цены', how: 'Как проходит день', faq: 'Вопросы', book: 'Записаться', services: 'Услуги',
       write: 'Написать в Telegram', seePrices: 'Смотреть цены', claim: 'Занять место', choose: 'Выбрать',
-      pricesTitle: 'Сколько стоит', included: 'В цену уже входят госпошлина, медосмотр, психотест и наше сопровождение в полиции. Больше ничего доплачивать не нужно.', howSub: 'Обычно всё укладывается в одно утро. Вот как оно проходит.', formTitle: 'Оставьте заявку', formSub: 'Напишите, какая у вас виза и что нужно. Ответим, подойдёт ли вам, и предложим ближайший день.', visa: 'Ваша виза', docs: 'Что понадобится', who: 'Кому подойдёт',
+      pricesTitle: 'Сколько стоит', included: 'В цену уже входят госпошлина, медосмотр, психотест и наше сопровождение в полиции. Больше ничего доплачивать не нужно. Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.', howSub: 'Обычно всё укладывается в одно утро. Вот как оно проходит.', formTitle: 'Оставьте заявку', formSub: 'Напишите, какая у вас виза и что нужно. Ответим, подойдёт ли вам, и предложим ближайший день.', visa: 'Ваша виза', docs: 'Что понадобится', who: 'Кому подойдёт',
       faqTitle: 'Что обычно спрашивают', from: 'от', more: 'Подробнее', save: 'Экономия',
       name: 'Имя', contact: 'Telegram или WhatsApp', service: 'Услуга', option: 'Вариант', date: 'Желаемая дата',
       comment: 'Комментарий', send: 'Отправить заявку', copy: 'Скопировать', copied: 'Скопировано',
@@ -14,7 +14,7 @@
       allServices: 'Все услуги', ourServices: 'Наши услуги', best: 'выгоднее' },
     en: { prices: 'Prices', how: 'How the day goes', faq: 'FAQ', book: 'Book', services: 'Services',
       write: 'Message on Telegram', seePrices: 'See prices', claim: 'Claim a spot', choose: 'Choose',
-      pricesTitle: 'What it costs', included: 'The price already includes the government fee, medical check, psych test and our escort at the police office. Nothing else to pay.', howSub: 'It usually fits into one morning. Here is how it goes.', formTitle: 'Send a request', formSub: "Tell us your visa and what you need. We'll say if you're eligible and offer the nearest day.", visa: 'Your visa', docs: 'What we need from you', who: "Who it's for",
+      pricesTitle: 'What it costs', included: 'The price already includes the government fee, medical check, psych test and our escort at the police office. Nothing else to pay. For comparison, agencies in Bali usually charge IDR 1.8–2.6 million for the same licence.', howSub: 'It usually fits into one morning. Here is how it goes.', formTitle: 'Send a request', formSub: "Tell us your visa and what you need. We'll say if you're eligible and offer the nearest day.", visa: 'Your visa', docs: 'What we need from you', who: "Who it's for",
       faqTitle: 'What people usually ask', from: 'from', more: 'Details', save: 'Save',
       name: 'Name', contact: 'Telegram or WhatsApp', service: 'Service', option: 'Option', date: 'Preferred date',
       comment: 'Comment', send: 'Send request', copy: 'Copy', copied: 'Copied',
@@ -49,6 +49,8 @@
   const TG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.4 1.2 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.7z"/></svg>';
   const yearsWord = n => lang === 'en' ? (n + ' years') : (n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'год' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'года' : 'лет'));
   const cardHTML = $('visual').innerHTML;
+  const guidesRU = document.querySelector('#guides .guides').innerHTML;
+  const guidesEN = '<a class="svc" href="guides/bali-driving-licence-tourist.html"><h3>Bali driving licence on a tourist visa</h3><span class="note">Yes, you can. Here is how</span></a><a class="svc" href="guides/indonesian-licence-asean.html"><h3>Where the Indonesian licence is valid</h3><span class="note">Thailand, Vietnam and 7 more countries</span></a>';
 
   function render() {
     root.lang = lang; root.dataset.lang = lang;
@@ -65,9 +67,11 @@
     $('logo').innerHTML = e(site.brand || 'BaliSIM').replace(/SIM$/, '<b>SIM</b>');
     $('f1').textContent = '© ' + new Date().getFullYear() + ' ' + (site.brand || 'BaliSIM');
     $('f2').textContent = site.footer || '';
-    $('navtg').href = tgUrl || '#form';
+    $('navtg').href = tgUrl || '#form'; $('fab').href = tgUrl || '#form';
+    $('gh').textContent = lang === 'ru' ? 'Полезно знать' : 'Good to know';
+    document.querySelector('#guides .guides').innerHTML = lang === 'ru' ? guidesRU : guidesEN;
     const navItems = svc
-      ? [['#price', t('prices')], ['#how', t('how')], ['#faq', t('faq')], ['#form', t('book')]]
+      ? [['#price', t('prices')], ['#how', t('how')], ['#faq', t('faq')], [lang === 'ru' ? 'guides/' : 'guides/index-en.html', lang === 'ru' ? 'Статьи' : 'Guides']]
       : [['#services', t('services')], ['#form', t('book')]];
     if (svc && list.length > 1) navItems.unshift(['./', t('allServices')]);
     $('links').innerHTML = navItems.map(([h, l]) => `<a href="${h}">${e(l)}</a>`).join('');
