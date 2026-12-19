@@ -474,7 +474,8 @@ BALICOM = ("bali.com: International driving license for Bali", "https://bali.com
 TEMPO = ("Tempo: Indonesian Driver's License Can Be Used in 8 Countries Starting June 2025", "https://en.tempo.co/read/1874805/indonesian-drivers-license-can-be-used-in-8-countries-starting-june-2025")
 DETIK = ("detikOto: denda tidak punya SIM dan tidak bawa SIM (UU 22/2009)", "https://oto.detik.com/berita/d-6222264/ditilang-bayar-berapa-segini-denda-tak-ada-sim-tak-pakai-helm-dan-jalan-kepelanan")
 HUKUM = ("Hukumonline: masa berlaku SIM untuk WNA (Perpol 5/2021)", "https://www.hukumonline.com/klinik/a/masa-berlaku-sim-untuk-wna-lt555ecfcb9891e/")
-SRC = {"tourist": [BALICOM, HUKUM], "fines": [DETIK, BALICOM], "asean": [TEMPO]}
+NRMA = ("NRMA (Australia): licence, IDP and travel insurance for scooter riders overseas", "https://www.mynrma.com.au/open-road/advice-and-how-to/travel-advice/warning-about-overseas-scooter-accidents")
+SRC = {"tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
 def block(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
