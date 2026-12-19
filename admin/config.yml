@@ -1,7 +1,7 @@
 # Админ-панель BaliSIM (Sveltia CMS). Вход: GitHub-токен.
 backend:
   name: github
-  repo: animalscargocomua-dot/balisim-site
+  repo: animalscargocomua-dot/balilocal-site
   branch: main
   commit_messages:
     update: "Админка: обновлено {{path}}"
