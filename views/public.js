@@ -1,6 +1,6 @@
 'use strict';
 const { esc, richText, plain, formatPrice, formatNum, formatDate, digits, tgHandle } = require('../lib/util');
-const { PATHS, T, areaName, DISTRICTS } = require('../lib/i18n');
+const { PATHS, T, areaName, DISTRICTS, LANGS, LANG_NAMES, pick } = require('../lib/i18n');
 const img = require('../lib/images');
 
 const ICON = {
@@ -37,10 +37,10 @@ function priceText(v, t, lang) {
   return { main: formatPrice(v.price, v.currency, lang), per };
 }
 
-function tr(v, field, lang) { return (lang === 'en' && v[field + '_en']) ? v[field + '_en'] : v[field + '_ru']; }
+function tr(v, field, lang) { return pick(v, field, lang); }
 function locText(v, lang) {
-  if (!v.show_area) return lang === 'en' ? 'Bali' : (v.island || 'Бали');
-  const detail = lang === 'en' ? (v.location_public_en || v.location_public) : v.location_public;
+  if (!v.show_area) return T[lang].bali_indonesia.split(',')[0];
+  const detail = lang === 'ru' ? v.location_public : (v['location_public_' + lang] || v.location_public_en || (lang === 'uk' ? v.location_public : ''));
   return [areaName(v.area, lang), detail].filter(Boolean).join(', ');
 }
 
@@ -52,7 +52,7 @@ function picture(photo, alt, { sizes = '(min-width: 1100px) 33vw, (min-width: 70
 }
 
 function photoAlt(p, v, lang, i, n) {
-  const a = lang === 'en' ? (p.alt_en || p.alt_ru) : p.alt_ru;
+  const a = lang === 'ru' ? p.alt_ru : lang === 'en' ? (p.alt_en || '') : '';
   if (a) return a;
   const title = tr(v, 'title', lang);
   return `${title} - ${T[lang].photo_of(i, n).toLowerCase()}`;
@@ -72,9 +72,9 @@ function card(v, lang, { eager = false } = {}) {
   const pr = priceText(v, t, lang);
   const title = tr(v, 'title', lang);
   const facts = [];
-  if (v.bedrooms) facts.push(`${v.bedrooms} ${lang === 'en' ? (v.bedrooms === 1 ? 'bedroom' : 'bedrooms') : 'сп.'}`);
+  if (v.bedrooms) facts.push(t.beds_short(v.bedrooms));
   if (v.building_area) facts.push(`${formatNum(v.building_area, lang)} ${t.m2}`);
-  if (v.land_area) facts.push(`${lang === 'en' ? 'land' : 'участок'} ${formatNum(v.land_area, lang)} ${t.m2}`);
+  if (v.land_area) facts.push(`${t.land_word} ${formatNum(v.land_area, lang)} ${t.m2}`);
   const st = v.is_example ? { text: t.example_flag } : (v.status === 'published' ? null : statusLabel(v, t));
   const termM = v.min_term ? (v.min_term_unit === 'day' ? v.min_term / 30 : v.min_term_unit === 'year' ? v.min_term * 12 : v.min_term) : '';
   const am = JSON.parse(v.amenities || '[]');
@@ -92,6 +92,12 @@ function card(v, lang, { eager = false } = {}) {
       </div>
     </a>
   </article>`;
+}
+
+function mapUrl(addr) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr); }
+function officeBlock(settings, t) {
+  if (!settings.office_address) return '';
+  return `<div class="office"><p class="office-k">${ICON.pin}${t.office}</p><address>${esc(settings.office_address)}</address><a class="link-arrow" href="${mapUrl(settings.office_address)}" target="_blank" rel="noopener">${t.show_map} ${ICON.arrow}</a></div>`;
 }
 
 function contactLinks(settings, lang, { villa, url } = {}) {
@@ -116,8 +122,10 @@ function layout(ctx, body) {
   const site = (settings.site_url || '').replace(/\/$/, '');
   const P = PATHS[lang];
   const c = contactLinks(settings, lang);
-  const other = lang === 'ru' ? 'en' : 'ru';
-  const switchHref = alternates[other] || PATHS[other].home;
+  const langHref = (l) => alternates[l] || PATHS[l].home;
+  const langLinks = (cls) => LANGS.map((l) => l === lang
+    ? `<span class="${cls} is-current" aria-current="true" title="${LANG_NAMES[l]}">${l.toUpperCase()}</span>`
+    : `<a class="${cls}" href="${langHref(l)}" hreflang="${l}" lang="${l}" title="${LANG_NAMES[l]}">${l.toUpperCase()}</a>`).join('');
   const link = (key, label) => `<a href="${P[key]}"${section === key ? ' aria-current="page"' : ''}>${label}</a>`;
   const navLinks = [
     link('sale', t.nav_sale), link('rent', t.nav_rent), link('areas', t.nav_areas),
@@ -126,7 +134,7 @@ function layout(ctx, body) {
     link('about', t.nav_about), link('contacts', t.nav_contacts),
   ].join('');
   const alt = Object.entries(alternates).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${site}${u}">`).join('\n  ') +
-    (alternates.ru ? `\n  <link rel="alternate" hreflang="x-default" href="${site}${alternates.ru}">` : '');
+    ((alternates.en || alternates.ru) ? `\n  <link rel="alternate" hreflang="x-default" href="${site}${alternates.en || alternates.ru}">` : '');
 
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -162,11 +170,12 @@ function layout(ctx, body) {
       </a>
       <nav class="main-nav" id="main-nav" aria-label="${t.menu}">
         ${navLinks}
-        <a class="nav-lang" href="${switchHref}" hreflang="${other}" lang="${other}">${t.lang_switch}</a>
+        <span class="nav-langs" role="group" aria-label="${t.lang_label}">${langLinks('nav-lang')}</span>
       </nav>
       <div class="header-actions">
-        <a class="lang-short" href="${switchHref}" hreflang="${other}" lang="${other}" aria-label="${t.lang_switch}">${t.lang_switch_short}</a>
-        ${c.wa ? `<a class="btn btn-sm btn-dark" href="${c.wa}" target="_blank" rel="noopener">${ICON.wa}<span>WhatsApp</span></a>` : ''}
+        <details class="lang-menu"><summary aria-label="${t.lang_label}: ${LANG_NAMES[lang]}">${lang.toUpperCase()}</summary><div class="lang-list">${LANGS.map((l) => l === lang ? `<span class="is-current">${LANG_NAMES[l]}</span>` : `<a href="${langHref(l)}" hreflang="${l}" lang="${l}">${LANG_NAMES[l]}</a>`).join('')}</div></details>
+        ${c.wa ? `<a class="icon-btn icon-wa" href="${c.wa}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">${ICON.wa}</a>` : ''}
+        ${c.tg ? `<a class="icon-btn icon-tg" href="${c.tg}" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram @${esc(c.tgHandle)}">${ICON.tg}</a>` : ''}
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav"><span class="sr">${t.menu}</span><i></i><i></i></button>
       </div>
     </div>
@@ -189,11 +198,15 @@ ${body}
         ${c.wa ? `<a href="${c.wa}" target="_blank" rel="noopener">${ICON.wa} WhatsApp</a>` : ''}
         ${c.tg ? `<a href="${c.tg}" target="_blank" rel="noopener">${ICON.tg} Telegram</a>` : ''}
         ${c.email ? `<a href="${c.email}">${ICON.mail} ${esc(c.emailAddr)}</a>` : ''}
+        ${settings.office_address ? `<a class="footer-addr" href="${mapUrl(settings.office_address)}" target="_blank" rel="noopener">${ICON.pin} ${esc(settings.office_address)}</a>` : ''}
       </div>
     </div>
-    <div class="wrap footer-base"><span>© ${new Date().getFullYear()} BaliLocal</span><a href="${switchHref}" hreflang="${other}" lang="${other}">${t.lang_switch}</a></div>
+    <div class="wrap footer-base"><span>© ${new Date().getFullYear()} BaliLocal</span><span class="footer-langs">${LANGS.map((l) => l === lang ? `<span>${LANG_NAMES[l]}</span>` : `<a href="${langHref(l)}" hreflang="${l}" lang="${l}">${LANG_NAMES[l]}</a>`).join('')}</span></div>
   </footer>
-  ${c.wa ? `<a class="wa-float" href="${c.wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON.wa}</a>` : ''}
+  <div class="float-btns">
+    ${c.tg ? `<a class="float-tg" href="${c.tg}" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}</a>` : ''}
+    ${c.wa ? `<a class="wa-float" href="${c.wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON.wa}</a>` : ''}
+  </div>
   <script src="/static/site.js" defer></script>
 </body>
 </html>`;
@@ -314,7 +327,7 @@ function contactBand(c, t) {
       <p>${t.contact_band_d}</p>
       <div class="band-actions">
         ${c.wa ? `<a class="btn btn-accent" href="${c.wa}" target="_blank" rel="noopener">${ICON.wa}${t.write_whatsapp}</a>` : ''}
-        ${c.tg ? `<a class="btn btn-outline-light" href="${c.tg}" target="_blank" rel="noopener">${ICON.tg}Telegram</a>` : ''}
+        ${c.tg ? `<a class="btn btn-tg" href="${c.tg}" target="_blank" rel="noopener">${ICON.tg}Telegram</a>` : ''}
         ${c.email ? `<a class="btn btn-outline-light" href="${c.email}">${ICON.mail}Email</a>` : ''}
       </div>
     </div>
@@ -364,10 +377,10 @@ function catalog(ctx) {
   let list;
   if (!totalAll) {
     const c = contactLinks(settings, lang);
-    list = `<div class="empty"><h2>${t.empty_catalog_t}</h2><p>${t.empty_catalog_d}</p>${c.wa ? `<a class="btn btn-accent" href="${c.wa}" target="_blank" rel="noopener">${ICON.wa}${t.write_whatsapp}</a>` : ''}</div>`;
+    list = `<div class="empty"><h2>${t.empty_catalog_t}</h2><p>${t.empty_catalog_d}</p><div class="empty-actions">${c.wa ? `<a class="btn btn-accent" href="${c.wa}" target="_blank" rel="noopener">${ICON.wa}${t.write_whatsapp}</a>` : ''}${c.tg ? `<a class="btn btn-tg" href="${c.tg}" target="_blank" rel="noopener">${ICON.tg}Telegram</a>` : ''}</div></div>`;
   } else if (!result.total) {
     const c = contactLinks(settings, lang);
-    list = `<div class="empty"><h2>${t.empty_t}</h2><p>${t.empty_d}</p><div class="empty-actions"><a class="btn btn-dark" href="${P[deal]}">${t.f_reset}</a>${c.wa ? `<a class="btn btn-text" href="${c.wa}" target="_blank" rel="noopener">${ICON.wa}${t.write_whatsapp}</a>` : ''}</div></div>`;
+    list = `<div class="empty"><h2>${t.empty_t}</h2><p>${t.empty_d}</p><div class="empty-actions"><a class="btn btn-dark" href="${P[deal]}">${t.f_reset}</a>${c.wa ? `<a class="btn btn-accent" href="${c.wa}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>` : ''}${c.tg ? `<a class="btn btn-tg" href="${c.tg}" target="_blank" rel="noopener">${ICON.tg}Telegram</a>` : ''}</div></div>`;
   } else {
     list = `<div class="grid cards">${result.rows.map((v, i) => card(v, lang, { eager: i < 3 })).join('')}</div>
     ${result.pages > 1 ? `<nav class="pager" aria-label="${t.page}">
@@ -473,7 +486,7 @@ function villa(ctx) {
           <section class="block"><h2 class="h3">${t.features}</h2><dl class="facts">${facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl></section>
           ${am.length ? `<section class="block"><h2 class="h3">${t.amenities}</h2><ul class="amen">${am.map((a) => `<li>${ICON.check}${t.am[a] || a}</li>`).join('')}</ul></section>` : ''}
           ${terms ? `<section class="block"><h2 class="h3">${t.terms}</h2><div class="prose">${richText(terms)}</div></section>` : ''}
-          <section class="block"><h2 class="h3">${t.location}</h2><p class="loc-line">${ICON.pin}${esc([locText(v, lang), lang === 'en' ? 'Bali, Indonesia' : 'Бали, Индонезия'].join(' · '))}</p><p class="muted">${t.location_note}</p></section>
+          <section class="block"><h2 class="h3">${t.location}</h2><p class="loc-line">${ICON.pin}${esc([locText(v, lang), t.bali_indonesia].join(' · '))}</p><p class="muted">${t.location_note}</p></section>
           <p class="muted small">${t.updated}: ${formatDate(v.updated_at, lang)}</p>
         </div>
         <aside class="villa-side">
@@ -482,15 +495,15 @@ function villa(ctx) {
             <p class="muted small">${v.is_example ? t.example_flag : t.ask_lead}</p>
             <div class="ask-price"><strong>${esc(pr.main)}</strong>${pr.per ? ` <span>${esc(pr.per)}</span>` : ''}</div>
             ${c.wa ? `<a class="btn btn-accent btn-block" href="${c.wa}" target="_blank" rel="noopener" data-track="wa">${ICON.wa}${v.is_example ? t.example_ask : t.ask_whatsapp}</a>` : ''}
+            ${c.tg ? `<a class="btn btn-tg btn-block" href="${c.tg}" target="_blank" rel="noopener">${ICON.tg}Telegram</a>` : ''}
             <div class="ask-alt">
-              ${c.tg ? `<a class="btn btn-line" href="${c.tg}" target="_blank" rel="noopener">${ICON.tg}${t.ask_telegram}</a>` : ''}
               ${c.email ? `<a class="btn btn-line" href="${c.email}">${ICON.mail}${t.ask_email}</a>` : ''}
             </div>
           </div>
         </aside>
       </div>
     </div></div>
-    ${c.wa ? `<div class="mobile-cta"><div><strong>${esc(pr.main)}</strong>${pr.per ? ` <span>${esc(pr.per)}</span>` : ''}</div><a class="btn btn-accent" href="${c.wa}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a></div>` : ''}
+    ${c.wa ? `<div class="mobile-cta"><div><strong>${esc(pr.main)}</strong>${pr.per ? ` <span>${esc(pr.per)}</span>` : ''}</div><span class="mobile-cta-btns">${c.tg ? `<a class="btn btn-tg" href="${c.tg}" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}</a>` : ''}<a class="btn btn-accent" href="${c.wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON.wa}<span class="cta-label">WhatsApp</span></a></span></div>` : ''}
   </article>
   ${similar.length ? `<section class="section"><div class="wrap"><h2 class="h2">${t.similar}</h2><div class="grid cards">${similar.map((s) => card(s, lang)).join('')}</div></div></section>` : ''}`;
 }
@@ -524,7 +537,7 @@ function article(ctx) {
   </div></article>`;
 }
 function faqList(faqs, lang) {
-  return `<div class="faq">${faqs.map((f) => `<details><summary>${esc(lang === 'en' ? f.q_en || f.q_ru : f.q_ru)}</summary><div class="prose">${richText(lang === 'en' ? f.a_en || f.a_ru : f.a_ru)}</div></details>`).join('')}</div>`;
+  return `<div class="faq">${faqs.map((f) => `<details><summary>${esc(pick(f, 'q', lang))}</summary><div class="prose">${richText(pick(f, 'a', lang))}</div></details>`).join('')}</div>`;
 }
 function faqPage(ctx) {
   const { lang, faqs, crumbsHtml } = ctx; const t = T[lang];
@@ -533,9 +546,9 @@ function faqPage(ctx) {
 }
 function about(ctx) {
   const { lang, settings, crumbsHtml } = ctx; const t = T[lang];
-  const text = lang === 'en' ? settings.about_en || settings.about_ru : settings.about_ru;
+  const text = pick(settings, 'about', lang);
   const c = contactLinks(settings, lang);
-  const name = lang === 'en' ? (settings.founder_name_en || settings.founder_name_ru) : settings.founder_name_ru;
+  const name = pick(settings, 'founder_name', lang);
   if (!settings.founder_image) {
     return `<section class="page-head"><div class="wrap narrow">${crumbsHtml}<h1 class="h1">${t.about_title}</h1></div></section>
   <section class="sheet"><div class="wrap narrow">${text ? `<div class="prose prose-lg">${richText(text)}</div>` : `<p class="muted">${t.about_empty}</p>`}</div></section>
@@ -552,9 +565,10 @@ function about(ctx) {
       <h2 class="h3">${t.about_write}</h2>
       <div class="about-actions">
         ${c.wa ? `<a class="btn btn-accent" href="${c.wa}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>` : ''}
-        ${c.tg ? `<a class="btn btn-outline" href="${c.tg}" target="_blank" rel="noopener">${ICON.tg}@${esc(c.tgHandle)}</a>` : ''}
+        ${c.tg ? `<a class="btn btn-tg" href="${c.tg}" target="_blank" rel="noopener">${ICON.tg}@${esc(c.tgHandle)}</a>` : ''}
         ${c.email ? `<a class="btn btn-outline" href="${c.email}">${ICON.mail}${esc(c.emailAddr)}</a>` : ''}
       </div>
+      ${officeBlock(settings, t)}
     </div>
   </div></section>`;
 }
@@ -567,6 +581,7 @@ function contacts(ctx) {
     ${c.wa ? item(c.wa, ICON.wa, 'WhatsApp', '+' + c.waNumber) : ''}
     ${c.tg ? item(c.tg, ICON.tg, 'Telegram', '@' + c.tgHandle) : ''}
     ${c.email ? item(c.email, ICON.mail, 'Email', c.emailAddr, false) : ''}
+    ${settings.office_address ? item(mapUrl(settings.office_address), ICON.pin, t.office, settings.office_address) : ''}
   </div></section>`;
 }
 function notFound(ctx) {

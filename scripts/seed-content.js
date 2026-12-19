@@ -75,6 +75,79 @@ This article is a general overview, not legal advice. Rules change, so consult a
   sources: SOURCES,
 };
 
+const ARTICLE_TR = {
+  title_uk: 'Чи може іноземець купити віллу на Балі: лізхолд, Hak Pakai і PT PMA',
+  title_id: 'Bisakah orang asing membeli vila di Bali: leasehold, Hak Pakai dan PT PMA',
+  excerpt_uk: 'Іноземець не може оформити віллу в повну власність на своє ім’я. Розбираємо три законні способи і що перевірити до угоди.',
+  excerpt_id: 'Orang asing tidak bisa memiliki hak milik penuh atas namanya sendiri. Berikut tiga jalur legal dan hal yang perlu diperiksa sebelum transaksi.',
+  body_uk: `Коротка відповідь: у повну власність на своє ім’я - ні. Право власності на землю (Hak Milik) за Основним аграрним законом Індонезії (Закон 5/1960, стаття 21) мають лише громадяни Індонезії. Але законні способи володіти віллою та користуватися нею в іноземців є.
+
+## Спосіб 1. Лізхолд (Hak Sewa)
+Це довгострокова оренда землі або вілли на строк, зазначений у нотаріальному договорі. Найпоширеніший варіант для тих, хто купує віллу для життя або відпочинку.
+
+Важливо: право суборенди в договорі не означає автоматично права приймати туристів. Подобова здача потребує окремих дозволів.
+
+## Спосіб 2. Hak Pakai (право користування)
+Це право, яке іноземець з імміграційними документами (наприклад, дозволом на проживання) може зареєструвати на своє ім’я. Для житлового будинку строк - 30 років, потім продовження на 20 років і оновлення ще на 30 років, загалом до 80 років.
+
+Для іноземців встановлено мінімальну ціну житла. Для будинку на Балі це 5 млрд рупій (рішення міністра аграрних справ і просторового планування № 1241/SK-HK.02/IX/2022). Пороги можуть змінюватися - уточнюйте актуальні значення в земельному відомстві (ATR/BPN) або в нотаріуса.
+
+## Спосіб 3. Компанія PT PMA
+Іноземець відкриває в Індонезії компанію з іноземним капіталом (PT PMA). Компанія може тримати право забудови (HGB) або право користування. Цей шлях обирають, коли вілла потрібна для бізнесу, наприклад для здачі в оренду.
+
+## Витрати, про які варто знати
+- Податок на набуття прав на землю та будівлі (BPHTB) - 5% від оподатковуваної вартості.
+- Послуги нотаріуса під час оформлення лізхолду - зазвичай близько 1% від суми угоди.
+
+## Що перевірити до угоди
+- Хто власник землі та який у неї сертифікат.
+- Зонування ділянки: чи можна там житлове або туристичне використання.
+- Дозволи на будівництво (PBG) і на експлуатацію будівлі (SLF).
+- Договір і реєстрацію через нотаріуса (PPAT).
+
+Ця стаття - загальний огляд, а не юридична консультація. Правила змінюються, тому перед угодою зверніться до нотаріуса або юриста в Індонезії.`,
+  body_id: `Jawaban singkatnya: tidak sebagai hak milik penuh atas nama sendiri. Hak Milik atas tanah menurut Undang-Undang Pokok Agraria (UU 5/1960, Pasal 21) hanya untuk warga negara Indonesia. Namun orang asing tetap punya cara legal untuk menguasai dan memakai vila.
+
+## Jalur 1. Sewa jangka panjang (Hak Sewa)
+Sewa tanah atau vila untuk jangka waktu yang tertulis dalam perjanjian notaris. Pilihan paling umum bagi pembeli vila untuk tinggal atau berlibur.
+
+Catatan: hak menyewakan kembali dalam perjanjian tidak otomatis mengizinkan akomodasi wisata. Sewa harian memerlukan izin tersendiri.
+
+## Jalur 2. Hak Pakai
+Hak yang dapat didaftarkan atas nama orang asing yang memiliki dokumen keimigrasian (misalnya izin tinggal). Untuk rumah tinggal jangka waktunya 30 tahun, dapat diperpanjang 20 tahun dan diperbarui 30 tahun lagi, total hingga 80 tahun.
+
+Orang asing harus memenuhi harga minimum. Untuk rumah di Bali nilainya Rp5 miliar (Keputusan Menteri ATR/BPN No. 1241/SK-HK.02/IX/2022). Batas ini dapat berubah, jadi pastikan angka terbaru ke kantor pertanahan (ATR/BPN) atau notaris.
+
+## Jalur 3. Perusahaan PT PMA
+Orang asing mendirikan perusahaan penanaman modal asing (PT PMA) di Indonesia. Perusahaan dapat memegang Hak Guna Bangunan (HGB) atau Hak Pakai. Jalur ini dipilih bila vila dipakai untuk usaha, misalnya disewakan.
+
+## Biaya yang perlu diketahui
+- Bea Perolehan Hak atas Tanah dan Bangunan (BPHTB): 5% dari nilai kena pajak.
+- Biaya notaris untuk leasehold: biasanya sekitar 1% dari nilai transaksi.
+
+## Yang perlu diperiksa sebelum transaksi
+- Siapa pemilik tanah dan sertifikat apa yang dimiliki.
+- Zonasi: apakah boleh untuk hunian atau pariwisata.
+- Persetujuan Bangunan Gedung (PBG) dan Sertifikat Laik Fungsi (SLF).
+- Perjanjian dan pendaftaran melalui notaris (PPAT).
+
+Artikel ini adalah gambaran umum, bukan nasihat hukum. Aturan dapat berubah, jadi konsultasikan dengan notaris atau pengacara di Indonesia sebelum bertransaksi.`,
+};
+
+// Переводы вопросов (по порядку)
+const FAQ_TR = [
+  ['Чи може іноземець купити віллу на Балі у власність?', 'Повну власність на землю (Hak Milik) в Індонезії можуть оформити лише громадяни країни. Іноземці купують вілли в лізхолд, оформлюють Hak Pakai за наявності дозволу на проживання або володіють через компанію PT PMA. Докладно - у статті про купівлю вілли на Балі.',
+    'Bisakah orang asing membeli vila di Bali dengan hak milik?', 'Hak Milik atas tanah hanya untuk warga negara Indonesia. Orang asing membeli vila secara leasehold, mendaftarkan Hak Pakai dengan izin tinggal, atau memilikinya melalui perusahaan PT PMA. Selengkapnya ada di artikel kami tentang membeli vila di Bali.'],
+  ['Чим купівля відрізняється від оренди в каталозі?', 'В об’єктах на продаж указано ціну за весь об’єкт, форму володіння (лізхолд або фріхолд) і строк. В оренді - ціну за ніч, місяць або рік, мінімальний термін і умови оплати. Каталоги розділені, щоб їх було зручно порівнювати.',
+    'Apa beda membeli dan menyewa di katalog?', 'Iklan jual menampilkan harga seluruh properti, jenis kepemilikan (leasehold atau freehold) dan jangka waktunya. Iklan sewa menampilkan harga per malam, bulan atau tahun, masa sewa minimum dan ketentuan pembayaran. Katalognya dipisah agar mudah dibandingkan.'],
+  ['Чи можна здавати куплену віллу туристам?', 'Право суборенди в договорі лізхолду не дає автоматично права на туристичне розміщення: для подобової здачі потрібні окремі дозволи. Уточнюйте це до угоди.',
+    'Bolehkah vila yang dibeli disewakan kepada wisatawan?', 'Hak menyewakan kembali dalam perjanjian leasehold tidak otomatis mengizinkan akomodasi wisata: sewa harian memerlukan izin tersendiri. Pastikan hal ini sebelum transaksi.'],
+  ['Як дізнатися подробиці про віллу?', 'На сторінці кожного об’єкта є кнопка WhatsApp. Вона відкриває чат, де вже вказано назву вілли та тип угоди, тож нам одразу зрозуміло, про який об’єкт ідеться.',
+    'Bagaimana cara mendapatkan detail vila?', 'Setiap iklan punya tombol WhatsApp. Tombol ini membuka obrolan yang sudah menyebut nama vila dan jenis transaksinya, sehingga kami langsung tahu properti mana yang Anda maksud.'],
+  ['Що означає позначка «Приклад оголошення»?', 'Так позначено демонстраційні оголошення: вони показують, як виглядає каталог, але це не реальні пропозиції. Напишіть нам, яку віллу ви шукаєте, і ми підберемо реальні варіанти.',
+    'Apa arti label "Contoh iklan"?', 'Label ini menandai iklan demonstrasi yang menunjukkan tampilan katalog. Itu bukan penawaran nyata. Ceritakan vila yang Anda cari, kami carikan pilihan yang nyata.'],
+];
+
 const FAQ = [
   ['Может ли иностранец купить виллу на Бали в собственность?', 'Полную собственность на землю (Hak Milik) в Индонезии могут оформить только граждане страны. Иностранцы покупают виллы в лизхолд, оформляют Hak Pakai при наличии ВНЖ или владеют через компанию PT PMA. Подробно - в статье «Может ли иностранец купить виллу на Бали».',
     'Can a foreigner buy a villa in Bali as freehold?', 'Only Indonesian citizens can hold freehold land title (Hak Milik). Foreigners buy villas on leasehold, register Hak Pakai with a stay permit, or hold property through a PT PMA company. See our article on buying a villa in Bali.'],
@@ -88,15 +161,21 @@ const FAQ = [
     'What does the "Sample listing" label mean?', 'It marks demonstration listings that show how the catalogue looks. They are not real offers. Tell us what villa you are looking for and we will find real options.'],
 ];
 
-if (!db.prepare('SELECT id FROM articles WHERE slug = ?').get(ARTICLE.slug)) {
-  const cols = Object.keys(ARTICLE);
-  db.prepare(`INSERT INTO articles (${cols.join(',')}, published_at) VALUES (${cols.map((c) => '@' + c).join(',')}, datetime('now'))`).run(ARTICLE);
+const art = db.prepare('SELECT id FROM articles WHERE slug = ?').get(ARTICLE.slug);
+if (!art) {
+  const full = { ...ARTICLE, ...ARTICLE_TR };
+  const cols = Object.keys(full);
+  db.prepare(`INSERT INTO articles (${cols.join(',')}, published_at) VALUES (${cols.map((c) => '@' + c).join(',')}, datetime('now'))`).run(full);
   console.log('Статья добавлена');
+} else {
+  db.prepare(`UPDATE articles SET ${Object.keys(ARTICLE_TR).map((k) => `${k} = @${k}`).join(', ')} WHERE id = @id`).run({ ...ARTICLE_TR, id: art.id });
 }
 let n = 0;
 FAQ.forEach(([q_ru, a_ru, q_en, a_en], i) => {
-  if (db.prepare('SELECT id FROM faq WHERE q_ru = ?').get(q_ru)) return;
-  db.prepare('INSERT INTO faq (q_ru, a_ru, q_en, a_en, position, published) VALUES (?, ?, ?, ?, ?, 1)').run(q_ru, a_ru, q_en, a_en, i + 1);
+  const [q_uk, a_uk, q_id, a_id] = FAQ_TR[i];
+  const ex = db.prepare('SELECT id FROM faq WHERE q_ru = ?').get(q_ru);
+  if (ex) { db.prepare('UPDATE faq SET q_uk = ?, a_uk = ?, q_id = ?, a_id = ? WHERE id = ?').run(q_uk, a_uk, q_id, a_id, ex.id); return; }
+  db.prepare('INSERT INTO faq (q_ru, a_ru, q_en, a_en, q_uk, a_uk, q_id, a_id, position, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)').run(q_ru, a_ru, q_en, a_en, q_uk, a_uk, q_id, a_id, i + 1);
   n++;
 });
 console.log(`Вопросов добавлено: ${n}`);

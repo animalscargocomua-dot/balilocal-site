@@ -12,6 +12,49 @@ const DIR = path.join(__dirname, '..', 'examples', 'photos');
 const common = 'Пример объявления: фото и описание показывают, как оформляется вилла в каталоге BaliLocal. Объект не продаётся и не сдаётся через нас.';
 const commonEn = 'Sample listing: the photos and text show how a villa is presented in the BaliLocal catalogue. This property is not sold or rented through us.';
 
+const commonUk = 'Приклад оголошення: фото й опис показують, як оформлюється вілла в каталозі BaliLocal. Об’єкт не продається і не здається через нас.';
+const commonId = 'Contoh iklan: foto dan deskripsi menunjukkan cara vila ditampilkan di katalog BaliLocal. Properti ini tidak dijual atau disewakan melalui kami.';
+
+// Переводы примеров на украинский и индонезийский
+const TRANSL = {
+  'example-ocean-view-villa': {
+    title_uk: 'Вілла з панорамою океану на скелях', title_id: 'Vila di atas tebing dengan panorama samudra',
+    summary_uk: 'Вітальня-павільйон зі скляними стінами від підлоги до стелі та видом на захід сонця над океаном.', summary_id: 'Paviliun ruang keluarga berdinding kaca dari lantai hingga plafon dengan pemandangan matahari terbenam di atas samudra.',
+    description_uk: `${commonUk}\n\nГоловний простір - відкритий павільйон із вікнами на всю стіну та м’якими диванами вздовж скла. Звідси видно океан і захід сонця.`,
+    description_id: `${commonId}\n\nRuang utamanya adalah paviliun terbuka dengan jendela setinggi dinding dan sofa empuk di sepanjang kaca, menghadap samudra dan matahari terbenam.`,
+  },
+  'example-balinese-garden-villa': {
+    title_uk: 'Балійська вілла з басейном у тропічному саду', title_id: 'Vila Bali dengan kolam renang di taman tropis',
+    summary_uk: 'Басейн серед зелені, спальня під дерев’яною стелею в балійському стилі та тикові двері.', summary_id: 'Kolam renang di tengah tanaman hijau, kamar tidur di bawah plafon kayu khas Bali dan pintu jati.',
+    description_uk: `${commonUk}\n\nВілла в традиційному балійському стилі: високі дерев’яні стелі, тикові двері, ручне різьблення та сад із басейном.`,
+    description_id: `${commonId}\n\nVila bergaya Bali tradisional: plafon kayu yang tinggi, pintu jati, ukiran tangan dan taman dengan kolam renang.`,
+  },
+  'example-jungle-pool-villa': {
+    title_uk: 'Вілла з басейном серед тропічної зелені', title_id: 'Vila dengan kolam renang di tengah tanaman tropis',
+    summary_uk: 'Вілла під скатним дахом, басейн в оточенні пальм і сад з усіх боків.', summary_id: 'Vila beratap miring, kolam renang dikelilingi pohon palem dan taman di semua sisi.',
+    description_uk: `${commonUk}\n\nЗйомка з повітря показує, як вілла захована в зелені: басейн уздовж будинку, газон і тропічні рослини навколо.`,
+    description_id: `${commonId}\n\nFoto udara menunjukkan vila yang tersembunyi di tengah tanaman hijau: kolam di sepanjang rumah, halaman rumput dan tanaman tropis di sekelilingnya.`,
+  },
+  'example-daybed-garden-villa': {
+    title_uk: 'Вілла із садом, басейном і дейбедом', title_id: 'Vila dengan taman, kolam renang dan daybed',
+    summary_uk: 'Тихий двір із басейном, дейбед під навісом і густий сад.', summary_id: 'Halaman tenang dengan kolam renang, daybed beratap dan taman yang rimbun.',
+    description_uk: `${commonUk}\n\nВнутрішній двір із басейном, дейбедом і садом, закритим від вулиці.`,
+    description_id: `${commonId}\n\nHalaman dalam dengan kolam renang, daybed dan taman yang tertutup dari jalan.`,
+  },
+  'example-green-retreat-villa': {
+    title_uk: 'Вілла в зелені з великим басейном', title_id: 'Vila di tengah pepohonan dengan kolam renang besar',
+    summary_uk: 'Будинок серед дерев, басейн і тераса - вигляд згори.', summary_id: 'Rumah di antara pepohonan, kolam renang dan teras, dilihat dari atas.',
+    description_uk: `${commonUk}\n\nВілла оточена деревами, біля басейну тераса для відпочинку.`,
+    description_id: `${commonId}\n\nVila dikelilingi pepohonan, dengan teras santai di tepi kolam renang.`,
+  },
+  'example-courtyard-villa': {
+    title_uk: 'Вілла з внутрішнім двором і басейном', title_id: 'Vila dengan halaman dalam dan kolam renang',
+    summary_uk: 'Басейн у центрі ділянки, сад і криті тераси.', summary_id: 'Kolam renang di tengah lahan, taman dan teras beratap.',
+    description_uk: `${commonUk}\n\nЗакритий двір із басейном у центрі, навколо - сад і тераси.`,
+    description_id: `${commonId}\n\nHalaman pribadi dengan kolam renang di tengahnya, dikelilingi taman dan teras.`,
+  },
+};
+
 const EXAMPLES = [
   {
     slug: 'example-ocean-view-villa', deal_type: 'sale', area: 'Улувату', price: 1250000, bedrooms: 4, bathrooms: 4, building_area: 420, land_area: 900,
@@ -88,8 +131,15 @@ async function remove() {
 
 async function seed() {
   let n = 0;
-  for (const ex of EXAMPLES) {
-    if (db.prepare('SELECT id FROM villas WHERE slug = ?').get(ex.slug)) continue;
+  for (const ex0 of EXAMPLES) {
+    const ex = { ...ex0, ...(TRANSL[ex0.slug] || {}) };
+    const existing = db.prepare('SELECT id FROM villas WHERE slug = ?').get(ex.slug);
+    if (existing) {
+      // уже есть - дополняем переводы
+      const tr = TRANSL[ex.slug] || {};
+      if (Object.keys(tr).length) db.prepare(`UPDATE villas SET ${Object.keys(tr).map((k) => `${k} = @${k}`).join(', ')} WHERE id = @id`).run({ ...tr, id: existing.id });
+      continue;
+    }
     const { data, errors } = V.parseForm({ ...ex, status: 'published', is_example: '1', amenities: ex.amenities });
     if (Object.keys(errors).length) { console.error(ex.slug, errors); continue; }
     const id = V.insert(data);

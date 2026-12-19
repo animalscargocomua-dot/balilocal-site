@@ -8,7 +8,7 @@ const auth = require('./lib/auth');
 const V = require('./lib/villas');
 const images = require('./lib/images');
 const { slugify, plain, esc } = require('./lib/util');
-const { LANGS, PATHS, T } = require('./lib/i18n');
+const { LANGS, PATHS, T, pick } = require('./lib/i18n');
 const pub = require('./views/public');
 const adm = require('./views/admin');
 
@@ -45,10 +45,10 @@ const upload = multer({
 
 // ---------- Общие данные публичных страниц ----------
 function navFlags(lang) {
-  const tcol = lang === 'en' ? 'title_en' : 'title_ru';
+  const tcol = `title_${lang}`;
   return {
     articles: db.prepare(`SELECT COUNT(*) c FROM articles WHERE status = 'published' AND ${tcol} != ''`).get().c > 0,
-    faq: db.prepare(`SELECT COUNT(*) c FROM faq WHERE published = 1 AND ${lang === 'en' ? "(q_en != '' OR q_ru != '')" : "q_ru != ''"}`).get().c > 0,
+    faq: db.prepare(`SELECT COUNT(*) c FROM faq WHERE published = 1 AND q_ru != ''`).get().c > 0,
   };
 }
 function render(res, lang, ctx, body, status = 200) {
@@ -64,25 +64,27 @@ const orgLd = (settings) => ({
   '@context': 'https://schema.org', '@type': 'Organization', name: 'BaliLocal', url: siteUrl(settings) + '/',
   ...(settings.whatsapp ? { telephone: settings.whatsapp } : {}),
   ...(settings.email ? { email: settings.email } : {}),
+  ...(settings.office_address ? { address: { '@type': 'PostalAddress', streetAddress: settings.office_address, addressCountry: 'ID' } } : {}),
 });
 
 app.get('/', (req, res) => {
   const al = String(req.get('accept-language') || '').toLowerCase();
-  const prefersEn = al && !al.startsWith('ru') && /^(en|id|de|fr|es|it|nl|zh|ja|ko)/.test(al);
-  res.redirect(302, prefersEn ? '/en/' : '/ru/');
+  const first = (al.match(/^[a-z]{2}/) || [''])[0];
+  const target = first === 'ru' ? 'ru' : first === 'uk' ? 'uk' : first === 'id' || first === 'ms' ? 'id' : al ? 'en' : 'ru';
+  res.redirect(302, PATHS[target].home);
 });
 
 for (const lang of LANGS) {
   const P = PATHS[lang];
   const t = T[lang];
-  const alt = (key) => ({ ru: PATHS.ru[key], en: PATHS.en[key] });
-  const homeCrumb = { name: lang === 'en' ? 'Home' : 'Главная', url: P.home };
+  const alt = (key) => Object.fromEntries(LANGS.map((l) => [l, PATHS[l][key]]));
+  const homeCrumb = { name: t.home_crumb, url: P.home };
 
   app.get(P.home, (req, res) => {
     const settings = getSettings();
-    const tcol = lang === 'en' ? 'title_en' : 'title_ru';
+    const tcol = `title_${lang}`;
     const articles = db.prepare(`SELECT * FROM articles WHERE status='published' AND ${tcol} != '' ORDER BY updated_at DESC LIMIT 3`).all();
-    const faqs = db.prepare(`SELECT * FROM faq WHERE published = 1 ORDER BY position, id`).all().filter((f) => (lang === 'en' ? f.q_en || f.q_ru : f.q_ru));
+    const faqs = db.prepare(`SELECT * FROM faq WHERE published = 1 ORDER BY position, id`).all();
     const body = pub.home({
       lang, settings, articles, faqs,
       latestSale: V.latest(lang, 'sale'), latestRent: V.latest(lang, 'rent'),
@@ -123,7 +125,7 @@ for (const lang of LANGS) {
       const v = V.bySlug(req.params.slug);
       if (!v || !V.isPublic(v)) return notFound(res, lang);
       if (v.deal_type !== deal) return res.redirect(301, pub.villaUrl(v, lang));
-      if (lang === 'en' && !v.title_en) return res.redirect(302, pub.villaUrl(v, 'ru'));
+      if (!v[`title_${lang}`]) return res.redirect(302, pub.villaUrl(v, v.title_en && lang !== 'ru' ? 'en' : 'ru'));
       renderVilla(res, lang, v, {});
     });
   }
@@ -137,7 +139,7 @@ for (const lang of LANGS) {
 
   app.get(P.articles, (req, res) => {
     const settings = getSettings();
-    const tcol = lang === 'en' ? 'title_en' : 'title_ru';
+    const tcol = `title_${lang}`;
     const articles = db.prepare(`SELECT * FROM articles WHERE status='published' AND ${tcol} != '' ORDER BY updated_at DESC`).all();
     const cr = pub.crumbs([homeCrumb, { name: t.articles_title, url: P.articles }], siteUrl(settings));
     render(res, lang, { settings, title: `${t.articles_title} · BaliLocal`, description: t.articles_lead, canonical: P.articles, alternates: alt('articles'), section: 'articles', noindex: !articles.length, jsonld: [cr.ld] },
@@ -145,11 +147,11 @@ for (const lang of LANGS) {
   });
   app.get(P.articles + ':slug/', (req, res) => {
     const a = db.prepare(`SELECT * FROM articles WHERE slug = ? AND status = 'published'`).get(req.params.slug);
-    if (!a || !(lang === 'en' ? a.title_en : a.title_ru)) return notFound(res, lang);
+    if (!a || !a[`title_${lang}`]) return notFound(res, lang);
     const settings = getSettings();
     const title = pub.tr(a, 'title', lang);
     const cr = pub.crumbs([homeCrumb, { name: t.articles_title, url: P.articles }, { name: title, url: pub.articleUrl(a, lang) }], siteUrl(settings));
-    const alternates = { ru: pub.articleUrl(a, 'ru') }; if (a.title_en) alternates.en = pub.articleUrl(a, 'en');
+    const alternates = Object.fromEntries(LANGS.filter((l) => a[`title_${l}`]).map((l) => [l, pub.articleUrl(a, l)]));
     const ld = {
       '@context': 'https://schema.org', '@type': 'Article', headline: title, inLanguage: lang,
       dateModified: a.updated_at.replace(' ', 'T') + 'Z', ...(a.published_at ? { datePublished: a.published_at.replace(' ', 'T') + 'Z' } : {}),
@@ -157,17 +159,17 @@ for (const lang of LANGS) {
       publisher: { '@type': 'Organization', name: 'BaliLocal' }, mainEntityOfPage: siteUrl(settings) + pub.articleUrl(a, lang),
     };
     render(res, lang, {
-      settings, title: (lang === 'en' ? a.seo_title_en : a.seo_title_ru) || `${title} · BaliLocal`,
-      description: (lang === 'en' ? a.seo_desc_en : a.seo_desc_ru) || plain(pub.tr(a, 'excerpt', lang) || pub.tr(a, 'body', lang), 160),
+      settings, title: a[`seo_title_${lang}`] || `${title} · BaliLocal`,
+      description: a[`seo_desc_${lang}`] || plain(pub.tr(a, 'excerpt', lang) || pub.tr(a, 'body', lang), 160),
       canonical: pub.articleUrl(a, lang), alternates, section: 'articles', jsonld: [cr.ld, ld],
     }, pub.article({ lang, a, crumbsHtml: cr.html }));
   });
 
   app.get(P.faq, (req, res) => {
     const settings = getSettings();
-    const faqs = db.prepare(`SELECT * FROM faq WHERE published = 1 ORDER BY position, id`).all().filter((f) => (lang === 'en' ? f.q_en || f.q_ru : f.q_ru));
+    const faqs = db.prepare(`SELECT * FROM faq WHERE published = 1 ORDER BY position, id`).all();
     const cr = pub.crumbs([homeCrumb, { name: t.faq_title, url: P.faq }], siteUrl(settings));
-    const ld = faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: lang === 'en' ? f.q_en || f.q_ru : f.q_ru, acceptedAnswer: { '@type': 'Answer', text: plain(lang === 'en' ? f.a_en || f.a_ru : f.a_ru, 2000) } })) }] : [];
+    const ld = faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: pick(f, 'q', lang), acceptedAnswer: { '@type': 'Answer', text: plain(pick(f, 'a', lang), 2000) } })) }] : [];
     render(res, lang, { settings, title: `${t.faq_title} · BaliLocal`, description: t.faq_lead, canonical: P.faq, alternates: alt('faq'), section: 'faq', noindex: !faqs.length, jsonld: [cr.ld, ...ld] },
       pub.faqPage({ lang, faqs, crumbsHtml: cr.html }));
   });
@@ -175,7 +177,7 @@ for (const lang of LANGS) {
   app.get(P.about, (req, res) => {
     const settings = getSettings();
     const cr = pub.crumbs([homeCrumb, { name: t.about_title, url: P.about }], siteUrl(settings));
-    const text = lang === 'en' ? settings.about_en || settings.about_ru : settings.about_ru;
+    const text = pick(settings, 'about', lang);
     render(res, lang, { settings, title: `${t.about_title}`, description: text ? plain(text, 160) : t.footer_note, canonical: P.about, alternates: alt('about'), section: 'about', noindex: !text, jsonld: [cr.ld] },
       pub.about({ lang, settings, crumbsHtml: cr.html }));
   });
@@ -196,11 +198,11 @@ function renderVilla(res, lang, v, { preview = false }) {
   const url = siteUrl(settings) + pub.villaUrl(v, lang);
   const title = pub.tr(v, 'title', lang);
   const cr = pub.crumbs([
-    { name: lang === 'en' ? 'Home' : 'Главная', url: P.home },
+    { name: t.home_crumb, url: P.home },
     { name: v.deal_type === 'sale' ? t.nav_sale : t.nav_rent, url: P[v.deal_type] },
     { name: title, url: pub.villaUrl(v, lang) },
   ], siteUrl(settings));
-  const alternates = { ru: pub.villaUrl(v, 'ru') }; if (v.title_en) alternates.en = pub.villaUrl(v, 'en');
+  const alternates = Object.fromEntries(LANGS.filter((l) => v[`title_${l}`]).map((l) => [l, pub.villaUrl(v, l)]));
   const pr = pub.priceText(v, t, lang);
   const ld = {
     '@context': 'https://schema.org', '@type': 'RealEstateListing', name: title, url,
@@ -215,8 +217,8 @@ function renderVilla(res, lang, v, { preview = false }) {
       },
     } : {}),
   };
-  const seoTitle = (lang === 'en' ? v.seo_title_en : v.seo_title_ru) || `${title} · ${pr.main}${pr.per ? ' ' + pr.per : ''} · BaliLocal`;
-  const seoDesc = (lang === 'en' ? v.seo_desc_en : v.seo_desc_ru) || plain(pub.tr(v, 'summary', lang) || pub.tr(v, 'description', lang), 160) || title;
+  const seoTitle = v[`seo_title_${lang}`] || `${title} · ${pr.main}${pr.per ? ' ' + pr.per : ''} · BaliLocal`;
+  const seoDesc = v[`seo_desc_${lang}`] || plain(pub.tr(v, 'summary', lang) || pub.tr(v, 'description', lang), 160) || title;
   render(res, lang, {
     settings, title: seoTitle, description: seoDesc, canonical: pub.villaUrl(v, lang), alternates: preview ? {} : alternates,
     section: v.deal_type, preview, noindex: !!v.is_example, jsonld: preview ? [] : v.is_example ? [cr.ld] : [cr.ld, ld], ogImage: photos[0] ? images.src(photos[0].file, 1600) : '',
@@ -237,15 +239,16 @@ app.get('/sitemap.xml', (req, res) => {
       void lang;
     }
   };
-  for (const key of ['home', 'sale', 'rent', 'areas', 'contacts']) add({ ru: PATHS.ru[key], en: PATHS.en[key] });
-  if (s.about_ru) add({ ru: PATHS.ru.about, ...(s.about_en ? { en: PATHS.en.about } : {}) });
-  if (navFlags('ru').faq) add({ ru: PATHS.ru.faq, en: PATHS.en.faq });
-  if (navFlags('ru').articles) add({ ru: PATHS.ru.articles, en: PATHS.en.articles });
+  const all = (key) => Object.fromEntries(LANGS.map((l) => [l, PATHS[l][key]]));
+  for (const key of ['home', 'sale', 'rent', 'areas', 'contacts']) add(all(key));
+  if (s.about_ru || s.founder_image) add(all('about'));
+  if (navFlags('ru').faq) add(all('faq'));
+  if (navFlags('ru').articles) add(Object.fromEntries(LANGS.filter((l) => navFlags(l).articles).map((l) => [l, PATHS[l].articles])));
   for (const v of db.prepare(`SELECT * FROM villas WHERE status IN ('published','reserved','closed') AND deleted_at IS NULL AND is_example = 0`).all()) {
-    add({ ru: pub.villaUrl(v, 'ru'), ...(v.title_en ? { en: pub.villaUrl(v, 'en') } : {}) }, v.updated_at);
+    add(Object.fromEntries(LANGS.filter((l) => v[`title_${l}`]).map((l) => [l, pub.villaUrl(v, l)])), v.updated_at);
   }
   for (const a of db.prepare(`SELECT * FROM articles WHERE status = 'published'`).all()) {
-    add({ ru: pub.articleUrl(a, 'ru'), ...(a.title_en ? { en: pub.articleUrl(a, 'en') } : {}) }, a.updated_at);
+    add(Object.fromEntries(LANGS.filter((l) => a[`title_${l}`]).map((l) => [l, pub.articleUrl(a, l)])), a.updated_at);
   }
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>`);
 });
@@ -360,7 +363,7 @@ app.post('/admin/villas/:id', auth.requireAdmin, (req, res) => {
 
 app.get('/admin/villas/:id/preview', auth.requireAdmin, (req, res) => {
   const v = loadVilla(req, res); if (!v) return;
-  const lang = req.query.lang === 'en' && v.title_en ? 'en' : 'ru';
+  const lang = LANGS.includes(req.query.lang) && v[`title_${req.query.lang}`] ? req.query.lang : 'ru';
   res.setHeader('X-Robots-Tag', 'noindex');
   renderVilla(res, lang, v, { preview: true });
 });
@@ -472,7 +475,7 @@ app.get('/admin/api/areas', auth.requireAdmin, (req, res) => {
 // ---------- Статьи ----------
 function parseArticle(body, id) {
   const errors = {}; const d = {};
-  for (const f of ['title_ru', 'title_en', 'excerpt_ru', 'excerpt_en', 'body_ru', 'body_en', 'author', 'sources', 'seo_title_ru', 'seo_title_en', 'seo_desc_ru', 'seo_desc_en']) {
+  for (const f of ['author', 'sources', ...LANGS.flatMap((l) => ['title', 'excerpt', 'body', 'seo_title', 'seo_desc'].map((b) => `${b}_${l}`))]) {
     d[f] = String(body[f] ?? '').trim().slice(0, 60000);
   }
   d.status = body.status === 'published' ? 'published' : 'draft';
@@ -519,9 +522,10 @@ app.post('/admin/articles/:id/delete', auth.requireAdmin, (req, res) => {
 
 // ---------- FAQ ----------
 function faqData(b) {
+  const d = {};
+  for (const l of LANGS) { d[`q_${l}`] = String(b[`q_${l}`] || '').trim().slice(0, 300); d[`a_${l}`] = String(b[`a_${l}`] || '').trim().slice(0, 5000); }
   return {
-    q_ru: String(b.q_ru || '').trim().slice(0, 300), a_ru: String(b.a_ru || '').trim().slice(0, 5000),
-    q_en: String(b.q_en || '').trim().slice(0, 300), a_en: String(b.a_en || '').trim().slice(0, 5000),
+    ...d,
     position: Math.max(0, parseInt(b.position, 10) || 0), published: b.published ? 1 : 0,
   };
 }
@@ -531,13 +535,13 @@ app.get('/admin/faq', auth.requireAdmin, (req, res) => {
 app.post('/admin/faq', auth.requireAdmin, (req, res) => {
   const d = faqData(req.body);
   if (!d.q_ru) return res.redirect('/admin/faq');
-  db.prepare('INSERT INTO faq (q_ru, a_ru, q_en, a_en, position, published) VALUES (@q_ru, @a_ru, @q_en, @a_en, @position, @published)').run(d);
+  { const cols = Object.keys(d); db.prepare(`INSERT INTO faq (${cols.join(',')}) VALUES (${cols.map((c) => '@' + c).join(',')})`).run(d); }
   res.redirect('/admin/faq?ok=f_saved');
 });
 app.post('/admin/faq/:id', auth.requireAdmin, (req, res) => {
   const d = faqData(req.body);
   if (!d.q_ru) return res.redirect('/admin/faq');
-  db.prepare(`UPDATE faq SET q_ru=@q_ru, a_ru=@a_ru, q_en=@q_en, a_en=@a_en, position=@position, published=@published, updated_at=datetime('now') WHERE id=@id`).run({ ...d, id: Number(req.params.id) });
+  db.prepare(`UPDATE faq SET ${Object.keys(d).map((c) => `${c}=@${c}`).join(', ')}, updated_at=datetime('now') WHERE id=@id`).run({ ...d, id: Number(req.params.id) });
   res.redirect('/admin/faq?ok=f_saved');
 });
 app.post('/admin/faq/:id/delete', auth.requireAdmin, (req, res) => {
@@ -560,8 +564,11 @@ app.post('/admin/settings', auth.requireSession, (req, res, next) => {
     whatsapp: String(b.whatsapp || '').trim().slice(0, 40),
     telegram: String(b.telegram || '').trim().slice(0, 80),
     email: String(b.email || '').trim().slice(0, 120),
+    office_address: String(b.office_address || '').trim().slice(0, 300),
     about_ru: String(b.about_ru || '').trim().slice(0, 20000),
     about_en: String(b.about_en || '').trim().slice(0, 20000),
+    about_uk: String(b.about_uk || '').trim().slice(0, 20000),
+    about_id: String(b.about_id || '').trim().slice(0, 20000),
     founder_name_ru: String(b.founder_name_ru || '').trim().slice(0, 120),
     founder_name_en: String(b.founder_name_en || '').trim().slice(0, 120),
   };

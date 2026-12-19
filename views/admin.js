@@ -148,7 +148,7 @@ function villaForm({ v, photos = [], errors = {}, csrf, flash, isNew, siteUrl, p
 
         <section class="panel">
           <h2>Название и описание</h2>
-          <div class="lang-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-lang="ru">RU</button><button type="button" role="tab" aria-selected="false" data-lang="en">EN</button></div>
+          <div class="lang-tabs" role="tablist">${['ru', 'en', 'uk', 'id'].map((l, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-lang="${l}">${l.toUpperCase()}${l !== 'ru' && v['title_' + l] ? ' ✓' : ''}</button>`).join('')}</div>
           <div class="lang-pane" data-pane="ru">
             ${field('title_ru', 'Название', v, errors, { req: true, max: 120, hint: 'Например: «Вилла с тремя спальнями у рисовых полей»' })}
             ${field('summary_ru', 'Краткое описание', v, errors, { type: 'textarea', max: 300, attrs: 'rows="2"', hint: 'Одно-два предложения для карточки и начала страницы' })}
@@ -160,6 +160,17 @@ function villaForm({ v, photos = [], errors = {}, csrf, flash, isNew, siteUrl, p
             ${field('summary_en', 'Short description', v, errors, { type: 'textarea', max: 300, attrs: 'rows="2"' })}
             ${field('description_en', 'Full description', v, errors, { type: 'textarea', attrs: 'rows="10"' })}
           </div>
+          ${[['uk', 'Українська', 'Назва', 'Короткий опис', 'Повний опис', 'Уточнення локації', 'Умови продажу', 'Умови оренди'], ['id', 'Bahasa Indonesia', 'Judul', 'Deskripsi singkat', 'Deskripsi lengkap', 'Keterangan lokasi', 'Ketentuan penjualan', 'Ketentuan sewa']].map(([l, name, t1, t2, t3, t4, t5, t6]) => `
+          <div class="lang-pane" data-pane="${l}" hidden>
+            <p class="muted small">Версия «${name}» появится на сайте, только если заполнено название на этом языке. Пустые поля возьмутся из английской версии.</p>
+            ${field('title_' + l, t1, v, errors, { max: 120 })}
+            ${field('summary_' + l, t2, v, errors, { type: 'textarea', max: 300, attrs: 'rows="2"' })}
+            ${field('description_' + l, t3, v, errors, { type: 'textarea', attrs: 'rows="10"' })}
+            ${field('location_public_' + l, t4, v, errors)}
+            <div class="only-sale">${field('sale_terms_' + l, t5, v, errors, { type: 'textarea' })}</div>
+            <div class="only-rent">${field('rent_terms_' + l, t6, v, errors, { type: 'textarea' })}</div>
+            <div class="row2">${field('seo_title_' + l, 'SEO title (' + l.toUpperCase() + ')', v, errors, { max: 70 })}${field('seo_desc_' + l, 'SEO description (' + l.toUpperCase() + ')', v, errors, { type: 'textarea', max: 170, attrs: 'rows="2"' })}</div>
+          </div>`).join('')}
         </section>
 
         <section class="panel">
@@ -260,7 +271,7 @@ function villaForm({ v, photos = [], errors = {}, csrf, flash, isNew, siteUrl, p
           <label class="check"><input type="checkbox" name="is_example" value="1"${v.is_example ? ' checked' : ''}><span>Пример объявления (не реальный объект) - на сайте будет метка «Пример»</span></label>
           <button class="btn btn-primary btn-block" type="submit" name="_action" value="save">Сохранить</button>
           ${!isNew ? `<a class="btn btn-block" href="/admin/villas/${v.id}/preview" target="_blank" rel="noopener">Предпросмотр RU ↗</a>
-          ${v.title_en ? `<a class="btn btn-block btn-ghost" href="/admin/villas/${v.id}/preview?lang=en" target="_blank" rel="noopener">Preview EN ↗</a>` : ''}
+          ${['en', 'uk', 'id'].filter((l) => v['title_' + l]).map((l) => `<a class="btn btn-block btn-ghost" href="/admin/villas/${v.id}/preview?lang=${l}" target="_blank" rel="noopener">Предпросмотр ${l.toUpperCase()} ↗</a>`).join('')}
           ${['published', 'reserved', 'closed'].includes(v.status) ? `<a class="btn btn-block btn-ghost" href="${v.deal_type === 'rent' ? '/ru/arenda-vill/' : '/ru/prodazha-vill/'}${esc(v.slug)}/" target="_blank" rel="noopener">Страница на сайте ↗</a>` : ''}` : ''}
           ${!isNew ? `<hr><button class="btn btn-block btn-danger" type="submit" form="del-form">Удалить в корзину</button><p class="hint">Можно восстановить из корзины.</p>` : ''}
         </div>
@@ -325,7 +336,7 @@ function articleForm({ a, errors = {}, csrf, flash, isNew }) {
     ${Object.keys(errors).length ? '<div class="flash flash-err" role="alert">Не сохранено: проверьте отмеченные поля.</div>' : ''}
     <div class="form-grid"><div class="form-main">
       <section class="panel">
-        <div class="lang-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-lang="ru">RU</button><button type="button" role="tab" aria-selected="false" data-lang="en">EN</button></div>
+        <div class="lang-tabs" role="tablist">${['ru', 'en', 'uk', 'id'].map((l, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>
         <div class="lang-pane" data-pane="ru">
           ${field('title_ru', 'Заголовок', a, errors, { req: true, max: 140 })}
           ${field('excerpt_ru', 'Анонс', a, errors, { type: 'textarea', max: 300, attrs: 'rows="2"' })}
@@ -336,6 +347,12 @@ function articleForm({ a, errors = {}, csrf, flash, isNew }) {
           ${field('excerpt_en', 'Excerpt', a, errors, { type: 'textarea', max: 300, attrs: 'rows="2"' })}
           ${field('body_en', 'Body', a, errors, { type: 'textarea', attrs: 'rows="18"' })}
         </div>
+        ${[['uk', 'Заголовок', 'Анонс', 'Текст'], ['id', 'Judul', 'Ringkasan', 'Isi']].map(([l, t1, t2, t3]) => `<div class="lang-pane" data-pane="${l}" hidden>
+          ${field('title_' + l, t1, a, errors, { max: 140 })}
+          ${field('excerpt_' + l, t2, a, errors, { type: 'textarea', max: 300, attrs: 'rows="2"' })}
+          ${field('body_' + l, t3, a, errors, { type: 'textarea', attrs: 'rows="18"' })}
+          <div class="row2">${field('seo_title_' + l, 'SEO title (' + l.toUpperCase() + ')', a, errors, { max: 70 })}${field('seo_desc_' + l, 'SEO description (' + l.toUpperCase() + ')', a, errors, { type: 'textarea', max: 170, attrs: 'rows="2"' })}</div>
+        </div>`).join('')}
       </section>
       <section class="panel"><h2>Автор и источники</h2>
         ${field('author', 'Автор', a, errors, { req: true, hint: 'Имя автора показывается на странице статьи' })}
@@ -364,6 +381,8 @@ function faqAdmin({ rows, csrf, flash }) {
     <input type="hidden" name="_csrf" value="${esc(csrf)}">
     <div class="row2"><div>${field('q_ru', 'Вопрос (RU)', f, {}, { req: true })}${field('a_ru', 'Ответ (RU)', f, {}, { type: 'textarea', attrs: 'rows="3"' })}</div>
     <div>${field('q_en', 'Question (EN)', f, {})}${field('a_en', 'Answer (EN)', f, {}, { type: 'textarea', attrs: 'rows="3"' })}</div></div>
+    <details class="more-langs"${f.q_uk || f.q_id ? ' open' : ''}><summary>UK и ID</summary><div class="row2"><div>${field('q_uk', 'Питання (UK)', f, {})}${field('a_uk', 'Відповідь (UK)', f, {}, { type: 'textarea', attrs: 'rows="3"' })}</div>
+    <div>${field('q_id', 'Pertanyaan (ID)', f, {})}${field('a_id', 'Jawaban (ID)', f, {}, { type: 'textarea', attrs: 'rows="3"' })}</div></div></details>
     <div class="faq-bar">
       <label class="check"><input type="checkbox" name="published" value="1"${f.published ? ' checked' : ''}><span>Показывать на сайте</span></label>
       <label class="fld inline"><span>Порядок</span><input name="position" inputmode="numeric" value="${esc(f.position ?? 0)}" size="3"></label>
@@ -386,10 +405,13 @@ function settingsForm({ s, errors = {}, csrf, flash }) {
       ${field('whatsapp', 'WhatsApp', s, errors, { ph: '+62...', hint: 'Международный формат' })}
       ${field('telegram', 'Telegram', s, errors, { ph: '@username', hint: 'Имя пользователя или канала' })}
       ${field('email', 'Email', s, errors, { type: 'email' })}
-    </div></section>
+    </div>
+    ${field('office_address', 'Адрес офиса', s, errors, { hint: 'Показывается в «Контактах», «О нас» и внизу сайта со ссылкой на карту' })}
+    </section>
     <section class="panel"><h2>О компании</h2>
       <p class="muted small">Текст для страницы «О нас». Пишите только подтверждённые факты о компании.</p>
       <div class="row2">${field('about_ru', 'О нас (RU)', s, errors, { type: 'textarea', attrs: 'rows="8"' })}${field('about_en', 'About (EN)', s, errors, { type: 'textarea', attrs: 'rows="8"' })}</div>
+      <div class="row2">${field('about_uk', 'Про нас (UK)', s, errors, { type: 'textarea', attrs: 'rows="8"' })}${field('about_id', 'Tentang kami (ID)', s, errors, { type: 'textarea', attrs: 'rows="8"' })}</div>
     </section>
     <section class="panel"><h2>Основательница</h2>
       <p class="muted small">Фото и имя для страницы «О нас». Без фото страница показывает только текст.</p>

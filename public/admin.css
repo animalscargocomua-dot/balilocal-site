@@ -190,3 +190,4 @@ form.inline { display: inline; }
 .vpills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .pill-warn { background: #fbe3dc; color: #9d2c17; }
 .pill-example { background: #1c1c1c; color: #fff; }
+.more-langs { margin: 4px 0 12px; } .more-langs summary { cursor: pointer; font-weight: 600; font-size: .86rem; margin-bottom: 10px; }
