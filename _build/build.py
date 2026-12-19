@@ -328,8 +328,22 @@ def home(lang):
 {cta_html(lang)}'''
     title = tr('BaliLocal: водительские права на Бали для иностранцев', 'Bali Driving Licence for Foreigners: SIM C & SIM A | BaliLocal')
     desc = (tr('Индонезийские права на Бали за один визит в полицию, обычно за утро: SIM C на байк и SIM A на машину, туристам тоже. От 1 500 000 рупий, оплата после получения.', 'Need a licence to ride a scooter in Bali? We get foreigners a real Indonesian SIM C or SIM A on any visa. IDR 1.5M, pay after it’s issued.'))
-    org = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "BaliLocal", "url": DOMAIN + url('home', lang), "areaServed": "Bali, Indonesia", "address": {"@type": "PostalAddress", "addressRegion": "Bali", "addressCountry": "ID"}, "knowsLanguage": ["ru", "en"]}
-    write(url('home', lang), page(lang, 'home', url('home', lang), title, desc, body, ld=[org]))
+    write(url('home', lang), page(lang, 'home', url('home', lang), title, desc, body, ld=org_ld(lang, desc)))
+
+def org_ld(lang, desc):
+    s = S['ru']; wa = re.sub(r'\D', '', s['whatsapp']); tg = s['telegram'].lstrip('@')
+    biz = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/",
+           "description": desc, "logo": DOMAIN + "/assets/brand/avatar-red.png", "image": DOMAIN + "/assets/photos/traffic-1200.jpg",
+           "telephone": "+" + wa, "email": s.get("email") or None, "priceRange": "IDR 1,500,000–3,000,000",
+           "areaServed": [{"@type": "City", "name": "Denpasar"}, {"@type": "AdministrativeArea", "name": "Bali"}],
+           "address": {"@type": "PostalAddress", "addressLocality": "Denpasar", "addressRegion": "Bali", "addressCountry": "ID"},
+           "knowsLanguage": ["ru", "en"],
+           "sameAs": ["https://wa.me/" + wa, "https://t.me/" + tg],
+           "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + wa, "availableLanguage": ["Russian", "English"]}],
+           "makesOffer": [{"@type": "Offer", "price": "1500000", "priceCurrency": "IDR", "itemOffered": {"@type": "Service", "name": n}} for n in ("SIM C (motorcycle licence)", "SIM A (car licence)")]}
+    biz = {k: v for k, v in biz.items() if v is not None}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/#website", "name": "BaliLocal", "url": DOMAIN + "/", "inLanguage": list(LANGS), "publisher": {"@id": DOMAIN + "/#org"}}
+    return [biz, site]
 
 def prava(lang):
     ru = lang == 'ru'; s = svc_of(lang); t = T[lang]
@@ -373,7 +387,7 @@ def prava(lang):
 {cta_html(lang)}'''
     title = (tr('Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal', 'How to Get a Driving License in Bali as a Foreigner (SIM C/A) | BaliLocal'))
     desc = (tr('Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Денпасара. 1 500 000 рупий, оплата после получения.', 'Riding a scooter on an IDP without a motorcycle class? Get an Indonesian SIM C or SIM A at Polresta Denpasar in one visit. IDR 1,500,000, pay after issue.'))
-    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "name": "BaliLocal", "url": DOMAIN + url('home', lang)},
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
               "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
     write(url('prava', lang), page(lang, 'prava', url('prava', lang), title, desc, body, ld=[svc_ld, faq_ld(s['faq'])], crumbs=crumbs))
 
@@ -458,7 +472,9 @@ def contact(lang):
 
 BALICOM = ("bali.com: International driving license for Bali", "https://bali.com/bali/travel-guide/transportation-guide/international-driving-license-for-bali/")
 TEMPO = ("Tempo: Indonesian Driver's License Can Be Used in 8 Countries Starting June 2025", "https://en.tempo.co/read/1874805/indonesian-drivers-license-can-be-used-in-8-countries-starting-june-2025")
-SRC = {"tourist": [BALICOM], "fines": [BALICOM], "asean": [TEMPO]}
+DETIK = ("detikOto: denda tidak punya SIM dan tidak bawa SIM (UU 22/2009)", "https://oto.detik.com/berita/d-6222264/ditilang-bayar-berapa-segini-denda-tak-ada-sim-tak-pakai-helm-dan-jalan-kepelanan")
+HUKUM = ("Hukumonline: masa berlaku SIM untuk WNA (Perpol 5/2021)", "https://www.hukumonline.com/klinik/a/masa-berlaku-sim-untuk-wna-lt555ecfcb9891e/")
+SRC = {"tourist": [BALICOM, HUKUM], "fines": [DETIK, BALICOM], "asean": [TEMPO]}
 def block(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
@@ -495,7 +511,7 @@ def guide(g):
 <aside data-reveal style="position:sticky;top:110px">{picture("rice" if lang in ("ru", "uk") else "temple", lang, "photo")}
 <h3 style="margin:32px 0 8px">{tr("Ещё по теме", "More guides")}</h3><div class="art-list">{"".join(f'<a href="{gpath(o)}"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{tr("Цены и шаги", "Prices and steps")}</span></a></div></aside>
 </div></section>'''
-    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": lang, "author": {"@type": "Organization", "name": "BaliLocal"}, "datePublished": "2026-12-19", "dateModified": UPDATED[0], "mainEntityOfPage": DOMAIN + path}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": lang, "author": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + "/"}, "publisher": {"@id": DOMAIN + "/#org"}, "datePublished": g.get("published", "2026-12-19"), "dateModified": UPDATED, "mainEntityOfPage": DOMAIN + path}
     write(path, page(lang, 'guide', path, g['title'], g['desc'], body, alt=alt, ld=[art], crumbs=crumbs))
 
 def guides_index(lang):
