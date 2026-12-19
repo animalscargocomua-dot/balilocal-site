@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 # Create with: npx wrangler kv namespace create KV   (paste the id below)
 [[kv_namespaces]]
 binding = "KV"
-id = "PASTE_KV_ID"
+id = "b6e4499d52ef4bd595c240b062e3df55"
 
 [vars]
 SITE_URL = "https://animalscargocomua-dot.github.io/balilocal-site/"
