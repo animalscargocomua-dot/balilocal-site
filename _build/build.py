@@ -151,7 +151,8 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     body = body.replace('{{CRUMBS}}', crumb_html)
     ga = S['ru'].get('ga4_id') or ''; ym = S['ru'].get('yandex_metrika_id') or ''
     analytics = ''
-    if re.fullmatch(r'G-[A-Z0-9]+', ga): analytics += f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>'
+    if re.fullmatch(r'GTM-[A-Z0-9]+', ga): analytics += f'<script async src="https://www.googletagmanager.com/gtm.js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());</script>'
+    elif re.fullmatch(r'G-[A-Z0-9]+', ga): analytics += f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>'
     if re.fullmatch(r'\d+', str(ym)): analytics += f'<script>(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym({ym},"init",{{clickmap:true,trackLinks:true,accurateTrackBounce:true}});</script>'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -525,7 +526,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261219o'
+VERSION = '20261219p'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

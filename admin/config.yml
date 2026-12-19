@@ -150,5 +150,5 @@ collections:
           - { name: years, label: Сколько лет работаем, widget: number, value_type: int, i18n: duplicate }
           - { name: reply_note, label: Подпись у формы (например «Отвечаем в течение часа»), widget: string, required: false }
           - { name: footer, label: Текст в подвале, widget: string, required: false }
-          - { name: ga4_id, label: "Google Analytics 4, ID вида G-XXXXXXX", widget: string, required: false, i18n: duplicate }
+          - { name: ga4_id, label: "Google Analytics / тег Google: G-XXXXXXX или GTM-XXXXXXX", widget: string, required: false, i18n: duplicate }
           - { name: yandex_metrika_id, label: "Яндекс Метрика, номер счётчика", widget: string, required: false, i18n: duplicate }
