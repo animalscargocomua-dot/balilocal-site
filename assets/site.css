@@ -286,3 +286,4 @@ a.photo:hover img,.photo.zoom:hover img{transform:scale(1.03)}
 .langhint-x:hover{background:rgba(255,255,255,.1);color:#fff}
 .ftr .legal a{text-decoration:underline;text-underline-offset:2px}
 .faq.more summary h2{font:inherit;margin:0}.faq.more .a{padding-bottom:14px}.faq.more .a>*:first-child{margin-top:0}
+h1,h2,h3{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
