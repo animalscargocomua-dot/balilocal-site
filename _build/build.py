@@ -228,7 +228,7 @@ def aside_html(lang):
     return (f'<aside class="aside" data-reveal><p class="eyebrow" style="margin-bottom:14px">{tr("Коротко", "In short")}</p>'
             f'<div class="price">{tr("от", "from")} {money(s["price_from"], lang)} IDR</div><p class="usd-line">{usd(s["price_from"])}</p><p class="muted small">{tr("за одну категорию, оплата после получения", "per category, pay after you get it")}</p>'
             f'<h3>{tr("Нужно от вас", "What we need")}</h3><ul>{docs}</ul>'
-            f'<h3>{tr("По времени", "Time")}</h3><ul><li><span>{tr("В полиции", "At the police")}</span><span>{tr("≈ 1,5 часа", "≈ 1.5 hours")}</span></li><li><span>{tr("Права", "Licence")}</span><span>{tr("обычно в тот же день", "usually same day")}</span></li><li><span>{tr("Срок действия", "Valid for")}</span><span>{tr("5 лет", "5 years")}</span></li></ul>'
+            f'<h3>{tr("По времени", "Time")}</h3><ul><li><span>{tr("В полиции", "At the police")}</span><span>{tr("1–1,5 часа", "1–1.5 hours")}</span></li><li><span>{tr("Права", "Licence")}</span><span>{tr("в тот же день", "same day")}</span></li><li><span>{tr("Срок действия", "Valid for")}</span><span>{tr("5 лет", "5 years")}</span></li></ul>'
             f'<div class="btns">{chat_buttons(lang, sm=True)}</div></aside>')
 
 def faq_html(lang, items):
@@ -272,7 +272,7 @@ def home(lang):
     lead = (tr('Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.', 'A real Indonesian SIM C for scooters or SIM A for cars, on any visa. We book Polresta Denpasar, fill in the forms and stand next to you at every window.'))
     facts = [(money(1500000, lang), tr('рупий', 'rupiah') + f' ({usd(1500000)}) ' + tr('за категорию, всё включено', 'per category, all included')),
              (tr('0 IDR', 'IDR 0'), tr('заранее: платите после получения', 'upfront: pay after you get it')),
-             (tr('≈ 1,5 часа', '≈ 1.5 h'), tr('в полиции Денпасара', 'at the Denpasar police')),
+             (tr('1–1,5 часа', '1–1.5 h'), tr('в полиции Денпасара', 'at the Denpasar police')),
              (tr('5 лет', '5 years'), tr('срок действия прав', 'licence validity'))]
     body = f'''
 <section class="hero"><div class="wrap"><div class="grid">
@@ -348,7 +348,7 @@ def prava(lang):
 </div></section>
 
 <section class="sec tight" id="how"><div class="wrap">
-<div class="shead" data-reveal><h2>{tr("Как проходит день", "How it works")}</h2><p>{tr("Пять шагов, большая часть которых занимает пару минут вашего времени.", "You’ll spend about 90 minutes at the station. Everything else is a few messages.")}</p></div>
+<div class="shead" data-reveal><h2>{tr("Как проходит день", "How it works")}</h2><p>{tr("Пять шагов, большая часть которых занимает пару минут вашего времени.", "You’ll spend 1 to 1.5 hours at the station. Everything else is a few messages.")}</p></div>
 <div class="proc">{steps_html(lang)}{aside_html(lang)}</div>
 </div></section>
 
@@ -528,7 +528,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261219v'
+VERSION = '20261219w'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

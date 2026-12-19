@@ -38,7 +38,7 @@ const T = {
       [/сколько.*(действ|лет)|срок/i, 'Права действуют 5 лет.'],
       [/таиланд|вьетнам|азии|асеан|других стран|за границ/i, 'Индонезийские права признают девять стран АСЕАН, включая Таиланд и Вьетнам. В Японии, Китае, Корее и Европе они не действуют.'],
       [/экзамен|тест/i, 'Права оформляем всем: неважно, есть ли у вас права из дома и какие, и какая у вас виза. В полиции медосмотр и короткий тест, мы рядом и переводим. Всё уже в цене.'],
-      [/сколько.*(времен|по времени)|долго/i, 'В полиции около полутора часов. Права обычно выдают в тот же день.'],
+      [/сколько.*(времен|по времени)|долго/i, 'Весь процесс в полиции 1–1,5 часа. Права выдают в тот же день, обычно в течение часа.'],
     ],
   },
   en: {
@@ -68,7 +68,7 @@ const T = {
       [/valid|how long.*(licen|last)|expire/i, 'The licence is valid for 5 years.'],
       [/thailand|vietnam|asean|abroad|other countr/i, 'The Indonesian licence is recognised in nine ASEAN countries, including Thailand and Vietnam. Not in Japan, China, Korea or Europe.'],
       [/exam|test/i, "Anyone can get one, whether or not you have a licence at home, any class, any visa. At the police there's a health check and a short test; we're with you and translate. All included in the price."],
-      [/how long|time/i, 'About 1.5 hours at the police. The licence is usually issued the same day.'],
+      [/how long|time/i, 'The whole process takes 1 to 1.5 hours. The licence is issued the same day, usually within an hour.'],
     ],
   },
 };
