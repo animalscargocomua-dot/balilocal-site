@@ -141,3 +141,15 @@ th{font-weight:600;border-bottom:2px solid var(--ink)}
 .row:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
 .fab{animation:cardin .6s 1s both}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+.btn.wa{background:#128c4a;color:#fff}.btn.wa:hover{background:#0f7a40}
+.btn.tgb{background:#1a78ad;color:#fff}.btn.tgb:hover{background:#156592}
+.btn.big{min-height:60px;font-size:18px;padding:14px 26px;width:100%;justify-content:flex-start}
+.btn.big svg{width:26px;height:26px}
+.go{display:grid;gap:12px;margin-top:20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{font:600 16px "Golos Text",sans-serif;min-height:56px;padding:8px 18px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;text-align:left;line-height:1.25}
+.pill small{font-weight:500;color:var(--mut);font-size:14px}
+.pill[aria-checked=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.fabs{position:fixed;right:18px;bottom:18px;z-index:8;display:grid;gap:12px}
+.fabs .fab{position:static}
+.fab.wa{background:#25d366}

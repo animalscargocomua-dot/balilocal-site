@@ -1,22 +1,22 @@
 {
   // UI labels that are not content (content lives in data/*.json, edited in /admin)
   const T = {
-    ru: { prices: 'Цены', how: 'Как проходит день', faq: 'Вопросы', book: 'Записаться', services: 'Услуги',
+    ru: { prices: 'Цены', how: 'Как проходит день', faq: 'Вопросы', book: 'Написать нам', services: 'Услуги',
       write: 'Написать в Telegram', seePrices: 'Смотреть цены', claim: 'Занять место', choose: 'Выбрать',
-      pricesTitle: 'Сколько стоит', included: 'В цену уже входят госпошлина, медосмотр, психотест и наше сопровождение в полиции. Больше ничего доплачивать не нужно. Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.', howSub: 'Обычно всё укладывается в одно утро. Вот как оно проходит.', formTitle: 'Оставьте заявку', formSub: 'Напишите, какая у вас виза и что нужно. Ответим, подойдёт ли вам, и предложим ближайший день.', visa: 'Ваша виза', docs: 'Что понадобится', who: 'Кому подойдёт',
+      pricesTitle: 'Сколько стоит', included: 'В цену уже входят госпошлина, медосмотр, психотест и наше сопровождение в полиции. Больше ничего доплачивать не нужно. Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.', howSub: 'Обычно всё укладывается в одно утро. Вот как оно проходит.', formTitle: 'Напишите нам', formSub: 'Выберите права и мессенджер. Сообщение уже будет набрано, останется нажать «Отправить». Дальше всё расскажем в переписке и подберём день.', visa: 'Ваша виза', docs: 'Что понадобится', who: 'Кому подойдёт',
       faqTitle: 'Что обычно спрашивают', from: 'от', more: 'Подробнее', save: 'Экономия',
-      name: 'Имя', contact: 'Telegram или WhatsApp', service: 'Услуга', option: 'Вариант', date: 'Желаемая дата',
+      name: 'Имя', contact: 'Telegram или WhatsApp', service: 'Услуга', option: 'Какие права нужны', date: 'Желаемая дата',
       comment: 'Комментарий', send: 'Отправить заявку', copy: 'Скопировать', copied: 'Скопировано',
       openTg: 'Открыть Telegram', needName: 'Укажите имя и контакт.',
       sendTg: 'Скопируйте текст и отправьте нам в Telegram, ответим в течение 15 минут.',
       noTg: 'Скопируйте текст. Контакт для отправки скоро появится на сайте.',
       copyFail: 'Выделите текст и скопируйте вручную.', loading: 'Загрузка…', fail: 'Не удалось загрузить данные. Обновите страницу.',
       allServices: 'Все услуги', ourServices: 'Наши услуги', best: 'выгоднее' },
-    en: { prices: 'Prices', how: 'How the day goes', faq: 'FAQ', book: 'Book', services: 'Services',
+    en: { prices: 'Prices', how: 'How the day goes', faq: 'FAQ', book: 'Contact', services: 'Services',
       write: 'Message on Telegram', seePrices: 'See prices', claim: 'Claim a spot', choose: 'Choose',
-      pricesTitle: 'What it costs', included: 'The price already includes the government fee, medical check, psych test and our escort at the police office. Nothing else to pay. For comparison, agencies in Bali usually charge IDR 1.8–2.6 million for the same licence.', howSub: 'It usually fits into one morning. Here is how it goes.', formTitle: 'Send a request', formSub: "Tell us your visa and what you need. We'll say if you're eligible and offer the nearest day.", visa: 'Your visa', docs: 'What we need from you', who: "Who it's for",
+      pricesTitle: 'What it costs', included: 'The price already includes the government fee, medical check, psych test and our escort at the police office. Nothing else to pay. For comparison, agencies in Bali usually charge IDR 1.8–2.6 million for the same licence.', howSub: 'It usually fits into one morning. Here is how it goes.', formTitle: 'Message us', formSub: "Pick your licence and messenger. The message is pre-typed, just hit Send. We'll take it from there and find you a day.", visa: 'Your visa', docs: 'What we need from you', who: "Who it's for",
       faqTitle: 'What people usually ask', from: 'from', more: 'Details', save: 'Save',
-      name: 'Name', contact: 'Telegram or WhatsApp', service: 'Service', option: 'Option', date: 'Preferred date',
+      name: 'Name', contact: 'Telegram or WhatsApp', service: 'Service', option: 'Which licence', date: 'Preferred date',
       comment: 'Comment', send: 'Send request', copy: 'Copy', copied: 'Copied',
       openTg: 'Open Telegram', needName: 'Please add your name and contact.',
       sendTg: 'Copy the text and send it to us on Telegram, we reply within 15 minutes.',
@@ -47,6 +47,7 @@
   const t = k => T[lang][k];
 
   const TG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.4 1.2 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.7z"/></svg>';
+  const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
   const yearsWord = n => lang === 'en' ? (n + ' years') : (n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'год' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'года' : 'лет'));
   const cardHTML = $('visual').innerHTML;
   const guidesRU = document.querySelector('#guides .guides').innerHTML;
@@ -67,16 +68,17 @@
     $('logo').innerHTML = e(site.brand || 'BaliSIM').replace(/SIM$/, '<b>SIM</b>');
     $('f1').textContent = '© ' + new Date().getFullYear() + ' ' + (site.brand || 'BaliSIM');
     $('f2').textContent = site.footer || '';
-    $('navtg').href = tgUrl || '#form'; $('fab').href = tgUrl || '#form';
+    $('navtg').href = tgUrl || '#form';
     $('gh').textContent = lang === 'ru' ? 'Полезно знать' : 'Good to know';
     document.querySelector('#guides .guides').innerHTML = lang === 'ru' ? guidesRU : guidesEN;
     const navItems = svc
-      ? [['#price', t('prices')], ['#how', t('how')], ['#faq', t('faq')], [lang === 'ru' ? 'guides/' : 'guides/index-en.html', lang === 'ru' ? 'Статьи' : 'Guides']]
+      ? [['#price', t('prices')], ['#how', t('how')], ['#faq', t('faq')], [lang === 'ru' ? 'guides/' : 'guides/index-en.html', lang === 'ru' ? 'Статьи' : 'Guides'], ['#form', t('book')]]
       : [['#services', t('services')], ['#form', t('book')]];
     if (svc && list.length > 1) navItems.unshift(['./', t('allServices')]);
     $('links').innerHTML = navItems.map(([h, l]) => `<a href="${h}">${e(l)}</a>`).join('');
-    $('cta').innerHTML = `<a class="btn p" href="${e(tgUrl || '#form')}">${TG_ICON}${e(t('write'))}</a>` +
-      (wa ? `<a class="btn s" href="https://wa.me/${wa}">WhatsApp</a>` : `<a class="btn s" href="${svc ? '#price' : '#services'}">${e(svc ? t('seePrices') : t('ourServices'))}</a>`);
+    LINKS.tg = tgUrl; LINKS.wa = wa;
+    $('cta').innerHTML = `<a class="btn p" id="ctg" href="${e(tgLink(null) || '#form')}">${TG_ICON}Telegram</a><a class="btn wa" id="cwa" href="${e(waLink(null) || '#form')}">${WA_ICON}WhatsApp</a>`;
+    $('fab').href = tgLink(null) || '#form'; $('fabwa').href = waLink(null) || '#form';
 
     const img = (svc && svc.image) || site.hero_image;
     if (img && /^(https:\/\/|\/|assets\/)/.test(img)) { $('visual').innerHTML = ''; const im = new Image(); im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'; im.src = img; im.alt = svc?.title || site.brand || ''; $('visual').append(im) }
@@ -92,16 +94,16 @@
       facts.push(lang === 'ru' ? 'Права на 5 лет' : 'Valid for 5 years');
       $('h1').textContent = svc.tagline || svc.title || '';
       $('lead').textContent = svc.summary || '';
-      $('rest').innerHTML = serviceHTML(svc) + formHTML(list, svc, site);
+      $('rest').innerHTML = serviceHTML(svc) + contactHTML(list, svc, site);
     } else {
       document.title = (site.brand || 'BaliSIM') + ' — ' + (lang === 'ru' ? 'документы на Бали' : 'paperwork in Bali');
       $('h1').textContent = site.hero_title || '';
       $('lead').textContent = site.hero_text || '';
-      $('rest').innerHTML = homeHTML(list) + formHTML(list, null, site);
+      $('rest').innerHTML = homeHTML(list) + contactHTML(list, null, site);
     }
     facts.push(lang === 'ru' ? 'Говорим по-русски и по-английски' : 'We speak Russian and English');
     $('facts').innerHTML = facts.map(f => `<li>${e(f)}</li>`).join('');
-    bindForm(list, tgUrl);
+    bindContact(list, svc);
   }
 
   function homeHTML(list) {
@@ -140,62 +142,43 @@
     return h;
   }
 
-  function formHTML(list, svc, site) {
-    return `<section class="band soft" id="form"><div class="in split"><div><h2>${e(t('formTitle'))}</h2><p>${e(t('formSub'))}</p>` +
-      (site.reply_note ? `<p class="small">${e(site.reply_note)}</p>` : '') + `</div>
-      <form id="f" novalidate>
-        <div class="frow"><label for="nm">${e(t('name'))}<input id="nm" autocomplete="name"></label>
-        <label for="ct">${e(t('contact'))}<input id="ct" placeholder="@username / +62…"></label></div>
-        <div class="frow"><label for="sv">${e(t('service'))}<select id="sv">${list.map(s => `<option value="${e(s.id)}"${svc && svc.id === s.id ? ' selected' : ''}>${e(s.title)}</option>`).join('')}</select></label>
-        <label for="pl">${e(t('option'))}<select id="pl"></select></label></div>
-        <div class="frow"><label for="vs">${e(t('visa'))}<input id="vs" placeholder="KITAS, KITAP…"></label>
-        <label for="dt">${e(t('date'))}<input id="dt" type="date"></label></div>
-        <label for="cm">${e(t('comment'))}<textarea id="cm" rows="2"></textarea></label>
-        <div><button class="btn p" type="submit">${e(t('send'))}</button></div>
-        <div class="out" id="out" aria-live="polite"><pre id="msg"></pre>
-          <div class="cta" style="margin-top:0"><button class="btn s" type="button" id="cp">${e(t('copy'))}</button><a class="btn p" id="go" href="#form">${TG_ICON}${e(t('openTg'))}</a></div>
-          <p class="small" id="hint" style="margin:10px 0 0"></p></div>
-      </form></div></section>`;
+  const LINKS = { tg: '', wa: '' };
+  const PLAN_CODE = n => String(n || '').toLowerCase().replace(/sim/g, '').replace(/[^a-z]/g, '') || 'x';
+  const msgText = (svc, p) => {
+    const what = p ? p.name : '';
+    return lang === 'ru'
+      ? `Здравствуйте! Хочу оформить права${what ? ' ' + what : ''}. Нашёл вас на сайте.`
+      : `Hi! I'd like to get a${what ? ' ' + what : ''} driving licence. Found you on your website.`;
+  };
+  const CUR = { svc: null, p: null };
+  const tgLink = p => LINKS.tg ? LINKS.tg + '?start=' + encodeURIComponent(((CUR.svc && CUR.svc.id) || 'site') + '_' + (p ? PLAN_CODE(p.name) : 'x') + '_' + lang) : '';
+  const waLink = p => LINKS.wa ? 'https://wa.me/' + LINKS.wa + '?text=' + encodeURIComponent(msgText(CUR.svc, p)) : '';
+
+  function contactHTML(list, svc, site) {
+    const plans = (svc && svc.plans) || [];
+    return `<section class="band soft" id="form"><div class="in split"><div><h2>${e(t('formTitle'))}</h2><p>${e(t('formSub'))}</p></div><div>` +
+      (plans.length ? `<p class="small" style="margin:0 0 10px">${e(t('option'))}</p><div class="pills" role="radiogroup" aria-label="${e(t('option'))}">` +
+        plans.map((p, i) => `<button type="button" role="radio" class="pill" data-i="${i}" aria-checked="${i === 0}">${e(p.name)}<small>${money(p.price)} IDR</small></button>`).join('') + `</div>` : '') +
+      `<div class="go"><a class="btn big tgb" id="gotg" href="#form">${TG_ICON}<span>${e(lang === 'ru' ? 'Написать в Telegram' : 'Message on Telegram')}</span></a>` +
+      `<a class="btn big wa" id="gowa" href="#form">${WA_ICON}<span>${e(lang === 'ru' ? 'Написать в WhatsApp' : 'Message on WhatsApp')}</span></a></div>` +
+      `<p class="small" id="preview" style="margin-top:14px"></p></div></div></section>`;
   }
 
-  // keep typed values across language switches
-  const kept = {};
-  function bindForm(list, tgUrl) {
-    const fill = () => {
-      const s = list.find(x => x.id === $('sv').value) || list[0];
-      $('pl').innerHTML = (s?.plans || []).map((p, i) => `<option value="${i}">${e(p.name)} — ${money(p.price)} IDR</option>`).join('');
-      $('pl').closest('label').style.display = (s?.plans || []).length ? '' : 'none';
+  function bindContact(list, svc) {
+    CUR.svc = svc || list[0] || null;
+    const plans = (CUR.svc && CUR.svc.plans) || [];
+    const set = i => {
+      CUR.p = plans[i] || null;
+      document.querySelectorAll('.pill').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.i === i)));
+      $('gotg').href = tgLink(CUR.p) || '#form';
+      $('gowa').href = waLink(CUR.p) || '#form';
+      $('preview').textContent = (LINKS.tg || LINKS.wa)
+        ? (lang === 'ru' ? 'Сообщение будет готово: «' : 'Your message will be ready: "') + msgText(CUR.svc, CUR.p) + (lang === 'ru' ? '»' : '"')
+        : (lang === 'ru' ? 'Кнопки заработают, как только подключим мессенджеры.' : 'Buttons will work once messengers are connected.');
     };
-    for (const k of ['nm', 'ct', 'vs', 'dt', 'cm', 'sv']) if (kept[k] != null && $(k)) $(k).value = kept[k];
-    fill();
-    if (kept.pl != null) $('pl').value = kept.pl;
-    $('f').addEventListener('input', ev => { if (ev.target.id) kept[ev.target.id] = ev.target.value });
-    $('sv').addEventListener('change', () => { fill(); kept.pl = $('pl').value });
-    document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => { $('pl').value = b.dataset.plan; kept.pl = b.dataset.plan }));
-    $('go').href = tgUrl || '#form';
-    $('f').addEventListener('submit', ev => {
-      ev.preventDefault();
-      $('out').classList.add('on');
-      if (!$('nm').value.trim() || !$('ct').value.trim()) { $('msg').textContent = ''; $('hint').textContent = t('needName'); $('go').style.display = 'none'; return; }
-      const s = list.find(x => x.id === $('sv').value);
-      const p = s?.plans?.[$('pl').value];
-      $('msg').textContent = [
-        lang === 'ru' ? 'Заявка с сайта' : 'Website request',
-        t('name') + ': ' + $('nm').value.trim(),
-        t('contact') + ': ' + $('ct').value.trim(),
-        t('service') + ': ' + (s?.title || ''),
-        $('vs').value.trim() ? t('visa') + ': ' + $('vs').value.trim() : '',
-        p ? t('option') + ': ' + p.name + ' (' + money(p.price) + ' IDR)' : '',
-        $('dt').value ? t('date') + ': ' + $('dt').value : '',
-        $('cm').value.trim() ? t('comment') + ': ' + $('cm').value.trim() : ''
-      ].filter(Boolean).join('\n');
-      $('hint').textContent = tgUrl ? t('sendTg') : t('noTg');
-      $('go').style.display = tgUrl ? '' : 'none';
-    });
-    $('cp').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText($('msg').textContent); $('cp').textContent = t('copied') }
-      catch (x) { $('hint').textContent = t('copyFail') }
-    });
+    document.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => set(+b.dataset.i)));
+    document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => set(+b.dataset.plan)));
+    set(0);
   }
 
   const setLang = l => { lang = l; try { localStorage.setItem('lang', l) } catch (x) {} ; if (SITE) render() };
