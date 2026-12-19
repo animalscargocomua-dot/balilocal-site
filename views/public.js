@@ -517,9 +517,29 @@ function faqPage(ctx) {
 function about(ctx) {
   const { lang, settings, crumbsHtml } = ctx; const t = T[lang];
   const text = lang === 'en' ? settings.about_en || settings.about_ru : settings.about_ru;
-  return `<section class="page-head"><div class="wrap narrow">${crumbsHtml}<h1 class="h1">${t.about_title}</h1></div></section>
+  const c = contactLinks(settings, lang);
+  const name = lang === 'en' ? (settings.founder_name_en || settings.founder_name_ru) : settings.founder_name_ru;
+  if (!settings.founder_image) {
+    return `<section class="page-head"><div class="wrap narrow">${crumbsHtml}<h1 class="h1">${t.about_title}</h1></div></section>
   <section class="sheet"><div class="wrap narrow">${text ? `<div class="prose prose-lg">${richText(text)}</div>` : `<p class="muted">${t.about_empty}</p>`}</div></section>
-  ${contactBand(contactLinks(settings, lang), t)}`;
+  ${contactBand(c, t)}`;
+  }
+  return `<section class="page-head"><div class="wrap">${crumbsHtml}<h1 class="h1">${t.about_title}</h1></div></section>
+  <section class="sheet"><div class="wrap about-grid">
+    <figure class="founder reveal-img">
+      <img src="${img.src(settings.founder_image, 960)}" srcset="${img.srcset(settings.founder_image)}" sizes="(min-width: 900px) 40vw, 100vw" alt="${esc(name ? `${name} - ${t.founder.toLowerCase()}` : t.founder)}" fetchpriority="high">
+      <figcaption>${name ? `<strong>${esc(name)}</strong>` : ''}<span>${t.founder}</span></figcaption>
+    </figure>
+    <div class="about-text">
+      ${text ? `<div class="prose prose-lg">${richText(text)}</div>` : ''}
+      <h2 class="h3">${t.about_write}</h2>
+      <div class="about-actions">
+        ${c.wa ? `<a class="btn btn-accent" href="${c.wa}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>` : ''}
+        ${c.tg ? `<a class="btn btn-outline" href="${c.tg}" target="_blank" rel="noopener">${ICON.tg}@${esc(c.tgHandle)}</a>` : ''}
+        ${c.email ? `<a class="btn btn-outline" href="${c.email}">${ICON.mail}${esc(c.emailAddr)}</a>` : ''}
+      </div>
+    </div>
+  </div></section>`;
 }
 function contacts(ctx) {
   const { lang, settings, crumbsHtml } = ctx; const t = T[lang];

@@ -542,7 +542,7 @@ app.get('/admin/settings', auth.requireAdmin, (req, res) => {
   res.type('html').send(adm.settingsForm({ s: getSettings(), csrf: req.session.csrf, flash: flashFor(req) }));
 });
 app.post('/admin/settings', auth.requireSession, (req, res, next) => {
-  upload.single('hero')(req, res, (err) => {
+  upload.fields([{ name: 'hero', maxCount: 1 }, { name: 'founder', maxCount: 1 }])(req, res, (err) => {
     if (err) { req.uploadError = err.code === 'LIMIT_FILE_SIZE' ? 'Файл больше 15 МБ' : 'Ошибка загрузки'; }
     next();
   });
@@ -554,15 +554,18 @@ app.post('/admin/settings', auth.requireSession, (req, res, next) => {
     email: String(b.email || '').trim().slice(0, 120),
     about_ru: String(b.about_ru || '').trim().slice(0, 20000),
     about_en: String(b.about_en || '').trim().slice(0, 20000),
+    founder_name_ru: String(b.founder_name_ru || '').trim().slice(0, 120),
+    founder_name_en: String(b.founder_name_en || '').trim().slice(0, 120),
   };
   if (s.whatsapp && s.whatsapp.replace(/\D/g, '').length < 8) errors.whatsapp = 'Номер в международном формате, например +62...';
   if (s.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) errors.email = 'Проверьте формат email';
   if (s.telegram && !/^@?[A-Za-z0-9_]{4,32}$/.test(s.telegram.replace(/^https?:\/\/t\.me\//, ''))) errors.telegram = 'Только имя: @username';
-  let heroFile = null;
+  let heroFile = null, founderFile = null;
+  const hf = req.files && req.files.hero && req.files.hero[0];
+  const ff = req.files && req.files.founder && req.files.founder[0];
   if (req.uploadError) errors.hero = req.uploadError;
-  else if (req.file && req.file.size) {
-    try { heroFile = (await images.processUpload(req.file.buffer)).file; } catch (e) { errors.hero = e.message; }
-  }
+  if (hf && hf.size) { try { heroFile = (await images.processUpload(hf.buffer)).file; } catch (e) { errors.hero = e.message; } }
+  if (ff && ff.size) { try { founderFile = (await images.processUpload(ff.buffer)).file; } catch (e) { errors.founder = e.message; } }
   const current = getSettings();
   if (Object.keys(errors).length) {
     return res.status(422).type('html').send(adm.settingsForm({ s: { ...current, ...s }, errors, csrf: req.session.csrf }));
@@ -570,6 +573,8 @@ app.post('/admin/settings', auth.requireSession, (req, res, next) => {
   for (const [k, v] of Object.entries(s)) setSetting(k, v);
   if (heroFile) { if (current.hero_image) images.removeFiles(current.hero_image); setSetting('hero_image', heroFile); }
   else if (b.hero_remove) { if (current.hero_image) images.removeFiles(current.hero_image); setSetting('hero_image', ''); }
+  if (founderFile) { if (current.founder_image) images.removeFiles(current.founder_image); setSetting('founder_image', founderFile); }
+  else if (b.founder_remove) { if (current.founder_image) images.removeFiles(current.founder_image); setSetting('founder_image', ''); }
   res.redirect('/admin/settings?ok=settings');
 });
 

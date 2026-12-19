@@ -391,6 +391,13 @@ function settingsForm({ s, errors = {}, csrf, flash }) {
       <p class="muted small">Текст для страницы «О нас». Пишите только подтверждённые факты о компании.</p>
       <div class="row2">${field('about_ru', 'О нас (RU)', s, errors, { type: 'textarea', attrs: 'rows="8"' })}${field('about_en', 'About (EN)', s, errors, { type: 'textarea', attrs: 'rows="8"' })}</div>
     </section>
+    <section class="panel"><h2>Основательница</h2>
+      <p class="muted small">Фото и имя для страницы «О нас». Без фото страница показывает только текст.</p>
+      <div class="row2">${field('founder_name_ru', 'Имя (RU)', s, errors, { hint: 'Можно оставить пустым' })}${field('founder_name_en', 'Name (EN)', s, errors)}</div>
+      ${s.founder_image ? `<div class="hero-prev"><img src="${img.src(s.founder_image, 480)}" alt="" style="width:140px"><label class="check"><input type="checkbox" name="founder_remove" value="1"><span>Убрать фото</span></label></div>` : ''}
+      <label class="drop small"><input type="file" name="founder" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif"><span><b>Выбрать фото</b></span></label>
+      ${errors.founder ? `<p class="hint"><span class="err">${esc(errors.founder)}</span></p>` : ''}
+    </section>
     <section class="panel"><h2>Фото на главной</h2>
       <p class="muted small">Ваше или лицензированное фото Бали для первого экрана. Без фото показывается фирменная иллюстрация.</p>
       ${s.hero_image ? `<div class="hero-prev"><img src="${img.src(s.hero_image, 960)}" alt=""><label class="check"><input type="checkbox" name="hero_remove" value="1"><span>Убрать фото</span></label></div>` : ''}
