@@ -11,7 +11,7 @@
       sendTg: 'Скопируйте текст и отправьте нам в Telegram, ответим в течение 15 минут.',
       noTg: 'Скопируйте текст. Контакт для отправки скоро появится на сайте.',
       copyFail: 'Выделите текст и скопируйте вручную.', loading: 'Загрузка…', fail: 'Не удалось загрузить данные. Обновите страницу.',
-      allServices: 'Все услуги', soon: 'Скоро', whichSvc: 'Что вас интересует', ourServices: 'Наши услуги', best: 'выгоднее' },
+      allServices: 'Все услуги', soon: 'Скоро', askSoon: 'спросить в чате', whichSvc: 'Что вас интересует', ourServices: 'Наши услуги', best: 'выгоднее' },
     en: { prices: 'Prices', how: 'How the day goes', faq: 'FAQ', book: 'Contact', services: 'Services',
       write: 'Message on Telegram', seePrices: 'See prices', claim: 'Claim a spot', choose: 'Choose',
       pricesTitle: 'What it costs', included: 'The price already includes the government fee, medical check, psych test and our escort at the police office. Nothing else to pay. For comparison, agencies in Bali usually charge IDR 1.8–2.6 million for the same licence.', howSub: 'It usually fits into one morning. Here is how it goes.', formTitle: 'Message us', formSubHome: 'Pick what you need and a messenger. The message is pre-typed, just hit Send.', formSub: "Pick your licence and messenger. The message is pre-typed, just hit Send. We'll take it from there and find you a day.", visa: 'Your visa', docs: 'What we need from you', who: "Who it's for",
@@ -22,7 +22,7 @@
       sendTg: 'Copy the text and send it to us on Telegram, we reply within 15 minutes.',
       noTg: 'Copy the text. Our contact will appear here soon.',
       copyFail: 'Select the text and copy it manually.', loading: 'Loading…', fail: "Couldn't load data. Please refresh.",
-      allServices: 'All services', soon: 'Coming soon', whichSvc: 'What do you need', ourServices: 'Our services', best: 'best value' }
+      allServices: 'All services', soon: 'Coming soon', askSoon: 'ask in chat', whichSvc: 'What do you need', ourServices: 'Our services', best: 'best value' }
   };
 
   const ICONS = {
@@ -70,7 +70,7 @@
     const wa = String(site.whatsapp || '').replace(/\D/g, '');
 
     $('logo').innerHTML = e(site.brand || 'BaliLocal').replace(/^(Bali)(.+)$/, '$1<b>$2</b>'); $('logo').href = BASE || './';
-    $('f1').textContent = '© ' + new Date().getFullYear() + ' ' + (site.brand || 'BaliLocal');
+    $('f1').textContent = '© ' + (site.brand || 'BaliLocal');
     $('f2').textContent = site.footer || '';
     $('navtg').href = tgUrl || '#form';
     $('gh').textContent = lang === 'ru' ? 'Полезно знать' : 'Good to know';
@@ -114,15 +114,18 @@
   }
 
   function tilesHTML(all) {
-    return `<ul class="tiles">` + all.filter(s => s.active !== false).map(s => `<li${s.soon ? ' class="soon"' : ''}>${ICONS[s.icon] || ICONS.document}<span><b>${e(s.title)}</b><small>${e(s.soon ? t('soon') : (s.price_from ? t('from') + ' ' + money(s.price_from) + ' IDR' : ''))}</small></span></li>`).join('') + `</ul>`;
+    return `<ul class="tiles">` + all.filter(s => s.active !== false).map((s, i) => {
+      const href = s.soon ? '#form' : (s.page ? rel(s.page) : '?s=' + encodeURIComponent(s.id));
+      return `<li${s.soon ? ' class="soon"' : ''}><a href="${e(href)}"${s.soon ? ` data-plan="${i}"` : ''}>${ICONS[s.icon] || ICONS.document}<span><b>${e(s.title)}</b><small>${e(s.soon ? t('soon') + ' · ' + t('askSoon') : (s.price_from ? t('from') + ' ' + money(s.price_from) + ' IDR' : ''))}</small></span><i aria-hidden="true">→</i></a></li>`;
+    }).join('') + `</ul>`;
   }
 
   function homeHTML(list) {
     return `<section class="band" id="services" style="padding-top:0"><div class="in"><h2>${e(t('ourServices'))}</h2><div class="svcs">` +
-      list.map(s => {
+      list.map((s, i) => {
         const inner = `${ICONS[s.icon] || ICONS.document}<h3>${e(s.title)}</h3><span class="note">${e(s.tagline)}</span>` +
           (s.soon ? `<span class="from soonb">${e(t('soon'))}</span>` : (s.price_from ? `<span class="from">${e(t('from'))} ${money(s.price_from)} IDR</span>` : ''));
-        return s.soon ? `<div class="svc soon">${inner}</div>` : `<a class="svc" href="${e(s.page ? rel(s.page) : '?s=' + encodeURIComponent(s.id))}">${inner}</a>`;
+        return s.soon ? `<a class="svc soon" href="#form" data-plan="${i}">${inner}</a>` : `<a class="svc" href="${e(s.page ? rel(s.page) : '?s=' + encodeURIComponent(s.id))}">${inner}</a>`;
       }).join('') + `</div></div></section>`;
   }
 
