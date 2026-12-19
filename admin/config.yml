@@ -140,7 +140,7 @@ collections:
           - { name: brand, label: Название бренда, widget: string }
           - { name: hero_title, label: "Заголовок главной (когда услуг больше одной)", widget: string }
           - { name: hero_text, label: Текст главной, widget: text }
-          - { name: telegram, label: "Telegram для заявок (username без @)", widget: string, required: false, i18n: duplicate }
+          - { name: telegram, label: "Telegram: username бота/аккаунта без @ или номер телефона с +", widget: string, required: false, i18n: duplicate }
           - { name: whatsapp, label: "WhatsApp (номер с +62)", widget: string, required: false, i18n: duplicate }
           - { name: email, label: "Почта для клиентов (например hello@gobalilocal.com). Пусто — не показывать", widget: string, required: false, i18n: duplicate }
           - { name: partner_photo, label: "Настоящее фото партнёра или команды (страница «О нас»). Пусто — блок скрыт", widget: image, required: false, i18n: duplicate }

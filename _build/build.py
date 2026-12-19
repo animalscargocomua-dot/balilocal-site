@@ -93,7 +93,9 @@ def wa_link(lang, text):
     num = re.sub(r'\D', '', S[lang].get('whatsapp') or S['ru'].get('whatsapp') or '')
     return f'https://wa.me/{num}?text={urllib.parse.quote(text)}' if num else ''
 def tg_link(lang, payload):
-    bot = re.sub(r'[^A-Za-z0-9_]', '', (S[lang].get('telegram') or S['ru'].get('telegram') or '').lstrip('@'))
+    raw = (S[lang].get('telegram') or S['ru'].get('telegram') or '').strip()
+    if re.fullmatch(r'\+?[\d\s()-]{8,}', raw): return 'https://t.me/+' + re.sub(r'\D', '', raw)
+    bot = re.sub(r'[^A-Za-z0-9_]', '', raw.lstrip('@'))
     return f'https://t.me/{bot}?start={payload}' if bot else ''
 MSG = {
  'ru': ('Здравствуйте! Хочу узнать про «{svc}». Нашёл вас на сайте.', 'Здравствуйте! Хочу оформить права {plan}. Нашёл вас на сайте.', 'Здравствуйте! Хочу оформить права на Бали. Нашёл вас на сайте.'),
@@ -526,7 +528,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261219q'
+VERSION = '20261219r'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
