@@ -16,9 +16,10 @@ venv/bin/pip install -q --upgrade pip >/dev/null && venv/bin/pip install -q -r r
 
 if [ ! -f .env ]; then
   echo "== Данные с my.telegram.org (API development tools)"
-  read -rp "api_id: " API_ID </dev/tty
-  read -rp "api_hash: " API_HASH </dev/tty
-  read -rp "Куда слать заявки (Enter = Избранное, или @username партнёра): " LEADS </dev/tty
+  [ -n "${API_ID:-}" ] || read -rp "api_id: " API_ID </dev/tty
+  [ -n "${API_HASH:-}" ] || read -rp "api_hash: " API_HASH </dev/tty
+  LEADS="${LEADS_TO:-}"
+  [ -n "$LEADS" ] || read -rp "Куда слать заявки (Enter = Избранное, или @username партнёра): " LEADS </dev/tty
   cat > .env <<ENV
 API_ID=$API_ID
 API_HASH=$API_HASH
