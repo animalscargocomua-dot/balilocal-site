@@ -73,9 +73,10 @@
   var bar = document.createElement('div');
   bar.className = 'langhint'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', T[0]);
   var p = document.createElement('span'); p.textContent = T[0];
-  var a = document.createElement('a'); a.className = 'btn red sm'; a.href = new URL(link.href).pathname; a.textContent = T[1]; a.lang = want;
+  var a = document.createElement('a'); a.className = 'link'; a.href = new URL(link.href).pathname; a.textContent = T[1]; a.lang = want;
   var x = document.createElement('button'); x.type = 'button'; x.className = 'langhint-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
   x.addEventListener('click', function () { bar.remove(); try { localStorage.setItem('langHint', 'no'); } catch (e) {} });
-  bar.appendChild(p); bar.appendChild(a); bar.appendChild(x);
-  document.body.appendChild(bar);
+  var w = document.createElement('div'); w.className = 'wrap'; w.appendChild(p); w.appendChild(a); w.appendChild(x); bar.appendChild(w);
+  var hdr = document.querySelector('.hdr');
+  document.body.insertBefore(bar, hdr || document.body.firstChild);
 })();
