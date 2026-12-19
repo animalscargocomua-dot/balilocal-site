@@ -46,6 +46,7 @@ collections:
                   - { label: Документ, value: document }
                   - { label: Паспорт / виза, value: passport }
                   - { label: Дом / вилла, value: home }
+                  - { label: Медицина / страховка, value: medical }
               - { name: title, label: Название, widget: string }
               - { name: tagline, label: Главный заголовок страницы услуги, widget: string }
               - { name: summary, label: Короткое описание, widget: text }

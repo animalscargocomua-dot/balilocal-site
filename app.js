@@ -30,6 +30,7 @@
     car: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40l6-14c1-3 4-5 7-5h22c3 0 6 2 7 5l6 14v8H8z" fill="#0b6b70"/><path d="M18 28l3-6h22l3 6z" fill="#9ed8dc"/><circle cx="19" cy="48" r="6" fill="#1b1b1b"/><circle cx="45" cy="48" r="6" fill="#1b1b1b"/></svg>',
     document: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h24l10 10v42H16z" fill="#fff4d6" stroke="#0b6b70" stroke-width="3"/><path d="M22 26h20M22 34h20M22 42h12" stroke="#0b6b70" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="48" r="8" fill="#ff5a4e"/></svg>',
     passport: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="52" rx="5" fill="#0b6b70"/><circle cx="32" cy="28" r="9" fill="none" stroke="#ffc53d" stroke-width="3"/><path d="M22 46h20" stroke="#ffc53d" stroke-width="3" stroke-linecap="round"/></svg>',
+    medical: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="#c8102e"/><path d="M28 20h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/></svg>',
     home: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30L32 10l24 20v26H8z" fill="#ffc53d"/><path d="M4 32L32 8l28 24" stroke="#ff5a4e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="38" width="12" height="18" fill="#0b6b70"/></svg>'
   };
 

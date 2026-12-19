@@ -88,7 +88,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;font-weight:400;color:var(--red);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--mut);margin-top:-4px}
-.svcs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.svcs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .svc{display:flex;flex-direction:column;gap:6px;padding:26px;border-radius:14px;background:var(--soft);text-decoration:none;transition:transform .15s}
 .svc:hover{transform:translateY(-2px)}
 .svc .from{margin-top:auto;padding-top:14px;font-weight:600;color:var(--red)}
@@ -163,3 +163,4 @@ th{font-weight:600;border-bottom:2px solid var(--ink)}
 .svc svg{width:48px;height:48px;margin-bottom:8px}
 .svc.soon{opacity:.75}
 .soonb{color:var(--mut)!important}
+.visual.tilesv{aspect-ratio:auto;padding:clamp(20px,4vw,40px)}.tiles li{padding:14px 18px}

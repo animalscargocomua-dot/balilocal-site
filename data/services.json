@@ -196,6 +196,16 @@
         "title": "Помощь с жильём",
         "tagline": "Найдём виллу или комнату под ваш бюджет",
         "summary": ""
+      },
+      {
+        "id": "insurance",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "medical",
+        "title": "Медицинская страховка",
+        "tagline": "Страховка для жизни на Бали, в том числе для езды на байке",
+        "summary": ""
       }
     ]
   },
@@ -395,6 +405,16 @@
         "icon": "home",
         "title": "Finding a place to live",
         "tagline": "A villa or room that fits your budget",
+        "summary": ""
+      },
+      {
+        "id": "insurance",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "medical",
+        "title": "Health insurance",
+        "tagline": "Cover for living in Bali, including riding a scooter",
         "summary": ""
       }
     ]
