@@ -259,3 +259,5 @@ a.photo:hover img,.photo.zoom:hover img{transform:scale(1.03)}
 }
 .plan .amt .usd{display:block;font:500 15px/1 var(--text);color:var(--muted);margin-top:8px;letter-spacing:0}
 .aside .usd-line{font-size:16px;color:var(--ink-2);margin:0 0 4px}
+[data-idr]{color:var(--wa);font-weight:600}
+.plan .amt .usd [data-idr],.usd-line [data-idr]{display:inline-block;background:#e3f3e9;color:#0d6e39;padding:6px 12px;border-radius:999px;font-size:16px}
