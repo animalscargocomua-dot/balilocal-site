@@ -26,5 +26,33 @@
     "ga4_id": "",
     "yandex_metrika_id": "",
     "usd_rate": 18450
+  },
+  "uk": {
+    "brand": "BaliLocal",
+    "hero_title": "Водійські права на Балі за один ранок",
+    "hero_text": "Оформлюємо індонезійські права SIM C на байк і SIM A на машину, зокрема з туристичною візою. Від 1 500 000 рупій, оплата тільки після отримання. Незабаром тут же: оренда байка, допомога з житлом і медична страховка.",
+    "telegram": "",
+    "whatsapp": "",
+    "footer": "BaliLocal — сервіси для іноземців на Балі.",
+    "hero_image": "",
+    "reply_note": "",
+    "years": 6,
+    "ga4_id": "",
+    "yandex_metrika_id": "",
+    "usd_rate": 18450
+  },
+  "id": {
+    "brand": "BaliLocal",
+    "hero_title": "SIM Bali dalam satu pagi",
+    "hero_text": "Kami mengurus SIM C untuk motor dan SIM A untuk mobil bagi warga asing, termasuk pemegang visa turis. Mulai Rp 1.500.000, bayar setelah SIM terbit. Segera hadir: sewa motor, bantuan tempat tinggal dan asuransi kesehatan.",
+    "telegram": "",
+    "whatsapp": "",
+    "footer": "BaliLocal — layanan untuk warga asing di Bali.",
+    "hero_image": "",
+    "reply_note": "",
+    "years": 6,
+    "ga4_id": "",
+    "yandex_metrika_id": "",
+    "usd_rate": 18450
   }
 }

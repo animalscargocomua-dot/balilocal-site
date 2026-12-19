@@ -434,5 +434,441 @@
         "summary": ""
       }
     ]
+  },
+  "uk": {
+    "services": [
+      {
+        "id": "sim",
+        "active": true,
+        "icon": "document",
+        "title": "Водійські права на Балі",
+        "tagline": "Місцеві права на байк і машину за один візит до поліції",
+        "summary": "Шість років возимо іноземців по права до поліції Денпасара. Записуємо, заповнюємо папери, зустрічаємо на місці й усе перекладаємо. Від вас фото паспорта і півтори години часу.",
+        "price_from": 1500000,
+        "promo": "",
+        "plans": [
+          {
+            "name": "SIM C",
+            "note": "скутер, байк",
+            "price": 1500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "SIM A",
+            "note": "машина",
+            "price": 1500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "SIM A + C",
+            "note": "обидві одразу, за той самий візит",
+            "price": 3000000,
+            "old_price": 0,
+            "highlight": true,
+            "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Пишете нам у WhatsApp або Telegram",
+            "text": "Скажіть, які права потрібні: на байк, на машину чи обидві."
+          },
+          {
+            "title": "Надсилаєте фото паспорта й візи",
+            "text": "Більше нічого не треба, решту заповнимо самі."
+          },
+          {
+            "title": "Обираємо ранок",
+            "text": "Домовляємося про день, зручний вам. Краще приїхати до відкриття, так швидше."
+          },
+          {
+            "title": "Їдемо до поліції разом",
+            "text": "Polresta Denpasar на Jl. Gunung Sanghyang. Якщо треба, викличемо таксі на мопеді чи на машині. Фото, відбитки, підпис, близько півтори години, ми поруч і перекладаємо."
+          },
+          {
+            "title": "Права у вас на руках",
+            "text": "Зазвичай того ж дня, іноді наступного. Пластикова картка на 5 років. Платите тільки зараз, коли права у вас."
+          }
+        ],
+        "documents": [
+          "Паспорт",
+          "Віза"
+        ],
+        "eligibility": [
+          {
+            "level": "ok",
+            "title": "Туристична віза",
+            "text": "оформлюємо."
+          },
+          {
+            "level": "ok",
+            "title": "KITAS або KITAP",
+            "text": "оформлюємо."
+          },
+          {
+            "level": "check",
+            "title": "Інша віза",
+            "text": "надішліть її фото, відповімо за пару хвилин."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Це законно?",
+            "a": "Так. Права видає поліція Індонезії, вони є в її базі й проходять будь-яку перевірку на дорозі. Ми оформлюємо їх під ключ: документи, запис, супровід і переклад."
+          },
+          {
+            "q": "Іспит складати доведеться?",
+            "a": "Залежить від ваших прав з дому та візи. Подивимося документи й заздалегідь скажемо, що буде в поліції, щоб не було сюрпризів."
+          },
+          {
+            "q": "Чи можна їздити з цими правами в Таїланді або В’єтнамі?",
+            "a": "Так, індонезійські права визнають дев’ять країн АСЕАН, зокрема Таїланд і В’єтнам. Це не всесвітні права: в Японії, Китаї, Кореї чи Європі вони не діють, там потрібне IDP. У Сінгапурі права діють до 12 місяців з дня в’їзду, у Малайзії можуть попросити ще й IDP."
+          },
+          {
+            "q": "У мене туристична віза. Можна?",
+            "a": "Так, з туристичною візою права оформлюємо. Надішліть фото паспорта й візи, і підберемо день."
+          },
+          {
+            "q": "Як платити?",
+            "a": "Тільки після того, як права у вас у руках. Жодної передоплати. Рупії, переказ на картку або USDT."
+          },
+          {
+            "q": "Де проходить оформлення?",
+            "a": "У поліції Денпасара (Polresta Denpasar, Jl. Gunung Sanghyang). Якщо їхати незручно, викличемо таксі на мопеді чи на машині."
+          },
+          {
+            "q": "Що як права не видадуть?",
+            "a": "Тоді ви нічого не платите. Оплата тільки після того, як права у вас у руках."
+          },
+          {
+            "q": "Скільки діють права?",
+            "a": "5 років. Коли термін добігатиме кінця, продовжимо."
+          },
+          {
+            "q": "Як дістатися до поліції?",
+            "a": "Якщо незручно їхати самому, викличемо вам таксі: на мопеді чи на машині, як захочете. Просто скажіть, звідки вас забрати."
+          }
+        ],
+        "why_title": "Чому з нами простіше",
+        "why": [
+          {
+            "big": "6 років",
+            "text": "ми оформлюємо права на Балі. Знаємо, які папери потрібні, до якого віконця йти і що змінюється в правилах."
+          },
+          {
+            "big": "0 рупій",
+            "text": "наперед. Платите тільки коли права у вас у руках."
+          },
+          {
+            "big": "300–500 тис.",
+            "text": "рупій штрафу, якщо зупинили без прав чи IDP. У Чангу, Семіньяку, Улувату й Убуді перевірки бувають регулярно."
+          },
+          {
+            "big": "Страховка",
+            "text": "після аварії страхова може не оплатити лікування, якщо у вас немає прав потрібної категорії."
+          },
+          {
+            "big": "Пів дня",
+            "text": "йде, якщо робити самому: черга, психотест індонезійською, різні віконця. З нами близько півтори години."
+          }
+        ],
+        "why_note": "Суми штрафів: bali.com, липень 2026.",
+        "image": "",
+        "abroad": [
+          {
+            "country": "Таїланд",
+            "note": ""
+          },
+          {
+            "country": "В’єтнам",
+            "note": ""
+          },
+          {
+            "country": "Малайзія",
+            "note": "можуть попросити ще й IDP"
+          },
+          {
+            "country": "Сінгапур",
+            "note": "до 12 місяців з дня в’їзду"
+          },
+          {
+            "country": "Філіппіни",
+            "note": ""
+          },
+          {
+            "country": "Камбоджа",
+            "note": ""
+          },
+          {
+            "country": "Лаос",
+            "note": ""
+          },
+          {
+            "country": "Бруней",
+            "note": ""
+          },
+          {
+            "country": "М’янма",
+            "note": ""
+          }
+        ],
+        "abroad_title": "Права працюють не лише на Балі",
+        "abroad_text": "Індонезійський SIM визнають країни АСЕАН за угодою 1985 року. Летите далі до Таїланду чи В’єтнаму — беріть права з собою. Правила на місці в кожної країни свої, тож перед поїздкою перевірте умови й візьміть паспорт.",
+        "page": "prava/",
+        "soon": false
+      },
+      {
+        "id": "bike",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "scooter",
+        "title": "Оренда байка",
+        "tagline": "Скутер з доставкою до вашої вілли",
+        "summary": ""
+      },
+      {
+        "id": "housing",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "home",
+        "title": "Допомога з житлом",
+        "tagline": "Знайдемо віллу чи кімнату під ваш бюджет",
+        "summary": ""
+      },
+      {
+        "id": "insurance",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "medical",
+        "title": "Медична страховка",
+        "tagline": "Страховка для життя на Балі, зокрема для їзди на байку",
+        "summary": ""
+      }
+    ]
+  },
+  "id": {
+    "services": [
+      {
+        "id": "sim",
+        "active": true,
+        "icon": "document",
+        "title": "SIM di Bali untuk WNA",
+        "tagline": "SIM lokal untuk motor dan mobil dalam satu kali datang ke Polresta",
+        "summary": "Sudah enam tahun kami mendampingi warga asing mengurus SIM di Polresta Denpasar. Kami daftarkan, isi formulir, temui Anda di lokasi dan bantu menerjemahkan. Dari Anda cukup foto paspor dan sekitar satu setengah jam.",
+        "price_from": 1500000,
+        "promo": "",
+        "plans": [
+          {
+            "name": "SIM C",
+            "note": "skuter, motor",
+            "price": 1500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "SIM A",
+            "note": "mobil",
+            "price": 1500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "SIM A + C",
+            "note": "keduanya sekaligus, dalam satu kunjungan",
+            "price": 3000000,
+            "old_price": 0,
+            "highlight": true,
+            "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Hubungi kami lewat WhatsApp atau Telegram",
+            "text": "Beri tahu SIM apa yang Anda perlukan: motor, mobil, atau keduanya."
+          },
+          {
+            "title": "Kirim foto paspor dan visa",
+            "text": "Tidak perlu yang lain, sisanya kami isi sendiri."
+          },
+          {
+            "title": "Pilih hari",
+            "text": "Kita sepakati hari yang cocok untuk Anda. Sebaiknya datang saat kantor baru buka, lebih cepat."
+          },
+          {
+            "title": "Berangkat ke Polresta bersama",
+            "text": "Polresta Denpasar di Jl. Gunung Sanghyang. Jika perlu, kami pesankan ojek atau taksi mobil. Foto, sidik jari, tanda tangan, sekitar satu setengah jam, kami mendampingi dan menerjemahkan."
+          },
+          {
+            "title": "SIM sudah di tangan",
+            "text": "Biasanya hari itu juga, kadang keesokan harinya. Kartu plastik berlaku 5 tahun. Bayar baru sekarang, saat SIM sudah Anda pegang."
+          }
+        ],
+        "documents": [
+          "Paspor",
+          "Visa"
+        ],
+        "eligibility": [
+          {
+            "level": "ok",
+            "title": "Visa turis",
+            "text": "bisa."
+          },
+          {
+            "level": "ok",
+            "title": "KITAS atau KITAP",
+            "text": "bisa."
+          },
+          {
+            "level": "check",
+            "title": "Visa lain",
+            "text": "kirim fotonya, kami jawab dalam beberapa menit."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Apakah ini legal?",
+            "a": "Ya. SIM diterbitkan oleh Polri, tercatat di databasenya dan lolos pemeriksaan di jalan. Kami mengurus semuanya: dokumen, pendaftaran, pendampingan dan terjemahan."
+          },
+          {
+            "q": "Apakah harus ujian?",
+            "a": "Tergantung SIM dari negara asal dan visa Anda. Kami cek dokumen dan sampaikan sebelumnya apa yang akan terjadi di Polresta, supaya tidak ada kejutan."
+          },
+          {
+            "q": "Bisakah SIM ini dipakai di Thailand atau Vietnam?",
+            "a": "Ya, SIM Indonesia diakui sembilan negara ASEAN, termasuk Thailand dan Vietnam. Ini bukan SIM internasional: di Jepang, Tiongkok, Korea atau Eropa tidak berlaku, di sana perlu IDP. Di Singapura berlaku hingga 12 bulan sejak masuk, di Malaysia mungkin diminta IDP juga."
+          },
+          {
+            "q": "Saya pakai visa turis. Bisa?",
+            "a": "Bisa, dengan visa turis SIM tetap bisa diurus. Kirim foto paspor dan visa, lalu kita pilih harinya."
+          },
+          {
+            "q": "Bagaimana cara bayar?",
+            "a": "Hanya setelah SIM ada di tangan Anda. Tanpa uang muka. Rupiah, transfer ke kartu, atau USDT."
+          },
+          {
+            "q": "Di mana pengurusannya?",
+            "a": "Di Polresta Denpasar (Jl. Gunung Sanghyang). Jika sulit ke sana, kami pesankan ojek atau taksi mobil."
+          },
+          {
+            "q": "Bagaimana jika SIM tidak terbit?",
+            "a": "Maka Anda tidak membayar apa pun. Pembayaran hanya setelah SIM ada di tangan Anda."
+          },
+          {
+            "q": "Berapa lama SIM berlaku?",
+            "a": "5 tahun. Saat masa berlakunya hampir habis, kami bantu perpanjang."
+          },
+          {
+            "q": "Bagaimana ke Polresta?",
+            "a": "Jika sulit berangkat sendiri, kami pesankan ojek atau taksi mobil, sesuai pilihan Anda. Cukup beri tahu alamat penjemputan."
+          }
+        ],
+        "why_title": "Kenapa lebih mudah bersama kami",
+        "why": [
+          {
+            "big": "6 tahun",
+            "text": "kami mengurus SIM di Bali. Kami tahu dokumen apa yang perlu, loket mana yang dituju, dan aturan apa yang berubah."
+          },
+          {
+            "big": "Rp 0",
+            "text": "di muka. Bayar hanya saat SIM sudah di tangan."
+          },
+          {
+            "big": "300–500 ribu",
+            "text": "rupiah denda jika dihentikan tanpa SIM atau IDP. Di Canggu, Seminyak, Uluwatu dan Ubud razia rutin terjadi."
+          },
+          {
+            "big": "Asuransi",
+            "text": "setelah kecelakaan, asuransi bisa menolak biaya pengobatan jika Anda tidak punya SIM golongan yang sesuai."
+          },
+          {
+            "big": "Setengah hari",
+            "text": "habis jika mengurus sendiri: antre, tes psikologi berbahasa Indonesia, banyak loket. Bersama kami sekitar satu setengah jam."
+          }
+        ],
+        "why_note": "Besaran denda: bali.com, Juli 2026.",
+        "image": "",
+        "abroad": [
+          {
+            "country": "Thailand",
+            "note": ""
+          },
+          {
+            "country": "Vietnam",
+            "note": ""
+          },
+          {
+            "country": "Malaysia",
+            "note": "mungkin diminta IDP juga"
+          },
+          {
+            "country": "Singapura",
+            "note": "hingga 12 bulan sejak masuk"
+          },
+          {
+            "country": "Filipina",
+            "note": ""
+          },
+          {
+            "country": "Kamboja",
+            "note": ""
+          },
+          {
+            "country": "Laos",
+            "note": ""
+          },
+          {
+            "country": "Brunei",
+            "note": ""
+          },
+          {
+            "country": "Myanmar",
+            "note": ""
+          }
+        ],
+        "abroad_title": "SIM ini berlaku tidak hanya di Bali",
+        "abroad_text": "SIM Indonesia diakui negara-negara ASEAN berdasarkan perjanjian 1985. Mau lanjut ke Thailand atau Vietnam? Bawa SIM Anda. Aturan tiap negara berbeda, jadi cek ketentuannya sebelum berangkat dan bawa paspor.",
+        "page": "prava/",
+        "soon": false
+      },
+      {
+        "id": "bike",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "scooter",
+        "title": "Sewa motor",
+        "tagline": "Skuter diantar ke vila Anda",
+        "summary": ""
+      },
+      {
+        "id": "housing",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "home",
+        "title": "Bantuan cari tempat tinggal",
+        "tagline": "Kami carikan vila atau kamar sesuai budget Anda",
+        "summary": ""
+      },
+      {
+        "id": "insurance",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "medical",
+        "title": "Asuransi kesehatan",
+        "tagline": "Asuransi untuk tinggal di Bali, termasuk saat naik motor",
+        "summary": ""
+      }
+    ]
   }
 }
