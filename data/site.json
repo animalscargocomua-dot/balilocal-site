@@ -11,7 +11,10 @@
     "years": 6,
     "ga4_id": "",
     "yandex_metrika_id": "",
-    "usd_rate": 18450
+    "usd_rate": 18450,
+    "email": "",
+    "partner_photo": "",
+    "partner_video": ""
   },
   "en": {
     "brand": "BaliLocal",
@@ -25,7 +28,10 @@
     "years": 6,
     "ga4_id": "",
     "yandex_metrika_id": "",
-    "usd_rate": 18450
+    "usd_rate": 18450,
+    "email": "",
+    "partner_photo": "",
+    "partner_video": ""
   },
   "uk": {
     "brand": "BaliLocal",
@@ -39,7 +45,10 @@
     "years": 6,
     "ga4_id": "",
     "yandex_metrika_id": "",
-    "usd_rate": 18450
+    "usd_rate": 18450,
+    "email": "",
+    "partner_photo": "",
+    "partner_video": ""
   },
   "id": {
     "brand": "BaliLocal",
@@ -53,6 +62,9 @@
     "years": 6,
     "ga4_id": "",
     "yandex_metrika_id": "",
-    "usd_rate": 18450
+    "usd_rate": 18450,
+    "email": "",
+    "partner_photo": "",
+    "partner_video": ""
   }
 }

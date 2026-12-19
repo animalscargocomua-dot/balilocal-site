@@ -392,6 +392,18 @@ def services(lang):
     write(url('services', lang), page(lang, 'services', url('services', lang), tr('Услуги для иностранцев на Бали — BaliLocal', 'Services for Expats and Travellers in Bali | BaliLocal'),
           tr('Водительские права на Бали сейчас; скоро аренда байка, помощь с жильём и медицинская страховка.', 'Bali driving licences today. Scooter rental, housing help and health insurance on the way.'), body, crumbs=crumbs))
 
+def yt_id(u):
+    m = re.search(r'(?:youtu\.be/|v=|shorts/|embed/)([\w-]{11})', u or '')
+    return m.group(1) if m else ''
+
+def team_html(lang):
+    photo = S['ru'].get('partner_photo') or ''; vid = yt_id(S['ru'].get('partner_video'))
+    if not photo and not vid: return ''
+    ru = lang == 'ru'
+    ph = f'<img src="{esc(photo)}" alt="{esc(tr("Наша команда на Бали", "Our team in Bali"))}" loading="lazy" style="width:100%;border-radius:var(--r,14px)">' if photo else ''
+    vd = f'<div style="position:relative;aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="BaliLocal" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:var(--r,14px)"></iframe></div>' if vid else ''
+    return f'<section class="sec tight" id="team"><div class="wrap"><h2>{tr("Кто оформляет ваши права", "Who handles your licence")}</h2><div class="split" style="margin-top:16px">{ph}{vd}</div></div></section>'
+
 def about(lang):
     ru = lang == 'ru'; t = T[lang]
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['about'], url('about', lang))]
@@ -408,6 +420,7 @@ def about(lang):
 </div>
 <div data-reveal>{picture("rice", lang, "photo")}</div>
 </div></section>
+{team_html(lang)}
 {cta_html(lang)}'''
     write(url('about', lang), page(lang, 'about', url('about', lang), tr('О нас — BaliLocal', 'About BaliLocal: 6 Years of Licences in Bali'),
           tr('BaliLocal 6 лет оформляет водительские права иностранцам на Бали. Как мы работаем.', 'Who we are, how we work and why you pay only after your Bali licence is issued.'), body, crumbs=crumbs))
@@ -430,7 +443,7 @@ def contact(lang):
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Контакты", "Contact")}</h1>
 <p class="lead" data-enter="2">{tr("Удобнее всего написать в WhatsApp или Telegram. Сообщение уже будет набрано.", "Quickest via WhatsApp or Telegram. Your first message is pre-written.")}</p></div></section>
 <section class="sec tight" id="chat"><div class="wrap split">
-<div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang)}</div>
+<div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang)}</div>{f'<p style="margin:-24px 0 32px">Email: <a href="mailto:{esc(S["ru"]["email"])}">{esc(S["ru"]["email"])}</a></p>' if S["ru"].get("email") else ""}
 <ul class="checks"><li><b>{tr("Где оформляем", "Where")}</b> — Polresta Denpasar, Jl. Gunung Sanghyang, Denpasar</li>
 <li><b>{tr("Когда", "When")}</b> — {tr("полиция принимает по будням утром, день выбираем вместе", "the police take applicants on weekday mornings, we pick the day together")}</li>
 <li><b>{tr("Как добраться", "Getting there")}</b> — {tr("если неудобно ехать самому, вызовем такси на мопеде или на машине", "if it's hard to get there, we'll call you a bike or car taxi")}</li>

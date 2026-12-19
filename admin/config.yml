@@ -142,6 +142,9 @@ collections:
           - { name: hero_text, label: Текст главной, widget: text }
           - { name: telegram, label: "Telegram для заявок (username без @)", widget: string, required: false, i18n: duplicate }
           - { name: whatsapp, label: "WhatsApp (номер с +62)", widget: string, required: false, i18n: duplicate }
+          - { name: email, label: "Почта для клиентов (например hello@gobalilocal.com). Пусто — не показывать", widget: string, required: false, i18n: duplicate }
+          - { name: partner_photo, label: "Настоящее фото партнёра или команды (страница «О нас»). Пусто — блок скрыт", widget: image, required: false, i18n: duplicate }
+          - { name: partner_video, label: "Видео на YouTube (ссылка), например как проходит оформление. Пусто — блок скрыт", widget: string, required: false, i18n: duplicate }
           - { name: hero_image, label: Фото для главной (когда услуг несколько), widget: image, required: false }
           - { name: usd_rate, label: "Курс рупии к доллару (обновляется автоматически каждый день)", widget: number, value_type: int, i18n: duplicate }
           - { name: years, label: Сколько лет работаем, widget: number, value_type: int, i18n: duplicate }
