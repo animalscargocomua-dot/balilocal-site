@@ -10,7 +10,8 @@
     "reply_note": "",
     "years": 6,
     "ga4_id": "",
-    "yandex_metrika_id": ""
+    "yandex_metrika_id": "",
+    "usd_rate": 18400
   },
   "en": {
     "brand": "BaliLocal",
@@ -23,6 +24,7 @@
     "reply_note": "",
     "years": 6,
     "ga4_id": "",
-    "yandex_metrika_id": ""
+    "yandex_metrika_id": "",
+    "usd_rate": 18400
   }
 }

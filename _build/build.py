@@ -44,6 +44,9 @@ PHOTOS = {  # file stem -> (alt ru, alt en, credit)
 }
 have = lambda k: os.path.exists(f'assets/photos/{k}-1200.webp')
 
+def usd(n):
+    r = int(S['ru'].get('usd_rate') or 0)
+    return f'≈ ${round(n / r)}' if r > 0 else ''
 def money(n, lang): return f'{n:,}'.replace(',', ' ' if lang == 'ru' else ',')
 
 # ---------- messengers ----------
@@ -161,7 +164,7 @@ def plans_html(lang):
     for p in s['plans']:
         code = re.sub(r'[^a-z]', '', p['name'].lower().replace('sim', '')) or 'x'
         rows += (f'<div class="plan" data-reveal><div><h3>{esc(p["name"])}{f"<span class=tag>{"выгоднее" if lang == "ru" else "best value"}</span>" if p.get("highlight") else ""}</h3></div>'
-                 f'<div class="note">{esc(p["note"])}</div><div class="amt">{money(p["price"], lang)}<small>IDR</small></div>'
+                 f'<div class="note">{esc(p["note"])}</div><div class="amt">{money(p["price"], lang)}<small>IDR</small><span class="usd">{usd(p["price"])}</span></div>'
                  f'<div class="btns">{chat_buttons(lang, p["name"], code, sm=True)}</div></div>')
     incl = ('В цену входят госпошлина, медосмотр, психотест, сопровождение в полиции и перевод. Платите только после того, как права у вас в руках.' if lang == 'ru'
             else 'The price includes the government fee, medical check, psych test, escort at the police office and translation. You pay only once the licence is in your hands.')
@@ -174,7 +177,7 @@ def aside_html(lang):
     s = svc_of(lang); ru = lang == 'ru'
     docs = ''.join(f'<li><span>{esc(d)}</span><span class="muted">{"фото" if ru else "photo"}</span></li>' for d in s['documents'])
     return (f'<aside class="aside" data-reveal><p class="eyebrow" style="margin-bottom:14px">{"Коротко" if ru else "In short"}</p>'
-            f'<div class="price">{"от" if ru else "from"} {money(s["price_from"], lang)} IDR</div><p class="muted small">{"за одну категорию, оплата после получения" if ru else "per category, pay after you get it"}</p>'
+            f'<div class="price">{"от" if ru else "from"} {money(s["price_from"], lang)} IDR</div><p class="usd-line">{usd(s["price_from"])}</p><p class="muted small">{"за одну категорию, оплата после получения" if ru else "per category, pay after you get it"}</p>'
             f'<h3>{"Нужно от вас" if ru else "What we need"}</h3><ul>{docs}</ul>'
             f'<h3>{"По времени" if ru else "Time"}</h3><ul><li><span>{"В полиции" if ru else "At the police"}</span><span>{"≈ 1,5 часа" if ru else "≈ 1.5 hours"}</span></li><li><span>{"Права" if ru else "Licence"}</span><span>{"обычно в тот же день" if ru else "usually same day"}</span></li><li><span>{"Срок действия" if ru else "Valid for"}</span><span>{"5 лет" if ru else "5 years"}</span></li></ul>'
             f'<div class="btns">{chat_buttons(lang, sm=True)}</div></aside>')
@@ -219,8 +222,8 @@ def home(lang):
     h1 = 'Местные права на Бали <em class="r">за одно утро</em>' if ru else 'Your Bali driving licence <em class="r">in one morning</em>'
     lead = ('Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.' if ru
             else 'We get foreigners an Indonesian SIM C for a scooter and SIM A for a car, tourist visa included. We book you in, prepare the paperwork, go to the police with you and translate.')
-    facts = ([('1 500 000', 'рупий за категорию, всё включено'), ('0 IDR', 'заранее: платите после получения'), ('≈ 1,5 часа', 'в полиции Денпасара'), ('5 лет', 'срок действия прав')] if ru else
-             [('1,500,000', 'rupiah per category, all included'), ('IDR 0', 'upfront: pay after you get it'), ('≈ 1.5 h', 'at the Denpasar police'), ('5 years', 'licence validity')])
+    facts = ([('1 500 000', f'рупий ({usd(1500000)}) за категорию, всё включено'), ('0 IDR', 'заранее: платите после получения'), ('≈ 1,5 часа', 'в полиции Денпасара'), ('5 лет', 'срок действия прав')] if ru else
+             [('1,500,000', f'rupiah ({usd(1500000)}) per category, all included'), ('IDR 0', 'upfront: pay after you get it'), ('≈ 1.5 h', 'at the Denpasar police'), ('5 years', 'licence validity')])
     body = f'''
 <section class="hero"><div class="wrap"><div class="grid">
 <div><p class="eyebrow" data-enter>{"Водительские права для иностранцев" if ru else "Driving licences for foreigners"}</p>
@@ -331,7 +334,7 @@ def services(lang):
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{"Услуги BaliLocal" if ru else "BaliLocal services"}</h1>
 <p class="lead" data-enter="2">{"Сейчас мы оформляем водительские права. Остальные услуги готовим и честно помечаем, пока они не заработали." if ru else "Right now we do driving licences. Other services are in the works, and we mark them clearly until they launch."}</p></div></section>
 <section class="sec tight"><div class="wrap split">
-<div data-reveal><p class="eyebrow">{"Доступно сейчас" if ru else "Available now"}</p><h2 style="margin-bottom:20px">{esc(s["title"])}</h2><p class="lead">{esc(s["tagline"])}. {("От" if ru else "From")} {money(s["price_from"], lang)} IDR, {"оплата после получения." if ru else "pay after you get it."}</p>
+<div data-reveal><p class="eyebrow">{"Доступно сейчас" if ru else "Available now"}</p><h2 style="margin-bottom:20px">{esc(s["title"])}</h2><p class="lead">{esc(s["tagline"])}. {("От" if ru else "From")} {money(s["price_from"], lang)} IDR ({usd(s["price_from"])}), {"оплата после получения." if ru else "pay after you get it."}</p>
 <div class="btns" style="margin-top:28px"><a class="btn red" href="{url("prava", lang)}">{"Цены и шаги" if ru else "Prices and steps"}</a>{chat_buttons(lang, sm=True)}</div></div>
 <div data-reveal>{picture("traffic", lang, "photo zoom", link=url("prava", lang))}</div>
 </div></section>
@@ -419,7 +422,7 @@ def guide(g):
 <article class="prose"><p class="byline">{esc(t["by"])} {t["updated"]} {UPDATED[1] if ru else UPDATED[2]}.</p>
 {"".join(block(k, v) for k, v in g["body"])}
 {f'<p class="sources">{t["sources"]}: ' + "; ".join(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(n)}</a>' for n, u in src) + '</p>' if src else ""}
-<div class="side-cta"><h2>{"Оформим права за одно утро" if ru else "Get your licence in one morning"}</h2><p>{"SIM C или SIM A — 1 500 000 рупий, оплата после получения." if ru else "SIM C or SIM A — IDR 1,500,000, pay after you get it."}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
+<div class="side-cta"><h2>{"Оформим права за одно утро" if ru else "Get your licence in one morning"}</h2><p>{"SIM C или SIM A — 1 500 000 рупий (" + usd(1500000) + "), оплата после получения." if ru else "SIM C or SIM A — IDR 1,500,000 (" + usd(1500000) + "), pay after you get it."}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
 </article>
 <aside data-reveal style="position:sticky;top:110px">{picture("rice" if ru else "temple", lang, "photo")}
 <h3 style="margin:32px 0 8px">{"Ещё по теме" if ru else "More guides"}</h3><div class="art-list">{"".join(f'<a href="/guides/{o["slug"]}.html"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{"Цены и шаги" if ru else "Prices and steps"}</span></a></div></aside>
@@ -444,7 +447,7 @@ def notfound():
     body = '''<section class="phead"><div class="wrap"><h1>Страница не найдена</h1><p class="lead">Page not found.</p><div class="btns"><a class="btn red" href="/">На главную</a><a class="btn ghost" href="/en/">English</a></div></div></section>'''
     open('404.html', 'w').write(page('ru', '404', '/404.html', 'Страница не найдена — BaliLocal', 'Страница не найдена', body, alt={'ru': '/404.html'}))
 
-VERSION = '20261219b'
+VERSION = '20261219c'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in ('ru', 'en'):
