@@ -30,8 +30,8 @@ G = [
   lead="Полиция на Бали проверяет иностранцев на байках регулярно. Вот сколько это стоит, если документов нет.",
   body=[
    ("h2","Сколько штраф"),
-   ("table",[["Нарушение","Штраф, рупий"],["Нет прав или IDP","300 000–500 000"],["Нет техпаспорта на байк (STNK)","300 000–500 000"],["Без шлема","250 000"],["Громкий или переделанный выхлоп","до 1 000 000"]]),
-   ("p","Штрафы складываются: без прав и без шлема заплатите за оба нарушения. Суммы по данным bali.com, июль 2026."),
+   ("table",[["Нарушение","Статья закона № 22/2009","Максимум, рупий"],["Нет прав нужной категории (в том числе IDP без категории A)","ст. 281","1 000 000"],["Права есть, но не с собой","ст. 288 ч. 2","250 000"],["Нет техпаспорта на байк (STNK)","ст. 288 ч. 1","500 000"],["Без шлема SNI","ст. 291 ч. 1","250 000"],["Нестандартный выхлоп","ст. 285 ч. 1","250 000"]]),
+   ("p","Это верхние границы по закону. Вместо штрафа закон допускает и короткий арест. Нарушения считаются отдельно: без прав и без шлема — два штрафа. Суммы сверены с текстом закона о дорожном движении № 22 от 2009 года 19 декабря 2026, ссылка внизу."),
    ("h2","Где проверяют чаще всего"),
    ("p","Чангу, Семиньяк, Улувату, Кута и Убуд. Посты обычно стоят на главных дорогах в туристических районах, днём."),
    ("h2","Штраф не самое страшное"),
@@ -68,6 +68,25 @@ G = [
    ("ol",["Message us on WhatsApp or Telegram: bike (SIM C), car (SIM A) or both.","Send a photo of your passport and visa.","Pick a weekday morning.","Come with us to the Denpasar police: photo, fingerprints, signature, 1 to 1.5 hours in total.","Get your plastic card, valid for 5 years, the same day, usually within an hour."]),
    ("h2","Price"),
    ("p","SIM C or SIM A: IDR 1,500,000. Both: IDR 3,000,000. Government fee, medical check, psych test and our escort included."),
+  ]),
+ dict(slug="bali-riding-without-licence", lang="en", alt=None, published="2026-12-19",
+  title="Riding Without a Licence in Bali: Fines, Police Checks and Insurance (2026)",
+  desc="The legal maximum fines for riding a scooter in Bali without the right licence, an IDP or a helmet, where police checks happen, and why insurance is the bigger risk.",
+  h1="Riding a scooter in Bali without a licence: what it can cost",
+  lead="The fine itself is rarely the expensive part. Here are the numbers from Indonesia’s traffic law, and the risk most travellers only discover after a crash.",
+  body=[
+   ("h2","Maximum fines under Indonesian traffic law"),
+   ("table",[["Offence","Law 22/2009","Maximum fine"],["No licence for the vehicle class (this includes an IDP with no motorcycle class)","Art. 281","IDR 1,000,000"],["Licence back at the villa, not on you","Art. 288(2)","IDR 250,000"],["No scooter registration paper (STNK)","Art. 288(1)","IDR 500,000"],["No SNI-standard helmet","Art. 291(1)","IDR 250,000"],["Non-standard exhaust","Art. 285(1)","IDR 250,000"]]),
+   ("p","These are the ceilings set by Law No. 22 of 2009 on Road Traffic. Each offence is ticketed separately, so no licence plus no helmet is two fines. Checked on 19 December 2026; the source is linked below."),
+   ("h2","Where police checks happen"),
+   ("p","Checks are routine on the main roads of Canggu, Seminyak, Uluwatu, Kuta and Ubud, mostly in daytime. Officers ask for a licence that covers motorbikes and for the scooter’s STNK. A car-only licence from home, or an IDP that only lists cars, doesn’t cover a scooter."),
+   ("h2","The bigger risk is your insurance"),
+   ("p","Many travel insurance policies only pay for a scooter accident if you were licensed for that vehicle where it happened. A broken wrist and a few nights in a private hospital in Bali cost far more than any ticket. Open your policy, find the motorcycle or moped section and check the licence wording before you ride."),
+   ("h2","Two ways to ride legally"),
+   ("ul",["An IDP issued in your home country that shows the motorcycle class. It can only be issued at home, so you can’t fix a missing one from Bali.",
+          "An Indonesian SIM C (motorbike) or SIM A (car), issued at the police licensing office in Denpasar. It’s a regular police licence, valid for 5 years."]),
+   ("h2","Getting a SIM C with us"),
+   ("p","We arrange the appointment, fill in the forms from a photo of your passport and visa, and go to Polresta Denpasar with you. Plan for 1 to 1.5 hours; the card is usually printed the same day. IDR 1,500,000 per category, with the government fee, medical check and psych test included, and you pay only once the licence is in your hand."),
   ]),
  dict(slug="indonesian-licence-asean", lang="en", alt="gde-deystvuyut-indoneziyskie-prava",
   title="Where the Indonesian driving licence is valid: Thailand, Vietnam, ASEAN",
@@ -195,7 +214,7 @@ G += [
 ]
 GROUP = {
  "prava-bali-turistu": "tourist", "bali-driving-licence-tourist": "tourist", "prava-bali-turystu": "tourist", "sim-bali-visa-turis": "tourist",
- "shtrafy-bez-prav-bali": "fines", "shtrafy-bez-prav-na-bali": "fines", "denda-tanpa-sim-bali": "fines",
+ "shtrafy-bez-prav-bali": "fines", "bali-riding-without-licence": "fines", "shtrafy-bez-prav-na-bali": "fines", "denda-tanpa-sim-bali": "fines",
  "gde-deystvuyut-indoneziyskie-prava": "asean", "indonesian-licence-asean": "asean", "de-diiut-indoneziiski-prava": "asean", "sim-indonesia-berlaku-asean": "asean",
 }
 for g in G: g["group"] = GROUP[g["slug"]]
@@ -263,8 +282,8 @@ _REWRITE = {
   lead="Перевірки на Балі — звична справа, особливо в туристичних районах. Ось що варто знати до того, як сісти на байк.",
   body=[
    ("h2","Суми штрафів у 2026 році"),
-   ("table",[["За що","Рупій"],["Без прав або IDP","300 000–500 000"],["Без STNK (техпаспорта)","300 000–500 000"],["Без шолома","250 000"],["Переділаний гучний вихлоп","до 1 000 000"]]),
-   ("p","Кожне порушення рахується окремо. Дані bali.com, липень 2026."),
+   ("table",[["За що","Стаття закону 22/2009","Не більше, рупій"],["Немає прав потрібної категорії","ст. 281","1 000 000"],["Права вдома або в готелі, не при собі","ст. 288 ч. 2","250 000"],["Без STNK (техпаспорта)","ст. 288 ч. 1","500 000"],["Без шолома","ст. 291 ч. 1","250 000"],["Нестандартний вихлоп","ст. 285 ч. 1","250 000"]]),
+   ("p","У таблиці — максимальні суми з індонезійського закону про дорожній рух. Кожне порушення рахується окремо. Звірено 19 грудня 2026."),
    ("h2","Де найчастіше зупиняють"),
    ("p","На головних дорогах Чангу, Семіньяка, Улувату, Кути й Убуда, переважно вдень."),
    ("h2","Головний ризик — не штраф"),
@@ -310,8 +329,8 @@ _REWRITE = {
   lead="Banyak WNA menyewa motor tanpa SIM yang sesuai. Berikut risikonya dalam angka.",
   body=[
    ("h2","Daftar denda"),
-   ("table",[["Pelanggaran","Denda (rupiah)"],["Tanpa SIM atau IDP","300.000–500.000"],["Tanpa STNK","300.000–500.000"],["Tanpa helm","250.000"],["Knalpot tidak standar","hingga 1.000.000"]]),
-   ("p","Setiap pelanggaran dihitung terpisah. Sumber: bali.com, Juli 2026."),
+   ("table",[["Pelanggaran","Pasal UU 22/2009","Denda maksimal (rupiah)"],["Tidak memiliki SIM sesuai golongan","Pasal 281","1.000.000"],["Memiliki SIM tetapi tidak dibawa","Pasal 288 ayat 2","250.000"],["Tanpa STNK","Pasal 288 ayat 1","500.000"],["Tanpa helm SNI","Pasal 291 ayat 1","250.000"],["Knalpot tidak standar","Pasal 285 ayat 1","250.000"]]),
+   ("p","Angka di atas adalah batas maksimal menurut undang-undang, setiap pelanggaran dihitung terpisah. Dicek ulang 19 Desember 2026."),
    ("h2","Lokasi razia"),
    ("p","Jalan utama di Canggu, Seminyak, Uluwatu, Kuta dan Ubud, umumnya siang hari."),
    ("h2","Untuk pemilik rental dan vila"),

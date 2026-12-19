@@ -152,3 +152,6 @@ collections:
           - { name: footer, label: Текст в подвале, widget: string, required: false }
           - { name: ga4_id, label: "Google Analytics / тег Google: G-XXXXXXX или GTM-XXXXXXX", widget: string, required: false, i18n: duplicate }
           - { name: yandex_metrika_id, label: "Яндекс Метрика, номер счётчика", widget: string, required: false, i18n: duplicate }
+          - { name: clarity_id, label: "Microsoft Clarity, ID проекта", widget: string, required: false, i18n: duplicate }
+          - { name: yandex_verification, label: "Яндекс Вебмастер, код подтверждения (meta)", widget: string, required: false, i18n: duplicate }
+          - { name: bing_verification, label: "Bing Webmaster, код подтверждения (msvalidate.01)", widget: string, required: false, i18n: duplicate }

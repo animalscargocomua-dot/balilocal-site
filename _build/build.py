@@ -114,8 +114,9 @@ def chat_buttons(lang, plan=None, code='x', svc=None, sm=False, payload=None):
     t = T[lang]; c = ' sm' if sm else ''
     wa = wa_link(lang, msg(lang, plan, svc)) or url('contact', lang) + '#chat'
     tg = tg_link(lang, payload or f'sim_{code}_{lang}', msg(lang, plan, svc)) or url('contact', lang) + '#chat'
-    return (f'<a class="btn wa{c}" href="{esc(wa)}"{" rel=noopener" if wa.startswith("http") else ""}>{WA_SVG}<span>{"WhatsApp" if sm else t["wa"]}</span></a>'
-            f'<a class="btn tg{c}" href="{esc(tg)}"{" rel=noopener" if tg.startswith("http") else ""}>{TG_SVG}<span>{"Telegram" if sm else t["tg"]}</span></a>')
+    ev = f' data-contact="{{ch}}" data-plan="{esc(code)}"'
+    return (f'<a class="btn wa{c}"{ev.format(ch="whatsapp")} href="{esc(wa)}"{" rel=noopener" if wa.startswith("http") else ""}>{WA_SVG}<span>{"WhatsApp" if sm else t["wa"]}</span></a>'
+            f'<a class="btn tg{c}"{ev.format(ch="telegram")} href="{esc(tg)}"{" rel=noopener" if tg.startswith("http") else ""}>{TG_SVG}<span>{"Telegram" if sm else t["tg"]}</span></a>')
 
 ICONS = {
  'scooter': '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="46" r="9" fill="#17130f"/><circle cx="50" cy="46" r="9" fill="#17130f"/><path d="M14 42c3-12 12-18 26-18h6l8 18H42c-2-6-6-9-12-9H24c-6 0-9 4-10 9z" fill="#c3121f"/><path d="M46 24l-6-14h6" stroke="#17130f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
@@ -155,7 +156,12 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     analytics = ''
     if re.fullmatch(r'GTM-[A-Z0-9]+', ga): analytics += f'<script async src="https://www.googletagmanager.com/gtm.js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());</script>'
     elif re.fullmatch(r'G-[A-Z0-9]+', ga): analytics += f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>'
-    if re.fullmatch(r'\d+', str(ym)): analytics += f'<script>(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym({ym},"init",{{clickmap:true,trackLinks:true,accurateTrackBounce:true}});</script>'
+    cl = S['ru'].get('clarity_id') or ''
+    if re.fullmatch(r'[a-z0-9]{6,20}', cl): analytics += f'<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{cl}");</script>'
+    for k, name in (('yandex_verification', 'yandex-verification'), ('bing_verification', 'msvalidate.01')):
+        v = S['ru'].get(k) or ''
+        if re.fullmatch(r'[A-Za-z0-9_-]{8,64}', v): analytics += f'<meta name="{name}" content="{v}">'
+    if re.fullmatch(r'\d+', str(ym)): analytics += f'<script>(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");window.ymId={ym};ym({ym},"init",{{clickmap:true,trackLinks:true,accurateTrackBounce:true}});</script>'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -166,7 +172,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <link rel="canonical" href="{DOMAIN}{path}">{alts}
 <meta property="og:type" content="website"><meta property="og:site_name" content="BaliLocal"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:locale" content="{OG_LOCALE[lang]}">{f'<meta property="og:image" content="{DOMAIN}{og_img}">' if have("traffic") else ""}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f0e6">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={VERSION}">
@@ -328,8 +334,22 @@ def home(lang):
 {cta_html(lang)}'''
     title = tr('BaliLocal: водительские права на Бали для иностранцев', 'Bali Driving Licence for Foreigners: SIM C & SIM A | BaliLocal')
     desc = (tr('Индонезийские права на Бали за один визит в полицию, обычно за утро: SIM C на байк и SIM A на машину, туристам тоже. От 1 500 000 рупий, оплата после получения.', 'Need a licence to ride a scooter in Bali? We get foreigners a real Indonesian SIM C or SIM A on any visa. IDR 1.5M, pay after it’s issued.'))
-    org = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "BaliLocal", "url": DOMAIN + url('home', lang), "areaServed": "Bali, Indonesia", "address": {"@type": "PostalAddress", "addressRegion": "Bali", "addressCountry": "ID"}, "knowsLanguage": ["ru", "en"]}
-    write(url('home', lang), page(lang, 'home', url('home', lang), title, desc, body, ld=[org]))
+    write(url('home', lang), page(lang, 'home', url('home', lang), title, desc, body, ld=org_ld(lang, desc)))
+
+def org_ld(lang, desc):
+    s = S['ru']; wa = re.sub(r'\D', '', s['whatsapp']); tg = s['telegram'].lstrip('@')
+    biz = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/",
+           "description": desc, "logo": DOMAIN + "/assets/brand/avatar-red.png", "image": DOMAIN + "/assets/photos/traffic-1200.jpg",
+           "telephone": "+" + wa, "email": s.get("email") or None, "priceRange": "IDR 1,500,000–3,000,000",
+           "areaServed": [{"@type": "City", "name": "Denpasar"}, {"@type": "AdministrativeArea", "name": "Bali"}],
+           "address": {"@type": "PostalAddress", "addressLocality": "Denpasar", "addressRegion": "Bali", "addressCountry": "ID"},
+           "knowsLanguage": ["ru", "en"],
+           "sameAs": ["https://wa.me/" + wa, "https://t.me/" + tg],
+           "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + wa, "availableLanguage": ["Russian", "English"]}],
+           "makesOffer": [{"@type": "Offer", "price": "1500000", "priceCurrency": "IDR", "itemOffered": {"@type": "Service", "name": n}} for n in ("SIM C (motorcycle licence)", "SIM A (car licence)")]}
+    biz = {k: v for k, v in biz.items() if v is not None}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/#website", "name": "BaliLocal", "url": DOMAIN + "/", "inLanguage": list(LANGS), "publisher": {"@id": DOMAIN + "/#org"}}
+    return [biz, site]
 
 def prava(lang):
     ru = lang == 'ru'; s = svc_of(lang); t = T[lang]
@@ -373,7 +393,7 @@ def prava(lang):
 {cta_html(lang)}'''
     title = (tr('Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal', 'How to Get a Driving License in Bali as a Foreigner (SIM C/A) | BaliLocal'))
     desc = (tr('Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Денпасара. 1 500 000 рупий, оплата после получения.', 'Riding a scooter on an IDP without a motorcycle class? Get an Indonesian SIM C or SIM A at Polresta Denpasar in one visit. IDR 1,500,000, pay after issue.'))
-    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "name": "BaliLocal", "url": DOMAIN + url('home', lang)},
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
               "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
     write(url('prava', lang), page(lang, 'prava', url('prava', lang), title, desc, body, ld=[svc_ld, faq_ld(s['faq'])], crumbs=crumbs))
 
@@ -458,7 +478,10 @@ def contact(lang):
 
 BALICOM = ("bali.com: International driving license for Bali", "https://bali.com/bali/travel-guide/transportation-guide/international-driving-license-for-bali/")
 TEMPO = ("Tempo: Indonesian Driver's License Can Be Used in 8 Countries Starting June 2025", "https://en.tempo.co/read/1874805/indonesian-drivers-license-can-be-used-in-8-countries-starting-june-2025")
-SRC = {"tourist": [BALICOM], "fines": [BALICOM], "asean": [TEMPO]}
+DETIK = ("detikOto: denda tidak punya SIM dan tidak bawa SIM (UU 22/2009)", "https://oto.detik.com/berita/d-6222264/ditilang-bayar-berapa-segini-denda-tak-ada-sim-tak-pakai-helm-dan-jalan-kepelanan")
+HUKUM = ("Hukumonline: masa berlaku SIM untuk WNA (Perpol 5/2021)", "https://www.hukumonline.com/klinik/a/masa-berlaku-sim-untuk-wna-lt555ecfcb9891e/")
+NRMA = ("NRMA (Australia): licence, IDP and travel insurance for scooter riders overseas", "https://www.mynrma.com.au/open-road/advice-and-how-to/travel-advice/warning-about-overseas-scooter-accidents")
+SRC = {"tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
 def block(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
@@ -495,7 +518,7 @@ def guide(g):
 <aside data-reveal style="position:sticky;top:110px">{picture("rice" if lang in ("ru", "uk") else "temple", lang, "photo")}
 <h3 style="margin:32px 0 8px">{tr("Ещё по теме", "More guides")}</h3><div class="art-list">{"".join(f'<a href="{gpath(o)}"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{tr("Цены и шаги", "Prices and steps")}</span></a></div></aside>
 </div></section>'''
-    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": lang, "author": {"@type": "Organization", "name": "BaliLocal"}, "datePublished": "2026-12-19", "dateModified": UPDATED[0], "mainEntityOfPage": DOMAIN + path}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": lang, "author": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + "/"}, "publisher": {"@id": DOMAIN + "/#org"}, "datePublished": g.get("published", "2026-12-19"), "dateModified": UPDATED, "mainEntityOfPage": DOMAIN + path}
     write(path, page(lang, 'guide', path, g['title'], g['desc'], body, alt=alt, ld=[art], crumbs=crumbs))
 
 def guides_index(lang):
@@ -528,7 +551,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261219z'
+VERSION = '20261219gb'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

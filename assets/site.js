@@ -80,3 +80,16 @@
   var hdr = document.querySelector('.hdr');
   document.body.insertBefore(bar, hdr || document.body.firstChild);
 })();
+
+// Analytics: WhatsApp / Telegram clicks -> GA4 event "contact_click" via the Google tag, Clarity tag, Yandex goal
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-contact]');
+    if (!a) return;
+    var place = a.closest('.mbar') ? 'mobile_bar' : a.closest('.nav') ? 'menu' : a.closest('.side-cta') ? 'article' : a.closest('.price, .plan, .card') ? 'price_card' : 'page';
+    var ev = { contact_channel: a.getAttribute('data-contact'), contact_plan: a.getAttribute('data-plan') || 'x', contact_place: place, page_lang: document.documentElement.lang, transport_type: 'beacon' };
+    if (window.gtag) window.gtag('event', 'contact_click', ev);
+    if (window.clarity) window.clarity('event', 'contact_' + ev.contact_channel);
+    if (window.ym && window.ymId) window.ym(window.ymId, 'reachGoal', 'contact_click', ev);
+  }, true);
+})();
