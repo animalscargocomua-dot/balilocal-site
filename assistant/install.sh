@@ -23,6 +23,7 @@ mkdir -p "$DIR/src" && chmod 700 "$DIR" && cd "$DIR"
 for f in package.json src/index.js src/login.js src/core.js src/brain.js src/store.js src/telegram.js src/whatsapp.js; do
   curl -fsSL "$RAW/$f" -o "$f"
 done
+[ -f knowledge.md ] || curl -fsSL "$RAW/knowledge.md" -o knowledge.md   # your edits on the server are kept
 echo "== Ставлю зависимости"
 npm install --omit=dev --no-audit --no-fund --loglevel=error
 
