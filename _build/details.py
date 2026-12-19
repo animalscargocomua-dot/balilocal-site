@@ -78,7 +78,7 @@ DETAILS = {
   ("h2", "Proses di Polresta Denpasar"),
   ("p", "Lokasi: Polresta Denpasar, Jl. Gunung Sanghyang. Prosesnya sekitar satu setengah jam:"),
   ("ol", ["Tes kesehatan: tekanan darah, penglihatan, wawancara singkat.",
-          "Tes psikologi berbasis komputer dalam bahasa Indonesia. Kami bantu terjemahkan.",
+          "Tes psikologi berbasis komputer dalam bahasa Indonesia. Kami yang menerjemahkan.",
           "Pengambilan foto, sidik jari dan tanda tangan.",
           "Pencetakan kartu SIM, biasanya selesai hari itu juga."]),
   ("p", "Pada hari pengurusan, bawa paspor asli. Foto paspor dan visa dikirim lebih dulu untuk menyiapkan formulir."),
