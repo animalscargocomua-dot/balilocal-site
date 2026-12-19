@@ -1,4 +1,5 @@
 'use strict';
+const asset = require('../lib/assets');
 const { esc, formatPrice, formatDate } = require('../lib/util');
 const { T, AMENITIES, TYPES, CURRENCIES } = require('../lib/i18n');
 const img = require('../lib/images');
@@ -15,7 +16,7 @@ function layout({ title, csrf, active = '', body, flash = '' }) {
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>${esc(title)} · BaliLocal Admin</title>
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/admin.css"></head>
+<link rel="stylesheet" href="${asset.v('admin.css')}"></head>
 <body>
 <div class="shell">
   <aside class="side">
@@ -38,7 +39,7 @@ function layout({ title, csrf, active = '', body, flash = '' }) {
     ${body}
   </main>
 </div>
-<script src="/static/admin.js" defer></script>
+<script src="${asset.v('admin.js')}" defer></script>
 </body></html>`;
 }
 
@@ -49,7 +50,7 @@ function flashBox(msg, kind = 'ok', extra = '') {
 
 function login({ error, next, configured }) {
   return `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Вход · BaliLocal</title><link rel="stylesheet" href="/static/admin.css"></head>
+<meta name="robots" content="noindex, nofollow"><title>Вход · BaliLocal</title><link rel="stylesheet" href="${asset.v('admin.css')}"></head>
 <body class="login-body"><main class="login">
   <p class="brand">Bali<b>Local</b><small>админка</small></p>
   <h1>Вход</h1>

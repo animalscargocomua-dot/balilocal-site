@@ -1,4 +1,5 @@
 'use strict';
+const asset = require('../lib/assets');
 const { esc, richText, plain, formatPrice, formatNum, formatDate, digits, tgHandle } = require('../lib/util');
 const { PATHS, T, areaName, DISTRICTS, LANGS, LANG_NAMES, pick } = require('../lib/i18n');
 const img = require('../lib/images');
@@ -156,7 +157,7 @@ function layout(ctx, body) {
   <meta name="theme-color" content="#161616">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/static/fonts/manrope-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/site.css">
+  <link rel="stylesheet" href="${asset.v('site.css')}">
   ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n  ')}
 </head>
 <body class="page-${esc(section || 'other')} ${hero ? 'has-hero' : 'no-hero'}">
@@ -207,7 +208,7 @@ ${body}
     ${c.tg ? `<a class="float-tg" href="${c.tg}" target="_blank" rel="noopener" aria-label="Telegram">${ICON.tg}</a>` : ''}
     ${c.wa ? `<a class="wa-float" href="${c.wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON.wa}</a>` : ''}
   </div>
-  <script src="/static/site.js" defer></script>
+  <script src="${asset.v('site.js')}" defer></script>
 </body>
 </html>`;
 }
