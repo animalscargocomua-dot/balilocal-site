@@ -202,7 +202,7 @@ body.no-hero .site-header { background: rgba(28,28,28,.96); }
 .ph-empty span { font-size: .85rem; letter-spacing: .02em; }
 
 /* Горизонтальная лента карточек на главной */
-.rail { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); cursor: grab; }
+.rail { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); cursor: grab; scroll-padding-inline: var(--pad); }
 .rail::-webkit-scrollbar { display: none; }
 .rail.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .rail-track { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(270px, 30vw, 420px); gap: 20px; }
