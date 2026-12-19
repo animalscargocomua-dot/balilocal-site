@@ -506,3 +506,9 @@ body.no-hero .site-header { background: rgba(28,28,28,.96); }
 .section-areas .district-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px); }
 .section-areas .district-img { aspect-ratio: 3 / 2; }
 @media (max-width: 760px) { .section-areas .district-grid { grid-template-columns: 1fr; } }
+
+/* Стабильность раскладки: без сдвигов влево-вправо */
+html { overflow-x: clip; scrollbar-gutter: stable; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }   /* старые iPhone (Safari 15 и ниже) */
+.rail, .gallery, .lb-stage { overscroll-behavior-x: contain; }
+img, svg, video { max-width: 100%; }
