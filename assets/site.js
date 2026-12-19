@@ -18,3 +18,30 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   els.forEach(el => io.observe(el));
 })();
+
+// Live USD rate: prices are built with a daily rate, then refreshed in the browser
+(function () {
+  var els = document.querySelectorAll('[data-idr]');
+  if (!els.length || !window.fetch) return;
+  function apply(rate) {
+    if (!(rate > 1000)) return;
+    els.forEach(function (el) { el.textContent = '≈ $' + Math.round(+el.getAttribute('data-idr') / rate); });
+  }
+  try {
+    var c = JSON.parse(localStorage.getItem('idrRate') || 'null');
+    if (c && Date.now() - c.t < 6 * 3600e3) return apply(c.r);
+  } catch (e) {}
+  fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); })
+    .then(function (d) { return d && d.rates && d.rates.IDR; })
+    .catch(function () { return null; })
+    .then(function (rate) {
+      if (rate) return rate;
+      return fetch('https://api.frankfurter.app/latest?from=USD&to=IDR').then(function (r) { return r.json(); })
+        .then(function (d) { return d && d.rates && d.rates.IDR; }).catch(function () { return null; });
+    })
+    .then(function (rate) {
+      if (!rate) return;
+      try { localStorage.setItem('idrRate', JSON.stringify({ r: rate, t: Date.now() })); } catch (e) {}
+      apply(rate);
+    });
+})();

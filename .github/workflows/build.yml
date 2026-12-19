@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths: ['data/**', '_build/**', 'assets/site.css', 'assets/site.js']
   workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'   # daily 08:00 Bali time: refresh the USD rate
 permissions:
   contents: write
   pages: write
@@ -16,6 +18,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 _build/update_rate.py
       - run: python3 _build/build.py
       - name: Commit generated pages
         run: |

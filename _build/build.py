@@ -46,7 +46,7 @@ have = lambda k: os.path.exists(f'assets/photos/{k}-1200.webp')
 
 def usd(n):
     r = int(S['ru'].get('usd_rate') or 0)
-    return f'≈ ${round(n / r)}' if r > 0 else ''
+    return f'<span data-idr="{n}">≈ ${round(n / r)}</span>' if r > 0 else ''
 def money(n, lang): return f'{n:,}'.replace(',', ' ' if lang == 'ru' else ',')
 
 # ---------- messengers ----------
@@ -232,7 +232,7 @@ def home(lang):
 <p class="small muted" style="margin-top:18px" data-enter="3"><a class="link arrow" href="{url("prava", lang)}">{"Цены, шаги и документы" if ru else "Prices, steps and documents"}</a></p></div>
 <div class="visual" data-enter="3">{picture("traffic", lang, "photo", "(max-width:900px) 100vw, 46vw", eager=True)}{lic_img()}<div class="stamp">{"Оплата <b>после</b> получения" if ru else "Pay <b>after</b> you get it"}</div></div>
 </div>
-<div class="facts" data-reveal>{"".join(f"<div><b>{esc(a)}</b><span>{esc(b)}</span></div>" for a, b in facts)}</div>
+<div class="facts" data-reveal>{"".join(f"<div><b>{esc(a)}</b><span>{b}</span></div>" for a, b in facts)}</div>
 </div></section>
 
 <section class="sec tight" id="how"><div class="wrap">
@@ -447,7 +447,7 @@ def notfound():
     body = '''<section class="phead"><div class="wrap"><h1>Страница не найдена</h1><p class="lead">Page not found.</p><div class="btns"><a class="btn red" href="/">На главную</a><a class="btn ghost" href="/en/">English</a></div></div></section>'''
     open('404.html', 'w').write(page('ru', '404', '/404.html', 'Страница не найдена — BaliLocal', 'Страница не найдена', body, alt={'ru': '/404.html'}))
 
-VERSION = '20261219c'
+VERSION = '20261219d'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in ('ru', 'en'):
