@@ -38,7 +38,7 @@ nav .btn{min-height:44px;padding:8px 16px}
 .facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .visual{background:var(--redbg);border-radius:18px;aspect-ratio:5/4;display:grid;place-items:center;padding:8%;position:relative;overflow:hidden}
-.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card{width:100%;max-width:440px;aspect-ratio:85.6/54;border-radius:4.5%/7%;background:linear-gradient(135deg,#fbf6e4,#f1e3a8 60%,#e9d27f);box-shadow:0 30px 60px -20px #0008,0 2px 0 #fff8 inset;color:#2b2a22;display:grid;grid-template-rows:auto 1fr;overflow:hidden;font-size:clamp(9px,1.25vw,13px)}
 .card .top{background:#8f0c22;color:#fff;padding:.7em 1.1em;display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.04em}
 .card .top small{font-weight:600;opacity:.85;font-size:.85em}
@@ -122,3 +122,22 @@ th{font-weight:600;border-bottom:2px solid var(--ink)}
 .fab{position:fixed;right:18px;bottom:18px;z-index:8;width:58px;height:58px;border-radius:50%;background:#2aabee;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0004;transition:transform .15s}
 .fab:hover{transform:scale(1.06)}.fab svg{width:28px;height:28px}
 .guides{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+/* motion: hero enters once, licence gets a slow light sheen */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes cardin{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes sheen{0%,70%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(220%) skewX(-18deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead{animation:up .7s .08s cubic-bezier(.2,.7,.2,1) both}
+.hero .cta{animation:up .7s .16s cubic-bezier(.2,.7,.2,1) both}
+.hero .facts{animation:up .7s .24s cubic-bezier(.2,.7,.2,1) both}
+.visual>*{animation:cardin .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.lic{position:relative;width:100%;max-width:470px;border-radius:4.5%/7%;overflow:hidden;box-shadow:0 30px 60px -20px #0009;animation:cardin .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.lic-wrap{animation:bob 6s 1.2s ease-in-out infinite;width:100%;max-width:470px}
+.lic img{display:block;width:100%;height:auto;position:static}
+.lic::after,.card::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#fff6,transparent);animation:sheen 5s 1.4s ease-in-out infinite;pointer-events:none}
+.card{position:relative}
+.row,.svc,.steps li{transition:background .2s,transform .2s}
+.row:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.fab{animation:cardin .6s 1s both}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}

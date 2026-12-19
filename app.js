@@ -79,8 +79,8 @@
       (wa ? `<a class="btn s" href="https://wa.me/${wa}">WhatsApp</a>` : `<a class="btn s" href="${svc ? '#price' : '#services'}">${e(svc ? t('seePrices') : t('ourServices'))}</a>`);
 
     const img = (svc && svc.image) || site.hero_image;
-    if (img && /^(https:\/\/|\/|assets\/)/.test(img)) { $('visual').innerHTML = ''; const im = new Image(); im.src = img; im.alt = svc?.title || site.brand || ''; $('visual').append(im) }
-    else if (!$('visual').querySelector('.card')) $('visual').innerHTML = cardHTML;
+    if (img && /^(https:\/\/|\/|assets\/)/.test(img)) { $('visual').innerHTML = ''; const im = new Image(); im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'; im.src = img; im.alt = svc?.title || site.brand || ''; $('visual').append(im) }
+    else if (!$('visual').querySelector('.lic')) $('visual').innerHTML = cardHTML;
 
     const years = Number(site.years) || 0;
     const facts = [];
