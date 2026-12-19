@@ -5,6 +5,7 @@ GitHub Actions runs it on every push, so edits made in /admin go live without ma
 import json, html, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 import guides_content as GC
+from details import DETAILS, PRIVACY
 
 DOMAIN = 'https://gobalilocal.com'
 S = json.load(open('data/site.json'))
@@ -18,7 +19,7 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID'}
 
 # Dec 19: English is the main language at the root; Russian moved to /ru/. All slugs are English.
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id'}
-SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/'}
+SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'privacy': '/privacy/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
 GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries'}
 def gpath(g): return f"{PFX[g['lang']]}/guides/{GSLUG[g['group']]}/"
@@ -187,7 +188,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <div><h4>{t["learn"]}</h4><ul>{ft_links(["guides", "faq"])}</ul></div>
 <div><h4>BaliLocal</h4><ul>{ft_links(["about", "contact"])}</ul></div>
 </div>
-<div class="legal"><span>© BaliLocal</span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
+<div class="legal"><span>© BaliLocal · <a href="{url("privacy", lang)}">{PRIVACY[lang][0]}</a></span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
 </div></footer>
 <div class="mbar" aria-hidden="true">{chat_buttons(lang, sm=True).replace("<a ", "<a tabindex=\"-1\" ")}</div>
 <script src="/assets/site.js?v={VERSION}" defer></script>
@@ -360,6 +361,8 @@ def prava(lang):
 <dl>{"".join(f"<dt>{esc(w['big'])}</dt><dd>{esc(w['text'])}</dd>" for w in s.get("why", []))}</dl>
 </div></div></div></section>
 
+<section class="sec tight" id="details"><div class="wrap"><div class="prose" style="max-width:860px">{"".join(block(k, v) for k, v in DETAILS[lang])}</div></div></section>
+
 <section class="sec tight" id="faq"><div class="wrap faq-grid">
 <div data-reveal><h2>{tr("Вопросы", "Questions")}</h2></div>
 {faq_html(lang, s["faq"])}
@@ -482,6 +485,14 @@ def guides_index(lang):
     write(path, page(lang, 'guides', path, tr('Статьи о правах на Бали — BaliLocal', 'Bali Driving Guides for Foreigners | BaliLocal'),
           tr('Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.', 'IDP vs local SIM, police fines in Bali and ASEAN recognition, explained by people who do this daily.'), body, crumbs=crumbs))
 
+def privacy(lang):
+    t = T[lang]; h1, lead, body_blocks = PRIVACY[lang]
+    crumbs = [(t['home'], url('home', lang)), (h1, url('privacy', lang))]
+    body = f'''
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{esc(h1)}</h1><p class="lead" data-enter="2">{esc(lead)}</p></div></section>
+<section class="sec tight"><div class="wrap"><article class="prose"><p class="byline">{t["updated"]} {UPDATED_H[lang]}.</p>{"".join(block(k, v) for k, v in body_blocks)}</article></div></section>'''
+    write(url('privacy', lang), page(lang, 'privacy', url('privacy', lang), f'{h1} — BaliLocal', lead, body, crumbs=crumbs))
+
 def redirect(old, new):
     f = old.lstrip('/'); f = f + 'index.html' if f.endswith('/') else f
     os.makedirs(os.path.dirname(f) or '.', exist_ok=True)
@@ -491,12 +502,12 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261219l'
+VERSION = '20261219m'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
         CUR = lang
-        home(lang); prava(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang)
+        home(lang); prava(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang); privacy(lang)
     for g in GC.G:
         CUR = g['lang']; guide(g)
     CUR = 'en'; notfound()
