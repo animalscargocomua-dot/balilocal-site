@@ -1,0 +1,272 @@
+{
+  "ru": {
+    "services": [
+      {
+        "id": "sim",
+        "active": true,
+        "icon": "scooter",
+        "title": "Водительские права (SIM)",
+        "tagline": "Индонезийские права на Бали за 1 день",
+        "summary": "Берём на себя запись, документы и сопровождение в полиции. Вы приезжаете один раз на фото и отпечатки и ездите спокойно, без штрафов и проблем со страховкой.",
+        "price_from": 2500000,
+        "promo": "Старт: первые 10 клиентов — 1 500 000 IDR за категорию",
+        "plans": [
+          {
+            "name": "SIM C",
+            "note": "Скутер и мотоцикл",
+            "price": 2500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": [
+              "Оформление за 1 рабочий день",
+              "Запись на удобное время",
+              "Сопровождение в полиции"
+            ]
+          },
+          {
+            "name": "SIM A",
+            "note": "Легковой автомобиль",
+            "price": 2500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": [
+              "Оформление за 1 рабочий день",
+              "Запись на удобное время",
+              "Сопровождение в полиции"
+            ]
+          },
+          {
+            "name": "SIM A + C",
+            "note": "Авто и байк за один визит",
+            "price": 4500000,
+            "old_price": 5000000,
+            "highlight": true,
+            "features": [
+              "Обе категории за один день",
+              "Одна поездка в полицию",
+              "Приоритетная запись"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "title": "Пишете нам",
+            "text": "В Telegram или через форму. Проверим вашу визу за 5 минут."
+          },
+          {
+            "title": "Присылаете данные",
+            "text": "Фото паспорта, рост, группа крови, адрес на Бали."
+          },
+          {
+            "title": "Выбираете время",
+            "text": "Записываем на ближайший свободный слот."
+          },
+          {
+            "title": "Один визит",
+            "text": "Фото, отпечатки и подпись. Около 1–1,5 часа с нашим сопровождающим."
+          },
+          {
+            "title": "Получаете права",
+            "text": "Обычно в тот же или на следующий рабочий день."
+          }
+        ],
+        "documents": [
+          "Скан главной страницы паспорта и визы",
+          "Рост в сантиметрах и группа крови (если не знаете, подскажем)",
+          "Полные имена родителей",
+          "Адрес на родине и адрес на Бали"
+        ],
+        "eligibility": [
+          {
+            "level": "ok",
+            "title": "KITAS и KITAP",
+            "text": "Оформляем полноценный SIM."
+          },
+          {
+            "level": "check",
+            "title": "Другие долгосрочные визы",
+            "text": "Напишите тип визы, проверим бесплатно."
+          },
+          {
+            "level": "no",
+            "title": "Туристическая виза",
+            "text": "Полноценный SIM не положен по закону. Подскажем, что можно сделать."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Это легально?",
+            "a": "Да. Права выдаёт полиция Индонезии (POLRI), они внесены в государственную базу и действуют при любой проверке. Мы помогаем пройти процедуру быстро и без языкового барьера."
+          },
+          {
+            "q": "Нужно ли сдавать экзамен?",
+            "a": "Порядок зависит от вашей ситуации и наличия прав вашей страны. Расскажем всё заранее, когда проверим документы."
+          },
+          {
+            "q": "Можно с туристической визой?",
+            "a": "Полноценный SIM туристам не положен. Подскажем законный вариант, например международное водительское удостоверение (IDP) из вашей страны."
+          },
+          {
+            "q": "Как платить?",
+            "a": "Предоплата 500 000 IDR при записи, остаток после получения прав. Принимаем рупии, перевод на карту и USDT."
+          },
+          {
+            "q": "Где проходит оформление?",
+            "a": "В отделении полиции в Денпасаре. Точное место и время пришлём после записи."
+          }
+        ],
+        "why_title": "Зачем права, если можно и так",
+        "why": [
+          {
+            "big": "300–500 тыс.",
+            "text": "IDR штраф за отсутствие прав или IDP при проверке. Проверки идут регулярно в Чангу, Семиньяке, Улувату, Куте и Убуде."
+          },
+          {
+            "big": "Страховка",
+            "text": "Без прав нужной категории страховка может не покрыть лечение после ДТП."
+          },
+          {
+            "big": "1 день",
+            "text": "Вместо полдня в очередях, психотеста на индонезийском и поиска нужного окна."
+          }
+        ],
+        "why_note": "Суммы штрафов по данным bali.com, июль 2026."
+      }
+    ]
+  },
+  "en": {
+    "services": [
+      {
+        "id": "sim",
+        "active": true,
+        "icon": "scooter",
+        "title": "Driving licence (SIM)",
+        "tagline": "Indonesian driving licence in Bali in one day",
+        "summary": "We handle booking, paperwork and escort at the police station. You come once for photo and fingerprints, then ride without fines or insurance trouble.",
+        "price_from": 2500000,
+        "promo": "Launch: first 10 clients — IDR 1,500,000 per category",
+        "plans": [
+          {
+            "name": "SIM C",
+            "note": "Scooter and motorbike",
+            "price": 2500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": [
+              "Done in 1 working day",
+              "Booking at a time that suits you",
+              "Escort at the police station"
+            ]
+          },
+          {
+            "name": "SIM A",
+            "note": "Car",
+            "price": 2500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": [
+              "Done in 1 working day",
+              "Booking at a time that suits you",
+              "Escort at the police station"
+            ]
+          },
+          {
+            "name": "SIM A + C",
+            "note": "Car and bike in one visit",
+            "price": 4500000,
+            "old_price": 5000000,
+            "highlight": true,
+            "features": [
+              "Both categories in one day",
+              "One trip to the station",
+              "Priority booking"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "title": "Message us",
+            "text": "On Telegram or via the form. We check your visa in 5 minutes."
+          },
+          {
+            "title": "Send your details",
+            "text": "Passport photo, height, blood type, Bali address."
+          },
+          {
+            "title": "Pick a time",
+            "text": "We book the nearest free slot."
+          },
+          {
+            "title": "One visit",
+            "text": "Photo, fingerprints, signature. About 1–1.5 hours with our escort."
+          },
+          {
+            "title": "Get your licence",
+            "text": "Usually the same or next working day."
+          }
+        ],
+        "documents": [
+          "Scan of passport main page and visa",
+          "Height in cm and blood type (we'll help if unknown)",
+          "Parents' full names",
+          "Home-country address and Bali address"
+        ],
+        "eligibility": [
+          {
+            "level": "ok",
+            "title": "KITAS and KITAP",
+            "text": "Full SIM."
+          },
+          {
+            "level": "check",
+            "title": "Other long-stay visas",
+            "text": "Tell us your visa type, we'll check for free."
+          },
+          {
+            "level": "no",
+            "title": "Tourist visa",
+            "text": "A full SIM isn't allowed by law. We'll tell you the options."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Is it legal?",
+            "a": "Yes. The licence is issued by the Indonesian police (POLRI), registered in the state database and valid at any check. We help you through the process fast and without a language barrier."
+          },
+          {
+            "q": "Do I need to take an exam?",
+            "a": "It depends on your situation and your home licence. We'll explain everything once we check your documents."
+          },
+          {
+            "q": "Can I get it on a tourist visa?",
+            "a": "A full SIM isn't available on a tourist visa. We'll suggest a legal option, such as an International Driving Permit from your home country."
+          },
+          {
+            "q": "How do I pay?",
+            "a": "IDR 500,000 deposit when booking, the rest after you get the licence. We accept rupiah, card transfer and USDT."
+          },
+          {
+            "q": "Where does it happen?",
+            "a": "At the police office in Denpasar. We'll send the exact place and time after booking."
+          }
+        ],
+        "why_title": "Why bother with a licence",
+        "why": [
+          {
+            "big": "300–500k",
+            "text": "IDR fine for no licence or IDP at a check. Checks are regular in Canggu, Seminyak, Uluwatu, Kuta and Ubud."
+          },
+          {
+            "big": "Insurance",
+            "text": "Without the right licence category, insurance may not cover treatment after a crash."
+          },
+          {
+            "big": "1 day",
+            "text": "Instead of half a day of queues, a psych test in Indonesian and finding the right desk."
+          }
+        ],
+        "why_note": "Fine amounts per bali.com, July 2026."
+      }
+    ]
+  }
+}

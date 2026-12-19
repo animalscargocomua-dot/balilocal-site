@@ -1,0 +1,120 @@
+# Админ-панель BaliSIM (Sveltia CMS). Вход: GitHub-токен.
+backend:
+  name: github
+  repo: animalscargocomua-dot/balisim-site
+  branch: main
+  commit_messages:
+    update: "Админка: обновлено {{path}}"
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+i18n:
+  structure: single_file
+  locales: [ru, en]
+  default_locale: ru
+
+collections:
+  - name: content
+    label: Сайт
+    i18n: true
+    files:
+      - name: services
+        label: Услуги
+        file: data/services.json
+        format: json
+        i18n: true
+        fields:
+          - name: services
+            label: Услуги
+            label_singular: Услугу
+            widget: list
+            i18n: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: id, label: "Адрес услуги (латиницей, без пробелов: sim, visa, kitas)", widget: string, pattern: ['^[a-z0-9-]+$', 'Только латиница, цифры и дефис'] }
+              - { name: active, label: Показывать на сайте, widget: boolean, default: true }
+              - name: icon
+                label: Иконка
+                widget: select
+                default: document
+                options:
+                  - { label: Скутер, value: scooter }
+                  - { label: Автомобиль, value: car }
+                  - { label: Документ, value: document }
+                  - { label: Паспорт / виза, value: passport }
+                  - { label: Дом / вилла, value: home }
+              - { name: title, label: Название, widget: string }
+              - { name: tagline, label: Главный заголовок страницы услуги, widget: string }
+              - { name: summary, label: Короткое описание, widget: text }
+              - { name: price_from, label: "Цена «от» для карточки, IDR", widget: number, value_type: int, required: false }
+              - { name: promo, label: Жёлтая плашка с акцией (пусто — не показывать), widget: string, required: false }
+              - name: plans
+                label: Тарифы
+                label_singular: Тариф
+                widget: list
+                required: false
+                summary: "{{fields.name}} — {{fields.price}} IDR"
+                fields:
+                  - { name: name, label: Название тарифа, widget: string }
+                  - { name: note, label: Подпись, widget: string, required: false }
+                  - { name: price, label: Цена IDR, widget: number, value_type: int }
+                  - { name: old_price, label: "Старая цена IDR (для «Экономия»), 0 — нет", widget: number, value_type: int, default: 0, required: false }
+                  - { name: highlight, label: Выделить как выгодный, widget: boolean, default: false }
+                  - { name: features, label: Что входит, widget: list, field: { name: item, label: Пункт, widget: string } }
+              - name: steps
+                label: Этапы
+                label_singular: Этап
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Заголовок, widget: string }
+                  - { name: text, label: Текст, widget: string }
+              - { name: documents, label: Что нужно от клиента, widget: list, required: false, field: { name: item, label: Пункт, widget: string } }
+              - name: eligibility
+                label: Кому подходит
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - name: level
+                    label: Цвет
+                    widget: select
+                    options:
+                      - { label: Зелёный — подходит, value: ok }
+                      - { label: Жёлтый — проверим, value: check }
+                      - { label: Красный — не подходит, value: no }
+                  - { name: title, label: Кто, widget: string }
+                  - { name: text, label: Пояснение, widget: string }
+              - { name: why_title, label: Заголовок блока «Зачем», widget: string, required: false }
+              - name: why
+                label: Блок «Зачем» (цифра + текст)
+                widget: list
+                required: false
+                summary: "{{fields.big}}"
+                fields:
+                  - { name: big, label: Крупно, widget: string }
+                  - { name: text, label: Текст, widget: text }
+              - { name: why_note, label: Сноска под блоком «Зачем», widget: string, required: false }
+              - name: faq
+                label: Вопросы и ответы
+                label_singular: Вопрос
+                widget: list
+                required: false
+                summary: "{{fields.q}}"
+                fields:
+                  - { name: q, label: Вопрос, widget: string }
+                  - { name: a, label: Ответ, widget: text }
+      - name: site
+        label: Настройки сайта
+        file: data/site.json
+        format: json
+        i18n: true
+        fields:
+          - { name: brand, label: Название бренда, widget: string }
+          - { name: hero_title, label: "Заголовок главной (когда услуг больше одной)", widget: string }
+          - { name: hero_text, label: Текст главной, widget: text }
+          - { name: telegram, label: "Telegram для заявок (username без @)", widget: string, required: false }
+          - { name: whatsapp, label: "WhatsApp (номер с +62)", widget: string, required: false }
+          - { name: footer, label: Текст в подвале, widget: string, required: false }

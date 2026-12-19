@@ -1,0 +1,18 @@
+{
+  "ru": {
+    "brand": "BaliSIM",
+    "hero_title": "Помогаем с документами на Бали",
+    "hero_text": "Права, визы и другие бумаги без очередей и языкового барьера. Пишете нам, мы делаем остальное.",
+    "telegram": "",
+    "whatsapp": "",
+    "footer": "Мы не являемся государственным органом. Документы выдают государственные органы Индонезии."
+  },
+  "en": {
+    "brand": "BaliSIM",
+    "hero_title": "Paperwork in Bali, done for you",
+    "hero_text": "Licences, visas and other documents without queues or language barriers. Message us, we do the rest.",
+    "telegram": "",
+    "whatsapp": "",
+    "footer": "We are not a government body. Documents are issued by Indonesian authorities."
+  }
+}
