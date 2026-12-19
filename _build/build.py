@@ -294,7 +294,7 @@ def home(lang):
 </div></section>
 
 <section class="sec tight"><div class="wrap"><div class="trust" data-reveal><div class="inner">
-<div><p class="eyebrow" style="color:#ff8a80">{tr("Почему нам доверяют", "What you can check")}</p><h2>{tr("Шесть лет <em class=r>одного дела</em>", "Licences are <em class=r>all we do</em>")}</h2>
+<div><p class="eyebrow" style="color:#ff8a80">{tr("Почему нам доверяют", "What you can check")}</p><h2>{tr("6 лет оформляем <em class=r>права на Бали</em>", "Licences are <em class=r>all we do</em>")}</h2>
 <p class="muted" style="margin-top:20px;max-width:40ch">{tr("Мы не обещаем того, что нельзя проверить. Вот что можно.", "No promises we can’t back up. Here’s what we can.")}</p></div>
 <dl>
 <dt>{tr("Права выдаёт полиция", "Issued by the police")}</dt><dd>{tr("Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы, его вы и показываете при проверке на дороге.", "The SIM card is printed by the Indonesian police (POLRI). It's an official document from their database, the one you show at a roadside check.")}</dd>
@@ -412,7 +412,7 @@ def about(lang):
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Мы делаем Бали <em class=r>проще</em> для тех, кто приехал жить", "Bali paperwork, <em class=r>handled</em>")}</h1></div></section>
 <section class="sec tight"><div class="wrap split">
 <div class="prose" data-reveal>
-<p class="lead">{tr("BaliLocal начался с одного дела: водительских прав для иностранцев. Этим мы занимаемся 6 лет.", "We started with one problem every newcomer hits: how to ride legally. Six years on, it’s still our core job.")}</p>
+<p class="lead">{tr("BaliLocal вырос из водительских прав для иностранцев. Оформляем их уже 6 лет и знаем в полиции Денпасара каждое окно.", "We started with one problem every newcomer hits: how to ride legally. Six years on, it’s still our core job.")}</p>
 <p>{tr("Мы записываем вас в полицию Денпасара, готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.", "The police issue the licence. Our part is everything around it: the booking, the forms, the right windows in the right order, and translation, so a process that can eat a week fits into one morning.")}</p>
 <h2>{tr("Как мы работаем", "How we work")}</h2>
 <ul><li>{tr("Платите только после того, как права у вас в руках.", "You pay only once the licence is in your hands.")}</li><li>{tr("Называем цену сразу и без доплат на месте.", "We name the price upfront, no extras on the day.")}</li><li>{tr("Пишем и говорим по-русски и по-английски.", "We write and speak Russian and English.")}</li><li>{tr("Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.", "We don't promise what we can't do, and we say so when something depends on the police.")}</li></ul>
@@ -526,7 +526,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261219p'
+VERSION = '20261219q'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

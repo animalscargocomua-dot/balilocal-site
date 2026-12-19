@@ -135,10 +135,6 @@
   "uk": "Що можна перевірити",
   "id": "Bisa dicek"
  },
- "Шесть лет <em class=r>одного дела</em>": {
-  "uk": "Ми робимо <em class=r>лише права</em>",
-  "id": "Fokus kami <em class=r>hanya SIM</em>"
- },
  "Мы не обещаем того, что нельзя проверить. Вот что можно.": {
   "uk": "Без обіцянок, які не можна перевірити.",
   "id": "Tanpa janji yang tidak bisa dibuktikan."
@@ -303,10 +299,6 @@
   "uk": "Балі без <em class=r>бюрократії</em>",
   "id": "Urusan WNA di Bali, <em class=r>lebih mudah</em>"
  },
- "BaliLocal начался с одного дела: водительских прав для иностранцев. Этим мы занимаемся 6 лет.": {
-  "uk": "Ми почали з того, з чим стикається кожен новоприбулий: як легально їздити. Уже 6 років це наша головна справа.",
-  "id": "Kami memulai dari masalah yang dialami hampir setiap WNA: cara berkendara secara legal. Sudah 6 tahun ini menjadi pekerjaan utama kami."
- },
  "Мы записываем вас в полицию Денпасара, готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.": {
   "uk": "Права видає поліція. Наша частина — усе довкола: запис, анкета, правильні віконця в правильному порядку й переклад. Так замість тижня виходить один ранок.",
   "id": "SIM diterbitkan oleh Polri. Bagian kami adalah semua prosesnya: pendaftaran, formulir, urutan loket yang benar dan penerjemahan, sehingga cukup satu pagi."
@@ -430,5 +422,13 @@
  "Местные права на Бали <em class=\"r\">за один визит</em>": {
   "uk": "Права на Балі <em class=\"r\">без черг і перекладачів</em>",
   "id": "SIM untuk WNA di Bali <em class=\"r\">tanpa ribet</em>"
+ },
+ "6 лет оформляем <em class=r>права на Бали</em>": {
+  "uk": "Ми робимо <em class=r>лише права</em>",
+  "id": "Fokus kami <em class=r>hanya SIM</em>"
+ },
+ "BaliLocal вырос из водительских прав для иностранцев. Оформляем их уже 6 лет и знаем в полиции Денпасара каждое окно.": {
+  "uk": "Ми почали з того, з чим стикається кожен новоприбулий: як легально їздити. Уже 6 років це наша головна справа.",
+  "id": "Kami memulai dari masalah yang dialami hampir setiap WNA: cara berkendara secara legal. Sudah 6 tahun ini menjadi pekerjaan utama kami."
  }
 }
