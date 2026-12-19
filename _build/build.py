@@ -361,7 +361,7 @@ def prava(lang):
 <dl>{"".join(f"<dt>{esc(w['big'])}</dt><dd>{esc(w['text'])}</dd>" for w in s.get("why", []))}</dl>
 </div></div></div></section>
 
-<section class="sec tight" id="details"><div class="wrap"><div class="prose" style="max-width:860px">{"".join(block(k, v) for k, v in DETAILS[lang])}</div></div></section>
+<section class="sec tight" id="details"><div class="wrap"><div class="faq more" style="max-width:860px">{accordion(DETAILS[lang])}</div></div></section>
 
 <section class="sec tight" id="faq"><div class="wrap faq-grid">
 <div data-reveal><h2>{tr("Вопросы", "Questions")}</h2></div>
@@ -452,6 +452,16 @@ def block(kind, v):
         return '<div class="scroll"><table><thead><tr>' + ''.join(f'<th>{esc(x)}</th>' for x in h) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{esc(x)}</td>' for x in r) + '</tr>' for r in rows) + '</tbody></table></div>'
     return ''
 
+def accordion(blocks):
+    out, cur = [], None
+    for k, v in blocks:
+        if k == 'h2':
+            if cur is not None: out.append(cur + '</div></details>')
+            cur = f'<details><summary><h2>{esc(v)}</h2></summary><div class="a prose">'
+        else: cur += block(k, v)
+    if cur is not None: out.append(cur + '</div></details>')
+    return ''.join(out)
+
 def guide(g):
     lang = g['lang']; ru = lang == 'ru'; t = T[lang]; path = gpath(g)
     crumbs = [(t['home'], url('home', lang)), (t['guides'], url('guides', lang)), (g['h1'], path)]
@@ -502,7 +512,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261219m'
+VERSION = '20261219n'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
