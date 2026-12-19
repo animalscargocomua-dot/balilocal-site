@@ -5,132 +5,169 @@
         "id": "sim",
         "active": true,
         "icon": "scooter",
-        "title": "Водительские права (SIM)",
-        "tagline": "Индонезийские права на Бали за 1 день",
-        "summary": "Берём на себя запись, документы и сопровождение в полиции. Вы приезжаете один раз на фото и отпечатки и ездите спокойно, без штрафов и проблем со страховкой.",
+        "title": "Водительские права на Бали",
+        "tagline": "Местные права на байк и машину за один визит в полицию",
+        "summary": "Шесть лет водим иностранцев за правами в полицию Денпасара. Записываем, заполняем бумаги, встречаем на месте и всё переводим. От вас фото паспорта и полтора часа времени.",
         "price_from": 2500000,
-        "promo": "Старт: первые 10 клиентов — 1 500 000 IDR за категорию",
+        "promo": "",
         "plans": [
           {
             "name": "SIM C",
-            "note": "Скутер и мотоцикл",
+            "note": "скутер, байк",
             "price": 2500000,
             "old_price": 0,
             "highlight": false,
-            "features": [
-              "Оформление за 1 рабочий день",
-              "Запись на удобное время",
-              "Сопровождение в полиции"
-            ]
+            "features": []
           },
           {
             "name": "SIM A",
-            "note": "Легковой автомобиль",
+            "note": "машина",
             "price": 2500000,
             "old_price": 0,
             "highlight": false,
-            "features": [
-              "Оформление за 1 рабочий день",
-              "Запись на удобное время",
-              "Сопровождение в полиции"
-            ]
+            "features": []
           },
           {
             "name": "SIM A + C",
-            "note": "Авто и байк за один визит",
+            "note": "обе сразу, за тот же визит",
             "price": 4500000,
             "old_price": 5000000,
             "highlight": true,
-            "features": [
-              "Обе категории за один день",
-              "Одна поездка в полицию",
-              "Приоритетная запись"
-            ]
+            "features": []
           }
         ],
         "steps": [
           {
-            "title": "Пишете нам",
-            "text": "В Telegram или через форму. Проверим вашу визу за 5 минут."
+            "title": "Пишете нам в Telegram",
+            "text": "Скажите, какая у вас виза и какие права нужны. Если права вам не положены, скажем сразу."
           },
           {
-            "title": "Присылаете данные",
-            "text": "Фото паспорта, рост, группа крови, адрес на Бали."
+            "title": "Присылаете фото паспорта",
+            "text": "И пару данных: рост, группу крови, адрес на Бали. Группу крови не знаете — ничего страшного."
           },
           {
-            "title": "Выбираете время",
-            "text": "Записываем на ближайший свободный слот."
+            "title": "Выбираем утро",
+            "text": "Договариваемся о дне, который удобен вам. Приезжать лучше к открытию, так быстрее."
           },
           {
-            "title": "Один визит",
-            "text": "Фото, отпечатки и подпись. Около 1–1,5 часа с нашим сопровождающим."
+            "title": "Едем в полицию вместе",
+            "text": "Polresta Denpasar на Jl. Gunung Sanghyang. Фото, отпечатки, подпись. Около полутора часов, мы рядом и переводим."
           },
           {
-            "title": "Получаете права",
-            "text": "Обычно в тот же или на следующий рабочий день."
+            "title": "Права у вас на руках",
+            "text": "Обычно в тот же день, иногда на следующий. Пластиковая карточка, как у местных."
           }
         ],
         "documents": [
-          "Скан главной страницы паспорта и визы",
-          "Рост в сантиметрах и группа крови (если не знаете, подскажем)",
+          "Фото главной страницы паспорта и визы",
+          "Рост в сантиметрах и группа крови",
           "Полные имена родителей",
-          "Адрес на родине и адрес на Бали"
+          "Адрес дома и адрес, где живёте на Бали"
         ],
         "eligibility": [
           {
             "level": "ok",
-            "title": "KITAS и KITAP",
-            "text": "Оформляем полноценный SIM."
+            "title": "KITAS или KITAP",
+            "text": "делаем полноценные права."
           },
           {
             "level": "check",
-            "title": "Другие долгосрочные визы",
-            "text": "Напишите тип визы, проверим бесплатно."
+            "title": "Другая долгая виза",
+            "text": "пришлите её фото, посмотрим и ответим."
           },
           {
             "level": "no",
             "title": "Туристическая виза",
-            "text": "Полноценный SIM не положен по закону. Подскажем, что можно сделать."
+            "text": "местные права по закону не дают. Подскажем, как ездить легально."
           }
         ],
         "faq": [
           {
-            "q": "Это легально?",
-            "a": "Да. Права выдаёт полиция Индонезии (POLRI), они внесены в государственную базу и действуют при любой проверке. Мы помогаем пройти процедуру быстро и без языкового барьера."
+            "q": "Это законно?",
+            "a": "Да. Права выдаёт полиция Индонезии, они есть в её базе и проходят любую проверку на дороге. Мы оформляем их под ключ: документы, запись, сопровождение и перевод."
           },
           {
-            "q": "Нужно ли сдавать экзамен?",
-            "a": "Порядок зависит от вашей ситуации и наличия прав вашей страны. Расскажем всё заранее, когда проверим документы."
+            "q": "Экзамен сдавать придётся?",
+            "a": "Зависит от ваших прав из дома и визы. Посмотрим документы и скажем заранее, что будет в полиции, чтобы не было сюрпризов."
           },
           {
-            "q": "Можно с туристической визой?",
-            "a": "Полноценный SIM туристам не положен. Подскажем законный вариант, например международное водительское удостоверение (IDP) из вашей страны."
+            "q": "Можно ездить с этими правами в Таиланде или Вьетнаме?",
+            "a": "Да, индонезийские права признают девять стран АСЕАН, включая Таиланд и Вьетнам. Это не всемирные права: в Японии, Китае, Корее или Европе они не действуют, там нужен IDP. В Сингапуре права действуют до 12 месяцев с въезда, в Малайзии могут попросить ещё и IDP."
+          },
+          {
+            "q": "У меня туристическая виза. Можно?",
+            "a": "Нет, местные права туристам не положены, и мы не будем обещать обратное. Вам нужно международное удостоверение (IDP) из своей страны с категорией A для байка."
           },
           {
             "q": "Как платить?",
-            "a": "Предоплата 500 000 IDR при записи, остаток после получения прав. Принимаем рупии, перевод на карту и USDT."
+            "a": "500 000 рупий при записи, остальное когда права у вас в руках. Рупии, перевод на карту или USDT."
           },
           {
-            "q": "Где проходит оформление?",
-            "a": "В отделении полиции в Денпасаре. Точное место и время пришлём после записи."
+            "q": "Сколько действуют права?",
+            "a": "Пока действует ваше разрешение на пребывание. Когда придёт время, продлим их тоже."
           }
         ],
-        "why_title": "Зачем права, если можно и так",
+        "why_title": "Почему с нами проще",
         "why": [
           {
+            "big": "6 лет",
+            "text": "мы оформляем права на Бали. Знаем, какие бумаги нужны, в какое окно идти и что меняется в правилах."
+          },
+          {
             "big": "300–500 тыс.",
-            "text": "IDR штраф за отсутствие прав или IDP при проверке. Проверки идут регулярно в Чангу, Семиньяке, Улувату, Куте и Убуде."
+            "text": "рупий штраф, если остановили без прав или IDP. В Чангу, Семиньяке, Улувату и Убуде проверки идут регулярно."
           },
           {
             "big": "Страховка",
-            "text": "Без прав нужной категории страховка может не покрыть лечение после ДТП."
+            "text": "после аварии страховая может не оплатить лечение, если у вас нет прав нужной категории."
           },
           {
-            "big": "1 день",
-            "text": "Вместо полдня в очередях, психотеста на индонезийском и поиска нужного окна."
+            "big": "Полдня",
+            "text": "уходит, если делать самому: очередь, психотест на индонезийском, разные окна. С нами около полутора часов."
           }
         ],
-        "why_note": "Суммы штрафов по данным bali.com, июль 2026."
+        "why_note": "Суммы штрафов: bali.com, июль 2026.",
+        "image": "",
+        "abroad": [
+          {
+            "country": "Таиланд",
+            "note": ""
+          },
+          {
+            "country": "Вьетнам",
+            "note": ""
+          },
+          {
+            "country": "Малайзия",
+            "note": "могут попросить ещё и IDP"
+          },
+          {
+            "country": "Сингапур",
+            "note": "до 12 месяцев с въезда"
+          },
+          {
+            "country": "Филиппины",
+            "note": ""
+          },
+          {
+            "country": "Камбоджа",
+            "note": ""
+          },
+          {
+            "country": "Лаос",
+            "note": ""
+          },
+          {
+            "country": "Бруней",
+            "note": ""
+          },
+          {
+            "country": "Мьянма",
+            "note": ""
+          }
+        ],
+        "abroad_title": "Права работают не только на Бали",
+        "abroad_text": "Индонезийский SIM признают страны АСЕАН по соглашению 1985 года. Летите дальше в Таиланд или Вьетнам — берите права с собой. Правила на месте у каждой страны свои, поэтому перед поездкой проверьте условия и возьмите паспорт."
       }
     ]
   },
@@ -140,132 +177,169 @@
         "id": "sim",
         "active": true,
         "icon": "scooter",
-        "title": "Driving licence (SIM)",
-        "tagline": "Indonesian driving licence in Bali in one day",
-        "summary": "We handle booking, paperwork and escort at the police station. You come once for photo and fingerprints, then ride without fines or insurance trouble.",
+        "title": "Driving licence in Bali",
+        "tagline": "Local licence for bike and car in one visit to the police",
+        "summary": "For six years we've been taking foreigners to the Denpasar police for their licences. We book you in, fill in the forms, meet you there and translate everything. You bring your passport and an hour and a half.",
         "price_from": 2500000,
-        "promo": "Launch: first 10 clients — IDR 1,500,000 per category",
+        "promo": "",
         "plans": [
           {
             "name": "SIM C",
-            "note": "Scooter and motorbike",
+            "note": "scooter, motorbike",
             "price": 2500000,
             "old_price": 0,
             "highlight": false,
-            "features": [
-              "Done in 1 working day",
-              "Booking at a time that suits you",
-              "Escort at the police station"
-            ]
+            "features": []
           },
           {
             "name": "SIM A",
-            "note": "Car",
+            "note": "car",
             "price": 2500000,
             "old_price": 0,
             "highlight": false,
-            "features": [
-              "Done in 1 working day",
-              "Booking at a time that suits you",
-              "Escort at the police station"
-            ]
+            "features": []
           },
           {
             "name": "SIM A + C",
-            "note": "Car and bike in one visit",
+            "note": "both, same visit",
             "price": 4500000,
             "old_price": 5000000,
             "highlight": true,
-            "features": [
-              "Both categories in one day",
-              "One trip to the station",
-              "Priority booking"
-            ]
+            "features": []
           }
         ],
         "steps": [
           {
-            "title": "Message us",
-            "text": "On Telegram or via the form. We check your visa in 5 minutes."
+            "title": "Message us on Telegram",
+            "text": "Tell us your visa and which licence you need. If you're not eligible, we'll say so straight away."
           },
           {
-            "title": "Send your details",
-            "text": "Passport photo, height, blood type, Bali address."
+            "title": "Send a passport photo",
+            "text": "Plus a few details: height, blood type, Bali address. Don't know your blood type? That's fine."
           },
           {
-            "title": "Pick a time",
-            "text": "We book the nearest free slot."
+            "title": "Pick a morning",
+            "text": "We agree on a day that suits you. Coming at opening time is fastest."
           },
           {
-            "title": "One visit",
-            "text": "Photo, fingerprints, signature. About 1–1.5 hours with our escort."
+            "title": "We go to the police together",
+            "text": "Polresta Denpasar on Jl. Gunung Sanghyang. Photo, fingerprints, signature. About an hour and a half, we're with you and translate."
           },
           {
-            "title": "Get your licence",
-            "text": "Usually the same or next working day."
+            "title": "Licence in your hands",
+            "text": "Usually the same day, sometimes the next. A plastic card, same as locals have."
           }
         ],
         "documents": [
-          "Scan of passport main page and visa",
-          "Height in cm and blood type (we'll help if unknown)",
+          "Photo of your passport main page and visa",
+          "Height in cm and blood type",
           "Parents' full names",
-          "Home-country address and Bali address"
+          "Home address and your address in Bali"
         ],
         "eligibility": [
           {
             "level": "ok",
-            "title": "KITAS and KITAP",
-            "text": "Full SIM."
+            "title": "KITAS or KITAP",
+            "text": "we get you a full licence."
           },
           {
             "level": "check",
-            "title": "Other long-stay visas",
-            "text": "Tell us your visa type, we'll check for free."
+            "title": "Other long-stay visa",
+            "text": "send us a photo of it and we'll check."
           },
           {
             "level": "no",
             "title": "Tourist visa",
-            "text": "A full SIM isn't allowed by law. We'll tell you the options."
+            "text": "the law doesn't allow a local licence. We'll tell you how to ride legally."
           }
         ],
         "faq": [
           {
-            "q": "Is it legal?",
-            "a": "Yes. The licence is issued by the Indonesian police (POLRI), registered in the state database and valid at any check. We help you through the process fast and without a language barrier."
+            "q": "Is this legal?",
+            "a": "Yes. The licence is issued by the Indonesian police, it's in their database and passes any roadside check. We handle the whole process: paperwork, booking, escort and translation."
           },
           {
-            "q": "Do I need to take an exam?",
-            "a": "It depends on your situation and your home licence. We'll explain everything once we check your documents."
+            "q": "Will I have to take a test?",
+            "a": "Depends on your home licence and visa. We'll look at your documents and tell you in advance what happens at the police office."
           },
           {
-            "q": "Can I get it on a tourist visa?",
-            "a": "A full SIM isn't available on a tourist visa. We'll suggest a legal option, such as an International Driving Permit from your home country."
+            "q": "Can I drive with it in Thailand or Vietnam?",
+            "a": "Yes, the Indonesian licence is recognised in nine ASEAN countries, including Thailand and Vietnam. It isn't a worldwide licence: Japan, China, Korea or Europe need an IDP. In Singapore it's valid for up to 12 months from entry, and Malaysia may also ask for an IDP."
+          },
+          {
+            "q": "I'm on a tourist visa. Can I?",
+            "a": "No, tourists can't get a local licence, and we won't pretend otherwise. You need an International Driving Permit from your home country, with category A for a bike."
           },
           {
             "q": "How do I pay?",
-            "a": "IDR 500,000 deposit when booking, the rest after you get the licence. We accept rupiah, card transfer and USDT."
+            "a": "IDR 500,000 when you book, the rest once the licence is in your hands. Rupiah, card transfer or USDT."
           },
           {
-            "q": "Where does it happen?",
-            "a": "At the police office in Denpasar. We'll send the exact place and time after booking."
+            "q": "How long is it valid?",
+            "a": "As long as your stay permit. We can renew it for you later too."
           }
         ],
-        "why_title": "Why bother with a licence",
+        "why_title": "Why it's easier with us",
         "why": [
           {
-            "big": "300–500k",
-            "text": "IDR fine for no licence or IDP at a check. Checks are regular in Canggu, Seminyak, Uluwatu, Kuta and Ubud."
+            "big": "6 years",
+            "text": "we've been doing licences in Bali. We know the paperwork, the right desk and what changes in the rules."
+          },
+          {
+            "big": "IDR 300–500k",
+            "text": "fine if you're stopped without a licence or IDP. Checks are regular in Canggu, Seminyak, Uluwatu and Ubud."
           },
           {
             "big": "Insurance",
-            "text": "Without the right licence category, insurance may not cover treatment after a crash."
+            "text": "after a crash, insurers may refuse to pay for treatment if you don't hold the right licence category."
           },
           {
-            "big": "1 day",
-            "text": "Instead of half a day of queues, a psych test in Indonesian and finding the right desk."
+            "big": "Half a day",
+            "text": "is what it takes on your own: queues, a psych test in Indonesian, different desks. With us it's about an hour and a half."
           }
         ],
-        "why_note": "Fine amounts per bali.com, July 2026."
+        "why_note": "Fine amounts: bali.com, July 2026.",
+        "image": "",
+        "abroad": [
+          {
+            "country": "Thailand",
+            "note": ""
+          },
+          {
+            "country": "Vietnam",
+            "note": ""
+          },
+          {
+            "country": "Malaysia",
+            "note": "an IDP may also be asked for"
+          },
+          {
+            "country": "Singapore",
+            "note": "up to 12 months from entry"
+          },
+          {
+            "country": "Philippines",
+            "note": ""
+          },
+          {
+            "country": "Cambodia",
+            "note": ""
+          },
+          {
+            "country": "Laos",
+            "note": ""
+          },
+          {
+            "country": "Brunei",
+            "note": ""
+          },
+          {
+            "country": "Myanmar",
+            "note": ""
+          }
+        ],
+        "abroad_title": "Your licence works beyond Bali",
+        "abroad_text": "The Indonesian SIM is recognised by ASEAN countries under a 1985 agreement. Flying on to Thailand or Vietnam? Take it with you. Each country has its own rules on the ground, so check the conditions before you travel and carry your passport."
       }
     ]
   }

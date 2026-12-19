@@ -48,7 +48,8 @@ collections:
               - { name: tagline, label: Главный заголовок страницы услуги, widget: string }
               - { name: summary, label: Короткое описание, widget: text }
               - { name: price_from, label: "Цена «от» для карточки, IDR", widget: number, value_type: int, required: false }
-              - { name: promo, label: Жёлтая плашка с акцией (пусто — не показывать), widget: string, required: false }
+              - { name: promo, label: Красная плашка с акцией (пусто — не показывать), widget: string, required: false }
+              - { name: image, label: "Фото для первого экрана (лучше настоящее: вы, клиенты, полиция). Пусто — рисунок прав", widget: image, required: false }
               - name: plans
                 label: Тарифы
                 label_singular: Тариф
@@ -97,6 +98,17 @@ collections:
                   - { name: big, label: Крупно, widget: string }
                   - { name: text, label: Текст, widget: text }
               - { name: why_note, label: Сноска под блоком «Зачем», widget: string, required: false }
+              - { name: abroad_title, label: Заголовок блока «Где действуют», widget: string, required: false }
+              - { name: abroad_text, label: Текст блока «Где действуют», widget: text, required: false }
+              - name: abroad
+                label: Страны, где действуют
+                label_singular: Страну
+                widget: list
+                required: false
+                summary: "{{fields.country}}"
+                fields:
+                  - { name: country, label: Страна, widget: string }
+                  - { name: note, label: Условие (необязательно), widget: string, required: false }
               - name: faq
                 label: Вопросы и ответы
                 label_singular: Вопрос
@@ -115,6 +127,11 @@ collections:
           - { name: brand, label: Название бренда, widget: string }
           - { name: hero_title, label: "Заголовок главной (когда услуг больше одной)", widget: string }
           - { name: hero_text, label: Текст главной, widget: text }
-          - { name: telegram, label: "Telegram для заявок (username без @)", widget: string, required: false }
-          - { name: whatsapp, label: "WhatsApp (номер с +62)", widget: string, required: false }
+          - { name: telegram, label: "Telegram для заявок (username без @)", widget: string, required: false, i18n: duplicate }
+          - { name: whatsapp, label: "WhatsApp (номер с +62)", widget: string, required: false, i18n: duplicate }
+          - { name: hero_image, label: Фото для главной (когда услуг несколько), widget: image, required: false }
+          - { name: years, label: Сколько лет работаем, widget: number, value_type: int, i18n: duplicate }
+          - { name: reply_note, label: Подпись у формы (например «Отвечаем в течение часа»), widget: string, required: false }
           - { name: footer, label: Текст в подвале, widget: string, required: false }
+          - { name: ga4_id, label: "Google Analytics 4, ID вида G-XXXXXXX", widget: string, required: false, i18n: duplicate }
+          - { name: yandex_metrika_id, label: "Яндекс Метрика, номер счётчика", widget: string, required: false, i18n: duplicate }

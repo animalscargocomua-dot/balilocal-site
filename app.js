@@ -1,28 +1,28 @@
 {
   // UI labels that are not content (content lives in data/*.json, edited in /admin)
   const T = {
-    ru: { prices: 'Цены', how: 'Как это работает', faq: 'Вопросы', book: 'Записаться', services: 'Услуги',
+    ru: { prices: 'Цены', how: 'Как проходит день', faq: 'Вопросы', book: 'Записаться', services: 'Услуги',
       write: 'Написать в Telegram', seePrices: 'Смотреть цены', claim: 'Занять место', choose: 'Выбрать',
-      pricesTitle: 'Цены без скрытых платежей', docs: 'Что нужно от вас', who: 'Кому подходит',
-      faqTitle: 'Частые вопросы', from: 'от', more: 'Подробнее', save: 'Экономия',
+      pricesTitle: 'Сколько стоит', included: 'В цену уже входят госпошлина, медосмотр, психотест и наше сопровождение в полиции. Больше ничего доплачивать не нужно.', howSub: 'Обычно всё укладывается в одно утро. Вот как оно проходит.', formTitle: 'Оставьте заявку', formSub: 'Напишите, какая у вас виза и что нужно. Ответим, подойдёт ли вам, и предложим ближайший день.', visa: 'Ваша виза', docs: 'Что понадобится', who: 'Кому подойдёт',
+      faqTitle: 'Что обычно спрашивают', from: 'от', more: 'Подробнее', save: 'Экономия',
       name: 'Имя', contact: 'Telegram или WhatsApp', service: 'Услуга', option: 'Вариант', date: 'Желаемая дата',
       comment: 'Комментарий', send: 'Отправить заявку', copy: 'Скопировать', copied: 'Скопировано',
       openTg: 'Открыть Telegram', needName: 'Укажите имя и контакт.',
       sendTg: 'Скопируйте текст и отправьте нам в Telegram, ответим в течение 15 минут.',
       noTg: 'Скопируйте текст. Контакт для отправки скоро появится на сайте.',
       copyFail: 'Выделите текст и скопируйте вручную.', loading: 'Загрузка…', fail: 'Не удалось загрузить данные. Обновите страницу.',
-      allServices: 'Все услуги', ourServices: 'Наши услуги', best: 'Выгоднее' },
-    en: { prices: 'Prices', how: 'How it works', faq: 'FAQ', book: 'Book', services: 'Services',
+      allServices: 'Все услуги', ourServices: 'Наши услуги', best: 'выгоднее' },
+    en: { prices: 'Prices', how: 'How the day goes', faq: 'FAQ', book: 'Book', services: 'Services',
       write: 'Message on Telegram', seePrices: 'See prices', claim: 'Claim a spot', choose: 'Choose',
-      pricesTitle: 'Prices with no hidden fees', docs: 'What we need from you', who: "Who it's for",
-      faqTitle: 'FAQ', from: 'from', more: 'Details', save: 'Save',
+      pricesTitle: 'What it costs', included: 'The price already includes the government fee, medical check, psych test and our escort at the police office. Nothing else to pay.', howSub: 'It usually fits into one morning. Here is how it goes.', formTitle: 'Send a request', formSub: "Tell us your visa and what you need. We'll say if you're eligible and offer the nearest day.", visa: 'Your visa', docs: 'What we need from you', who: "Who it's for",
+      faqTitle: 'What people usually ask', from: 'from', more: 'Details', save: 'Save',
       name: 'Name', contact: 'Telegram or WhatsApp', service: 'Service', option: 'Option', date: 'Preferred date',
       comment: 'Comment', send: 'Send request', copy: 'Copy', copied: 'Copied',
       openTg: 'Open Telegram', needName: 'Please add your name and contact.',
       sendTg: 'Copy the text and send it to us on Telegram, we reply within 15 minutes.',
       noTg: 'Copy the text. Our contact will appear here soon.',
       copyFail: 'Select the text and copy it manually.', loading: 'Loading…', fail: "Couldn't load data. Please refresh.",
-      allServices: 'All services', ourServices: 'Our services', best: 'Best value' }
+      allServices: 'All services', ourServices: 'Our services', best: 'best value' }
   };
 
   const ICONS = {
@@ -46,6 +46,10 @@
   const pick = (data) => data?.[lang] || data?.ru || {};
   const t = k => T[lang][k];
 
+  const TG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.4 1.2 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.7z"/></svg>';
+  const yearsWord = n => lang === 'en' ? (n + ' years') : (n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'год' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'года' : 'лет'));
+  const cardHTML = $('visual').innerHTML;
+
   function render() {
     root.lang = lang; root.dataset.lang = lang;
     $('l-ru').setAttribute('aria-pressed', lang === 'ru');
@@ -59,37 +63,46 @@
     const wa = String(site.whatsapp || '').replace(/\D/g, '');
 
     $('logo').innerHTML = e(site.brand || 'BaliSIM').replace(/SIM$/, '<b>SIM</b>');
-    $('f1').textContent = site.brand || 'BaliSIM';
+    $('f1').textContent = '© ' + new Date().getFullYear() + ' ' + (site.brand || 'BaliSIM');
     $('f2').textContent = site.footer || '';
+    $('navtg').href = tgUrl || '#form';
     const navItems = svc
       ? [['#price', t('prices')], ['#how', t('how')], ['#faq', t('faq')], ['#form', t('book')]]
       : [['#services', t('services')], ['#form', t('book')]];
     if (svc && list.length > 1) navItems.unshift(['./', t('allServices')]);
     $('links').innerHTML = navItems.map(([h, l]) => `<a href="${h}">${e(l)}</a>`).join('');
-    const ctaHref = tgUrl || '#form';
-    $('cta').innerHTML = `<a class="btn p" href="${e(ctaHref)}">${e(t('write'))}</a>` +
-      (wa ? `<a class="btn s" href="https://wa.me/${wa}">WhatsApp</a>` : '') +
-      `<a class="btn s" href="${svc ? '#price' : '#services'}">${e(svc ? t('seePrices') : t('ourServices'))}</a>`;
+    $('cta').innerHTML = `<a class="btn p" href="${e(tgUrl || '#form')}">${TG_ICON}${e(t('write'))}</a>` +
+      (wa ? `<a class="btn s" href="https://wa.me/${wa}">WhatsApp</a>` : `<a class="btn s" href="${svc ? '#price' : '#services'}">${e(svc ? t('seePrices') : t('ourServices'))}</a>`);
 
+    const img = (svc && svc.image) || site.hero_image;
+    if (img && /^(https:\/\/|\/|assets\/)/.test(img)) { $('visual').innerHTML = ''; const im = new Image(); im.src = img; im.alt = svc?.title || site.brand || ''; $('visual').append(im) }
+    else if (!$('visual').querySelector('.card')) $('visual').innerHTML = cardHTML;
+
+    const years = Number(site.years) || 0;
+    const facts = [];
+    if (years) facts.push((lang === 'ru' ? 'Работаем ' : 'In business for ') + yearsWord(years));
     if (svc) {
-      document.title = (svc.title || '') + ' — ' + (site.brand || 'BaliSIM');
-      $('tags').innerHTML = (svc.plans || []).map(p => `<li>${e(p.name)}${p.note ? ' — ' + e(p.note) : ''}</li>`).join('');
+      document.title = (svc.tagline || svc.title || '') + ' — ' + (site.brand || 'BaliSIM');
+      const min = Math.min(...(svc.plans || []).map(p => p.price).filter(Boolean));
+      if (isFinite(min)) facts.push(t('from') + ' ' + money(min) + ' IDR');
+      facts.push(lang === 'ru' ? 'Обычно за 1 день' : 'Usually in 1 day');
       $('h1').textContent = svc.tagline || svc.title || '';
       $('lead').textContent = svc.summary || '';
-      $('main').innerHTML = serviceHTML(svc) + formHTML(list, svc);
+      $('rest').innerHTML = serviceHTML(svc) + formHTML(list, svc, site);
     } else {
-      document.title = (site.brand || 'BaliSIM') + ' — ' + (lang === 'ru' ? 'услуги на Бали' : 'services in Bali');
-      $('tags').innerHTML = list.map(s => `<li>${e(s.title)}</li>`).join('');
+      document.title = (site.brand || 'BaliSIM') + ' — ' + (lang === 'ru' ? 'документы на Бали' : 'paperwork in Bali');
       $('h1').textContent = site.hero_title || '';
       $('lead').textContent = site.hero_text || '';
-      $('main').innerHTML = homeHTML(list) + formHTML(list, null);
+      $('rest').innerHTML = homeHTML(list) + formHTML(list, null, site);
     }
+    facts.push(lang === 'ru' ? 'Говорим по-русски и по-английски' : 'We speak Russian and English');
+    $('facts').innerHTML = facts.map(f => `<li>${e(f)}</li>`).join('');
     bindForm(list, tgUrl);
   }
 
   function homeHTML(list) {
-    return `<section class="band" id="services"><div class="in"><h2>${e(t('ourServices'))}</h2><div class="grid">` +
-      list.map(s => `<a class="svc" href="?s=${encodeURIComponent(s.id)}">${ICONS[s.icon] || ICONS.document}<h3>${e(s.title)}</h3><span class="note">${e(s.tagline)}</span>` +
+    return `<section class="band soft" id="services"><div class="in"><h2>${e(t('ourServices'))}</h2><div class="svcs">` +
+      list.map(s => `<a class="svc" href="?s=${encodeURIComponent(s.id)}"><h3>${e(s.title)}</h3><span class="note">${e(s.tagline)}</span>` +
         (s.price_from ? `<span class="from">${e(t('from'))} ${money(s.price_from)} IDR</span>` : '') + `</a>`).join('') +
       `</div></div></section>`;
   }
@@ -97,43 +110,45 @@
   function serviceHTML(s) {
     const plans = s.plans || [];
     let h = '';
-    if (s.promo) h += `<section class="offer band"><div class="in"><strong>${e(s.promo)}</strong><a class="btn p" href="#form">${e(t('claim'))}</a></div></section>`;
-    if (plans.length) h += `<section class="band" id="price"><div class="in"><h2>${e(t('pricesTitle'))}</h2><div class="grid">` +
-      plans.map((p, i) => `<div class="price${p.highlight ? ' hot' : ''}">` +
-        (p.highlight ? `<span class="badge">${e(t('best'))}</span>` : '') +
-        `<h3>${e(p.name)}</h3><span class="note">${e(p.note)}</span><div class="n">${money(p.price)} <small>IDR</small></div>` +
-        (p.old_price > p.price ? `<span class="old">${e(t('save'))} ${money(p.old_price - p.price)} IDR</span>` : '') +
-        `<ul>${(p.features || []).map(f => `<li>${e(f)}</li>`).join('')}</ul>` +
+    if (s.promo) h += `<section class="band redband" style="padding-block:28px"><div class="in"><strong style="font-size:22px">${e(s.promo)}</strong></div></section>`;
+    if (plans.length) h += `<section class="band" id="price" style="padding-top:0"><div class="in"><h2>${e(t('pricesTitle'))}</h2><div class="prices">` +
+      plans.map((p, i) => `<div class="row${p.highlight ? ' hot' : ''}"><div><h3 data-badge="${e(t('best'))}">${e(p.name)}</h3><span class="note">${e(p.note)}</span>` +
+        ((p.features || []).length ? `<div class="small">${p.features.map(e).join(' · ')}</div>` : '') + `</div>` +
+        `<div class="pr">${money(p.price)} <small>IDR</small>` + (p.old_price > p.price ? `<span class="old">${e(t('save'))} ${money(p.old_price - p.price)} IDR</span>` : '') + `</div>` +
         `<a class="btn ${p.highlight ? 'p' : 's'}" href="#form" data-plan="${i}">${e(t('choose'))}</a></div>`).join('') +
-      `</div></div></section>`;
-    if ((s.steps || []).length) h += `<section class="band" id="how" style="padding-top:0"><div class="in"><h2>${e(t('how'))}</h2><ol class="steps">` +
+      `</div><p class="pnote">${e(t('included'))}</p></div></section>`;
+    if ((s.steps || []).length) h += `<section class="band soft" id="how"><div class="in split"><div><h2>${e(t('how'))}</h2><p class="small" style="font-size:17px">${e(t('howSub'))}</p></div><ol class="steps">` +
       s.steps.map(x => `<li><h3>${e(x.title)}</h3><p>${e(x.text)}</p></li>`).join('') + `</ol></div></section>`;
-    if ((s.documents || []).length || (s.eligibility || []).length) h += `<section class="band" style="padding-top:0"><div class="in two"><div>` +
-      ((s.documents || []).length ? `<h2>${e(t('docs'))}</h2><ul class="check">${s.documents.map(d => `<li>${e(d)}</li>`).join('')}</ul>` : '') +
-      `</div><div>` + ((s.eligibility || []).length ? `<div class="who"><h3>${e(t('who'))}</h3>` +
-        s.eligibility.map(x => `<div class="row"><span class="dot ${['ok', 'check', 'no'].includes(x.level) ? x.level : 'check'}"></span><div><b>${e(x.title)}</b> — ${e(x.text)}</div></div>`).join('') + `</div>` : '') +
+    if ((s.documents || []).length || (s.eligibility || []).length) h += `<section class="band"><div class="in cols"><div>` +
+      ((s.documents || []).length ? `<h2>${e(t('docs'))}</h2><ul class="list">${s.documents.map(d => `<li>${e(d)}</li>`).join('')}</ul>` : '') +
+      `</div><div>` + ((s.eligibility || []).length ? `<h2>${e(t('who'))}</h2><ul class="list who">` +
+        s.eligibility.map(x => `<li><span class="dot ${['ok', 'check', 'no'].includes(x.level) ? x.level : 'check'}"></span><div><b>${e(x.title)}</b> — ${e(x.text)}</div></li>`).join('') + `</ul>` : '') +
       `</div></div></section>`;
-    if ((s.why || []).length) h += `<section class="band fine"><div class="in"><h2>${e(s.why_title)}</h2><div class="grid">` +
+    if ((s.why || []).length) h += `<section class="band redband"><div class="in"><h2>${e(s.why_title)}</h2><div class="three">` +
       s.why.map(w => `<div><div class="big">${e(w.big)}</div><p>${e(w.text)}</p></div>`).join('') + `</div>` +
-      (s.why_note ? `<p class="note">${e(s.why_note)}</p>` : '') + `</div></section>`;
-    if ((s.faq || []).length) h += `<section class="band" id="faq"><div class="in"><h2>${e(t('faqTitle'))}</h2>` +
-      s.faq.map(f => `<details><summary>${e(f.q)}</summary><p>${e(f.a)}</p></details>`).join('') + `</div></section>`;
+      (s.why_note ? `<p class="src">${e(s.why_note)}</p>` : '') + `</div></section>`;
+    if ((s.abroad || []).length) h += `<section class="band soft"><div class="in split"><div><h2>${e(s.abroad_title)}</h2><p>${e(s.abroad_text)}</p></div><ul class="list abroad">` +
+      s.abroad.map(c => `<li><b>${e(c.country)}</b>${c.note ? ` <span class="small">— ${e(c.note)}</span>` : ''}</li>`).join('') + `</ul></div></section>`;
+    if ((s.faq || []).length) h += `<section class="band" id="faq"><div class="in split"><h2>${e(t('faqTitle'))}</h2><div>` +
+      s.faq.map(f => `<details><summary>${e(f.q)}</summary><p>${e(f.a)}</p></details>`).join('') + `</div></div></section>`;
     return h;
   }
 
-  function formHTML(list, svc) {
-    return `<section class="band" id="form" style="padding-top:0"><div class="in" style="max-width:720px"><h2>${e(t('book'))}</h2>
+  function formHTML(list, svc, site) {
+    return `<section class="band soft" id="form"><div class="in split"><div><h2>${e(t('formTitle'))}</h2><p>${e(t('formSub'))}</p>` +
+      (site.reply_note ? `<p class="small">${e(site.reply_note)}</p>` : '') + `</div>
       <form id="f" novalidate>
-        <label for="nm">${e(t('name'))}<input id="nm" autocomplete="name"></label>
-        <label for="ct">${e(t('contact'))}<input id="ct" placeholder="@username / +62…"></label>
-        <label for="sv">${e(t('service'))}<select id="sv">${list.map(s => `<option value="${e(s.id)}"${svc && svc.id === s.id ? ' selected' : ''}>${e(s.title)}</option>`).join('')}</select></label>
-        <label for="pl">${e(t('option'))}<select id="pl"></select></label>
-        <label for="dt">${e(t('date'))}<input id="dt" type="date"></label>
+        <div class="frow"><label for="nm">${e(t('name'))}<input id="nm" autocomplete="name"></label>
+        <label for="ct">${e(t('contact'))}<input id="ct" placeholder="@username / +62…"></label></div>
+        <div class="frow"><label for="sv">${e(t('service'))}<select id="sv">${list.map(s => `<option value="${e(s.id)}"${svc && svc.id === s.id ? ' selected' : ''}>${e(s.title)}</option>`).join('')}</select></label>
+        <label for="pl">${e(t('option'))}<select id="pl"></select></label></div>
+        <div class="frow"><label for="vs">${e(t('visa'))}<input id="vs" placeholder="KITAS, KITAP…"></label>
+        <label for="dt">${e(t('date'))}<input id="dt" type="date"></label></div>
         <label for="cm">${e(t('comment'))}<textarea id="cm" rows="2"></textarea></label>
-        <button class="btn p" type="submit">${e(t('send'))}</button>
+        <div><button class="btn p" type="submit">${e(t('send'))}</button></div>
         <div class="out" id="out" aria-live="polite"><pre id="msg"></pre>
-          <div class="cta"><button class="btn s" type="button" id="cp">${e(t('copy'))}</button><a class="btn p" id="go" href="#form">${e(t('openTg'))}</a></div>
-          <p class="note" id="hint" style="margin:10px 0 0"></p></div>
+          <div class="cta" style="margin-top:0"><button class="btn s" type="button" id="cp">${e(t('copy'))}</button><a class="btn p" id="go" href="#form">${TG_ICON}${e(t('openTg'))}</a></div>
+          <p class="small" id="hint" style="margin:10px 0 0"></p></div>
       </form></div></section>`;
   }
 
@@ -145,7 +160,7 @@
       $('pl').innerHTML = (s?.plans || []).map((p, i) => `<option value="${i}">${e(p.name)} — ${money(p.price)} IDR</option>`).join('');
       $('pl').closest('label').style.display = (s?.plans || []).length ? '' : 'none';
     };
-    for (const k of ['nm', 'ct', 'dt', 'cm', 'sv']) if (kept[k] != null && $(k)) $(k).value = kept[k];
+    for (const k of ['nm', 'ct', 'vs', 'dt', 'cm', 'sv']) if (kept[k] != null && $(k)) $(k).value = kept[k];
     fill();
     if (kept.pl != null) $('pl').value = kept.pl;
     $('f').addEventListener('input', ev => { if (ev.target.id) kept[ev.target.id] = ev.target.value });
@@ -163,6 +178,7 @@
         t('name') + ': ' + $('nm').value.trim(),
         t('contact') + ': ' + $('ct').value.trim(),
         t('service') + ': ' + (s?.title || ''),
+        $('vs').value.trim() ? t('visa') + ': ' + $('vs').value.trim() : '',
         p ? t('option') + ': ' + p.name + ' (' + money(p.price) + ' IDR)' : '',
         $('dt').value ? t('date') + ': ' + $('dt').value : '',
         $('cm').value.trim() ? t('comment') + ': ' + $('cm').value.trim() : ''
@@ -180,8 +196,22 @@
   $('l-ru').addEventListener('click', () => setLang('ru'));
   $('l-en').addEventListener('click', () => setLang('en'));
 
+  // Analytics: fill ga4_id / yandex_metrika_id in the admin panel, nothing loads until then
+  function analytics(site) {
+    const ga = String(site.ga4_id || '').trim(), ym = String(site.yandex_metrika_id || '').replace(/\D/g, '');
+    if (/^G-[A-Z0-9]+$/.test(ga)) {
+      const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.append(sc);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments) }; gtag('js', new Date()); gtag('config', ga);
+    }
+    if (ym) {
+      window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments) }; window.ym.l = 1 * new Date();
+      const sc = document.createElement('script'); sc.async = true; sc.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.append(sc);
+      window.ym(Number(ym), 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+    }
+  }
+
   const get = p => fetch(p, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(p); return r.json() });
   Promise.all([get('data/site.json'), get('data/services.json')])
-    .then(([a, b]) => { SITE = a; SERV = b; render() })
+    .then(([a, b]) => { SITE = a; SERV = b; render(); analytics(a.ru || {}) })
     .catch(() => { const l = $('load'); if (l) l.textContent = T[lang].fail });
 }
