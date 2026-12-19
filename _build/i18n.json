@@ -60,12 +60,12 @@
   "id": "Hubungi kami"
  },
  "Напишите, какие права нужны. <em class=r>Остальное</em> сделаем мы.": {
-  "uk": "Напишіть, які права потрібні. <em class=r>Решту</em> зробимо ми.",
-  "id": "Beri tahu SIM yang Anda perlukan. <em class=r>Sisanya</em> kami urus."
+  "uk": "Байк, авто чи обидва? <em class=r>Напишіть</em>, і ми запишемо.",
+  "id": "Motor, mobil atau keduanya? <em class=r>Kabari kami</em>, kami jadwalkan."
  },
  "Сообщение уже будет набрано, останется нажать «Отправить». Отвечаем по-русски и по-английски.": {
-  "uk": "Повідомлення вже буде набране, залишиться натиснути «Надіслати». Відповідаємо російською та англійською.",
-  "id": "Pesan sudah terisi, tinggal tekan «Kirim». Kami membalas dalam bahasa Rusia dan Inggris."
+  "uk": "Текст уже набраний, залишиться натиснути «Надіслати». Відповідаємо російською та англійською.",
+  "id": "Pesan sudah terisi, tinggal kirim. Kami membalas dalam bahasa Inggris dan Rusia."
  },
  "Где оформляем": {
   "uk": "Де оформлюємо",
@@ -76,8 +76,8 @@
   "id": "Jika sulit ke sana, kami pesankan ojek atau taksi mobil."
  },
  "Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.": {
-  "uk": "Оформлюємо індонезійські права SIM C на байк і SIM A на машину для іноземців, зокрема з туристичною візою. Записуємо, готуємо папери, їдемо з вами до поліції й перекладаємо.",
-  "id": "Kami mengurus SIM C untuk motor dan SIM A untuk mobil bagi warga asing, termasuk pemegang visa turis. Kami daftarkan, siapkan dokumen, berangkat bersama ke Polresta dan menerjemahkan."
+  "uk": "Місцеве посвідчення SIM C на байк або SIM A на авто з будь-якою візою. Ми записуємо в поліцію Денпасара, заповнюємо анкету й перекладаємо біля кожного віконця.",
+  "id": "Kami bantu warga asing membuat SIM C untuk motor dan SIM A untuk mobil, dengan visa apa pun. Pendaftaran, formulir dan pendampingan di Polresta Denpasar kami tangani."
  },
  "рупий": {
   "uk": "рупій",
@@ -104,44 +104,44 @@
   "id": "masa berlaku SIM"
  },
  "Водительские права для иностранцев": {
-  "uk": "Водійські права для іноземців",
-  "id": "SIM untuk warga asing"
+  "uk": "Для тих, хто живе на Балі або приїхав надовго",
+  "id": "Untuk WNA, pasangan, tamu dan karyawan asing"
  },
  "Цены, шаги и документы": {
-  "uk": "Ціни, кроки й документи",
-  "id": "Harga, langkah dan dokumen"
+  "uk": "Ціни й документи",
+  "id": "Lihat syarat dan biaya"
  },
  "Оплата <b>после</b> получения": {
   "uk": "Оплата <b>після</b> отримання",
   "id": "Bayar <b>setelah</b> SIM terbit"
  },
  "Как это проходит": {
-  "uk": "Як це відбувається",
-  "id": "Alurnya"
+  "uk": "Що відбувається після вашого повідомлення",
+  "id": "Alur pembuatan SIM WNA"
  },
  "Обычно всё укладывается в одно утро. От вас только фото паспорта и визы, остальное готовим мы.": {
-  "uk": "Зазвичай усе вкладається в один ранок. Від вас лише фото паспорта й візи, решту готуємо ми.",
-  "id": "Biasanya selesai dalam satu pagi. Dari Anda cukup foto paspor dan visa, sisanya kami siapkan."
+  "uk": "П’ять кроків, і лише один вимагає вашої присутності. Решта — у чаті.",
+  "id": "Lima langkah, hanya satu yang perlu datang langsung. Sisanya lewat chat."
  },
  "Цены": {
-  "uk": "Ціни",
-  "id": "Harga"
+  "uk": "Скільки коштують права",
+  "id": "Biaya SIM WNA"
  },
  "Одна цена, без доплат на месте. Выберите права, и откроется чат с готовым сообщением.": {
-  "uk": "Одна ціна, без доплат на місці. Оберіть права, і відкриється чат із готовим повідомленням.",
-  "id": "Satu harga, tanpa biaya tambahan di lokasi. Pilih SIM, lalu chat terbuka dengan pesan yang sudah siap."
+  "uk": "Ціна остаточна, без доплат у поліції. Натисніть на потрібні права, і відкриється чат із готовим текстом.",
+  "id": "Harga final, tanpa biaya tambahan di lokasi. Pilih SIM, chat terbuka dengan pesan yang sudah terisi."
  },
  "Почему нам доверяют": {
-  "uk": "Чому нам довіряють",
-  "id": "Kenapa kami dipercaya"
+  "uk": "Що можна перевірити",
+  "id": "Bisa dicek"
  },
  "Шесть лет <em class=r>одного дела</em>": {
-  "uk": "Шість років <em class=r>однієї справи</em>",
-  "id": "Enam tahun <em class=r>satu keahlian</em>"
+  "uk": "Ми робимо <em class=r>лише права</em>",
+  "id": "Fokus kami <em class=r>hanya SIM</em>"
  },
  "Мы не обещаем того, что нельзя проверить. Вот что можно.": {
-  "uk": "Ми не обіцяємо того, що не можна перевірити. Ось що можна.",
-  "id": "Kami tidak menjanjikan yang tidak bisa dicek. Ini yang bisa."
+  "uk": "Без обіцянок, які не можна перевірити.",
+  "id": "Tanpa janji yang tidak bisa dibuktikan."
  },
  "Права выдаёт полиция": {
   "uk": "Права видає поліція",
@@ -176,60 +176,60 @@
   "id": "Kami jelaskan semuanya dengan bahasa sederhana dan menerjemahkan di Polresta."
  },
  "Кому подходит": {
-  "uk": "Кому підходить",
-  "id": "Untuk siapa"
+  "uk": "Яка віза підходить",
+  "id": "Visa yang diterima"
  },
  "Туристам <em class=r>тоже</em>": {
-  "uk": "Туристам <em class=r>теж</em>",
-  "id": "Turis <em class=r>juga bisa</em>"
+  "uk": "Туристична віза? <em class=r>Підходить</em>",
+  "id": "Visa turis? <em class=r>Bisa</em>"
  },
  "Скоро в BaliLocal": {
-  "uk": "Незабаром у BaliLocal",
-  "id": "Segera di BaliLocal"
+  "uk": "Що ми запускаємо далі",
+  "id": "Layanan berikutnya"
  },
  "Эти услуги ещё готовим. Можно спросить в чате, и мы напишем, когда запустим.": {
-  "uk": "Ці послуги ще готуємо. Можна запитати в чаті, і ми напишемо, коли запустимо.",
-  "id": "Layanan ini masih kami siapkan. Tanyakan di chat, kami kabari saat sudah diluncurkan."
+  "uk": "Ще не працюють. Запитайте в чаті, і ми повідомимо про старт.",
+  "id": "Belum tersedia. Tanyakan di chat, kami kabari saat dibuka."
  },
  "Полезно знать": {
-  "uk": "Корисно знати",
-  "id": "Perlu diketahui"
+  "uk": "Варто знати перед поїздкою",
+  "id": "Info penting"
  },
  "Короткие статьи о правах на Бали: что можно туристу, какие штрафы и где ещё действуют индонезийские права.": {
-  "uk": "Короткі статті про права на Балі: що можна туристу, які штрафи й де ще діють індонезійські права.",
-  "id": "Artikel singkat tentang SIM di Bali: apa yang boleh untuk turis, berapa dendanya, dan di mana SIM Indonesia berlaku."
+  "uk": "Про штрафи, міжнародне посвідчення і країни, де діють індонезійські права.",
+  "id": "Syarat SIM WNA, denda razia, dan negara yang mengakui SIM Indonesia."
  },
  "Частые вопросы": {
-  "uk": "Часті питання",
-  "id": "Pertanyaan umum"
+  "uk": "Що питають найчастіше",
+  "id": "Pertanyaan yang sering diajukan"
  },
  "BaliLocal: водительские права на Бали для иностранцев": {
-  "uk": "BaliLocal: водійські права на Балі для іноземців",
-  "id": "BaliLocal: SIM di Bali untuk warga asing"
+  "uk": "Права на Балі для іноземців: SIM C і SIM A | BaliLocal",
+  "id": "Pembuatan SIM WNA di Bali: SIM C & SIM A | BaliLocal"
  },
  "Индонезийские права на Бали за один визит в полицию, обычно за утро: SIM C на байк и SIM A на машину, туристам тоже. От 1 500 000 рупий, оплата после получения.": {
-  "uk": "Індонезійські права на Балі за один візит до поліції, зазвичай за ранок: SIM C на байк і SIM A на машину, туристам теж. Від 1 500 000 рупій, оплата після отримання.",
-  "id": "SIM Indonesia di Bali dalam satu kunjungan ke Polresta, biasanya satu pagi: SIM C untuk motor dan SIM A untuk mobil, turis juga bisa. Mulai Rp 1.500.000, bayar setelah SIM terbit."
+  "uk": "Як отримати права на Балі іноземцю: SIM C на байк і SIM A на авто з будь-якою візою. 1,5 млн рупій, оплата після видачі.",
+  "id": "Jasa pembuatan SIM untuk WNA di Polresta Denpasar: SIM C dan SIM A, semua jenis visa. Rp 1,5 juta, bayar setelah SIM terbit."
  },
  "Индонезийские права SIM, образец с размытыми данными": {
   "uk": "Індонезійські права SIM, зразок із розмитими даними",
   "id": "SIM Indonesia, contoh dengan data diburamkan"
  },
  "Сколько стоит": {
-  "uk": "Скільки коштує",
+  "uk": "Ціна",
   "id": "Biaya"
  },
  "Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.": {
-  "uk": "Для порівняння: в агенціях на Балі ті самі права зазвичай коштують від 1,8 до 2,6 млн рупій.",
-  "id": "Sebagai perbandingan: agen di Bali biasanya mematok Rp 1,8–2,6 juta untuk SIM yang sama."
+  "uk": "Агенції на Балі зазвичай просять за ту саму картку 1,8–2,6 млн рупій.",
+  "id": "Agen lain di Bali umumnya mematok Rp 1,8–2,6 juta untuk SIM yang sama."
  },
  "Как проходит день": {
-  "uk": "Як минає день",
-  "id": "Jalannya hari pengurusan"
+  "uk": "Як проходить оформлення",
+  "id": "Langkah-langkahnya"
  },
  "Пять шагов, большая часть которых занимает пару минут вашего времени.": {
-  "uk": "П’ять кроків, більшість із яких займає пару хвилин вашого часу.",
-  "id": "Lima langkah, sebagian besar hanya butuh beberapa menit waktu Anda."
+  "uk": "У поліції ви проведете близько півтори години. Решта — кілька повідомлень.",
+  "id": "Di Polresta sekitar satu setengah jam. Selebihnya cukup lewat pesan."
  },
  "Кому оформляем": {
   "uk": "Кому оформлюємо",
@@ -252,20 +252,20 @@
   "id": "Pertanyaan"
  },
  "Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal": {
-  "uk": "Водійські права на Балі (SIM A і SIM C) за один візит — BaliLocal",
-  "id": "SIM Bali (SIM A dan SIM C) dalam satu kunjungan — BaliLocal"
+  "uk": "Як отримати права на Балі: SIM C на байк, SIM A на авто | BaliLocal",
+  "id": "Syarat & Biaya SIM WNA di Polresta Denpasar 2026 | BaliLocal"
  },
  "Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Денпасара. 1 500 000 рупий, оплата после получения.": {
-  "uk": "Оформлюємо індонезійські права іноземцям 6 років: SIM C на байк і SIM A на машину. Запис, документи, супровід і переклад у поліції Денпасара. 1 500 000 рупій, оплата після отримання.",
-  "id": "6 tahun mengurus SIM Indonesia untuk warga asing: SIM C untuk motor dan SIM A untuk mobil. Pendaftaran, dokumen, pendampingan dan terjemahan di Polresta Denpasar. Rp 1.500.000, bayar setelah SIM terbit."
+  "uk": "Українські права на Балі без IDP не діють. Оформимо індонезійські SIM C чи SIM A за один візит до поліції Денпасара. 1 500 000 рупій, оплата після.",
+  "id": "Syarat, biaya dan alur pembuatan SIM C/SIM A untuk WNA di Polresta Denpasar. Semua visa, Rp 1.500.000, bayar setelah SIM terbit."
  },
  "Услуги BaliLocal": {
   "uk": "Послуги BaliLocal",
   "id": "Layanan BaliLocal"
  },
  "Сейчас мы оформляем водительские права. Остальные услуги готовим и честно помечаем, пока они не заработали.": {
-  "uk": "Зараз ми оформлюємо водійські права. Інші послуги готуємо й чесно позначаємо, поки вони не запрацювали.",
-  "id": "Saat ini kami mengurus SIM. Layanan lain sedang disiapkan dan kami tandai dengan jelas sampai benar-benar berjalan."
+  "uk": "Зараз — водійські права. Інші послуги в роботі, і поки вони не запущені, ми так і пишемо.",
+  "id": "Saat ini kami fokus pada SIM WNA. Layanan lain sedang disiapkan dan ditandai jelas sampai siap."
  },
  "Доступно сейчас": {
   "uk": "Доступно зараз",
@@ -292,28 +292,28 @@
   "id": "Beri tahu kami jika Anda butuh sekarang: kami arahkan ke pihak yang tepat dan kabari saat layanan dimulai."
  },
  "Услуги для иностранцев на Бали — BaliLocal": {
-  "uk": "Послуги для іноземців на Балі — BaliLocal",
-  "id": "Layanan untuk warga asing di Bali — BaliLocal"
+  "uk": "Послуги для іноземців на Балі | BaliLocal",
+  "id": "Layanan untuk WNA di Bali | BaliLocal"
  },
  "Водительские права на Бали сейчас; скоро аренда байка, помощь с жильём и медицинская страховка.": {
-  "uk": "Водійські права на Балі зараз; незабаром оренда байка, допомога з житлом і медична страховка.",
-  "id": "SIM di Bali sekarang; segera hadir sewa motor, bantuan tempat tinggal dan asuransi kesehatan."
+  "uk": "Права на Балі вже зараз. Незабаром оренда байка, пошук житла й медична страховка.",
+  "id": "SIM WNA di Bali tersedia sekarang. Segera: sewa motor, cari hunian dan asuransi kesehatan."
  },
  "Мы делаем Бали <em class=r>проще</em> для тех, кто приехал жить": {
-  "uk": "Ми робимо Балі <em class=r>простішим</em> для тих, хто приїхав жити",
-  "id": "Kami membuat Bali <em class=r>lebih mudah</em> bagi yang datang untuk tinggal"
+  "uk": "Балі без <em class=r>бюрократії</em>",
+  "id": "Urusan WNA di Bali, <em class=r>lebih mudah</em>"
  },
  "BaliLocal начался с одного дела: водительских прав для иностранцев. Этим мы занимаемся 6 лет.": {
-  "uk": "BaliLocal почався з однієї справи: водійських прав для іноземців. Цим ми займаємося 6 років.",
-  "id": "BaliLocal berawal dari satu hal: SIM untuk warga asing. Sudah 6 tahun kami mengerjakannya."
+  "uk": "Ми почали з того, з чим стикається кожен новоприбулий: як легально їздити. Уже 6 років це наша головна справа.",
+  "id": "Kami memulai dari masalah yang dialami hampir setiap WNA: cara berkendara secara legal. Sudah 6 tahun ini menjadi pekerjaan utama kami."
  },
  "Мы записываем вас в полицию Денпасара, готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.": {
-  "uk": "Ми записуємо вас до поліції Денпасара, готуємо документи, їдемо разом і перекладаємо. Права видає поліція Індонезії, а ми робимо так, щоб на це пішов один ранок, а не тиждень.",
-  "id": "Kami daftarkan Anda di Polresta Denpasar, siapkan dokumen, berangkat bersama dan menerjemahkan. SIM diterbitkan oleh Kepolisian Indonesia, kami memastikan prosesnya selesai dalam satu pagi, bukan seminggu."
+  "uk": "Права видає поліція. Наша частина — усе довкола: запис, анкета, правильні віконця в правильному порядку й переклад. Так замість тижня виходить один ранок.",
+  "id": "SIM diterbitkan oleh Polri. Bagian kami adalah semua prosesnya: pendaftaran, formulir, urutan loket yang benar dan penerjemahan, sehingga cukup satu pagi."
  },
  "Как мы работаем": {
-  "uk": "Як ми працюємо",
-  "id": "Cara kami bekerja"
+  "uk": "Наші правила",
+  "id": "Prinsip kami"
  },
  "Платите только после того, как права у вас в руках.": {
   "uk": "Платите тільки після того, як права у вас у руках.",
@@ -333,43 +333,43 @@
  },
  "Что дальше": {
   "uk": "Що далі",
-  "id": "Rencana berikutnya"
+  "id": "Ke depan"
  },
  "Готовим аренду байков, помощь с жильём и медицинскую страховку. Пока они не запущены, на сайте они помечены как «скоро».": {
-  "uk": "Готуємо оренду байків, допомогу з житлом і медичну страховку. Поки вони не запущені, на сайті вони позначені як «незабаром».",
-  "id": "Kami sedang menyiapkan sewa motor, bantuan tempat tinggal dan asuransi kesehatan. Sampai diluncurkan, layanan ini ditandai «segera hadir»."
+  "uk": "Оренда байків, пошук житла й медична страховка. Кожна послуга позначена «незабаром», доки справді не запрацює.",
+  "id": "Sewa motor, bantuan cari hunian dan asuransi kesehatan. Masing-masing ditandai «segera hadir» sampai benar-benar berjalan."
  },
  "О нас — BaliLocal": {
-  "uk": "Про нас — BaliLocal",
-  "id": "Tentang kami — BaliLocal"
+  "uk": "Про BaliLocal: 6 років оформлюємо права на Балі",
+  "id": "Tentang BaliLocal: 6 Tahun Mengurus SIM WNA"
  },
  "BaliLocal 6 лет оформляет водительские права иностранцам на Бали. Как мы работаем.": {
-  "uk": "BaliLocal 6 років оформлює водійські права іноземцям на Балі. Як ми працюємо.",
-  "id": "BaliLocal 6 tahun mengurus SIM untuk warga asing di Bali. Cara kami bekerja."
+  "uk": "Хто ми, як працюємо і чому оплата лише після видачі прав.",
+  "id": "Siapa kami, cara kerja kami, dan kenapa pembayaran baru dilakukan setelah SIM terbit."
  },
  "Частые вопросы о правах на Бали": {
-  "uk": "Часті питання про права на Балі",
-  "id": "Pertanyaan seputar SIM di Bali"
+  "uk": "Права на Балі: відповіді на часті питання",
+  "id": "Tanya jawab SIM WNA di Bali"
  },
  "Если ответа нет, напишите нам. Ответим в чате.": {
-  "uk": "Якщо відповіді немає, напишіть нам. Відповімо в чаті.",
-  "id": "Jika jawabannya tidak ada, tulis kepada kami. Kami jawab di chat."
+  "uk": "Не знайшли відповідь? Напишіть у чат.",
+  "id": "Tidak menemukan jawaban? Tanyakan lewat chat."
  },
  "Вопросы о правах на Бали — BaliLocal": {
-  "uk": "Питання про права на Балі — BaliLocal",
-  "id": "FAQ SIM di Bali — BaliLocal"
+  "uk": "Права на Балі: питання й відповіді | BaliLocal",
+  "id": "FAQ SIM WNA Bali: Syarat, Biaya, Masa Berlaku | BaliLocal"
  },
  "Ответы на частые вопросы: законно ли, нужен ли экзамен, как платить, сколько действуют права, где они работают.": {
-  "uk": "Відповіді на часті питання: чи законно, чи потрібен іспит, як платити, скільки діють права, де вони працюють.",
-  "id": "Jawaban pertanyaan umum: apakah legal, perlu ujian atau tidak, cara bayar, masa berlaku, di mana SIM berlaku."
+  "uk": "Чи діють українські права на Балі, чи потрібен іспит, як платити і де ще діє індонезійський SIM.",
+  "id": "Syarat SIM untuk WNA, biaya, perlu ujian atau tidak, masa berlaku dan negara yang mengakui SIM Indonesia."
  },
  "Контакты": {
   "uk": "Контакти",
   "id": "Kontak"
  },
  "Удобнее всего написать в WhatsApp или Telegram. Сообщение уже будет набрано.": {
-  "uk": "Найзручніше написати у WhatsApp або Telegram. Повідомлення вже буде набране.",
-  "id": "Paling mudah lewat WhatsApp atau Telegram. Pesan sudah terisi otomatis."
+  "uk": "Найшвидше через WhatsApp або Telegram. Перше повідомлення вже написане.",
+  "id": "Paling cepat lewat WhatsApp atau Telegram. Pesan pertama sudah terisi."
  },
  "Когда": {
   "uk": "Коли",
@@ -396,12 +396,12 @@
   "id": "Rusia, Inggris"
  },
  "Контакты — BaliLocal": {
-  "uk": "Контакти — BaliLocal",
-  "id": "Kontak — BaliLocal"
+  "uk": "Контакти BaliLocal: WhatsApp і Telegram",
+  "id": "Kontak BaliLocal: WhatsApp & Telegram"
  },
  "Напишите BaliLocal в WhatsApp или Telegram. Оформление прав в полиции Денпасара.": {
-  "uk": "Напишіть BaliLocal у WhatsApp або Telegram. Оформлення прав у поліції Денпасара.",
-  "id": "Hubungi BaliLocal lewat WhatsApp atau Telegram. Pengurusan SIM di Polresta Denpasar."
+  "uk": "Напишіть, щоб записатися на оформлення прав. Усе відбувається в Polresta Denpasar, Jl. Gunung Sanghyang.",
+  "id": "Hubungi kami untuk jadwal pembuatan SIM WNA di Polresta Denpasar, Jl. Gunung Sanghyang."
  },
  "Права за один визит в полицию": {
   "uk": "Права за один візит до поліції",
@@ -412,23 +412,23 @@
   "id": "Artikel terkait"
  },
  "Статьи о правах на Бали": {
-  "uk": "Статті про права на Балі",
-  "id": "Artikel tentang SIM di Bali"
+  "uk": "Корисне про права на Балі",
+  "id": "Panduan SIM dan berkendara di Bali"
  },
  "Коротко и по делу: что можно туристу, какие штрафы и где действуют индонезийские права.": {
-  "uk": "Коротко й по суті: що можна туристу, які штрафи й де діють індонезійські права.",
-  "id": "Singkat dan jelas: apa yang boleh untuk turis, berapa dendanya, dan di mana SIM Indonesia berlaku."
+  "uk": "Що потрібно, щоб легально їздити на Балі, які штрафи і де ще діє індонезійський SIM.",
+  "id": "Syarat SIM WNA, denda razia, dan di mana SIM Indonesia berlaku."
  },
  "Статьи о правах на Бали — BaliLocal": {
-  "uk": "Статті про права на Балі — BaliLocal",
-  "id": "Artikel tentang SIM di Bali — BaliLocal"
+  "uk": "Статті про права на Балі | BaliLocal",
+  "id": "Panduan SIM WNA di Bali | BaliLocal"
  },
  "Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.": {
-  "uk": "Корисне про водійські права на Балі: туристам, штрафи, де діють індонезійські права.",
-  "id": "Info seputar SIM di Bali: untuk turis, denda, dan di mana SIM Indonesia berlaku."
+  "uk": "Права на Балі для українців та інших іноземців: IDP, штрафи, країни, де діє SIM.",
+  "id": "Panduan syarat SIM WNA, denda razia dan pengakuan SIM Indonesia di ASEAN."
  },
  "Местные права на Бали <em class=\"r\">за один визит</em>": {
-  "uk": "Місцеві права на Балі <em class=\"r\">за один візит</em>",
-  "id": "SIM Bali untuk WNA <em class=\"r\">dalam satu kunjungan</em>"
+  "uk": "Права на Балі <em class=\"r\">без черг і перекладачів</em>",
+  "id": "SIM untuk WNA di Bali <em class=\"r\">tanpa ribet</em>"
  }
 }

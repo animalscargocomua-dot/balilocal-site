@@ -250,8 +250,8 @@ def soon_html(lang):
 def cta_html(lang):
     ru = lang == 'ru'
     return (f'<section class="sec" id="chat"><div class="wrap"><div class="cta-block" data-reveal><div><p class="eyebrow">{tr("Связаться", "Get in touch")}</p>'
-            f'<h2>{tr("Напишите, какие права нужны. <em class=r>Остальное</em> сделаем мы.", "Tell us which licence you need. <em class=r>We handle</em> the rest.")}</h2>'
-            f'<p class="muted">{tr("Сообщение уже будет набрано, останется нажать «Отправить». Отвечаем по-русски и по-английски.", "Your message is pre-typed, just hit Send. We reply in Russian and English.")}</p></div>'
+            f'<h2>{tr("Напишите, какие права нужны. <em class=r>Остальное</em> сделаем мы.", "Scooter, car or both? <em class=r>Tell us</em> and we’ll book you in.")}</h2>'
+            f'<p class="muted">{tr("Сообщение уже будет набрано, останется нажать «Отправить». Отвечаем по-русски и по-английски.", "Your message is pre-typed, just hit send. We reply in English and Russian.")}</p></div>'
             f'<div><div class="btns" style="margin-bottom:28px">{chat_buttons(lang)}</div>'
             f'<div class="where"><b>{tr("Где оформляем", "Where it happens")}</b><span>Polresta Denpasar, Jl. Gunung Sanghyang, Denpasar</span>'
             f'<span class="muted">{tr("Если ехать неудобно, вызовем такси на мопеде или на машине.", "If it is hard to get there, we call you a bike or car taxi.")}</span></div></div></div></div></section>')
@@ -261,36 +261,36 @@ def lic_img(): return '<img class="card-lic" src="/assets/img/sim-sample.webp" w
 # ---------- pages ----------
 def home(lang):
     ru = lang == 'ru'; s = svc_of(lang); site = S[lang]
-    h1 = tr('Местные права на Бали <em class="r">за один визит</em>', 'Your Bali driving licence <em class="r">in one visit</em>')
-    lead = (tr('Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.', 'We get foreigners an Indonesian SIM C for a scooter and SIM A for a car, tourist visa included. We book you in, prepare the paperwork, go to the police with you and translate.'))
+    h1 = tr('Местные права на Бали <em class="r">за один визит</em>', 'Get your Bali licence <em class="r">without the runaround</em>')
+    lead = (tr('Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.', 'A real Indonesian SIM C for scooters or SIM A for cars, on any visa. We book Polresta Denpasar, fill in the forms and stand next to you at every window.'))
     facts = [(money(1500000, lang), tr('рупий', 'rupiah') + f' ({usd(1500000)}) ' + tr('за категорию, всё включено', 'per category, all included')),
              (tr('0 IDR', 'IDR 0'), tr('заранее: платите после получения', 'upfront: pay after you get it')),
              (tr('≈ 1,5 часа', '≈ 1.5 h'), tr('в полиции Денпасара', 'at the Denpasar police')),
              (tr('5 лет', '5 years'), tr('срок действия прав', 'licence validity'))]
     body = f'''
 <section class="hero"><div class="wrap"><div class="grid">
-<div><p class="eyebrow" data-enter>{tr("Водительские права для иностранцев", "Driving licences for foreigners")}</p>
+<div><p class="eyebrow" data-enter>{tr("Водительские права для иностранцев", "For foreigners living in or visiting Bali")}</p>
 <h1 data-enter="2">{h1}</h1><p class="lead" data-enter="2">{lead}</p>
 <div class="btns" data-enter="3">{chat_buttons(lang)}</div>
-<p class="small muted" style="margin-top:18px" data-enter="3"><a class="link arrow" href="{url("prava", lang)}">{tr("Цены, шаги и документы", "Prices, steps and documents")}</a></p></div>
+<p class="small muted" style="margin-top:18px" data-enter="3"><a class="link arrow" href="{url("prava", lang)}">{tr("Цены, шаги и документы", "See prices and what to bring")}</a></p></div>
 <div class="visual" data-enter="3">{picture("traffic", lang, "photo", "(max-width:900px) 100vw, 46vw", eager=True)}{lic_img()}<div class="stamp">{tr("Оплата <b>после</b> получения", "Pay <b>after</b> you get it")}</div></div>
 </div>
 <div class="facts" data-reveal>{"".join(f"<div><b>{esc(a)}</b><span>{b}</span></div>" for a, b in facts)}</div>
 </div></section>
 
 <section class="sec tight" id="how"><div class="wrap">
-<div class="shead" data-reveal><h2>{tr("Как это проходит", "How it works")}</h2><p>{tr("Обычно всё укладывается в одно утро. От вас только фото паспорта и визы, остальное готовим мы.", "It usually fits into one morning. We only need photos of your passport and visa, we prepare the rest.")}</p></div>
+<div class="shead" data-reveal><h2>{tr("Как это проходит", "From message to licence")}</h2><p>{tr("Обычно всё укладывается в одно утро. От вас только фото паспорта и визы, остальное готовим мы.", "Five steps, and only one of them needs you in person. The rest happens over chat.")}</p></div>
 <div class="proc">{steps_html(lang)}{aside_html(lang)}</div>
 </div></section>
 
 <section class="sec tight" id="price"><div class="wrap">
-<div class="shead" data-reveal><h2>{tr("Цены", "Prices")}</h2><p>{tr("Одна цена, без доплат на месте. Выберите права, и откроется чат с готовым сообщением.", "One price, no extras on the day. Pick your licence and a chat opens with the message ready.")}</p></div>
+<div class="shead" data-reveal><h2>{tr("Цены", "What a SIM costs")}</h2><p>{tr("Одна цена, без доплат на месте. Выберите права, и откроется чат с готовым сообщением.", "All-in prices, no extras at the station. Tap a licence and a chat opens with your request already typed.")}</p></div>
 {plans_html(lang)}
 </div></section>
 
 <section class="sec tight"><div class="wrap"><div class="trust" data-reveal><div class="inner">
-<div><p class="eyebrow" style="color:#ff8a80">{tr("Почему нам доверяют", "Why people trust us")}</p><h2>{tr("Шесть лет <em class=r>одного дела</em>", "Six years of <em class=r>one job</em>")}</h2>
-<p class="muted" style="margin-top:20px;max-width:40ch">{tr("Мы не обещаем того, что нельзя проверить. Вот что можно.", "We don't promise what you can't check. Here's what you can.")}</p></div>
+<div><p class="eyebrow" style="color:#ff8a80">{tr("Почему нам доверяют", "What you can check")}</p><h2>{tr("Шесть лет <em class=r>одного дела</em>", "Licences are <em class=r>all we do</em>")}</h2>
+<p class="muted" style="margin-top:20px;max-width:40ch">{tr("Мы не обещаем того, что нельзя проверить. Вот что можно.", "No promises we can’t back up. Here’s what we can.")}</p></div>
 <dl>
 <dt>{tr("Права выдаёт полиция", "Issued by the police")}</dt><dd>{tr("Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы, его вы и показываете при проверке на дороге.", "The SIM card is printed by the Indonesian police (POLRI). It's an official document from their database, the one you show at a roadside check.")}</dd>
 <dt>{tr("Платите после получения", "Pay after you get it")}</dt><dd>{tr("Никакой предоплаты. Если права по какой-то причине не выдадут, вы ничего не платите.", "No deposit. If for any reason the licence isn't issued, you pay nothing.")}</dd>
@@ -299,28 +299,28 @@ def home(lang):
 </dl></div></div></div></section>
 
 <section class="sec"><div class="wrap split">
-<div data-reveal><p class="eyebrow">{tr("Кому подходит", "Who it's for")}</p><h2 style="margin-bottom:28px">{tr("Туристам <em class=r>тоже</em>", "Tourists <em class=r>too</em>")}</h2>
+<div data-reveal><p class="eyebrow">{tr("Кому подходит", "Any visa works")}</p><h2 style="margin-bottom:28px">{tr("Туристам <em class=r>тоже</em>", "Tourist visa? <em class=r>Fine</em>")}</h2>
 <ul class="checks">{"".join(f'<li class="{"q" if e["level"] != "ok" else ""}"><b>{esc(e["title"])}</b> — {esc(e["text"])}</li>' for e in s["eligibility"])}</ul></div>
 <div data-reveal>{picture("temple", lang, "photo zoom")}</div>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
-<div class="shead" data-reveal><h2>{tr("Скоро в BaliLocal", "Coming soon")}</h2><p>{tr("Эти услуги ещё готовим. Можно спросить в чате, и мы напишем, когда запустим.", "These are still being prepared. Ask in chat and we'll tell you when they launch.")}</p></div>
+<div class="shead" data-reveal><h2>{tr("Скоро в BaliLocal", "Next on BaliLocal")}</h2><p>{tr("Эти услуги ещё готовим. Можно спросить в чате, и мы напишем, когда запустим.", "Not live yet. Ask in chat and we’ll tell you when they open.")}</p></div>
 {soon_html(lang)}
 </div></section>
 
 <section class="sec"><div class="wrap">
-<div class="shead" data-reveal><h2>{tr("Полезно знать", "Good to know")}</h2><p>{tr("Короткие статьи о правах на Бали: что можно туристу, какие штрафы и где ещё действуют индонезийские права.", "Short guides on driving in Bali: what tourists can do, the fines, and where the Indonesian licence works.")}</p></div>
+<div class="shead" data-reveal><h2>{tr("Полезно знать", "Before you ride")}</h2><p>{tr("Короткие статьи о правах на Бали: что можно туристу, какие штрафы и где ещё действуют индонезийские права.", "Plain answers on IDPs, fines and where an Indonesian licence takes you.")}</p></div>
 {articles_html(lang)}
 </div></section>
 
 <section class="sec tight"><div class="wrap faq-grid">
-<div data-reveal><h2>{tr("Частые вопросы", "Questions")}</h2><p style="margin-top:20px"><a class="link arrow" href="{url("faq", lang)}">{T[lang]["all_faq"]}</a></p></div>
+<div data-reveal><h2>{tr("Частые вопросы", "Questions people ask")}</h2><p style="margin-top:20px"><a class="link arrow" href="{url("faq", lang)}">{T[lang]["all_faq"]}</a></p></div>
 {faq_html(lang, s["faq"][:5])}
 </div></section>
 {cta_html(lang)}'''
-    title = tr('BaliLocal: водительские права на Бали для иностранцев', 'BaliLocal: Bali driving licence for foreigners')
-    desc = (tr('Индонезийские права на Бали за один визит в полицию, обычно за утро: SIM C на байк и SIM A на машину, туристам тоже. От 1 500 000 рупий, оплата после получения.', 'Indonesian driving licence in Bali in one police visit, usually a morning: SIM C for a scooter, SIM A for a car, tourists welcome. From IDR 1,500,000, pay after you get it.'))
+    title = tr('BaliLocal: водительские права на Бали для иностранцев', 'Bali Driving Licence for Foreigners: SIM C & SIM A | BaliLocal')
+    desc = (tr('Индонезийские права на Бали за один визит в полицию, обычно за утро: SIM C на байк и SIM A на машину, туристам тоже. От 1 500 000 рупий, оплата после получения.', 'Need a licence to ride a scooter in Bali? We get foreigners a real Indonesian SIM C or SIM A on any visa. IDR 1.5M, pay after it’s issued.'))
     org = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "BaliLocal", "url": DOMAIN + url('home', lang), "areaServed": "Bali, Indonesia", "address": {"@type": "PostalAddress", "addressRegion": "Bali", "addressCountry": "ID"}, "knowsLanguage": ["ru", "en"]}
     write(url('home', lang), page(lang, 'home', url('home', lang), title, desc, body, ld=[org]))
 
@@ -336,17 +336,17 @@ def prava(lang):
 </div></div></div></section>
 
 <section class="sec tight" id="price"><div class="wrap">
-<div class="shead" data-reveal><h2>{tr("Сколько стоит", "What it costs")}</h2><p>{tr("Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.", "For comparison, agencies in Bali usually charge IDR 1.8–2.6 million for the same licence.")}</p></div>
+<div class="shead" data-reveal><h2>{tr("Сколько стоит", "Price")}</h2><p>{tr("Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.", "Most Bali agencies charge IDR 1.8–2.6 million for the same card.")}</p></div>
 {plans_html(lang)}
 </div></section>
 
 <section class="sec tight" id="how"><div class="wrap">
-<div class="shead" data-reveal><h2>{tr("Как проходит день", "How the day goes")}</h2><p>{tr("Пять шагов, большая часть которых занимает пару минут вашего времени.", "Five steps, most of which take a couple of minutes of your time.")}</p></div>
+<div class="shead" data-reveal><h2>{tr("Как проходит день", "How it works")}</h2><p>{tr("Пять шагов, большая часть которых занимает пару минут вашего времени.", "You’ll spend about 90 minutes at the station. Everything else is a few messages.")}</p></div>
 <div class="proc">{steps_html(lang)}{aside_html(lang)}</div>
 </div></section>
 
 <section class="sec tight"><div class="wrap split">
-<div data-reveal><h2 style="margin-bottom:28px">{tr("Кому оформляем", "Who we can help")}</h2>
+<div data-reveal><h2 style="margin-bottom:28px">{tr("Кому оформляем", "Who can apply")}</h2>
 <ul class="checks">{"".join(f'<li class="{"q" if e["level"] != "ok" else ""}"><b>{esc(e["title"])}</b> — {esc(e["text"])}</li>' for e in s["eligibility"])}</ul></div>
 <div data-reveal><h2 style="margin-bottom:20px">{esc(s.get("abroad_title", ""))}</h2><p class="muted">{esc(s.get("abroad_text", ""))}</p><div class="countries">{countries}</div>
 <p class="small muted">{tr("Источник", "Source")}: <a href="https://en.tempo.co/read/1874805/indonesian-drivers-license-can-be-used-in-8-countries-starting-june-2025" rel="nofollow noopener">Tempo, {tr("заявление дорожной полиции Индонезии", "Indonesian traffic police statement")}</a>. {tr("Проверено", "Checked")} {UPDATED_H[lang]}.</p></div>
@@ -362,8 +362,8 @@ def prava(lang):
 {faq_html(lang, s["faq"])}
 </div></section>
 {cta_html(lang)}'''
-    title = (tr('Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal', 'Bali driving licence (SIM A and SIM C) in one visit — BaliLocal'))
-    desc = (tr('Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Денпасара. 1 500 000 рупий, оплата после получения.', 'Indonesian driving licences for foreigners for 6 years: SIM C for a scooter, SIM A for a car. Booking, paperwork, escort and translation at the Denpasar police. IDR 1,500,000, pay after you get it.'))
+    title = (tr('Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal', 'How to Get a Driving License in Bali as a Foreigner (SIM C/A) | BaliLocal'))
+    desc = (tr('Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Денпасара. 1 500 000 рупий, оплата после получения.', 'Riding a scooter on an IDP without a motorcycle class? Get an Indonesian SIM C or SIM A at Polresta Denpasar in one visit. IDR 1,500,000, pay after issue.'))
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "name": "BaliLocal", "url": DOMAIN + url('home', lang)},
               "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
     write(url('prava', lang), page(lang, 'prava', url('prava', lang), title, desc, body, ld=[svc_ld, faq_ld(s['faq'])], crumbs=crumbs))
@@ -372,8 +372,8 @@ def services(lang):
     ru = lang == 'ru'; t = T[lang]; s = svc_of(lang)
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang))]
     body = f'''
-<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Услуги BaliLocal", "BaliLocal services")}</h1>
-<p class="lead" data-enter="2">{tr("Сейчас мы оформляем водительские права. Остальные услуги готовим и честно помечаем, пока они не заработали.", "Right now we do driving licences. Other services are in the works, and we mark them clearly until they launch.")}</p></div></section>
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Услуги BaliLocal", "What BaliLocal does")}</h1>
+<p class="lead" data-enter="2">{tr("Сейчас мы оформляем водительские права. Остальные услуги готовим и честно помечаем, пока они не заработали.", "Right now: driving licences. More services are coming, and we label them clearly until they’re live.")}</p></div></section>
 <section class="sec tight"><div class="wrap split">
 <div data-reveal><p class="eyebrow">{tr("Доступно сейчас", "Available now")}</p><h2 style="margin-bottom:20px">{esc(s["title"])}</h2><p class="lead">{esc(s["tagline"])}. {(tr("От", "From"))} {money(s["price_from"], lang)} IDR ({usd(s["price_from"])}), {tr("оплата после получения.", "pay after you get it.")}</p>
 <div class="btns" style="margin-top:28px"><a class="btn red" href="{url("prava", lang)}">{tr("Цены и шаги", "Prices and steps")}</a>{chat_buttons(lang, sm=True)}</div></div>
@@ -383,46 +383,46 @@ def services(lang):
 <div class="shead" data-reveal><h2>{tr("Готовим к запуску", "Coming soon")}</h2><p>{tr("Напишите, если вам это нужно уже сейчас: подскажем, к кому обратиться, и сообщим о запуске.", "Tell us if you need any of these now: we'll point you in the right direction and let you know when we launch.")}</p></div>
 {soon_html(lang)}</div></section>
 {cta_html(lang)}'''
-    write(url('services', lang), page(lang, 'services', url('services', lang), tr('Услуги для иностранцев на Бали — BaliLocal', 'Services for foreigners in Bali — BaliLocal'),
-          tr('Водительские права на Бали сейчас; скоро аренда байка, помощь с жильём и медицинская страховка.', 'Bali driving licences now; scooter rental, housing help and health insurance coming soon.'), body, crumbs=crumbs))
+    write(url('services', lang), page(lang, 'services', url('services', lang), tr('Услуги для иностранцев на Бали — BaliLocal', 'Services for Expats and Travellers in Bali | BaliLocal'),
+          tr('Водительские права на Бали сейчас; скоро аренда байка, помощь с жильём и медицинская страховка.', 'Bali driving licences today. Scooter rental, housing help and health insurance on the way.'), body, crumbs=crumbs))
 
 def about(lang):
     ru = lang == 'ru'; t = T[lang]
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['about'], url('about', lang))]
     body = f'''
-<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Мы делаем Бали <em class=r>проще</em> для тех, кто приехал жить", "We make Bali <em class=r>simpler</em> for people who come to live here")}</h1></div></section>
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Мы делаем Бали <em class=r>проще</em> для тех, кто приехал жить", "Bali paperwork, <em class=r>handled</em>")}</h1></div></section>
 <section class="sec tight"><div class="wrap split">
 <div class="prose" data-reveal>
-<p class="lead">{tr("BaliLocal начался с одного дела: водительских прав для иностранцев. Этим мы занимаемся 6 лет.", "BaliLocal started with one job: driving licences for foreigners. We've been doing it for 6 years.")}</p>
-<p>{tr("Мы записываем вас в полицию Денпасара, готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.", "We book you in at the Denpasar police, prepare the paperwork, go with you and translate. The licence is issued by the Indonesian police; we make sure it takes one morning, not a week.")}</p>
+<p class="lead">{tr("BaliLocal начался с одного дела: водительских прав для иностранцев. Этим мы занимаемся 6 лет.", "We started with one problem every newcomer hits: how to ride legally. Six years on, it’s still our core job.")}</p>
+<p>{tr("Мы записываем вас в полицию Денпасара, готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.", "The police issue the licence. Our part is everything around it: the booking, the forms, the right windows in the right order, and translation, so a process that can eat a week fits into one morning.")}</p>
 <h2>{tr("Как мы работаем", "How we work")}</h2>
 <ul><li>{tr("Платите только после того, как права у вас в руках.", "You pay only once the licence is in your hands.")}</li><li>{tr("Называем цену сразу и без доплат на месте.", "We name the price upfront, no extras on the day.")}</li><li>{tr("Пишем и говорим по-русски и по-английски.", "We write and speak Russian and English.")}</li><li>{tr("Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.", "We don't promise what we can't do, and we say so when something depends on the police.")}</li></ul>
-<h2>{tr("Что дальше", "What's next")}</h2>
-<p>{tr("Готовим аренду байков, помощь с жильём и медицинскую страховку. Пока они не запущены, на сайте они помечены как «скоро».", "We're preparing scooter rental, housing help and health insurance. Until they launch, they're marked as coming soon.")}</p>
+<h2>{tr("Что дальше", "What’s next")}</h2>
+<p>{tr("Готовим аренду байков, помощь с жильём и медицинскую страховку. Пока они не запущены, на сайте они помечены как «скоро».", "Scooter rental, help finding a place and health insurance. Each one is marked “coming soon” until it really works.")}</p>
 </div>
 <div data-reveal>{picture("rice", lang, "photo")}</div>
 </div></section>
 {cta_html(lang)}'''
-    write(url('about', lang), page(lang, 'about', url('about', lang), tr('О нас — BaliLocal', 'About — BaliLocal'),
-          tr('BaliLocal 6 лет оформляет водительские права иностранцам на Бали. Как мы работаем.', 'BaliLocal has been getting foreigners driving licences in Bali for 6 years. How we work.'), body, crumbs=crumbs))
+    write(url('about', lang), page(lang, 'about', url('about', lang), tr('О нас — BaliLocal', 'About BaliLocal: 6 Years of Licences in Bali'),
+          tr('BaliLocal 6 лет оформляет водительские права иностранцам на Бали. Как мы работаем.', 'Who we are, how we work and why you pay only after your Bali licence is issued.'), body, crumbs=crumbs))
 
 def faq(lang):
     ru = lang == 'ru'; t = T[lang]; s = svc_of(lang)
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['faq'], url('faq', lang))]
     body = f'''
-<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Частые вопросы о правах на Бали", "Bali driving licence FAQ")}</h1>
-<p class="lead" data-enter="2">{tr("Если ответа нет, напишите нам. Ответим в чате.", "If your question isn't here, message us and we'll answer in chat.")}</p></div></section>
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Частые вопросы о правах на Бали", "Bali driving licence FAQ for foreigners")}</h1>
+<p class="lead" data-enter="2">{tr("Если ответа нет, напишите нам. Ответим в чате.", "Not covered here? Ask us in chat.")}</p></div></section>
 <section class="sec tight"><div class="wrap faq-grid"><div></div>{faq_html(lang, s["faq"])}</div></section>
 {cta_html(lang)}'''
-    write(url('faq', lang), page(lang, 'faq', url('faq', lang), tr('Вопросы о правах на Бали — BaliLocal', 'Bali driving licence FAQ — BaliLocal'),
-          tr('Ответы на частые вопросы: законно ли, нужен ли экзамен, как платить, сколько действуют права, где они работают.', 'Answers to common questions: is it legal, is there a test, how to pay, how long it lasts, where it works.'), body, ld=[faq_ld(s['faq'])], crumbs=crumbs))
+    write(url('faq', lang), page(lang, 'faq', url('faq', lang), tr('Вопросы о правах на Бали — BaliLocal', 'Bali Driving Licence FAQ: IDP, Tourist Visa, Price | BaliLocal'),
+          tr('Ответы на частые вопросы: законно ли, нужен ли экзамен, как платить, сколько действуют права, где они работают.', 'Does an IDP cover scooters? Can I apply on a tourist visa? When do I pay? Straight answers.'), body, ld=[faq_ld(s['faq'])], crumbs=crumbs))
 
 def contact(lang):
     ru = lang == 'ru'; t = T[lang]
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['contact'], url('contact', lang))]
     body = f'''
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Контакты", "Contact")}</h1>
-<p class="lead" data-enter="2">{tr("Удобнее всего написать в WhatsApp или Telegram. Сообщение уже будет набрано.", "The easiest way is WhatsApp or Telegram. Your message will be pre-typed.")}</p></div></section>
+<p class="lead" data-enter="2">{tr("Удобнее всего написать в WhatsApp или Telegram. Сообщение уже будет набрано.", "Quickest via WhatsApp or Telegram. Your first message is pre-written.")}</p></div></section>
 <section class="sec tight" id="chat"><div class="wrap split">
 <div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang)}</div>
 <ul class="checks"><li><b>{tr("Где оформляем", "Where")}</b> — Polresta Denpasar, Jl. Gunung Sanghyang, Denpasar</li>
@@ -431,8 +431,8 @@ def contact(lang):
 <li><b>{tr("Языки", "Languages")}</b> — {tr("русский, английский", "Russian, English")}</li></ul></div>
 <div data-reveal>{picture("beach" if have("beach") else "temple", lang, "photo")}</div>
 </div></section>'''
-    write(url('contact', lang), page(lang, 'contact', url('contact', lang), tr('Контакты — BaliLocal', 'Contact — BaliLocal'),
-          tr('Напишите BaliLocal в WhatsApp или Telegram. Оформление прав в полиции Денпасара.', 'Message BaliLocal on WhatsApp or Telegram. Licences are done at the Denpasar police office.'), body, crumbs=crumbs))
+    write(url('contact', lang), page(lang, 'contact', url('contact', lang), tr('Контакты — BaliLocal', 'Contact BaliLocal: WhatsApp & Telegram'),
+          tr('Напишите BaliLocal в WhatsApp или Telegram. Оформление прав в полиции Денпасара.', 'Message us to book your Bali licence. Applications are handled at Polresta Denpasar, Jl. Gunung Sanghyang.'), body, crumbs=crumbs))
 
 BALICOM = ("bali.com: International driving license for Bali", "https://bali.com/bali/travel-guide/transportation-guide/international-driving-license-for-bali/")
 TEMPO = ("Tempo: Indonesian Driver's License Can Be Used in 8 Countries Starting June 2025", "https://en.tempo.co/read/1874805/indonesian-drivers-license-can-be-used-in-8-countries-starting-june-2025")
@@ -471,13 +471,13 @@ def guides_index(lang):
     crumbs = [(t['home'], url('home', lang)), (t['guides'], path)]
     gs = guides_of(lang)
     body = f'''
-<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Статьи о правах на Бали", "Bali driving guides")}</h1>
-<p class="lead" data-enter="2">{tr("Коротко и по делу: что можно туристу, какие штрафы и где действуют индонезийские права.", "Short and practical: what tourists can do, the fines, and where the Indonesian licence works.")}</p></div></section>
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Статьи о правах на Бали", "Riding in Bali: guides")}</h1>
+<p class="lead" data-enter="2">{tr("Коротко и по делу: что можно туристу, какие штрафы и где действуют индонезийские права.", "What tourists can legally ride, the fines, and where your Indonesian SIM works.")}</p></div></section>
 <section class="sec tight"><div class="wrap"><div class="art-list">{"".join(f'<a href="/guides/{g["slug"]}.html" data-reveal><h3>{esc(g["h1"])}</h3><span>{esc(g["lead"])}</span></a>' for g in gs)}</div>
 <p class="other-langs" style="margin-top:32px;display:flex;gap:24px;flex-wrap:wrap">{"".join(f'<a class="link arrow" href="{url("guides", l)}" hreflang="{l}" lang="{l}">{GUIDES_IN[l]}</a>' for l in LANGS if l != lang)}</p></div></section>
 {cta_html(lang)}'''
-    write(path, page(lang, 'guides', path, tr('Статьи о правах на Бали — BaliLocal', 'Bali driving licence guides — BaliLocal'),
-          tr('Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.', 'Guides on driving licences in Bali for foreigners.'), body, crumbs=crumbs))
+    write(path, page(lang, 'guides', path, tr('Статьи о правах на Бали — BaliLocal', 'Bali Driving Guides for Foreigners | BaliLocal'),
+          tr('Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.', 'IDP vs local SIM, police fines in Bali and ASEAN recognition, explained by people who do this daily.'), body, crumbs=crumbs))
 
 def notfound():
     body = '''<section class="phead"><div class="wrap"><h1>Страница не найдена</h1><p class="lead">Page not found.</p><div class="btns"><a class="btn red" href="/">На главную</a><a class="btn ghost" href="/en/">English</a></div></div></section>'''
