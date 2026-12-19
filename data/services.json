@@ -74,9 +74,9 @@
             "text": "оформляем."
           },
           {
-            "level": "check",
-            "title": "Другая виза",
-            "text": "пришлите её фото, ответим за пару минут."
+            "level": "ok",
+            "title": "Любая другая виза",
+            "text": "тоже оформляем. Делаем всем."
           }
         ],
         "faq": [
@@ -292,9 +292,9 @@
             "text": "we can do it."
           },
           {
-            "level": "check",
-            "title": "Other visa",
-            "text": "send us a photo of it and we'll reply in a couple of minutes."
+            "level": "ok",
+            "title": "Any other visa",
+            "text": "we can do it too. We do it for everyone."
           }
         ],
         "faq": [
@@ -510,9 +510,9 @@
             "text": "оформлюємо."
           },
           {
-            "level": "check",
-            "title": "Інша віза",
-            "text": "надішліть її фото, відповімо за пару хвилин."
+            "level": "ok",
+            "title": "Будь-яка інша віза",
+            "text": "теж оформлюємо. Робимо всім."
           }
         ],
         "faq": [
@@ -728,9 +728,9 @@
             "text": "bisa."
           },
           {
-            "level": "check",
-            "title": "Visa lain",
-            "text": "kirim fotonya, kami jawab dalam beberapa menit."
+            "level": "ok",
+            "title": "Visa lainnya",
+            "text": "juga bisa. Kami layani semua."
           }
         ],
         "faq": [

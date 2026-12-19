@@ -14,7 +14,7 @@ const T = {
   ru: {
     hi: 'Здравствуйте! Оформляем индонезийские права на Бали за одно утро в полиции. Оплата только после того, как права у вас в руках.\n\nКакая у вас виза?',
     visa: [['tourist', 'Туристическая'], ['kitas', 'KITAS'], ['kitap', 'KITAP'], ['other', 'Другая'], ['unknown', 'Не знаю']],
-    visaOther: 'Ничего страшного, проверим по фото. Права всё равно, скорее всего, сделаем.',
+    visaOther: 'Не страшно: права оформляем с любой визой. Просто пришлите её фото.',
     plan: 'Какие права нужны?',
     plans: [['c', 'SIM C · байк'], ['a', 'SIM A · машина'], ['ac', 'Обе сразу']],
     price: p => `${PLAN_NAME[p]}: ${money(PRICE[p])} рупий. В цену входят госпошлина, медосмотр, психотест, сопровождение и перевод.`,
@@ -44,7 +44,7 @@ const T = {
   en: {
     hi: 'Hi! We get you an Indonesian driving licence in Bali in one morning at the police. You pay only once the licence is in your hands.\n\nWhat visa do you have?',
     visa: [['tourist', 'Tourist'], ['kitas', 'KITAS'], ['kitap', 'KITAP'], ['other', 'Other'], ['unknown', "Not sure"]],
-    visaOther: "No problem, we'll check from the photo. Most likely we can still do it.",
+    visaOther: "No problem: we do licences with any visa. Just send us a photo of it.",
     plan: 'Which licence do you need?',
     plans: [['c', 'SIM C · scooter'], ['a', 'SIM A · car'], ['ac', 'Both']],
     price: p => `${PLAN_NAME[p]}: IDR ${PRICE[p].toLocaleString('en-US')}. Includes government fee, medical check, psych test, escort and translation.`,
