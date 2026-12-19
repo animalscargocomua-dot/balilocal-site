@@ -42,6 +42,13 @@
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   }
 
+  // ---------- Выбор языка: закрывать по клику мимо и по Escape
+  var lm = document.querySelector('.lang-menu');
+  if (lm) {
+    document.addEventListener('click', function (e) { if (lm.open && !lm.contains(e.target)) lm.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lm.open) { lm.open = false; lm.querySelector('summary').focus(); } });
+  }
+
   // ---------- Первый экран: смена кадров
   var hero = document.querySelector('[data-hero]');
   if (hero) {
