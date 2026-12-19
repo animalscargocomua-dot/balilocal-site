@@ -4,7 +4,7 @@
       {
         "id": "sim",
         "active": true,
-        "icon": "scooter",
+        "icon": "document",
         "title": "Водительские права на Бали",
         "tagline": "Местные права на байк и машину за один визит в полицию",
         "summary": "Шесть лет водим иностранцев за правами в полицию Денпасара. Записываем, заполняем бумаги, встречаем на месте и всё переводим. От вас фото паспорта и полтора часа времени.",
@@ -55,7 +55,7 @@
           },
           {
             "title": "Права у вас на руках",
-            "text": "Обычно в тот же день, иногда на следующий. Пластиковая карточка на 5 лет, как у местных."
+            "text": "Обычно в тот же день, иногда на следующий. Пластиковая карточка на 5 лет. Платите только сейчас, когда права у вас."
           }
         ],
         "documents": [
@@ -98,7 +98,7 @@
           },
           {
             "q": "Как платить?",
-            "a": "500 000 рупий при записи, остальное когда права у вас в руках. Рупии, перевод на карту или USDT."
+            "a": "Только после того, как права у вас в руках. Никакой предоплаты. Рупии, перевод на карту или USDT."
           },
           {
             "q": "Сколько действуют права?",
@@ -114,6 +114,10 @@
           {
             "big": "6 лет",
             "text": "мы оформляем права на Бали. Знаем, какие бумаги нужны, в какое окно идти и что меняется в правилах."
+          },
+          {
+            "big": "0 рупий",
+            "text": "заранее. Платите только когда права у вас в руках."
           },
           {
             "big": "300–500 тыс.",
@@ -169,7 +173,29 @@
           }
         ],
         "abroad_title": "Права работают не только на Бали",
-        "abroad_text": "Индонезийский SIM признают страны АСЕАН по соглашению 1985 года. Летите дальше в Таиланд или Вьетнам — берите права с собой. Правила на месте у каждой страны свои, поэтому перед поездкой проверьте условия и возьмите паспорт."
+        "abroad_text": "Индонезийский SIM признают страны АСЕАН по соглашению 1985 года. Летите дальше в Таиланд или Вьетнам — берите права с собой. Правила на месте у каждой страны свои, поэтому перед поездкой проверьте условия и возьмите паспорт.",
+        "page": "prava/",
+        "soon": false
+      },
+      {
+        "id": "bike",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "scooter",
+        "title": "Аренда байка",
+        "tagline": "Скутер с доставкой к вашей вилле",
+        "summary": ""
+      },
+      {
+        "id": "housing",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "home",
+        "title": "Помощь с жильём",
+        "tagline": "Найдём виллу или комнату под ваш бюджет",
+        "summary": ""
       }
     ]
   },
@@ -178,7 +204,7 @@
       {
         "id": "sim",
         "active": true,
-        "icon": "scooter",
+        "icon": "document",
         "title": "Driving licence in Bali",
         "tagline": "Local licence for bike and car in one visit to the police",
         "summary": "For six years we've been taking foreigners to the Denpasar police for their licences. We book you in, fill in the forms, meet you there and translate everything. You bring your passport and an hour and a half.",
@@ -229,7 +255,7 @@
           },
           {
             "title": "Licence in your hands",
-            "text": "Usually the same day, sometimes the next. A plastic card valid for 5 years, same as locals have."
+            "text": "Usually the same day, sometimes the next. A plastic card valid for 5 years. You pay only now, once it's yours."
           }
         ],
         "documents": [
@@ -272,7 +298,7 @@
           },
           {
             "q": "How do I pay?",
-            "a": "IDR 500,000 when you book, the rest once the licence is in your hands. Rupiah, card transfer or USDT."
+            "a": "Only once the licence is in your hands. No deposit. Rupiah, card transfer or USDT."
           },
           {
             "q": "How long is it valid?",
@@ -288,6 +314,10 @@
           {
             "big": "6 years",
             "text": "we've been doing licences in Bali. We know the paperwork, the right desk and what changes in the rules."
+          },
+          {
+            "big": "IDR 0",
+            "text": "upfront. You pay only once the licence is in your hands."
           },
           {
             "big": "IDR 300–500k",
@@ -343,7 +373,29 @@
           }
         ],
         "abroad_title": "Your licence works beyond Bali",
-        "abroad_text": "The Indonesian SIM is recognised by ASEAN countries under a 1985 agreement. Flying on to Thailand or Vietnam? Take it with you. Each country has its own rules on the ground, so check the conditions before you travel and carry your passport."
+        "abroad_text": "The Indonesian SIM is recognised by ASEAN countries under a 1985 agreement. Flying on to Thailand or Vietnam? Take it with you. Each country has its own rules on the ground, so check the conditions before you travel and carry your passport.",
+        "page": "prava/",
+        "soon": false
+      },
+      {
+        "id": "bike",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "scooter",
+        "title": "Scooter rental",
+        "tagline": "A scooter delivered to your villa",
+        "summary": ""
+      },
+      {
+        "id": "housing",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "home",
+        "title": "Finding a place to live",
+        "tagline": "A villa or room that fits your budget",
+        "summary": ""
       }
     ]
   }

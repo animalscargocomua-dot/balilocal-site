@@ -34,6 +34,8 @@ collections:
             fields:
               - { name: id, label: "Адрес услуги (латиницей, без пробелов: sim, visa, kitas)", widget: string, pattern: ['^[a-z0-9-]+$', 'Только латиница, цифры и дефис'] }
               - { name: active, label: Показывать на сайте, widget: boolean, default: true }
+              - { name: soon, label: "Пометка «Скоро» (услуга ещё не работает)", widget: boolean, default: false }
+              - { name: page, label: "Отдельная страница (например prava/). Пусто — страница по адресу ?s=id", widget: string, required: false }
               - name: icon
                 label: Иконка
                 widget: select

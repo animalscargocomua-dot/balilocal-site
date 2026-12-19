@@ -3,7 +3,7 @@
   const T = {
     ru: { prices: 'Цены', how: 'Как проходит день', faq: 'Вопросы', book: 'Написать нам', services: 'Услуги',
       write: 'Написать в Telegram', seePrices: 'Смотреть цены', claim: 'Занять место', choose: 'Выбрать',
-      pricesTitle: 'Сколько стоит', included: 'В цену уже входят госпошлина, медосмотр, психотест и наше сопровождение в полиции. Больше ничего доплачивать не нужно. Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.', howSub: 'Обычно всё укладывается в одно утро. Вот как оно проходит.', formTitle: 'Напишите нам', formSub: 'Выберите права и мессенджер. Сообщение уже будет набрано, останется нажать «Отправить». Дальше всё расскажем в переписке и подберём день.', visa: 'Ваша виза', docs: 'Что понадобится', who: 'Кому подойдёт',
+      pricesTitle: 'Сколько стоит', included: 'В цену уже входят госпошлина, медосмотр, психотест и наше сопровождение в полиции. Больше ничего доплачивать не нужно. Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.', howSub: 'Обычно всё укладывается в одно утро. Вот как оно проходит.', formTitle: 'Напишите нам', formSubHome: 'Выберите, что нужно, и мессенджер. Сообщение уже будет набрано, останется нажать «Отправить».', formSub: 'Выберите права и мессенджер. Сообщение уже будет набрано, останется нажать «Отправить». Дальше всё расскажем в переписке и подберём день.', visa: 'Ваша виза', docs: 'Что понадобится', who: 'Кому подойдёт',
       faqTitle: 'Что обычно спрашивают', from: 'от', more: 'Подробнее', save: 'Экономия',
       name: 'Имя', contact: 'Telegram или WhatsApp', service: 'Услуга', option: 'Какие права нужны', date: 'Желаемая дата',
       comment: 'Комментарий', send: 'Отправить заявку', copy: 'Скопировать', copied: 'Скопировано',
@@ -11,10 +11,10 @@
       sendTg: 'Скопируйте текст и отправьте нам в Telegram, ответим в течение 15 минут.',
       noTg: 'Скопируйте текст. Контакт для отправки скоро появится на сайте.',
       copyFail: 'Выделите текст и скопируйте вручную.', loading: 'Загрузка…', fail: 'Не удалось загрузить данные. Обновите страницу.',
-      allServices: 'Все услуги', ourServices: 'Наши услуги', best: 'выгоднее' },
+      allServices: 'Все услуги', soon: 'Скоро', whichSvc: 'Что вас интересует', ourServices: 'Наши услуги', best: 'выгоднее' },
     en: { prices: 'Prices', how: 'How the day goes', faq: 'FAQ', book: 'Contact', services: 'Services',
       write: 'Message on Telegram', seePrices: 'See prices', claim: 'Claim a spot', choose: 'Choose',
-      pricesTitle: 'What it costs', included: 'The price already includes the government fee, medical check, psych test and our escort at the police office. Nothing else to pay. For comparison, agencies in Bali usually charge IDR 1.8–2.6 million for the same licence.', howSub: 'It usually fits into one morning. Here is how it goes.', formTitle: 'Message us', formSub: "Pick your licence and messenger. The message is pre-typed, just hit Send. We'll take it from there and find you a day.", visa: 'Your visa', docs: 'What we need from you', who: "Who it's for",
+      pricesTitle: 'What it costs', included: 'The price already includes the government fee, medical check, psych test and our escort at the police office. Nothing else to pay. For comparison, agencies in Bali usually charge IDR 1.8–2.6 million for the same licence.', howSub: 'It usually fits into one morning. Here is how it goes.', formTitle: 'Message us', formSubHome: 'Pick what you need and a messenger. The message is pre-typed, just hit Send.', formSub: "Pick your licence and messenger. The message is pre-typed, just hit Send. We'll take it from there and find you a day.", visa: 'Your visa', docs: 'What we need from you', who: "Who it's for",
       faqTitle: 'What people usually ask', from: 'from', more: 'Details', save: 'Save',
       name: 'Name', contact: 'Telegram or WhatsApp', service: 'Service', option: 'Which licence', date: 'Preferred date',
       comment: 'Comment', send: 'Send request', copy: 'Copy', copied: 'Copied',
@@ -22,7 +22,7 @@
       sendTg: 'Copy the text and send it to us on Telegram, we reply within 15 minutes.',
       noTg: 'Copy the text. Our contact will appear here soon.',
       copyFail: 'Select the text and copy it manually.', loading: 'Loading…', fail: "Couldn't load data. Please refresh.",
-      allServices: 'All services', ourServices: 'Our services', best: 'best value' }
+      allServices: 'All services', soon: 'Coming soon', whichSvc: 'What do you need', ourServices: 'Our services', best: 'best value' }
   };
 
   const ICONS = {
@@ -40,6 +40,9 @@
   const tgName = v => String(v || '').replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, '');
 
   let SITE = null, SERV = null;
+  const BASE = document.body.dataset.base || '';
+  const PAGE_SVC = document.body.dataset.service || '';
+  const rel = u => /^(https?:|\/|#|\?)/.test(u) ? u : BASE + u;
   let lang = 'ru';
   try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'ru' } catch (x) {}
 
@@ -51,7 +54,7 @@
   const yearsWord = n => lang === 'en' ? (n + ' years') : (n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'год' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'года' : 'лет'));
   const cardHTML = $('visual').innerHTML;
   const guidesRU = document.querySelector('#guides .guides').innerHTML;
-  const guidesEN = '<a class="svc" href="guides/bali-driving-licence-tourist.html"><h3>Bali driving licence on a tourist visa</h3><span class="note">Yes, you can. Here is how</span></a><a class="svc" href="guides/indonesian-licence-asean.html"><h3>Where the Indonesian licence is valid</h3><span class="note">Thailand, Vietnam and 7 more countries</span></a>';
+  const guidesEN = '<a class="svc" href="'+BASE+'guides/bali-driving-licence-tourist.html"><h3>Bali driving licence on a tourist visa</h3><span class="note">Yes, you can. Here is how</span></a><a class="svc" href="'+BASE+'guides/indonesian-licence-asean.html"><h3>Where the Indonesian licence is valid</h3><span class="note">Thailand, Vietnam and 7 more countries</span></a>';
 
   function render() {
     root.lang = lang; root.dataset.lang = lang;
@@ -59,46 +62,49 @@
     $('l-en').setAttribute('aria-pressed', lang === 'en');
     const site = pick(SITE);
     const list = (pick(SERV).services || []).filter(s => s.active !== false);
-    const id = new URLSearchParams(location.search).get('s');
-    const svc = list.find(s => s.id === id) || (list.length === 1 ? list[0] : null);
+    const id = PAGE_SVC || new URLSearchParams(location.search).get('s');
+    const svc = list.find(s => s.id === id && !s.soon) || null;
     const tg = tgName(site.telegram);
     const tgUrl = tg ? 'https://t.me/' + tg : '';
     const wa = String(site.whatsapp || '').replace(/\D/g, '');
 
-    $('logo').innerHTML = e(site.brand || 'BaliSIM').replace(/SIM$/, '<b>SIM</b>');
-    $('f1').textContent = '© ' + new Date().getFullYear() + ' ' + (site.brand || 'BaliSIM');
+    $('logo').innerHTML = e(site.brand || 'BaliLocal').replace(/^(Bali)(.+)$/, '$1<b>$2</b>'); $('logo').href = BASE || './';
+    $('f1').textContent = '© ' + new Date().getFullYear() + ' ' + (site.brand || 'BaliLocal');
     $('f2').textContent = site.footer || '';
     $('navtg').href = tgUrl || '#form';
     $('gh').textContent = lang === 'ru' ? 'Полезно знать' : 'Good to know';
     document.querySelector('#guides .guides').innerHTML = lang === 'ru' ? guidesRU : guidesEN;
+    const guidesHref = rel(lang === 'ru' ? 'guides/' : 'guides/index-en.html');
     const navItems = svc
-      ? [['#price', t('prices')], ['#how', t('how')], ['#faq', t('faq')], [lang === 'ru' ? 'guides/' : 'guides/index-en.html', lang === 'ru' ? 'Статьи' : 'Guides'], ['#form', t('book')]]
-      : [['#services', t('services')], ['#form', t('book')]];
-    if (svc && list.length > 1) navItems.unshift(['./', t('allServices')]);
+      ? [[BASE || './', t('allServices')], ['#price', t('prices')], ['#how', t('how')], ['#faq', t('faq')], ['#form', t('book')]]
+      : [['#services', t('services')], [guidesHref, lang === 'ru' ? 'Статьи' : 'Guides'], ['#form', t('book')]];
     $('links').innerHTML = navItems.map(([h, l]) => `<a href="${h}">${e(l)}</a>`).join('');
     LINKS.tg = tgUrl; LINKS.wa = wa;
     $('cta').innerHTML = `<a class="btn p" id="ctg" href="${e(tgLink(null) || '#form')}">${TG_ICON}Telegram</a><a class="btn wa" id="cwa" href="${e(waLink(null) || '#form')}">${WA_ICON}WhatsApp</a>`;
     $('fab').href = tgLink(null) || '#form'; $('fabwa').href = waLink(null) || '#form';
 
     const img = (svc && svc.image) || site.hero_image;
-    if (img && /^(https:\/\/|\/|assets\/)/.test(img)) { $('visual').innerHTML = ''; const im = new Image(); im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'; im.src = img; im.alt = svc?.title || site.brand || ''; $('visual').append(im) }
+    if (img && /^(https:\/\/|\/|assets\/)/.test(img)) { $('visual').innerHTML = ''; const im = new Image(); im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'; im.src = rel(img); im.alt = svc?.title || site.brand || ''; $('visual').append(im) }
+    else if (!svc) $('visual').innerHTML = tilesHTML(pick(SERV).services || []);
     else if (!$('visual').querySelector('.lic')) $('visual').innerHTML = cardHTML;
 
     const years = Number(site.years) || 0;
     const facts = [];
     if (years) facts.push((lang === 'ru' ? 'Работаем ' : 'In business for ') + yearsWord(years));
     if (svc) {
-      document.title = (svc.tagline || svc.title || '') + ' — ' + (site.brand || 'BaliSIM');
+      document.title = (svc.tagline || svc.title || '') + ' — ' + (site.brand || 'BaliLocal');
       const min = Math.min(...(svc.plans || []).map(p => p.price).filter(Boolean));
       if (isFinite(min)) facts.push(t('from') + ' ' + money(min) + ' IDR');
       facts.push(lang === 'ru' ? 'Права на 5 лет' : 'Valid for 5 years');
+      facts.push(lang === 'ru' ? 'Оплата после получения' : 'Pay after you get it');
       $('h1').textContent = svc.tagline || svc.title || '';
       $('lead').textContent = svc.summary || '';
       $('rest').innerHTML = serviceHTML(svc) + contactHTML(list, svc, site);
     } else {
-      document.title = (site.brand || 'BaliSIM') + ' — ' + (lang === 'ru' ? 'документы на Бали' : 'paperwork in Bali');
+      document.title = (site.brand || 'BaliLocal') + ' — ' + (lang === 'ru' ? 'права, байк и жильё на Бали' : 'licence, bike and housing in Bali');
       $('h1').textContent = site.hero_title || '';
       $('lead').textContent = site.hero_text || '';
+      facts.push(lang === 'ru' ? 'Всё в одном чате' : 'Everything in one chat');
       $('rest').innerHTML = homeHTML(list) + contactHTML(list, null, site);
     }
     facts.push(lang === 'ru' ? 'Говорим по-русски и по-английски' : 'We speak Russian and English');
@@ -106,11 +112,17 @@
     bindContact(list, svc);
   }
 
+  function tilesHTML(all) {
+    return `<ul class="tiles">` + all.filter(s => s.active !== false).map(s => `<li${s.soon ? ' class="soon"' : ''}>${ICONS[s.icon] || ICONS.document}<span><b>${e(s.title)}</b><small>${e(s.soon ? t('soon') : (s.price_from ? t('from') + ' ' + money(s.price_from) + ' IDR' : ''))}</small></span></li>`).join('') + `</ul>`;
+  }
+
   function homeHTML(list) {
-    return `<section class="band soft" id="services"><div class="in"><h2>${e(t('ourServices'))}</h2><div class="svcs">` +
-      list.map(s => `<a class="svc" href="?s=${encodeURIComponent(s.id)}"><h3>${e(s.title)}</h3><span class="note">${e(s.tagline)}</span>` +
-        (s.price_from ? `<span class="from">${e(t('from'))} ${money(s.price_from)} IDR</span>` : '') + `</a>`).join('') +
-      `</div></div></section>`;
+    return `<section class="band" id="services" style="padding-top:0"><div class="in"><h2>${e(t('ourServices'))}</h2><div class="svcs">` +
+      list.map(s => {
+        const inner = `${ICONS[s.icon] || ICONS.document}<h3>${e(s.title)}</h3><span class="note">${e(s.tagline)}</span>` +
+          (s.soon ? `<span class="from soonb">${e(t('soon'))}</span>` : (s.price_from ? `<span class="from">${e(t('from'))} ${money(s.price_from)} IDR</span>` : ''));
+        return s.soon ? `<div class="svc soon">${inner}</div>` : `<a class="svc" href="${e(s.page ? rel(s.page) : '?s=' + encodeURIComponent(s.id))}">${inner}</a>`;
+      }).join('') + `</div></div></section>`;
   }
 
   function serviceHTML(s) {
@@ -145,28 +157,32 @@
   const LINKS = { tg: '', wa: '' };
   const PLAN_CODE = n => String(n || '').toLowerCase().replace(/sim/g, '').replace(/[^a-z]/g, '') || 'x';
   const msgText = (svc, p) => {
+    if (!PAGE_SVC && !CUR.page) {
+      const s = p || svc;
+      return lang === 'ru' ? `Здравствуйте! Хочу узнать про «${s ? s.title : ''}». Нашёл вас на сайте.` : `Hi! I'd like to ask about "${s ? s.title : ''}". Found you on your website.`;
+    }
     const what = p ? p.name : '';
     return lang === 'ru'
       ? `Здравствуйте! Хочу оформить права${what ? ' ' + what : ''}. Нашёл вас на сайте.`
       : `Hi! I'd like to get a${what ? ' ' + what : ''} driving licence. Found you on your website.`;
   };
-  const CUR = { svc: null, p: null };
-  const tgLink = p => LINKS.tg ? LINKS.tg + '?start=' + encodeURIComponent(((CUR.svc && CUR.svc.id) || 'site') + '_' + (p ? PLAN_CODE(p.name) : 'x') + '_' + lang) : '';
+  const CUR = { svc: null, p: null, page: false };
+  const tgLink = p => LINKS.tg ? LINKS.tg + '?start=' + encodeURIComponent(CUR.page ? (((CUR.svc && CUR.svc.id) || 'site') + '_' + (p ? PLAN_CODE(p.name) : 'x') + '_' + lang) : ((p && p.id) || 'site') + '_x_' + lang) : '';
   const waLink = p => LINKS.wa ? 'https://wa.me/' + LINKS.wa + '?text=' + encodeURIComponent(msgText(CUR.svc, p)) : '';
 
   function contactHTML(list, svc, site) {
-    const plans = (svc && svc.plans) || [];
-    return `<section class="band soft" id="form"><div class="in split"><div><h2>${e(t('formTitle'))}</h2><p>${e(t('formSub'))}</p></div><div>` +
-      (plans.length ? `<p class="small" style="margin:0 0 10px">${e(t('option'))}</p><div class="pills" role="radiogroup" aria-label="${e(t('option'))}">` +
-        plans.map((p, i) => `<button type="button" role="radio" class="pill" data-i="${i}" aria-checked="${i === 0}">${e(p.name)}<small>${money(p.price)} IDR</small></button>`).join('') + `</div>` : '') +
+    const plans = svc ? (svc.plans || []) : list.map(s => ({ name: s.title, price: s.soon ? 0 : s.price_from, soon: s.soon }));
+    return `<section class="band soft" id="form"><div class="in split"><div><h2>${e(t('formTitle'))}</h2><p>${e(svc ? t('formSub') : t('formSubHome'))}</p></div><div>` +
+      (plans.length ? `<p class="small" style="margin:0 0 10px">${e(svc ? t('option') : t('whichSvc'))}</p><div class="pills" role="radiogroup" aria-label="${e(t('option'))}">` +
+        plans.map((p, i) => `<button type="button" role="radio" class="pill" data-i="${i}" aria-checked="${i === 0}">${e(p.name)}<small>${p.soon ? e(t('soon')) : (svc ? '' : e(t('from')) + ' ') + money(p.price) + ' IDR'}</small></button>`).join('') + `</div>` : '') +
       `<div class="go"><a class="btn big tgb" id="gotg" href="#form">${TG_ICON}<span>${e(lang === 'ru' ? 'Написать в Telegram' : 'Message on Telegram')}</span></a>` +
       `<a class="btn big wa" id="gowa" href="#form">${WA_ICON}<span>${e(lang === 'ru' ? 'Написать в WhatsApp' : 'Message on WhatsApp')}</span></a></div>` +
       `<p class="small" id="preview" style="margin-top:14px"></p></div></div></section>`;
   }
 
   function bindContact(list, svc) {
-    CUR.svc = svc || list[0] || null;
-    const plans = (CUR.svc && CUR.svc.plans) || [];
+    CUR.page = !!svc; CUR.svc = svc || null;
+    const plans = svc ? (svc.plans || []) : list;
     const set = i => {
       CUR.p = plans[i] || null;
       document.querySelectorAll('.pill').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.i === i)));
@@ -200,7 +216,7 @@
   }
 
   const get = p => fetch(p, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(p); return r.json() });
-  Promise.all([get('data/site.json'), get('data/services.json')])
+  Promise.all([get(BASE + 'data/site.json'), get(BASE + 'data/services.json')])
     .then(([a, b]) => { SITE = a; SERV = b; render(); analytics(a.ru || {}) })
     .catch(() => { const l = $('load'); if (l) l.textContent = T[lang].fail });
 }
