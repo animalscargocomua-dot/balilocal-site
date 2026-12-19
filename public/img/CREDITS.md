@@ -20,3 +20,10 @@
 | district-canggu | Antoine Lecoquierre | https://unsplash.com/photos/IAJCa5JcbeI |
 | district-ubud | Mitch Hodiono | https://unsplash.com/photos/VgsbvYcyCUE |
 | district-uluwatu | Jared Schwitzke | https://unsplash.com/photos/aVvckzTWWCc |
+| district-seminyak | Felipe Palacio | https://unsplash.com/photos/3GigycWLG0c |
+| district-pererenan | Ari Kurniawan | https://unsplash.com/photos/wAg0NlNOd4M |
+| district-umalas | Timur Kozmenko | https://unsplash.com/photos/yJw24vLHCuo (рисовые поля в районе Чангу, иллюстрация) |
+| district-jimbaran | rangga fauzi | https://unsplash.com/photos/bbnMFeYuTk0 |
+| district-nusadua | jarrad horne | https://unsplash.com/photos/c-UJQKs8fFU |
+| district-sanur | Chema Photo | https://unsplash.com/photos/hJCpsYjPB-g |
+| district-tabanan | Nick Fewings | https://unsplash.com/photos/vVkayXvZnwQ |

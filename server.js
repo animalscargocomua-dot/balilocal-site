@@ -128,6 +128,13 @@ for (const lang of LANGS) {
     });
   }
 
+  app.get(P.areas, (req, res) => {
+    const settings = getSettings();
+    const cr = pub.crumbs([homeCrumb, { name: t.districts_title, url: P.areas }], siteUrl(settings));
+    render(res, lang, { settings, title: `${t.districts_title} · BaliLocal`, description: t.areas_page_lead, canonical: P.areas, alternates: alt('areas'), section: 'areas', jsonld: [cr.ld] },
+      pub.areasPage({ lang, crumbsHtml: cr.html, settings }));
+  });
+
   app.get(P.articles, (req, res) => {
     const settings = getSettings();
     const tcol = lang === 'en' ? 'title_en' : 'title_ru';
@@ -230,7 +237,7 @@ app.get('/sitemap.xml', (req, res) => {
       void lang;
     }
   };
-  for (const key of ['home', 'sale', 'rent', 'contacts']) add({ ru: PATHS.ru[key], en: PATHS.en[key] });
+  for (const key of ['home', 'sale', 'rent', 'areas', 'contacts']) add({ ru: PATHS.ru[key], en: PATHS.en[key] });
   if (s.about_ru) add({ ru: PATHS.ru.about, ...(s.about_en ? { en: PATHS.en.about } : {}) });
   if (navFlags('ru').faq) add({ ru: PATHS.ru.faq, en: PATHS.en.faq });
   if (navFlags('ru').articles) add({ ru: PATHS.ru.articles, en: PATHS.en.articles });
@@ -458,7 +465,8 @@ app.post('/admin/villas/:id/photos/order', auth.requireAdmin, (req, res) => {
   res.json({ photos: photoJson(id) });
 });
 app.get('/admin/api/areas', auth.requireAdmin, (req, res) => {
-  res.json(db.prepare(`SELECT DISTINCT area FROM villas WHERE area != '' ORDER BY area`).all().map((r) => r.area));
+  const used = db.prepare(`SELECT DISTINCT area FROM villas WHERE area != ''`).all().map((r) => r.area);
+  res.json([...new Set([...require('./lib/i18n').DISTRICTS.map((d) => d.area), ...used])].sort());
 });
 
 // ---------- Статьи ----------

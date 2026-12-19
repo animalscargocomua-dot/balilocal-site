@@ -485,28 +485,24 @@ body.no-hero .site-header { background: rgba(28,28,28,.96); }
 }
 .section-head .link-arrow { white-space: nowrap; }
 
-/* Метка примера и районы */
 .card-flag.is-example { background: var(--accent); color: #fff; }
 .tag-example { background: #fff; color: var(--ink); }
 .notice-example { border-left-color: var(--accent); background: #fff3f0; }
-.district-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
-.district { display: grid; gap: 10px; text-decoration: none; align-content: start; }
-.district-img { border-radius: var(--r-img); overflow: hidden; aspect-ratio: 4 / 5; margin-bottom: 8px; }
+/* Районы */
+.district-track { grid-auto-columns: clamp(260px, 26vw, 360px); }
+.district { display: grid; gap: 8px; align-content: start; }
+.district-img { display: block; border-radius: var(--r-img); overflow: hidden; aspect-ratio: 4 / 5; margin-bottom: 10px; }
 .district-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .district:hover .district-img img { transform: scale(1.05); }
-.district h3 { font: 400 1.9rem/1.1 var(--ui); letter-spacing: -.04em; margin: 0; }
+.district h3 { font: 400 1.7rem/1.1 var(--ui); letter-spacing: -.04em; margin: 0; }
+.district h3 a { text-decoration: none; }
+.district h3 a:hover { color: var(--accent); }
 .district p { margin: 0; color: var(--muted-dark); }
-.district .link-arrow { margin-top: 6px; color: #fff; }
-@media (max-width: 860px) { .district-grid { grid-template-columns: 1fr; } .district-img { aspect-ratio: 16 / 11; } }
-.card[hidden] { display: none; }
-
-/* О нас: фото основательницы */
-.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-.founder { margin: 0; }
-.founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-img); }
-.founder figcaption { display: grid; gap: 2px; margin-top: 14px; }
-.founder figcaption strong { font: 400 1.4rem/1.2 var(--ui); letter-spacing: -.03em; }
-.founder figcaption span { color: var(--muted); font-size: .92rem; }
-.about-text .h3 { font: 400 1.8rem/1.15 var(--ui); letter-spacing: -.035em; margin: 28px 0 18px; }
-.about-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-@media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+.district-links { display: flex; gap: 22px; margin-top: 6px !important; }
+.district-links a { color: #fff; }
+.section-head .lead-sm { margin-top: 8px; }
+.section-areas { padding-top: clamp(24px, 3vw, 40px); }
+@media (max-width: 680px) { .district-track { grid-auto-columns: 78%; } .district-img { aspect-ratio: 4 / 4.4; } }
+.section-areas .district-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px); }
+.section-areas .district-img { aspect-ratio: 3 / 2; }
+@media (max-width: 760px) { .section-areas .district-grid { grid-template-columns: 1fr; } }

@@ -1,6 +1,6 @@
 'use strict';
 const { esc, richText, plain, formatPrice, formatNum, formatDate, digits, tgHandle } = require('../lib/util');
-const { PATHS, T, areaName } = require('../lib/i18n');
+const { PATHS, T, areaName, DISTRICTS } = require('../lib/i18n');
 const img = require('../lib/images');
 
 const ICON = {
@@ -120,7 +120,7 @@ function layout(ctx, body) {
   const switchHref = alternates[other] || PATHS[other].home;
   const link = (key, label) => `<a href="${P[key]}"${section === key ? ' aria-current="page"' : ''}>${label}</a>`;
   const navLinks = [
-    link('sale', t.nav_sale), link('rent', t.nav_rent),
+    link('sale', t.nav_sale), link('rent', t.nav_rent), link('areas', t.nav_areas),
     nav.articles ? link('articles', t.nav_articles) : '',
     nav.faq ? link('faq', t.nav_faq) : '',
     link('about', t.nav_about), link('contacts', t.nav_contacts),
@@ -181,7 +181,7 @@ ${body}
         <p>${t.footer_note}</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="${P.sale}">${t.nav_sale}</a><a href="${P.rent}">${t.nav_rent}</a>
+        <a href="${P.sale}">${t.nav_sale}</a><a href="${P.rent}">${t.nav_rent}</a><a href="${P.areas}">${t.nav_areas}</a>
         ${nav.articles ? `<a href="${P.articles}">${t.nav_articles}</a>` : ''}${nav.faq ? `<a href="${P.faq}">${t.nav_faq}</a>` : ''}
         <a href="${P.about}">${t.nav_about}</a><a href="${P.contacts}">${t.nav_contacts}</a>
       </nav>
@@ -262,10 +262,8 @@ function home(ctx) {
 
   <section class="section districts">
     <div class="wrap">
-      <div class="split reveal"><h2 class="h2">${t.districts_title}</h2><p class="lead-sm">${t.districts_lead}</p></div>
-      <div class="district-grid">${t.districts.map(([key, name, text], i) => `<a class="district reveal" href="${P.sale}?area=${encodeURIComponent(['Чангу', 'Убуд', 'Улувату'][i])}">
-        <div class="district-img">${brandImg('district-' + key, { sizes: '(min-width: 900px) 33vw, 100vw' })}</div>
-        <h3>${name}</h3><p>${text}</p><span class="link-arrow">${t.district_cta} ${ICON.arrow}</span></a>`).join('')}</div>
+      <div class="section-head reveal"><div><h2 class="h2">${t.districts_title}</h2><p class="lead-sm">${t.districts_lead}</p></div><a class="link-arrow" href="${P.areas}">${t.all_areas} ${ICON.arrow}</a></div>
+      <div class="rail" data-rail><div class="rail-track district-track">${DISTRICTS.map((d) => districtCard(d, lang)).join('')}</div></div>
     </div>
   </section>
 
@@ -286,6 +284,25 @@ function home(ctx) {
   ${faqs.length ? `<section class="sheet"><div class="wrap narrow"><h2 class="h2">${t.faq_title}</h2>${faqList(faqs.slice(0, 5), lang)}
     <p><a class="link-arrow" href="${P.faq}">${t.see_all} ${ICON.arrow}</a></p></div></section>` : ''}
   ${contactBand(c, t)}`;
+}
+
+function districtCard(d, lang, { full = false } = {}) {
+  const t = T[lang]; const P = PATHS[lang];
+  const [name, text] = d[lang];
+  const q = '?area=' + encodeURIComponent(d.area);
+  return `<article class="district card">
+    <a class="district-img" href="${P.sale}${q}" tabindex="-1" aria-hidden="true">${brandImg('district-' + d.key, { sizes: full ? '(min-width: 900px) 33vw, 100vw' : '(min-width: 900px) 26vw, 80vw' })}</a>
+    <h3><a href="${P.sale}${q}">${esc(name)}</a></h3>
+    <p>${esc(text)}</p>
+    <p class="district-links"><a class="link-arrow" href="${P.sale}${q}">${t.area_buy} ${ICON.arrow}</a><a class="link-arrow" href="${P.rent}${q}">${t.area_rent} ${ICON.arrow}</a></p>
+  </article>`;
+}
+
+function areasPage(ctx) {
+  const { lang, crumbsHtml, settings } = ctx; const t = T[lang];
+  return `<section class="page-head"><div class="wrap">${crumbsHtml}<h1 class="h1">${t.districts_title}</h1><p class="lead-sm">${t.areas_page_lead}</p></div></section>
+  <section class="section section-areas"><div class="wrap"><div class="grid cards district-grid">${DISTRICTS.map((d) => districtCard(d, lang, { full: true })).join('')}</div></div></section>
+  ${contactBand(contactLinks(settings, lang), t)}`;
 }
 
 function contactBand(c, t) {
@@ -558,4 +575,4 @@ function notFound(ctx) {
     <p class="nf-actions"><a class="btn btn-dark" href="${PATHS[ctx.lang].home}">${t.to_home}</a><a class="btn btn-text" href="${PATHS[ctx.lang].sale}">${t.nav_sale}</a><a class="btn btn-text" href="${PATHS[ctx.lang].rent}">${t.nav_rent}</a></p></div></section>`;
 }
 
-module.exports = { layout, home, catalog, villa, articlesList, article, faqPage, about, contacts, notFound, crumbs, villaUrl, articleUrl, tr, priceText, locText, photoAlt, contactLinks };
+module.exports = { areasPage, layout, home, catalog, villa, articlesList, article, faqPage, about, contacts, notFound, crumbs, villaUrl, articleUrl, tr, priceText, locText, photoAlt, contactLinks };
