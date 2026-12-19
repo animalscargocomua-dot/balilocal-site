@@ -1,11 +1,16 @@
-# BaliSIM — сайт услуг на Бали
+# BaliLocal — gobalilocal.com
 
-Статический сайт: `index.html` + `app.js` + `style.css`. Весь контент в `data/`:
-- `data/services.json` — услуги (на русском и английском). Одна активная услуга — главная показывает её целиком. Две и больше — главная показывает каталог, у каждой услуги своя страница `/?s=<id>`.
-- `data/site.json` — бренд, тексты главной, Telegram и WhatsApp для заявок.
+Многостраничный статический сайт на русском и английском. Страницы генерирует `_build/build.py` из:
+- `data/services.json` — услуги, цены, шаги, вопросы (RU и EN);
+- `data/site.json` — бренд, WhatsApp и Telegram, аналитика;
+- `_build/guides_content.py` — тексты статей.
 
-## Админ-панель
-`/admin/` — Sveltia CMS. Вход через GitHub (кнопка «Sign In with Token», нужен fine-grained токен с правом Contents: Read and write на этот репозиторий). Каждое сохранение = коммит, хостинг пересобирает сайт сам.
+Дизайн: `assets/site.css`, поведение (меню, появление блоков): `assets/site.js`, фото: `assets/photos/`.
 
-## Хостинг
-Любой статический: GitHub Pages, Cloudflare Pages, Netlify. Сборка не нужна, корень репозитория = сайт.
+## Как обновлять
+- Через админку `/admin/` (Sveltia CMS): сохранение меняет `data/*.json`, GitHub Actions (`.github/workflows/build.yml`) сам пересобирает страницы и публикует.
+- Вручную: `python3 _build/build.py` из корня, затем commit и push.
+
+## Адреса
+RU: `/`, `/prava/`, `/uslugi/`, `/o-nas/`, `/voprosy/`, `/kontakty/`, `/guides/`.
+EN: `/en/`, `/en/prava/`, `/en/services/`, `/en/about/`, `/en/faq/`, `/en/contact/`, `/guides/index-en.html`.
