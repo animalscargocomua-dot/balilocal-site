@@ -3,7 +3,8 @@
 Многостраничный статический сайт на русском, английском, украинском и индонезийском. Страницы генерирует `_build/build.py` из:
 - `data/services.json` — услуги, цены, шаги, вопросы (RU и EN);
 - `data/site.json` — бренд, WhatsApp и Telegram, аналитика;
-- `_build/guides_content.py` — тексты статей.
+- `_build/guides_content.py` — тексты статей;
+- `_build/news_content.py` — новости (`/news/<slug>/` на 4 языках, у каждого свой текст, только факты с источником).
 
 Дизайн: `assets/site.css`, поведение (меню, появление блоков): `assets/site.js`, фото: `assets/photos/`.
 
