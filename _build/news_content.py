@@ -6,6 +6,67 @@ every item ends with a natural link to the licence page (the build adds the CTA 
 Newest first is not required: the build sorts by date."""
 
 N = [
+
+ dict(slug="operasi-lilin-agung-2026-new-year", date="2026-12-18", guide="fines",
+  sources=[("Bali Post, 18.12.2026", "https://www.balipost.com/news/2026/12/18/606340/Polda-Bali-Gelar-Latpraops-Lilin...html"),
+           ("JPNN Bali, 18.12.2026", "https://bali.jpnn.com/bali-terkini/46334/3763-personel-siaga-di-31-pos-pengamanan-ratusan-objek-jadi-titik-pengawasan")],
+  ru=dict(
+   title="Новый год на Бали: с 23 декабря полиция выходит на операцию Lilin Agung",
+   desc="С 23 декабря 2026 по 3 января 2027 на Бали идёт операция Lilin Agung: 3 763 человека, 31 пост, патрули на дорогах к туристическим местам. Что учесть, если ездите на байке.",
+   h1="Lilin Agung: что ждёт на дорогах Бали в праздники",
+   lead="На праздники полиции на улицах станет заметно больше. Рассказываем, где и когда.",
+   body=[
+    ("p","18 декабря полиция Бали провела подготовку к операции Lilin Agung 2026. Она охраняет остров на Рождество и Новый год и идёт 12 дней: с 23 декабря 2026 по 3 января 2027."),
+    ("h2","Цифры"),
+    ("ul",["3 763 человека: 1 964 полицейских и 1 799 сотрудников других служб.",
+           "31 пост: 16 охранных, 10 сервисных и 5 объединённых.",
+           "Под наблюдением 109 туристических мест, 58 торговых центров, аэропорт, 9 портов и 13 терминалов."]),
+    ("h2","Где будет плотнее всего"),
+    ("p","В новогоднюю ночь ещё 124 человека встанут в местах скопления людей в Денпасаре и Бадунге: площадь Пупутан, монумент Баджра Сандхи, парк Луминтанг и пляж Кута. На учениях отдельно отрабатывали регулирование движения и патрули на дорогах к туристическим зонам."),
+    ("h2","Что это значит для вас"),
+    ("p","Полиция говорит о профилактике и мягком подходе, отдельно о штрафах для иностранцев не сообщалось. Но патрулей и постов на дорогах к пляжам и центрам будет больше, а значит и шанс, что вас остановят. Возьмите с собой права нужной категории и STNK байка."),
+    ("p","Если прав на байк нет, их можно сделать до праздников. Мы оформляем SIM C иностранцам с любой визой: 1–1,5 часа в полиции Денпасара, карточка в тот же день. Полиция принимает по будням, так что лучше успеть до 24 декабря."),
+   ]),
+  en=dict(
+   title="Bali Christmas & New Year 2026/27: police operation Lilin Agung, 23 Dec – 3 Jan",
+   desc="Bali police run Operation Lilin Agung from 23 December 2026 to 3 January 2027 with 3,763 personnel and 31 posts, plus extra patrols on roads to tourist areas.",
+   h1="Lilin Agung 2026: more police on Bali's roads over the holidays",
+   lead="Riding to a New Year's party in Kuta? Expect more officers along the way.",
+   body=[
+    ("p","Bali Police held the drill for Operation Lilin Agung 2026 on 18 December. The operation covers Christmas and New Year and runs for 12 days, from 23 December 2026 to 3 January 2027."),
+    ("table",[["Lilin Agung 2026","Figure"],["Personnel","3,763 (1,964 police, 1,799 other agencies)"],["Posts","31 (16 security, 10 service, 5 integrated)"],["Tourist sites watched","109"],["Extra NYE officers in Denpasar & Badung","124"]]),
+    ("h2","Where it gets busy"),
+    ("p","On New Year's Eve the extra officers cover crowd spots including Puputan Badung square, Bajra Sandhi monument, Lumintang city park and Kuta Beach. The drill also rehearsed traffic management and patrols on roads leading to tourist areas."),
+    ("h2","For riders"),
+    ("p","Police describe the approach as preventive and humane, and said nothing specific about fines for foreigners. Still, more patrols on beach and nightlife roads mean more chances of being stopped. Carry a licence with the motorbike class and the bike's STNK."),
+    ("p","No motorbike licence yet? We get Indonesian SIM C done for foreigners on any visa, same day. Police licensing runs on weekdays, so aim for before 24 December."),
+   ]),
+  uk=dict(
+   title="Новий рік на Балі: операція Lilin Agung з 23 грудня по 3 січня",
+   desc="Поліція Балі проводить операцію Lilin Agung 2026 з 23 грудня по 3 січня 2027: 3 763 особи, 31 пост, патрулі на дорогах до туристичних зон. Що взяти з собою.",
+   h1="Lilin Agung 2026: свята на Балі під наглядом поліції",
+   lead="Коротко про святкову операцію поліції і про те, що мати при собі в дорозі.",
+   body=[
+    ("p","На Різдво і Новий рік поліція Балі проводить операцію Lilin Agung 2026. Вона триває з 23 грудня 2026 по 3 січня 2027, підготовчі навчання пройшли 18 грудня."),
+    ("p","Залучено 3 763 особи, з них 1 964 поліцейських. Працюватиме 31 пост. Під наглядом 109 туристичних місць, торгові центри, аеропорт і порти. У новорічну ніч ще 124 поліцейських стануть у місцях скупчення людей у Денпасарі та Бадунгу, зокрема на пляжі Кута."),
+    ("h2","Що взяти з собою"),
+    ("ol",["Права з категорією A, якщо їдете на байку.","Техпаспорт байка STNK.","Шолом, і для пасажира теж."]),
+    ("p","Поліція обіцяє профілактичний підхід, про штрафи для іноземців окремо не говорили. Але постів на дорогах до пляжів більше."),
+    ("p","Ми оформлюємо індонезійські права іноземцям з будь-якою візою, за 1–1,5 години в поліції Денпасара. До свят ще можна встигнути: поліція приймає в будні."),
+   ]),
+  id=dict(
+   title="Operasi Lilin Agung 2026 Bali: 23 Desember–3 Januari, 3.763 personel",
+   desc="Polda Bali menggelar Operasi Lilin Agung 2026 pada 23 Desember 2026–3 Januari 2027 dengan 3.763 personel dan 31 pos. Info penting bagi pemilik rental dan vila.",
+   h1="Operasi Lilin Agung 2026: pengamanan Nataru di Bali",
+   lead="Ringkasan untuk pelaku usaha pariwisata yang tamunya berkendara selama libur akhir tahun.",
+   body=[
+    ("p","Polda Bali menggelar Latpraops Lilin Agung 2026 pada 18 Desember. Operasi berlangsung 12 hari, 23 Desember 2026–3 Januari 2027, dibuka oleh Wakapolda Bali Brigjen Pol I Made Astawa."),
+    ("ul",["3.763 personel gabungan: 1.964 Polri dan 1.799 instansi terkait.","31 pos: 16 pos pengamanan, 10 pos pelayanan, 5 pos terpadu.","Objek pengamanan: 612 gereja dan tempat ibadah, 109 objek wisata, 58 pusat perbelanjaan, 13 terminal, 9 pelabuhan, 1 bandara."]),
+    ("h2","Malam tahun baru"),
+    ("p","124 personel tambahan disiagakan di titik keramaian Denpasar dan Badung, antara lain Lapangan Puputan Badung, Monumen Bajra Sandhi, Taman Kota Lumintang dan Pantai Kuta. Pengaturan arus lalu lintas dan patroli menuju kawasan wisata juga disiapkan."),
+    ("h2","Untuk pemilik rental dan vila"),
+    ("p","Ingatkan tamu asing untuk membawa SIM sesuai golongan, STNK dan helm. Tamu yang belum punya SIM bisa kami bantu urus SIM C atau SIM A dengan visa apa pun, satu kunjungan ke Polresta Denpasar, sebaiknya sebelum 24 Desember."),
+   ])),
  dict(slug="zebra-agung-2026-foreigners", date="2026-11-16", guide="fines",
   sources=[("ANTARA News, 16.11.2026", "https://en.antaranews.com/news/442883/bali-police-chief-urges-foreigners-to-obey-traffic-laws"),
            ("Deep Arrival, 16.11.2026", "https://deeparrival.com/news/bali-operation-zebra-agung-traffic-crackdown-tourists-november-16-29-2026/")],
