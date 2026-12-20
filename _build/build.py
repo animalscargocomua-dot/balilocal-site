@@ -22,7 +22,7 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID'}
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id'}
 SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
-GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries'}
+GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali'}
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
 NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita'}
 MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'}
@@ -489,10 +489,18 @@ TEMPO = ("Tempo: Indonesian Driver's License Can Be Used in 8 Countries Starting
 DETIK = ("detikOto: denda tidak punya SIM dan tidak bawa SIM (UU 22/2009)", "https://oto.detik.com/berita/d-6222264/ditilang-bayar-berapa-segini-denda-tak-ada-sim-tak-pakai-helm-dan-jalan-kepelanan")
 HUKUM = ("Hukumonline: masa berlaku SIM untuk WNA (Perpol 5/2021)", "https://www.hukumonline.com/klinik/a/masa-berlaku-sim-untuk-wna-lt555ecfcb9891e/")
 NRMA = ("NRMA (Australia): licence, IDP and travel insurance for scooter riders overseas", "https://www.mynrma.com.au/open-road/advice-and-how-to/travel-advice/warning-about-overseas-scooter-accidents")
-SRC = {"tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
+GOVUK_IDP = ("GOV.UK: International Driving Permit types by country (Indonesia: 1968)", "https://www.gov.uk/driving-abroad/international-driving-permit")
+GOVUK_ID = ("GOV.UK foreign travel advice, Indonesia: safety and security (driving)", "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security")
+SMART = ("Smartraveller (Australian Government): Indonesia", "https://www.smartraveller.gov.au/destinations/asia/indonesia")
+STATEGOV = ("U.S. Department of State: Indonesia travel advisory (traffic laws)", "https://travel.state.gov/en/international-travel/travel-advisories/indonesia.html")
+AAAIDP = ("AAA: International Driving Permit (1949 Convention)", "https://www.aaa.com/international/idp.html")
+CGIBALI = ("Consulate General of India, Bali: guidance for Indian tourists", "https://cgibali.gov.in/page/guidance-for-indian-tourists")
+HUKUM_EN = ("Hukumonline: can a foreigner have a driving licence in Indonesia (Perpol 5/2021)", "https://hukumonline.com/klinik/a/can-a-foreigner-have-a-driving-license-in-indonesia--lt64d48b4c71666/")
+SRC = {"homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
 def block(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
+    if kind == 'pa': return f'<p>{esc(v[0])}<a href="{esc(v[2])}">{esc(v[1])}</a>{esc(v[3])}</p>'
     if kind in ('ul', 'ol'): return f'<{kind}>' + ''.join(f'<li>{esc(x)}</li>' for x in v) + f'</{kind}>'
     if kind == 'table':
         h, *rows = v
