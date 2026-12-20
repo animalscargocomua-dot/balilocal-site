@@ -229,7 +229,9 @@ def plans_html(lang):
                  f'<div class="note">{esc(p["note"])}</div><div class="amt">{money(p["price"], lang)}<small>IDR</small><span class="usd">{usd(p["price"])}</span></div>'
                  f'<div class="btns">{chat_buttons(lang, p["name"], code, sm=True)}</div></div>')
     incl = (tr('В цену входят госпошлина, медосмотр, психотест, сопровождение в полиции и перевод. Платите только после того, как права у вас в руках.', 'The price includes the government fee, medical check, psych test, escort at the police office and translation. You pay only once the licence is in your hands.'))
-    return f'<div class="plans">{rows}</div><p class="incl">{incl}</p>'
+    fee = tr('Сама государственная пошлина за новые права — 100 000 IDR за SIM C и 120 000 IDR за SIM A. Остальное — медосмотр, психотест и наша работа: запись, документы, сопровождение и перевод. Пошлина по', 'The government fee itself is IDR 100,000 for a new SIM C and IDR 120,000 for a new SIM A. The rest covers the medical check, psych test and our work: booking, paperwork, escort and translation. Fee source:')
+    fee += ' <a href="https://www.peraturan.go.id/files/pp76-2020bt.pdf" target="_blank" rel="noopener">PP 76/2020</a> (' + tr('проверено 20.12.2026', 'checked 20 Dec 2026') + ').'
+    return f'<div class="plans">{rows}</div><p class="incl">{incl}</p><p class="incl">{fee}</p>'
 
 def steps_html(lang):
     return '<ol class="steps">' + ''.join(f'<li data-reveal><h3>{esc(st["title"])}</h3><p>{esc(st["text"])}</p></li>' for st in svc_of(lang)['steps']) + '</ol>'
