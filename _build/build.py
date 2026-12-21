@@ -14,6 +14,9 @@ V = json.load(open('data/services.json'))
 esc = lambda s: html.escape(str(s or ''), quote=True)
 LANGS = ('en', 'ru', 'uk', 'id')
 UPDATED = '2026-12-19'
+LASTMOD = {}
+def human_date(d, lang):
+    y, m, dd = d.split('-'); return f"{int(dd)} {MONTHS[lang].split()[int(m) - 1]} {y}"
 UPDATED_H = {'ru': '19 декабря 2026', 'en': '19 December 2026', 'uk': '19 грудня 2026', 'id': '19 Desember 2026'}
 OG_LOCALE = {'ru': 'ru_RU', 'en': 'en_US', 'uk': 'uk_UA', 'id': 'id_ID'}
 LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID'}
@@ -22,7 +25,7 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID'}
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id'}
 SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
-GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali'}
+GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali'}
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
 NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita'}
 MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'}
@@ -496,7 +499,11 @@ STATEGOV = ("U.S. Department of State: Indonesia travel advisory (traffic laws)"
 AAAIDP = ("AAA: International Driving Permit (1949 Convention)", "https://www.aaa.com/international/idp.html")
 CGIBALI = ("Consulate General of India, Bali: guidance for Indian tourists", "https://cgibali.gov.in/page/guidance-for-indian-tourists")
 HUKUM_EN = ("Hukumonline: can a foreigner have a driving licence in Indonesia (Perpol 5/2021)", "https://hukumonline.com/klinik/a/can-a-foreigner-have-a-driving-license-in-indonesia--lt64d48b4c71666/")
-SRC = {"homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
+KDMID = ("МИД России, консульский портал: общая информация об Индонезии", "https://www.kdmid.ru/docs/indonesia/information-about-the-country/")
+UNTC68 = ("Реестр договоров ООН: Конвенция о дорожном движении 1968 г., статус и оговорки", "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20XI/XI-B-19.en.xml")
+PDD_FEE = ("pddmaster.ru: госпошлина за МВУ с 1 сентября 2025 (271-ФЗ)", "https://pddmaster.ru/novoe/vu-0925.html")
+PDD_TERM = ("pddmaster.ru: срок действия МВУ (п. 33 Правил выдачи ВУ)", "https://pddmaster.ru/otvet/srok-mvu-22.html")
+SRC = {"rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
 def block(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
@@ -519,6 +526,7 @@ def accordion(blocks):
 
 def guide(g):
     lang = g['lang']; ru = lang == 'ru'; t = T[lang]; path = gpath(g)
+    mod = max(UPDATED, g.get('published', UPDATED)); LASTMOD[path] = mod
     crumbs = [(t['home'], url('home', lang)), (t['guides'], url('guides', lang)), (g['h1'], path)]
     alt = {x['lang']: gpath(x) for x in GC.G if x['group'] == g['group']}
     src = SRC.get(g['group'], [])
@@ -526,7 +534,7 @@ def guide(g):
     body = f'''
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{esc(g["h1"])}</h1><p class="lead" data-enter="2">{esc(g["lead"])}</p></div></section>
 <section class="sec tight"><div class="wrap split" style="align-items:start">
-<article class="prose"><p class="byline">{esc(t["by"])} {t["updated"]} {UPDATED_H[lang]}.</p>
+<article class="prose"><p class="byline">{esc(t["by"])} {t["updated"]} {human_date(mod, lang)}.</p>
 {"".join(block(k, v) for k, v in g["body"])}
 {f'<p class="sources">{t["sources"]}: ' + "; ".join(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(n)}</a>' for n, u in src) + '</p>' if src else ""}
 <div class="side-cta"><h2>{tr("Права за один визит в полицию", "Your licence in one police visit")}</h2><p>{"SIM C / SIM A — " + money(1500000, lang) + " IDR (" + usd(1500000) + "), " + tr("оплата после получения.", "pay after you get it.")}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
@@ -534,7 +542,7 @@ def guide(g):
 <aside data-reveal style="position:sticky;top:110px">{picture("rice" if lang in ("ru", "uk") else "temple", lang, "photo")}
 <h3 style="margin:32px 0 8px">{tr("Ещё по теме", "More guides")}</h3><div class="art-list">{"".join(f'<a href="{gpath(o)}"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{tr("Цены и шаги", "Prices and steps")}</span></a></div></aside>
 </div></section>'''
-    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": lang, "author": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + "/"}, "publisher": {"@id": DOMAIN + "/#org"}, "datePublished": g.get("published", "2026-12-19"), "dateModified": UPDATED, "mainEntityOfPage": DOMAIN + path}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": lang, "author": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + "/"}, "publisher": {"@id": DOMAIN + "/#org"}, "datePublished": g.get("published", "2026-12-19"), "dateModified": mod, "mainEntityOfPage": DOMAIN + path}
     write(path, page(lang, 'guide', path, g['title'], g['desc'], body, alt=alt, ld=[art], crumbs=crumbs))
 
 def guides_index(lang):
@@ -627,5 +635,5 @@ if __name__ == '__main__':
     for old, new in list({o: url(k, l) for o, (k, l) in OLD.items()}.items()) + list(old_guides.items()):
         redirect(old, new)
     open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        ''.join(f'  <url><loc>{DOMAIN}{p}</loc><lastmod>{UPDATED}</lastmod></url>\n' for p in SITEMAP) + '</urlset>\n')
+        ''.join(f'  <url><loc>{DOMAIN}{p}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>\n' for p in SITEMAP) + '</urlset>\n')
     print('built', len(SITEMAP), 'pages')
