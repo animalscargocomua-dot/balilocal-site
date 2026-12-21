@@ -25,7 +25,7 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID'}
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id'}
 SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
-GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali'}
+GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence'}
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
 NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita'}
 MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'}
@@ -555,7 +555,8 @@ KDMID = ("МИД России, консульский портал: общая �
 UNTC68 = ("Реестр договоров ООН: Конвенция о дорожном движении 1968 г., статус и оговорки", "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20XI/XI-B-19.en.xml")
 PDD_FEE = ("pddmaster.ru: госпошлина за МВУ с 1 сентября 2025 (271-ФЗ)", "https://pddmaster.ru/novoe/vu-0925.html")
 PDD_TERM = ("pddmaster.ru: срок действия МВУ (п. 33 Правил выдачи ВУ)", "https://pddmaster.ru/otvet/srok-mvu-22.html")
-SRC = {"rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
+PP76 = ("PP 76/2020: tarif PNBP Polri (peraturan.go.id)", "https://www.peraturan.go.id/files/pp76-2020bt.pdf")
+SRC = {"howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
 def block(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
@@ -588,6 +589,7 @@ def guide(g):
 <section class="sec tight"><div class="wrap split" style="align-items:start">
 <article class="prose"><p class="byline">{esc(t["by"])} {t["updated"]} {human_date(mod, lang)}.</p>
 {"".join(block(k, v) for k, v in g["body"])}
+{('<h2>' + tr("Частые вопросы", "FAQ") + '</h2>' + faq_html(lang, [{"q": q, "a": a} for q, a in g["faq"]])) if g.get("faq") else ""}
 {f'<p class="sources">{t["sources"]}: ' + "; ".join(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(n)}</a>' for n, u in src) + '</p>' if src else ""}
 <div class="side-cta"><h2>{tr("Права за один визит в полицию", "Your licence in one police visit")}</h2><p>{"SIM C / SIM A — " + money(1500000, lang) + " IDR (" + usd(1500000) + "), " + tr("оплата после получения.", "pay after you get it.")}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
 </article>
@@ -595,7 +597,7 @@ def guide(g):
 <h3 style="margin:32px 0 8px">{tr("Ещё по теме", "More guides")}</h3><div class="art-list">{"".join(f'<a href="{gpath(o)}"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{tr("Цены и шаги", "Prices and steps")}</span></a></div></aside>
 </div></section>'''
     art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": lang, "author": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + "/"}, "publisher": {"@id": DOMAIN + "/#org"}, "datePublished": g.get("published", "2026-12-19"), "dateModified": mod, "mainEntityOfPage": DOMAIN + path}
-    write(path, page(lang, 'guide', path, g['title'], g['desc'], body, alt=alt, ld=[art], crumbs=crumbs))
+    write(path, page(lang, 'guide', path, g['title'], g['desc'], body, alt=alt, ld=[art] + ([faq_ld([{"q": q, "a": a} for q, a in g["faq"]])] if g.get("faq") else []), crumbs=crumbs))
 
 def guides_index(lang):
     ru = lang == 'ru'; t = T[lang]; path = url('guides', lang)
