@@ -348,7 +348,7 @@
           },
           {
             "q": "How much does it cost in total?",
-            "a": "IDR 1,500,000 per category: SIM C (scooter) or SIM A (car). Both together are IDR 3,000,000. Government fees, the medical check, the psych test and our escort are all included."
+            "a": "IDR §P1§ per category: SIM C (scooter) or SIM A (car). Both together are IDR §P2§. Government fees, the medical check, the psych test and our escort are all included."
           },
           {
             "q": "When do I pay?",
@@ -598,7 +598,7 @@
           },
           {
             "q": "Скільки коштує і що входить у ціну?",
-            "a": "1 500 000 рупій за категорію: SIM C на байк або SIM A на машину. Обидві — 3 000 000. У ціні держмито, медогляд, психотест і наш супровід."
+            "a": "§P1§ рупій за категорію: SIM C на байк або SIM A на машину. Обидві — §P2§. У ціні держмито, медогляд, психотест і наш супровід."
           },
           {
             "q": "Коли й як платити?",
@@ -836,7 +836,7 @@
           },
           {
             "q": "Berapa biaya SIM WNA di Bali?",
-            "a": "Rp 1.500.000 per golongan: SIM C untuk motor atau SIM A untuk mobil. Keduanya Rp 3.000.000. Sudah termasuk biaya resmi, tes kesehatan, tes psikologi dan pendampingan."
+            "a": "Rp §P1§ per golongan: SIM C untuk motor atau SIM A untuk mobil. Keduanya Rp §P2§. Sudah termasuk biaya resmi, tes kesehatan, tes psikologi dan pendampingan."
           },
           {
             "q": "Apakah SIM ini resmi?",
