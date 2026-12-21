@@ -187,7 +187,12 @@
         "card": "Индонезийские права SIM C на байк и SIM A на машину за один визит в полицию. С любой визой, оплата после получения.",
         "card_image": "/assets/photos/traffic-800.webp",
         "nav": "Права",
-        "price_note": ""
+        "price_note": "",
+        "points": [
+          "1–1,5 часа в полиции",
+          "Только паспорт и виза",
+          "Оплата после получения"
+        ]
       },
       {
         "id": "helicopter",
@@ -202,7 +207,12 @@
         "card": "Общие полёты от 10 минут над Чангу, Танах-Лот, Улувату и вулканом Батур, частный вертолёт или трансфер на Пениду и Гили.",
         "card_image": "/helicopter/images/tanah-lot-s.webp",
         "price_from": 1990000,
-        "price_note": "за место"
+        "price_note": "за место",
+        "points": [
+          "10–55 минут",
+          "Чангу, Нуса-Дуа, Унгасан",
+          "До 4 гостей"
+        ]
       },
       {
         "id": "bike",
@@ -212,7 +222,8 @@
         "icon": "scooter",
         "title": "Аренда байка",
         "tagline": "Скутер с доставкой к вашей вилле",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/coast-green-s.webp"
       },
       {
         "id": "housing",
@@ -222,7 +233,8 @@
         "icon": "home",
         "title": "Помощь с жильём",
         "tagline": "Найдём виллу или комнату под ваш бюджет",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/rice-aerial-s.webp"
       },
       {
         "id": "insurance",
@@ -232,7 +244,8 @@
         "icon": "medical",
         "title": "Медицинская страховка",
         "tagline": "Страховка для жизни на Бали, в том числе для езды на байке",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/jungle-volcano-s.webp"
       }
     ]
   },
@@ -424,7 +437,12 @@
         "card": "A real Indonesian SIM C (scooter) or SIM A (car) in one visit to the police, on any visa. You pay once it is in your hands.",
         "card_image": "/assets/photos/traffic-800.webp",
         "nav": "Licence",
-        "price_note": ""
+        "price_note": "",
+        "points": [
+          "1–1.5 h at the police",
+          "Just passport and visa",
+          "Pay after it’s issued"
+        ]
       },
       {
         "id": "helicopter",
@@ -439,7 +457,12 @@
         "card": "Shared seats from 10 minutes over Canggu, Tanah Lot, Uluwatu and Mount Batur, a private helicopter, or a transfer to Penida and the Gilis.",
         "card_image": "/helicopter/images/tanah-lot-s.webp",
         "price_from": 1990000,
-        "price_note": "per seat"
+        "price_note": "per seat",
+        "points": [
+          "10–55 minutes",
+          "Canggu, Nusa Dua, Ungasan",
+          "Up to 4 guests"
+        ]
       },
       {
         "id": "bike",
@@ -449,7 +472,8 @@
         "icon": "scooter",
         "title": "Scooter rental",
         "tagline": "Bikes delivered to your villa, papers in order",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/coast-green-s.webp"
       },
       {
         "id": "housing",
@@ -459,7 +483,8 @@
         "icon": "home",
         "title": "Help finding a place",
         "tagline": "Villas and rooms matched to your budget and area",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/rice-aerial-s.webp"
       },
       {
         "id": "insurance",
@@ -469,7 +494,8 @@
         "icon": "medical",
         "title": "Health insurance",
         "tagline": "Cover that actually pays out for scooter accidents",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/jungle-volcano-s.webp"
       }
     ]
   },
@@ -661,7 +687,12 @@
         "card": "Індонезійські права SIM C на байк і SIM A на авто за один візит до поліції. З будь-якою візою, оплата після отримання.",
         "card_image": "/assets/photos/traffic-800.webp",
         "nav": "Права",
-        "price_note": ""
+        "price_note": "",
+        "points": [
+          "1–1,5 години в поліції",
+          "Лише паспорт і віза",
+          "Оплата після отримання"
+        ]
       },
       {
         "id": "helicopter",
@@ -676,7 +707,12 @@
         "card": "Спільні польоти від 10 хвилин над Чангу, Танах-Лот, Улувату й вулканом Батур, приватний гелікоптер або трансфер на Пеніду та Гілі.",
         "card_image": "/helicopter/images/tanah-lot-s.webp",
         "price_from": 1990000,
-        "price_note": "за місце"
+        "price_note": "за місце",
+        "points": [
+          "10–55 хвилин",
+          "Чангу, Нуса-Дуа, Унгасан",
+          "До 4 гостей"
+        ]
       },
       {
         "id": "bike",
@@ -686,7 +722,8 @@
         "icon": "scooter",
         "title": "Оренда байка",
         "tagline": "Байк із документами, привеземо до вашого житла",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/coast-green-s.webp"
       },
       {
         "id": "housing",
@@ -696,7 +733,8 @@
         "icon": "home",
         "title": "Пошук житла",
         "tagline": "Вілли й кімнати під ваш бюджет і район",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/rice-aerial-s.webp"
       },
       {
         "id": "insurance",
@@ -706,7 +744,8 @@
         "icon": "medical",
         "title": "Медична страховка",
         "tagline": "Поліс, який покриває й аварії на байку",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/jungle-volcano-s.webp"
       }
     ]
   },
@@ -898,7 +937,12 @@
         "card": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polresta. Visa apa pun, bayar setelah SIM jadi.",
         "card_image": "/assets/photos/traffic-800.webp",
         "nav": "SIM",
-        "price_note": ""
+        "price_note": "",
+        "points": [
+          "1–1,5 jam di Polresta",
+          "Cukup paspor dan visa",
+          "Bayar setelah SIM jadi"
+        ]
       },
       {
         "id": "helicopter",
@@ -913,7 +957,12 @@
         "card": "Kursi di penerbangan bersama mulai 10 menit di atas Canggu, Tanah Lot, Uluwatu dan Gunung Batur, helikopter pribadi, atau transfer ke Penida dan Gili.",
         "card_image": "/helicopter/images/tanah-lot-s.webp",
         "price_from": 1990000,
-        "price_note": "per kursi"
+        "price_note": "per kursi",
+        "points": [
+          "10–55 menit",
+          "Canggu, Nusa Dua, Ungasan",
+          "Hingga 4 tamu"
+        ]
       },
       {
         "id": "bike",
@@ -923,7 +972,8 @@
         "icon": "scooter",
         "title": "Sewa motor untuk WNA",
         "tagline": "Motor dengan STNK lengkap, diantar ke vila",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/coast-green-s.webp"
       },
       {
         "id": "housing",
@@ -933,7 +983,8 @@
         "icon": "home",
         "title": "Cari hunian",
         "tagline": "Vila dan kamar sesuai budget dan lokasi",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/rice-aerial-s.webp"
       },
       {
         "id": "insurance",
@@ -943,7 +994,8 @@
         "icon": "medical",
         "title": "Asuransi kesehatan WNA",
         "tagline": "Perlindungan yang juga menanggung kecelakaan motor",
-        "summary": ""
+        "summary": "",
+        "card_image": "/helicopter/images/jungle-volcano-s.webp"
       }
     ]
   }

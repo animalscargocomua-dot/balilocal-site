@@ -189,10 +189,10 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{DOMAIN}{path}">{alts}{LANG_JS}
 <meta property="og:type" content="website"><meta property="og:site_name" content="BaliLocal"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:locale" content="{OG_LOCALE[lang]}">{f'<meta property="og:image" content="{DOMAIN}{og_img}">' if have("traffic") else ""}<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f0e6">
+<meta name="theme-color" content="#0c131b">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Unbounded:wght@600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={VERSION}">
 {ldtxt}{analytics}
 </head>
@@ -274,10 +274,10 @@ def articles_html(lang):
 
 def soon_html(lang):
     t = T[lang]; out = ''
-    for s in soon_services(lang):
-        out += (f'<div data-reveal>{ICONS.get(s["icon"], ICONS["document"])}<h3>{esc(s["title"])}</h3><p>{esc(s["tagline"])}</p>'
-                f'<span class="pill">{t["soon"]}</span></div>')
-    return f'<div class="soon">{out}</div>'
+    for x in soon_services(lang):
+        img = card_img(x) or f'<span style="position:absolute;right:22px;top:22px;width:56px;opacity:.6">{ICONS.get(x.get("icon"), ICONS["document"])}</span>'
+        out += f'<div class="choice soon-c" data-reveal>{img}<div class="in"><span class="chip">{t["soon"]}</span><h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("tagline") or "")}</p></div></div>'
+    return f'<div class="soonrow">{out}</div>' if out else ''
 
 def cta_html(lang, general=False):
     ru = lang == 'ru'
@@ -310,74 +310,97 @@ def svc_href(lang, x):
     return p if p.startswith('http') else '/' + p.lstrip('/')
 def svc_chat(lang, x): return wa_link(lang, msg(lang, svc=x['title'])) or url('contact', lang) + '#chat'
 
+GO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>'
+def card_img(x, eager=False):
+    src = x.get('card_image') or ''
+    if not src: return ''
+    big = src.replace('-s.webp', '-l.webp').replace('-800.webp', '-1200.webp')
+    srcset = f' srcset="{esc(src)} 800w, {esc(big)} 1600w" sizes="(max-width:860px) 100vw, 50vw"' if big != src else ''
+    return f'<img src="{esc(src)}"{srcset} alt="{esc(x["title"])}" width="800" height="533" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async">'
+
 def portal_html(lang):
     t = T[lang]; out = ''
     for x in live_services(lang):
         page_url = svc_href(lang, x); h = page_url or svc_chat(lang, x)
-        img = x.get('card_image') or ''
-        img = f'<div class="photo"><img src="{esc(img)}" alt="{esc(x["title"])}" width="800" height="533" loading="lazy" decoding="async"></div>' if img else f'<div class="photo picon">{ICONS.get(x.get("icon"), ICONS["document"])}</div>'
         pf = x.get('price_from') or 0
-        price = f'{tr("от", "from")} {money(pf, lang)} IDR {usd(pf)}' + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '') if pf else ''
-        more = tr('Подробнее', 'Details') if page_url else t['ask']
-        out += (f'<a class="pcard" href="{esc(h)}"{" rel=noopener" if h.startswith("http") else ""}>{img}<div class="pbody"><span class="pill on">{tr("Работает", "Open now")}</span>'
-                f'<h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("summary") or x.get("tagline") or "")}</p><div class="pfoot"><b>{price}</b><span class="link arrow">{more}</span></div></div></a>')
-    return f'<div class="portal">{out}</div>{soon_html(lang)}'
+        price = (f'{tr("от", "from")} {money(pf, lang)} IDR' + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '')) if pf else ''
+        pts = ''.join(f'<li>{esc(pt)}</li>' for pt in (x.get('points') or []))
+        out += (f'<a class="choice" href="{esc(h)}"{" rel=noopener" if h.startswith("http") else ""} data-reveal>{card_img(x)}<div class="in"><span class="chip ok">{tr("Работает", "Open now")}</span>'
+                f'<h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("summary") or x.get("tagline") or "")}</p>{f"<ul>{pts}</ul>" if pts else ""}'
+                f'<div class="row"><b>{price}</b><span class="go">{GO_SVG}</span></div></div></a>')
+    return f'<div class="choose">{out}</div>{soon_html(lang)}'
 
 def home(lang):
     s = svc_of(lang); t = T[lang]
-    h1 = tr('Услуги на Бали <em class="r">без беготни</em>', 'Bali, sorted <em class="r">by locals</em>')
-    lead = tr('Выберите услугу ниже или просто напишите нам: оформим права, забронируем вертолёт, подскажем с остальным.',
-              'Pick a service below or just message us: licence, helicopter flight, or whatever else you need sorted.')
-    lic_facts = [(money(1500000, lang), tr('рупий', 'rupiah') + f' ({usd(1500000)}) ' + tr('за категорию, всё включено', 'per category, all included')),
-                 (tr('1–1,5 часа', '1–1.5 h'), tr('в полиции Денпасара', 'at the Denpasar police')),
-                 (tr('5 лет', '5 years'), tr('срок действия прав', 'licence validity'))]
-    hs = svc_by_id(lang, 'helicopter'); heli_sec = ''
-    if hs and not hs.get('soon'):
-        hh = svc_href(lang, hs); hf = hs.get('price_from') or 0
-        heli_btn = (f'<a class="btn red" href="{esc(hh)}">{tr("Маршруты и цены", "Routes and prices")}</a>' if hh else '') + chat_buttons(lang, svc=hs['title'], payload=f'heli_x_{lang}', sm=True)
-        heli_sec = f'''
-<section class="sec tight" id="helicopter"><div class="wrap split">
-<div data-reveal><p class="eyebrow">{tr("Новое", "New")}</p><h2 style="margin-bottom:18px">{tr("Бали <em class=r>с высоты</em>", "Bali <em class=r>from the air</em>")}</h2>
-<p class="lead">{tr("Место в общем полёте от", "A seat on a shared flight from")} {money(hf, lang)} IDR ({usd(hf)}). {tr("Короткие полёты на 10–15 минут над океаном, храмами и скалами юга, долгий до вулкана Батур. Можно взять вертолёт целиком или долететь трансфером до Убуда, Нуса-Пениды, Гили и Ломбока.", "Short 10 to 15 minute hops over the ocean, temples and southern cliffs, or a long one out to Mount Batur. Take the whole helicopter, or fly a transfer to Ubud, Nusa Penida, the Gilis or Lombok.")}</p>
-<div class="btns" style="margin-top:22px">{heli_btn}</div></div>
-<div data-reveal><div class="photo zoom"><img src="/helicopter/images/cabin-uluwatu-l.webp" width="1600" height="900" alt="{esc(tr("Вид из кабины вертолёта на скалы Улувату", "View of the Uluwatu cliffs from the helicopter cabin"))}" loading="lazy" decoding="async"></div></div>
-</div></section>'''
+    live = live_services(lang); soon = soon_services(lang); hs = svc_by_id(lang, 'helicopter')
+    n_live = len(live)
+    stats = [(f'{n_live} ' + tr('услуги' if n_live < 5 else 'услуг', 'services'), tr('работают', 'open now') + (f', {tr("ещё", "")} {len(soon)} {tr("готовим", "on the way")}' if soon else '')),
+             (money(s['price_from'], lang), tr('рупий за права', 'rupiah for a licence') + f' ({usd(s["price_from"])})')]
+    if hs and not hs.get('soon') and hs.get('price_from'):
+        stats.append((tr('от', 'from') + ' ' + money(hs['price_from'], lang), tr('рупий за место в вертолёте', 'rupiah for a helicopter seat')))
+    stats.append((tr('RU · EN', 'EN · RU'), tr('отвечает человек, а не бот', 'a real person replies, not a bot')))
+    why = [(tr("Права выдаёт полиция", "Licences come from the police"), tr("Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы.", "The SIM card is printed by the Indonesian police (POLRI). It's an official document from their database.")),
+           (tr("Платите после получения", "Pay after you get it"), tr("За права никакой предоплаты. Не выдали, значит вы ничего не платите.", "No deposit for a licence. If it isn't issued, you pay nothing.")),
+           (tr("6 лет оформляем права", "6 years doing licences"), tr("Знаем, какие бумаги нужны, в какое окно идти и что меняется в правилах.", "We know the paperwork, the right desk and what changes in the rules.")),
+           (tr("Вертолёты партнёров", "Partner helicopters"), tr("Летают операторы с собственными вертолётами и лицензированными пилотами.", "Flights are run by operators with their own helicopters and licensed pilots.")),
+           (tr("Один чат на всё", "One chat for everything"), tr("Права, полёт или вопрос про жильё: всё в один WhatsApp или Telegram.", "Licence, flight or a housing question: it all goes to one WhatsApp or Telegram.")),
+           (tr("Честная цена", "Honest prices"), tr("Цены видны на сайте, никаких доплат на месте.", "Prices are on the site, nothing extra on the day."))]
+    steps = [(tr("Выбираете услугу", "Pick a service"), tr("Права, полёт или что-то из списка «скоро».", "A licence, a flight, or something from the coming-soon list.")),
+             (tr("Пишете нам", "Message us"), tr("Кнопка откроет WhatsApp или Telegram с готовым сообщением.", "The button opens WhatsApp or Telegram with your message already typed.")),
+             (tr("Мы всё организуем", "We arrange it"), tr("Запись в полицию, бронь вертолёта, время и адрес присылаем в чат.", "Police appointment, helicopter booking, time and address, all sent to your chat.")),
+             (tr("Платите по факту", "Pay when it's done"), tr("За права после получения, за полёт по условиям брони.", "For a licence once it's issued, for a flight as agreed when booking."))]
+    gl = ''.join(f'<a href="{gpath(g)}" data-reveal><span class="n">0{i + 1}</span><h3>{esc(g["h1"])}</h3><p>{esc(g["lead"][:110] + ("…" if len(g["lead"]) > 110 else ""))}</p></a>' for i, g in enumerate(guides_of(lang)[:4]))
     body = f'''
-<section class="hero home-portal" id="services"><div class="wrap">
-<div class="hp-head"><div><p class="eyebrow" data-enter>{tr("Местный сервис для туристов и экспатов", "Local help for travellers and expats")}</p>
-<h1 data-enter="2">{h1}</h1></div>
-<div><p class="lead" data-enter="2">{lead}</p><div class="btns" data-enter="3">{chat_buttons(lang, svc="*", payload=f"home_x_{lang}", sm=True)}</div></div></div>
-<div data-enter="3">{portal_html(lang)}</div>
+<section class="bighero">
+  <div class="bg"><img src="/helicopter/images/rice-terraces-s.webp" srcset="/helicopter/images/rice-terraces-s.webp 800w, /helicopter/images/rice-terraces-l.webp 1600w" sizes="100vw" alt="{esc(tr("Рисовые террасы Бали с высоты", "Bali rice terraces from above"))}" fetchpriority="high" decoding="async" width="800" height="533"></div>
+  <div class="wrap">
+    <p class="eyebrow">{tr("BaliLocal · услуги на Бали", "BaliLocal · local help in Bali")}</p>
+    <h1>{tr("Бали <b>без беготни</b>", "Bali, <b>sorted</b>")}</h1>
+    <p class="lead">{tr("Местные права за одно утро, полёт на вертолёте над океаном, а скоро байк, жильё и страховка. Пишете в один чат, дальше всё на нас.", "A local driving licence in one morning, a helicopter flight over the ocean, and soon scooters, housing and insurance. One chat, and we take it from there.")}</p>
+    <div class="btns"><a class="btn red" href="#services">{tr("Выбрать услугу", "Choose a service")}</a>{chat_buttons(lang, svc="*", payload=f"home_x_{lang}", sm=True)}</div>
+    <div class="stats">{"".join(f"<div><b>{esc(a)}</b><span>{b}</span></div>" for a, b in stats)}</div>
+  </div>
+</section>
+
+<section class="sec" id="services"><div class="wrap">
+  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Услуги", "Services")}</p><h2>{tr("Что нужно <b>на Бали?</b>", "What do you need <b>in Bali?</b>")}</h2></div><p>{tr("Выберите услугу. Каждая кнопка открывает чат с уже набранным сообщением.", "Pick a service. Every button opens a chat with your message already typed.")}</p></div>
+  {portal_html(lang)}
 </div></section>
+
 <section class="sec tight" id="license"><div class="wrap">
-<div class="shead" data-reveal><h2>{tr("Права на Бали", "Bali driving licence")}</h2><p>{tr("Главная услуга, с которой мы начинали. Оформляем права иностранцам 6 лет, в том числе с туристической визой. От вас только фото паспорта и визы.", "Where we started, and still the thing we do most. Six years of getting foreigners a SIM, tourist visas included. We only need photos of your passport and visa.")}</p></div>
-<div class="facts lic" data-reveal>{"".join(f"<div><b>{esc(a)}</b><span>{b}</span></div>" for a, b in lic_facts)}</div>
-{plans_html(lang)}
-<p style="margin-top:14px"><a class="link arrow" href="{url("prava", lang)}">{tr("Как проходит день в полиции и что взять", "How the day at the police goes and what to bring")}</a></p>
+  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Права на Бали", "Bali driving licence")}</p><h2>{tr("Цены <b>на права</b>", "Licence <b>prices</b>")}</h2></div><p>{tr("Главная услуга, с которой мы начинали. Оформляем права иностранцам 6 лет, в том числе с туристической визой. От вас только фото паспорта и визы.", "Where we started, and still the thing we do most. Six years of getting foreigners a SIM, tourist visas included. We only need photos of your passport and visa.")}</p></div>
+  {plans_html(lang)}
+  <p style="margin-top:18px"><a class="link-arrow" href="{url("prava", lang)}">{tr("Как проходит день в полиции и что взять", "How the day at the police goes and what to bring")} {GO_SVG.replace("<svg ", "<svg width=18 height=18 ")}</a></p>
 </div></section>
 
-{heli_sec}
-
-<section class="sec tight"><div class="wrap"><div class="trust" data-reveal><div class="inner">
-<div><p class="eyebrow" style="color:#ff8a80">{tr("Почему BaliLocal", "Why BaliLocal")}</p><h2>{tr("Живём здесь, <em class=r>а не продаём из офиса</em>", "We live here, <em class=r>not in a call centre</em>")}</h2>
-<p class="muted" style="margin-top:20px;max-width:40ch">{tr("Мы не обещаем того, что нельзя проверить. Вот что можно.", "No promises we can’t back up. Here’s what we can.")}</p></div>
-<dl>
-<dt>{tr("Права выдаёт полиция", "Licences come from the police")}</dt><dd>{tr("Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы, его вы и показываете при проверке на дороге.", "The SIM card is printed by the Indonesian police (POLRI). It's an official document from their database, the one you show at a roadside check.")}</dd>
-<dt>{tr("Платите после получения", "Pay after you get it")}</dt><dd>{tr("За права никакой предоплаты. Если их по какой-то причине не выдадут, вы ничего не платите.", "No deposit for a licence. If for any reason it isn't issued, you pay nothing.")}</dd>
-<dt>{tr("6 лет оформляем права", "6 years doing licences")}</dt><dd>{tr("Знаем, какие бумаги нужны, в какое окно идти и что меняется в правилах.", "We know the paperwork, the right desk and what changes in the rules.")}</dd>
-<dt>{tr("Один чат на всё", "One chat for everything")}</dt><dd>{tr("Права, полёт или вопрос про жильё: пишете в один WhatsApp или Telegram, отвечаем по-русски и по-английски.", "Licence, flight or a housing question: it all goes to one WhatsApp or Telegram, and we answer in English or Russian.")}</dd>
-</dl></div></div></div></section>
+<section class="sec dark"><div class="wrap">
+  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Почему BaliLocal", "Why BaliLocal")}</p><h2>{tr("Живём здесь, <b>а не продаём из офиса</b>", "We live here, <b>not in a call centre</b>")}</h2></div><p>{tr("Мы не обещаем того, что нельзя проверить. Вот что можно.", "No promises we can’t back up. Here’s what we can.")}</p></div>
+  <div class="why">{"".join(f'<div data-reveal><span class="n">0{i + 1}</span><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for i, (a, b) in enumerate(why))}</div>
+</div></section>
 
 <section class="sec"><div class="wrap">
-<div class="shead" data-reveal><h2>{tr("Полезно знать", "Before you ride")}</h2><p>{tr("Короткие статьи о правах на Бали: что можно туристу, какие штрафы и где ещё действуют индонезийские права.", "Plain answers on IDPs, fines and where an Indonesian licence takes you.")}</p></div>
-{articles_html(lang)}
+  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Как это работает", "How it works")}</p><h2>{tr("Четыре шага, <b>и готово</b>", "Four steps, <b>done</b>")}</h2></div><p>{tr("Обычно всё решается в одной переписке.", "Usually it all happens in one chat.")}</p></div>
+  <ol class="steps">{"".join(f'<li data-reveal><h3>{esc(a)}</h3><p>{esc(b)}</p></li>' for a, b in steps)}</ol>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
+  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Полезно знать", "Good to know")}</p><h2>{tr("Перед тем как <b>сесть за руль</b>", "Before you <b>ride</b>")}</h2></div><a class="link-arrow" href="{url("guides", lang)}">{T[lang]["all_guides"]}</a></div>
+  <div class="glinks">{gl}</div>
 </div></section>
 
 <section class="sec tight"><div class="wrap faq-grid">
-<div data-reveal><h2>{tr("Частые вопросы", "Questions people ask")}</h2><p style="margin-top:20px"><a class="link arrow" href="{url("faq", lang)}">{T[lang]["all_faq"]}</a></p></div>
+<div data-reveal><p class="eyebrow">{tr("Вопросы", "Questions")}</p><h2>{tr("Частые <b>вопросы</b>", "Questions <b>people ask</b>")}</h2><p style="margin-top:20px"><a class="link-arrow" href="{url("faq", lang)}">{T[lang]["all_faq"]}</a></p></div>
 {faq_html(lang, s["faq"][:5])}
 </div></section>
-{cta_html(lang, general=True)}'''
+
+<section class="sec tight" id="chat"><div class="wrap">
+  <div class="cta" data-reveal>
+    <img src="/helicopter/images/penida-islets-s.webp" srcset="/helicopter/images/penida-islets-s.webp 800w, /helicopter/images/penida-islets-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
+    <h2>{tr("Напишите, что нужно, <b>остальное на нас</b>", "Tell us what you need, <b>we’ll handle the rest</b>")}</h2>
+    <p>{tr("Права, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем по-русски и по-английски.", "A licence, a helicopter flight or something not on the list. We reply in English and Russian.")}</p>
+    <div class="btns">{chat_buttons(lang, svc="*", payload=f"home_x_{lang}")}</div>
+  </div>
+</div></section>'''
     title = tr('BaliLocal: услуги на Бали — права, полёты на вертолёте', 'BaliLocal: Bali Services for Foreigners — Driving Licence, Helicopter Flights')
     desc = tr('Местные услуги на Бали для туристов и экспатов: индонезийские права SIM C и SIM A за один визит (1 500 000 рупий, оплата после получения), полёты на вертолёте от 1 990 000 рупий.',
               'Local services in Bali for travellers and expats: an Indonesian SIM C or SIM A in one police visit (IDR 1.5M, pay after issue) and helicopter flights from IDR 1.99M.')
@@ -649,7 +672,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261221t'
+VERSION = '20261221v3'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

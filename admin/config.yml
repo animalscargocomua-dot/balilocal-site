@@ -52,6 +52,7 @@ collections:
               - { name: nav, label: "Короткое имя для меню сайта (например «Вертолёт»). Пункт меню появится, если у услуги есть страница", widget: string, required: false }
               - { name: card, label: "Текст карточки на главной (1–2 предложения)", widget: text, required: false }
               - { name: card_image, label: "Фото карточки на главной (лучше горизонтальное). Пусто — иконка", widget: image, required: false }
+              - { name: points, label: "Короткие пункты на карточке (2–3 штуки)", widget: list, required: false, field: { name: item, label: Пункт, widget: string } }
               - { name: price_note, label: "Подпись к цене на карточке (например «за место»)", widget: string, required: false }
               - { name: tagline, label: Главный заголовок страницы услуги, widget: string }
               - { name: summary, label: Короткое описание, widget: text }

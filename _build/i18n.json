@@ -602,5 +602,157 @@
  "Выберите услугу ниже или просто напишите нам: оформим права, забронируем вертолёт, подскажем с остальным.": {
   "uk": "Оберіть послугу нижче або просто напишіть нам: оформимо права, забронюємо гелікоптер, підкажемо з рештою.",
   "id": "Pilih layanan di bawah atau langsung kirim pesan: SIM, penerbangan helikopter, atau urusan lain di Bali."
+ },
+ "работают": {
+  "uk": "працюють",
+  "id": "aktif"
+ },
+ "ещё": {
+  "uk": "ще",
+  "id": ""
+ },
+ "готовим": {
+  "uk": "готуємо",
+  "id": "lagi disiapkan"
+ },
+ "рупий за место в вертолёте": {
+  "uk": "рупій за місце у вертольоті",
+  "id": "rupiah per kursi helikopter"
+ },
+ "отвечает человек, а не бот": {
+  "uk": "відповідає жива людина",
+  "id": "dibalas orang, bukan bot"
+ },
+ "Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы.": {
+  "uk": "Картку SIM друкує поліція Індонезії (POLRI), запис є в її базі. Це не сувенір, а справжній документ.",
+  "id": "Kartu SIM dicetak langsung oleh POLRI dan tercatat di database kepolisian. Dokumen resmi, bukan kartu tiruan."
+ },
+ "За права никакой предоплаты. Не выдали, значит вы ничего не платите.": {
+  "uk": "Жодної передоплати за права. Якщо картку не видали, ви не платите нічого.",
+  "id": "Tanpa uang muka untuk SIM. Kalau SIM tidak terbit, Anda tidak membayar apa pun."
+ },
+ "Вертолёты партнёров": {
+  "uk": "Вертольоти партнерів",
+  "id": "Helikopter mitra"
+ },
+ "Летают операторы с собственными вертолётами и лицензированными пилотами.": {
+  "uk": "Польоти виконують оператори з власними вертольотами та ліцензованими пілотами.",
+  "id": "Penerbangan dilakukan operator dengan helikopter sendiri dan pilot berlisensi."
+ },
+ "Права, полёт или вопрос про жильё: всё в один WhatsApp или Telegram.": {
+  "uk": "Права, політ чи питання про житло: усе пишете в один WhatsApp або Telegram.",
+  "id": "SIM, terbang, atau tanya soal tempat tinggal: cukup satu chat WhatsApp atau Telegram."
+ },
+ "Честная цена": {
+  "uk": "Чесна ціна",
+  "id": "Harga jelas"
+ },
+ "Цены видны на сайте, никаких доплат на месте.": {
+  "uk": "Ціни вказані на сайті, на місці нічого не доплачуєте.",
+  "id": "Harga tertera di situs, tidak ada biaya tambahan di tempat."
+ },
+ "Выбираете услугу": {
+  "uk": "Обираєте послугу",
+  "id": "Pilih layanan"
+ },
+ "Права, полёт или что-то из списка «скоро».": {
+  "uk": "Права, політ або щось із розділу «незабаром».",
+  "id": "SIM, penerbangan, atau layanan yang segera hadir."
+ },
+ "Пишете нам": {
+  "uk": "Пишете нам",
+  "id": "Kirim pesan"
+ },
+ "Кнопка откроет WhatsApp или Telegram с готовым сообщением.": {
+  "uk": "Кнопка відкриє WhatsApp або Telegram, текст уже набраний.",
+  "id": "Tombol membuka WhatsApp atau Telegram dengan pesan yang sudah terisi."
+ },
+ "Мы всё организуем": {
+  "uk": "Ми все організовуємо",
+  "id": "Kami yang atur"
+ },
+ "Запись в полицию, бронь вертолёта, время и адрес присылаем в чат.": {
+  "uk": "Запис у поліцію, бронювання вертольота, час і адреса приходять вам у чат.",
+  "id": "Jadwal di Polresta, booking helikopter, jam dan alamat kami kirim lewat chat."
+ },
+ "Платите по факту": {
+  "uk": "Оплата за результат",
+  "id": "Bayar setelah beres"
+ },
+ "За права после получения, за полёт по условиям брони.": {
+  "uk": "За права після отримання, за політ за умовами бронювання.",
+  "id": "SIM dibayar setelah terbit, penerbangan sesuai ketentuan booking."
+ },
+ "BaliLocal · услуги на Бали": {
+  "uk": "BaliLocal · послуги на Балі",
+  "id": "BaliLocal · layanan di Bali"
+ },
+ "Бали <b>без беготни</b>": {
+  "uk": "Балі <b>без метушні</b>",
+  "id": "Urusan di Bali, <b>beres</b>"
+ },
+ "Местные права за одно утро, полёт на вертолёте над океаном, а скоро байк, жильё и страховка. Пишете в один чат, дальше всё на нас.": {
+  "uk": "Індонезійські права за один ранок, політ на вертольоті над океаном, а згодом байк, житло та страховка. Один чат, решту беремо на себе.",
+  "id": "SIM Indonesia dalam satu pagi, terbang helikopter di atas laut, dan segera sewa motor, hunian serta asuransi. Cukup satu chat, sisanya kami urus."
+ },
+ "Выбрать услугу": {
+  "uk": "Обрати послугу",
+  "id": "Pilih layanan"
+ },
+ "Что нужно <b>на Бали?</b>": {
+  "uk": "Що потрібно <b>на Балі?</b>",
+  "id": "Butuh apa <b>di Bali?</b>"
+ },
+ "Выберите услугу. Каждая кнопка открывает чат с уже набранным сообщением.": {
+  "uk": "Оберіть послугу. Кожна кнопка відкриває чат із готовим повідомленням.",
+  "id": "Pilih layanan. Setiap tombol membuka chat dengan pesan yang sudah siap."
+ },
+ "Цены <b>на права</b>": {
+  "uk": "Ціни <b>на права</b>",
+  "id": "Biaya <b>SIM</b>"
+ },
+ "Живём здесь, <b>а не продаём из офиса</b>": {
+  "uk": "Ми живемо тут, <b>а не в кол-центрі</b>",
+  "id": "Kami di Bali, <b>bukan call center</b>"
+ },
+ "Как это работает": {
+  "uk": "Як це працює",
+  "id": "Cara kerjanya"
+ },
+ "Четыре шага, <b>и готово</b>": {
+  "uk": "Чотири кроки, <b>і все</b>",
+  "id": "Empat langkah, <b>selesai</b>"
+ },
+ "Обычно всё решается в одной переписке.": {
+  "uk": "Зазвичай вистачає одного листування.",
+  "id": "Biasanya semua beres dalam satu percakapan."
+ },
+ "Перед тем как <b>сесть за руль</b>": {
+  "uk": "Перш ніж <b>сісти за кермо</b>",
+  "id": "Sebelum <b>berkendara</b>"
+ },
+ "Частые <b>вопросы</b>": {
+  "uk": "Часті <b>питання</b>",
+  "id": "Pertanyaan <b>umum</b>"
+ },
+ "Напишите, что нужно, <b>остальное на нас</b>": {
+  "uk": "Напишіть, що потрібно, <b>решта на нас</b>",
+  "id": "Tulis kebutuhan Anda, <b>sisanya kami urus</b>"
+ },
+ "Наша команда на Бали": {
+  "uk": "Наша команда на Балі",
+  "id": "Tim kami di Bali"
+ },
+ "Кто оформляет ваши права": {
+  "uk": "Хто оформлює ваші права",
+  "id": "Siapa yang mengurus SIM Anda"
+ },
+ "услуги": {
+  "uk": "послуги",
+  "id": "layanan"
+ },
+ "услуг": {
+  "uk": "послуг",
+  "id": "layanan"
  }
 }
