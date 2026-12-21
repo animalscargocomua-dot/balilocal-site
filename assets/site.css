@@ -506,5 +506,5 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 .sim-cards{width:112%;max-width:none;margin:-4% -6% -6%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
 .card-lic{border-radius:0;box-shadow:none;transform:none;background:none;overflow:visible;width:72%}
 @media (max-width:900px){.sim-cards{width:100%;margin:8px 0 -10px}.phead.ph-photo{background:linear-gradient(180deg,rgba(12,19,27,.9),rgba(12,19,27,.96)),url(/assets/photos/scooter-800.webp) center/cover var(--night)}}
-.sim-real{width:100%;border-radius:22px;transform:rotate(-2deg);box-shadow:0 40px 70px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12)}
+.sim-real{width:100%;transform:rotate(-3deg);filter:drop-shadow(0 34px 40px rgba(0,0,0,.55))}
 @media (max-width:900px){.sim-real{margin:10px 0 0;transform:none}}
