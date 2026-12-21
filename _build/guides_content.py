@@ -261,12 +261,15 @@ G += [
    ("p","Aturan tiap negara berbeda dan kadang berubah, jadi cek ketentuan negara tujuan sebelum berangkat."),
   ]),
 ]
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'howto_content.py')).read())
+G = HOWTO + G
 GROUP = {
  "prava-bali-turistu": "tourist", "bali-driving-licence-tourist": "tourist", "prava-bali-turystu": "tourist", "sim-bali-visa-turis": "tourist",
  "shtrafy-bez-prav-bali": "fines", "bali-riding-without-licence": "fines", "shtrafy-bez-prav-na-bali": "fines", "denda-tanpa-sim-bali": "fines",
  "gde-deystvuyut-indoneziyskie-prava": "asean", "indonesian-licence-asean": "asean", "de-diiut-indoneziiski-prava": "asean", "sim-indonesia-berlaku-asean": "asean",
  "home-licence-valid-in-bali": "homelic",
  "rossiyskie-prava-na-bali": "rulic",
+ "how-to-get-driving-licence-bali": "howto", "kak-poluchit-prava-na-bali": "howto", "yak-otrymaty-prava-na-bali": "howto", "cara-buat-sim-wna-bali": "howto",
 }
 for g in G: g["group"] = GROUP[g["slug"]]
 
