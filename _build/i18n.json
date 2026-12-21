@@ -438,5 +438,161 @@
  "проверено 20.12.2026": {
   "uk": "перевірено 20.12.2026",
   "id": "dicek 20 Des 2026"
+ },
+ "Полёты на вертолёте": {
+  "uk": "Польоти на гелікоптері",
+  "id": "Terbang dengan helikopter"
+ },
+ "Маршруты и цены": {
+  "uk": "Маршрути і ціни",
+  "id": "Rute dan harga"
+ },
+ "Индонезийские права SIM C на байк и SIM A на машину за один визит в полицию. С любой визой, оплата после получения.": {
+  "uk": "Індонезійські права SIM C на байк і SIM A на авто за один візит до поліції. З будь-якою візою, оплата після отримання.",
+  "id": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polresta. Visa apa pun, bayar setelah SIM jadi."
+ },
+ "Храм Танах-Лот с вертолёта": {
+  "uk": "Храм Танах-Лот з гелікоптера",
+  "id": "Pura Tanah Lot dilihat dari helikopter"
+ },
+ "Общие полёты от 10 минут над Чангу, Танах-Лот, Улувату и вулканом Батур, частный вертолёт или трансфер на Пениду и Гили.": {
+  "uk": "Спільні польоти від 10 хвилин над Чангу, Танах-Лот, Улувату й вулканом Батур, приватний гелікоптер або трансфер на Пеніду та Гілі.",
+  "id": "Kursi di penerbangan bersama mulai 10 menit di atas Canggu, Tanah Lot, Uluwatu dan Gunung Batur, helikopter pribadi, atau transfer ke Penida dan Gili."
+ },
+ "за место": {
+  "uk": "за місце",
+  "id": "per kursi"
+ },
+ "Работает": {
+  "uk": "Працює",
+  "id": "Sudah buka"
+ },
+ "Услуги на Бали <em class=\"r\">без беготни</em>": {
+  "uk": "Послуги на Балі <em class=\"r\">без біганини</em>",
+  "id": "Urusan di Bali <em class=\"r\">beres</em>"
+ },
+ "BaliLocal делает то, на что у туриста уходят дни: оформляем местные права, бронируем полёты на вертолёте, а скоро поможем с байком, жильём и страховкой. Пишете в WhatsApp или Telegram, дальше всё на нас.": {
+  "uk": "BaliLocal бере на себе те, на що в туриста йдуть дні: оформлюємо місцеві права, бронюємо польоти на гелікоптері, а незабаром допоможемо з байком, житлом і страховкою. Пишете у WhatsApp чи Telegram, далі все на нас.",
+  "id": "BaliLocal membantu orang asing di Bali: SIM lokal, penerbangan helikopter, dan segera sewa motor, tempat tinggal serta asuransi. Cukup kirim pesan lewat WhatsApp atau Telegram, sisanya kami urus."
+ },
+ "2 услуги": {
+  "uk": "2 послуги",
+  "id": "2 layanan"
+ },
+ "работают сейчас, ещё 3 готовим": {
+  "uk": "працюють зараз, ще 3 готуємо",
+  "id": "sudah buka, 3 lagi segera"
+ },
+ "рупий за права": {
+  "uk": "рупій за права",
+  "id": "rupiah untuk SIM"
+ },
+ "предоплаты за права: платите после получения": {
+  "uk": "передоплати за права: платите після отримання",
+  "id": "uang muka untuk SIM: bayar setelah jadi"
+ },
+ "RU · EN": {
+  "uk": "RU · EN",
+  "id": "EN · RU"
+ },
+ "отвечаем в чате на понятном языке": {
+  "uk": "відповідаємо в чаті простою мовою",
+  "id": "balas di chat dengan bahasa sederhana"
+ },
+ "Местный сервис для туристов и экспатов": {
+  "uk": "Місцевий сервіс для туристів і експатів",
+  "id": "Layanan lokal untuk turis dan ekspat"
+ },
+ "Все услуги": {
+  "uk": "Усі послуги",
+  "id": "Semua layanan"
+ },
+ "Рисовые террасы Бали с высоты": {
+  "uk": "Рисові тераси Балі з висоти",
+  "id": "Sawah terasering Bali dari udara"
+ },
+ "Права, вертолёт <b>и не только</b>": {
+  "uk": "Права, гелікоптер <b>і не тільки</b>",
+  "id": "SIM, helikopter <b>dan lainnya</b>"
+ },
+ "Услуги": {
+  "uk": "Послуги",
+  "id": "Layanan"
+ },
+ "Выберите, что нужно. Каждая услуга открывается в чате с уже набранным сообщением.": {
+  "uk": "Оберіть, що потрібно. Кожна кнопка відкриває чат із уже набраним повідомленням.",
+  "id": "Pilih yang Anda perlukan. Setiap tombol membuka chat dengan pesan yang sudah terisi."
+ },
+ "Права на Бали": {
+  "uk": "Права на Балі",
+  "id": "SIM di Bali"
+ },
+ "Главная услуга, с которой мы начинали. Оформляем права иностранцам 6 лет, в том числе с туристической визой. От вас только фото паспорта и визы.": {
+  "uk": "З цього ми починали, і це досі наша головна послуга. 6 років оформлюємо права іноземцям, зокрема з туристичною візою. Від вас лише фото паспорта і візи.",
+  "id": "Layanan pertama kami. Sudah 6 tahun mengurus SIM WNA, termasuk pemegang visa turis. Yang kami perlukan hanya foto paspor dan visa."
+ },
+ "Как проходит день в полиции и что взять": {
+  "uk": "Як проходить день у поліції і що взяти",
+  "id": "Alur di Polresta dan apa yang perlu dibawa"
+ },
+ "Новое": {
+  "uk": "Нове",
+  "id": "Baru"
+ },
+ "Бали <em class=r>с высоты</em>": {
+  "uk": "Балі <em class=r>з висоти</em>",
+  "id": "Bali <em class=r>dari udara</em>"
+ },
+ "Место в общем полёте от": {
+  "uk": "Місце у спільному польоті від",
+  "id": "Kursi di penerbangan bersama mulai"
+ },
+ "Короткие полёты на 10–15 минут над океаном, храмами и скалами юга, долгий до вулкана Батур. Можно взять вертолёт целиком или долететь трансфером до Убуда, Нуса-Пениды, Гили и Ломбока.": {
+  "uk": "Короткі польоти на 10–15 хвилин над океаном, храмами й скелями півдня, довгий до вулкана Батур. Можна взяти гелікоптер повністю або долетіти трансфером до Убуда, Нуса-Пеніди, Гілі та Ломбока.",
+  "id": "Penerbangan singkat 10–15 menit di atas laut, pura dan tebing selatan, atau rute panjang ke Gunung Batur. Bisa sewa satu helikopter penuh atau transfer udara ke Ubud, Nusa Penida, Gili dan Lombok."
+ },
+ "Вид из кабины вертолёта на скалы Улувату": {
+  "uk": "Вид із кабіни гелікоптера на скелі Улувату",
+  "id": "Tebing Uluwatu dari kabin helikopter"
+ },
+ "Почему BaliLocal": {
+  "uk": "Чому BaliLocal",
+  "id": "Kenapa BaliLocal"
+ },
+ "Живём здесь, <em class=r>а не продаём из офиса</em>": {
+  "uk": "Живемо тут, <em class=r>а не продаємо з офісу</em>",
+  "id": "Kami tinggal di sini, <em class=r>bukan call center</em>"
+ },
+ "За права никакой предоплаты. Если их по какой-то причине не выдадут, вы ничего не платите.": {
+  "uk": "За права жодної передоплати. Якщо їх із якоїсь причини не видадуть, ви нічого не платите.",
+  "id": "Tanpa uang muka untuk SIM. Jika karena alasan apa pun SIM tidak terbit, Anda tidak membayar."
+ },
+ "Один чат на всё": {
+  "uk": "Один чат на все",
+  "id": "Satu chat untuk semua"
+ },
+ "Права, полёт или вопрос про жильё: пишете в один WhatsApp или Telegram, отвечаем по-русски и по-английски.": {
+  "uk": "Права, політ чи питання про житло: пишете в один WhatsApp або Telegram, відповідаємо російською та англійською.",
+  "id": "SIM, penerbangan atau soal tempat tinggal: semuanya lewat satu WhatsApp atau Telegram, kami membalas dalam bahasa Inggris dan Rusia."
+ },
+ "BaliLocal: услуги на Бали — права, полёты на вертолёте": {
+  "uk": "BaliLocal: послуги на Балі — права, польоти на гелікоптері",
+  "id": "BaliLocal: Layanan di Bali untuk WNA — SIM, Helikopter"
+ },
+ "Местные услуги на Бали для туристов и экспатов: индонезийские права SIM C и SIM A за один визит (1 500 000 рупий, оплата после получения), полёты на вертолёте от 1 990 000 рупий.": {
+  "uk": "Місцеві послуги на Балі для туристів і експатів: права SIM C і SIM A за один візит (1 500 000 рупій, оплата після отримання), польоти на гелікоптері від 1 990 000 рупій.",
+  "id": "Layanan lokal di Bali untuk WNA: SIM C dan SIM A dalam satu kunjungan (Rp1.500.000, bayar setelah jadi) dan penerbangan helikopter mulai Rp1.990.000."
+ },
+ "Сейчас работают водительские права и полёты на вертолёте. Остальные услуги готовим и честно помечаем, пока они не заработали.": {
+  "uk": "Зараз працюють водійські права і польоти на гелікоптері. Інші послуги готуємо й чесно позначаємо, поки вони не запрацювали.",
+  "id": "Saat ini sudah buka: SIM dan penerbangan helikopter. Layanan lain sedang disiapkan dan kami tandai jelas sampai siap."
+ },
+ "Напишите, что нужно. <em class=r>Остальное</em> сделаем мы.": {
+  "uk": "Напишіть, що потрібно. <em class=r>Решту</em> зробимо ми.",
+  "id": "Tulis apa yang Anda perlukan. <em class=r>Sisanya</em> kami urus."
+ },
+ "Права, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем по-русски и по-английски.": {
+  "uk": "Права, політ на гелікоптері чи питання, якого немає у списку. Відповідаємо російською та англійською.",
+  "id": "SIM, penerbangan helikopter, atau hal lain yang tidak ada di daftar. Kami membalas dalam bahasa Inggris dan Rusia."
  }
 }
