@@ -48,27 +48,60 @@
       formOther: "Another route / not sure yet", formDate: "Date", formPeople: "Guests", formHotel: "Hotel"
     }
   };
-  T.uk = T.uk || T.ru; T.id = T.id || T.en;          // временно, пока нет своих текстов
+  T.uk = {
+      nav: [["shared.html", "Місце в гелікоптері"], ["private.html", "Приватний гелікоптер"], ["transfers.html", "Трансфери"], ["special.html", "Особливі польоти"], ["safety.html", "Безпека"], ["faq.html", "Питання"]],
+      contact: "Контакти", book: "Забронювати", menu: "Меню", allServices: "Усі послуги BaliLocal",
+      min: "хв", minutes: "хвилин", from: "від", perSeat: "за місце", perHeli: "за гелікоптер", onRequest: "Ціна на запит",
+      shared: "Місце в гелікоптері", private: "Приватний гелікоптер", transfer: "Трансфер",
+      details: "Детальніше", pad: "Виліт", upTo4: "до 4 пасажирів",
+      hello: "Вітаю! Хочу забронювати політ: ",
+      helloGeneric: "Вітаю! Хочу забронювати політ на гелікоптері над Балі.",
+      wa: "Написати у WhatsApp", tg: "Написати в Telegram",
+      seeAll: "Усі маршрути", see: "Що побачите", included: "Що входить", duration: "Тривалість", price: "Ціна",
+      inc: ["Політ з ліцензованим пілотом", "Інструктаж з безпеки перед вильотом", "Навушники з внутрішнім зв'язком", "Фото й відео на свій телефон з вікна", "Трансфер з готелю на запит (за 2 дні)"],
+      bookNote: "Оплата й деталі в переписці. Погана погода: перенесення або повне повернення.",
+      ftAbout: "BaliLocal: сервіс для мандрівників на Балі. Польоти виконують наші партнери-оператори з власними гелікоптерами та ліцензованими пілотами.",
+      ftFlights: "Польоти", ftInfo: "Корисне", ftLicence: "Права на Балі", ftPhotos: "Фото: партнери-оператори BaliLocal",
+      other: "Інші маршрути", notFound: "Маршрут не знайдено",
+      formOther: "Інший маршрут / ще не знаю", formDate: "Дата", formPeople: "Гостей", formHotel: "Готель"
+  };
+  T.id = {
+      nav: [["shared.html", "Kursi di helikopter"], ["private.html", "Helikopter privat"], ["transfers.html", "Transfer"], ["special.html", "Penerbangan spesial"], ["safety.html", "Keselamatan"], ["faq.html", "FAQ"]],
+      contact: "Kontak", book: "Booking", menu: "Menu", allServices: "Semua layanan BaliLocal",
+      min: "mnt", minutes: "menit", from: "mulai", perSeat: "per kursi", perHeli: "per helikopter", onRequest: "Harga sesuai permintaan",
+      shared: "Kursi di helikopter", private: "Helikopter privat", transfer: "Transfer",
+      details: "Detail", pad: "Berangkat dari", upTo4: "maksimal 4 penumpang",
+      hello: "Halo! Saya ingin booking penerbangan: ",
+      helloGeneric: "Halo! Saya ingin booking tur helikopter di Bali.",
+      wa: "Chat via WhatsApp", tg: "Chat via Telegram",
+      seeAll: "Semua rute", see: "Yang akan dilihat", included: "Sudah termasuk", duration: "Durasi", price: "Harga",
+      inc: ["Penerbangan dengan pilot berlisensi", "Briefing keselamatan sebelum lepas landas", "Headset dengan interkom", "Foto dan video dengan ponsel Anda sendiri", "Antar-jemput hotel sesuai permintaan (2 hari sebelumnya)"],
+      bookNote: "Pembayaran dan detail lewat chat. Cuaca buruk: jadwal ulang atau uang kembali penuh.",
+      ftAbout: "BaliLocal adalah layanan untuk wisatawan di Bali. Penerbangan dilakukan oleh mitra operator kami dengan helikopter sendiri dan pilot berlisensi.",
+      ftFlights: "Penerbangan", ftInfo: "Info", ftLicence: "SIM di Bali", ftPhotos: "Foto: mitra operator BaliLocal",
+      other: "Rute lainnya", notFound: "Rute tidak ditemukan",
+      formOther: "Rute lain / belum tahu", formDate: "Tanggal", formPeople: "Jumlah tamu", formHotel: "Hotel"
+  };
   var t = T[L];
   function tx(o) { return !o ? "" : (o[L] || o.ru || o.en || ""); }
 
   /* ---------- форматирование ---------- */
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
-  function usd(n) { return H.usdRate ? "≈ $" + fmt(Math.round(n / H.usdRate)) : ""; }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L === "id" ? "." : (L === "en" ? "," : " ")); }
+  function usd(n) { return H.usdRate && L !== "id" ? "≈ $" + fmt(Math.round(n / H.usdRate)) : ""; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function typeName(r) { return r.type === "private" ? t.private : r.type === "transfer" ? t.transfer : t.shared; }
   function priceHTML(r, big) {
     if (!r.price) return '<span class="price ask">' + t.onRequest + "</span>";
     var per = r.per === "heli" ? t.perHeli : t.perSeat;
     return '<span class="price' + (big ? " big" : "") + '">' + (r.priceFrom || r.type === "private" ? '<small>' + t.from + " </small>" : "") +
-      fmt(r.price) + ' <small>IDR</small></span><span class="per">' + per + " · " + usd(r.price) + "</span>";
+      fmt(r.price) + ' <small>IDR</small></span><span class="per">' + per + (usd(r.price) ? " · " + usd(r.price) : "") + "</span>";
   }
   function bookText(r) {
     if (!r) return t.helloGeneric;
     if (r.type === "transfer") return t.hello + tx(r.title);
     var parts = [typeName(r)];
     if (r.minutes) parts.push(r.minutes + " " + t.minutes);
-    parts.push(tx(r.title));
+    if (r.type !== "private") parts.push(tx(r.title));
     return t.hello + parts.join(", ");
   }
   function waLink(text) { return "https://wa.me/" + H.phone + "?text=" + encodeURIComponent(text || t.helloGeneric); }
@@ -188,7 +221,7 @@
       set("[data-t=type]", typeName(r));
       set("[data-t=facts]",
         '<div><span>' + t.duration + "</span><b>" + ICON.clock + r.minutes + " " + t.minutes + "</b></div>" +
-        '<div><span>' + t.price + "</span><b>" + (r.price ? fmt(r.price) + " IDR" : t.onRequest) + "</b><em>" + (r.price ? (r.per === "heli" ? t.perHeli : t.perSeat) + " · " + usd(r.price) : "") + "</em></div>" +
+        '<div><span>' + t.price + "</span><b>" + (r.price ? fmt(r.price) + " IDR" : t.onRequest) + "</b><em>" + (r.price ? (r.per === "heli" ? t.perHeli : t.perSeat) + (usd(r.price) ? " · " + usd(r.price) : "") : "") + "</em></div>" +
         '<div><span>' + t.pad + "</span><b>" + ICON.pin + esc(tx(H.pads[r.pad])) + "</b></div>" +
         '<div><span>' + typeName(r) + "</span><b>" + t.upTo4 + "</b></div>");
       set("[data-t=text]", esc(tx(r.text) || tx(r.short)));

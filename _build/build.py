@@ -296,7 +296,7 @@ def lic_img(): return '<img class="card-lic" src="/assets/img/sim-sample.webp" w
 
 # ---------- pages ----------
 # Helicopter section pages that exist per language (the helicopter thread adds the rest).
-HELI_URL = {'ru': '/ru/helicopter/'}
+HELI_URL = {'ru': '/ru/helicopter/', 'en': '/helicopter/', 'uk': '/uk/helicopter/', 'id': '/id/helicopter/'}
 HELI_FROM = 1990000
 HELI_NAV = {'ru': 'Вертолёт', 'en': 'Helicopter', 'uk': 'Гелікоптер', 'id': 'Helikopter'}
 
