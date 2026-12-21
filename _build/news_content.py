@@ -7,6 +7,64 @@ Newest first is not required: the build sorts by date."""
 
 N = [
 
+ dict(slug="sunset-road-night-raid-december-2026", date="2026-12-20", guide="fines",
+  sources=[("Deteksipost, 21.12.2026 (со слов пресс-службы Polresta Denpasar)", "https://deteksipost.com/2026/12/21/polantas-tertibkan-pelanggaran-di-sunset-road-46-pengendara-ditilang-satu-wna-australia-terjaring/")],
+  ru=dict(
+   title="Рейд на Sunset Road: 46 штрафов за вечер, 18 байков задержаны",
+   desc="20 декабря 2026 дорожная полиция Денпасара провела рейд на Sunset Road от Куты до Имам Бонджол: 46 штрафов, среди нарушителей австралиец без шлема, задержано 18 байков.",
+   h1="Sunset Road: 46 штрафов за один рейд, в основном за шлемы",
+   lead="Sunset Road — главная дорога между Кутой, Семиньяком и Денпасаром. В воскресенье на ней стояла дорожная полиция.",
+   body=[
+    ("p","20 декабря 2026 дорожная полиция Polresta Denpasar проверяла Sunset Road на участке от Куты до улицы Имам Бонджол. Штрафы выписали 46 водителям: 45 индонезийцам и одному гражданину Австралии."),
+    ("h2","За что штрафовали"),
+    ("table",[["Нарушение","Сколько"],["Без шлема","37 местных + австралиец"],["Проблемы с номерным знаком","4"],["Нестандартный выхлоп","4"]]),
+    ("p","Кроме этого полиция задержала 18 байков, 22 техпаспорта STNK и 6 водительских прав. Цель рейда, по словам пресс-службы, снизить число аварий, особенно ночью."),
+    ("h2","Вывод для тех, кто ездит по Sunset Road"),
+    ("ul",["Шлем — самая частая причина остановки. Штраф до 250 000 рупий, а SNI-шлем стоит дешевле.",
+           "Права и STNK держите при себе: на рейде их могут забрать до оплаты штрафа или проверки.",
+           "Если прав с категорией A нет, это отдельный штраф до 1 000 000 рупий."]),
+    ("p","Права на байк мы оформляем иностранцам с любой визой за 1–1,5 часа в полиции Денпасара, карточка в тот же день, оплата после получения."),
+   ]),
+  en=dict(
+   title="Sunset Road raid, Bali: 46 riders ticketed, Australian fined for no helmet",
+   desc="Denpasar traffic police ticketed 46 riders on Sunset Road on 20 December 2026, including an Australian without a helmet, and held 18 motorbikes. What they checked.",
+   h1="Sunset Road raid: 46 tickets, one Australian among them",
+   lead="If you ride between Kuta, Seminyak and Denpasar, this is your road. Here is what police were checking on Sunday.",
+   body=[
+    ("p","On Sunday 20 December 2026 Polresta Denpasar traffic police ran checks along Sunset Road, from Kuta to Jalan Imam Bonjol. They ticketed 46 riders: 45 Indonesians and one Australian, who was riding without a helmet."),
+    ("h2","What riders were stopped for"),
+    ("ul",["No helmet: 37 local riders plus the Australian.","Number plate problems: 4.","Non-standard exhaust: 4."]),
+    ("p","Officers also held 18 motorbikes, 22 STNK registration papers and 6 driving licences. The police spokesman said the aim is fewer crashes, especially at night, and urged riders to wear SNI-standard helmets."),
+    ("h2","Our take"),
+    ("p","Helmets were the headline, but every stop is also a document check. A helmet fine tops out at IDR 250,000; riding without a licence for the class is up to IDR 1,000,000, and an IDP without a motorcycle class doesn't count."),
+    ("p","Staying in Bali for more than a few weeks? We get foreigners on any visa an Indonesian SIM C in one visit to Polresta Denpasar, same day, pay after you have it."),
+   ]),
+  uk=dict(
+   title="Рейд на Sunset Road на Балі: 46 штрафів, австралієць без шолома",
+   desc="20 грудня 2026 поліція Денпасара оштрафувала 46 водіїв на Sunset Road, серед них громадянина Австралії. Затримали 18 байків. Що перевіряли і як не потрапити.",
+   h1="Sunset Road: що перевіряла поліція 20 грудня",
+   lead="Свіжий рейд на одній з найжвавіших доріг півдня Балі.",
+   body=[
+    ("p","У неділю, 20 грудня 2026, дорожня поліція Денпасара працювала на Sunset Road від Кути до вулиці Імам Бонджол. Протоколи склали на 46 водіїв, серед них один австралієць, він їхав без шолома."),
+    ("p","Більшість порушень стосувалися шоломів: 37 місцевих водіїв і той самий австралієць. Ще по чотири випадки — номерні знаки та нестандартні вихлопи. Поліція затримала 18 байків, 22 техпаспорти STNK і 6 посвідчень водія."),
+    ("h2","Як не потрапити під такий рейд"),
+    ("ol",["Шолом SNI на водієві й пасажирі.","Техпаспорт STNK у байку.","Права з категорією A. Українські права без цієї категорії на байку не рахуються."]),
+    ("p","Індонезійські права ми оформлюємо іноземцям з будь-якою візою, за один візит до поліції Денпасара. Оплата після отримання."),
+   ]),
+  id=dict(
+   title="Penertiban di Sunset Road: 46 pengendara ditilang, satu WNA Australia",
+   desc="Satlantas Polresta Denpasar menilang 46 pengendara di Sunset Road pada 20 Desember 2026, termasuk satu WNA Australia tanpa helm. 18 motor diamankan.",
+   h1="Sunset Road: 46 pelanggar ditilang, mayoritas tanpa helm",
+   lead="Catatan singkat untuk pemilik rental motor di Kuta dan sekitarnya.",
+   body=[
+    ("p","Minggu, 20 Desember 2026, Satlantas Polresta Denpasar menertibkan pelanggaran di Jalan Sunset Road dari Kuta hingga Imam Bonjol. Sebanyak 46 pengendara ditilang: 45 WNI dan 1 WNA asal Australia yang tidak memakai helm."),
+    ("h2","Rincian pelanggaran"),
+    ("table",[["Pelanggaran","Jumlah"],["Tanpa helm","37 WNI + 1 WNA"],["TNKB tidak sesuai","4"],["Knalpot tidak sesuai spesifikasi","4"]]),
+    ("p","Barang bukti yang diamankan: 6 SIM, 22 STNK dan 18 sepeda motor. Menurut Kasi Humas Polresta Denpasar, penertiban ini bertujuan menekan kecelakaan, terutama pada malam hari."),
+    ("h2","Untuk pemilik rental"),
+    ("p","Sediakan helm SNI untuk setiap tamu, pastikan STNK ada di motor dan knalpot standar. Tamu asing yang belum punya SIM C bisa kami bantu urus dengan visa apa pun, cukup satu kunjungan ke Polresta Denpasar."),
+   ])),
+
  dict(slug="operasi-lilin-agung-2026-new-year", date="2026-12-18", guide="fines",
   sources=[("Bali Post, 18.12.2026", "https://www.balipost.com/news/2026/12/18/606340/Polda-Bali-Gelar-Latpraops-Lilin...html"),
            ("JPNN Bali, 18.12.2026", "https://bali.jpnn.com/bali-terkini/46334/3763-personel-siaga-di-31-pos-pengamanan-ratusan-objek-jadi-titik-pengawasan")],
