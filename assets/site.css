@@ -508,3 +508,14 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 @media (max-width:900px){.sim-cards{width:100%;margin:8px 0 -10px}.phead.ph-photo{background:linear-gradient(180deg,rgba(12,19,27,.9),rgba(12,19,27,.96)),url(/assets/photos/scooter-800.webp) center/cover var(--night)}}
 .sim-real{width:100%;transform:rotate(-3deg);filter:drop-shadow(0 34px 40px rgba(0,0,0,.55))}
 @media (max-width:900px){.sim-real{margin:10px 0 0;transform:none}}
+
+/* helicopter following the cursor (desktop only) */
+.heli{position:fixed;left:0;top:0;z-index:90;width:110px;height:110px;pointer-events:none;opacity:0;transition:opacity .5s;perspective:400px;will-change:transform}
+.heli.on{opacity:1}
+.heli-body{width:110px;height:110px;transform-style:preserve-3d;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.heli-shadow{position:absolute;left:34px;top:42px;width:48px;height:26px;border-radius:50%;background:rgba(10,20,30,.18);filter:blur(5px)}
+.heli .rotor{transform-origin:0 0;transform-box:view-box;animation:spin .16s linear infinite}
+.heli .tail-rotor{transform-origin:-49.4px 0;transform-box:view-box;animation:spinY .12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinY{0%{transform:scaleY(1)}50%{transform:scaleY(-1)}100%{transform:scaleY(1)}}
+@media (hover:none),(pointer:coarse),(max-width:899px),(prefers-reduced-motion:reduce){.heli{display:none}}
