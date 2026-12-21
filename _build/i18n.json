@@ -594,5 +594,13 @@
  "Права, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем по-русски и по-английски.": {
   "uk": "Права, політ на гелікоптері чи питання, якого немає у списку. Відповідаємо російською та англійською.",
   "id": "SIM, penerbangan helikopter, atau hal lain yang tidak ada di daftar. Kami membalas dalam bahasa Inggris dan Rusia."
+ },
+ "Подробнее": {
+  "uk": "Детальніше",
+  "id": "Selengkapnya"
+ },
+ "Выберите услугу ниже или просто напишите нам: оформим права, забронируем вертолёт, подскажем с остальным.": {
+  "uk": "Оберіть послугу нижче або просто напишіть нам: оформимо права, забронюємо гелікоптер, підкажемо з рештою.",
+  "id": "Pilih layanan di bawah atau langsung kirim pesan: SIM, penerbangan helikopter, atau urusan lain di Bali."
  }
 }
