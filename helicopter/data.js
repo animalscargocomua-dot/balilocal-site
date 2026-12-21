@@ -95,15 +95,19 @@ window.HELI = {
        Впишите цену вместо null, например price: 12500000 */
     { id: "private-12", type: "private", minutes: 12, price: null, priceFrom: true, per: "heli", pad: "ungasan", img: "beach-cliffs",
       title: { ru: "Частный полёт 12 минут", en: "Private flight, 12 minutes", uk: "Приватний політ 12 хвилин", id: "Penerbangan privat 12 menit" },
+      points: { ru: ["Скалы Улувату и храм на обрыве", "Пляжи Паданг-Паданг и Бингин", "Серф-споты Букита"], en: ["Uluwatu cliffs and the clifftop temple", "Padang Padang and Bingin beaches", "Bukit surf breaks"] },
       short: { ru: "Скалы Улувату и пляжи Букита, только ваша компания на борту.", en: "Uluwatu cliffs and Bukit beaches, only your group on board." } },
     { id: "private-18", type: "private", minutes: 18, price: null, priceFrom: true, per: "heli", pad: "ungasan", img: "cove", featured: true,
       title: { ru: "Частный полёт 18 минут", en: "Private flight, 18 minutes", uk: "Приватний політ 18 хвилин", id: "Penerbangan privat 18 menit" },
+      points: { ru: ["Скалы и храм Улувату", "Статуя GWK", "Пляж Меласти под скалами", "Лагуны Нуса-Дуа"], en: ["Uluwatu cliffs and temple", "The GWK statue", "Melasti beach under the cliffs", "Nusa Dua lagoons"] },
       short: { ru: "Весь юг: Улувату, GWK, Нуса-Дуа и Меласти.", en: "The whole south: Uluwatu, GWK, Nusa Dua and Melasti." } },
     { id: "private-25", type: "private", minutes: 25, price: null, priceFrom: true, per: "heli", pad: "ungasan", img: "waves",
       title: { ru: "Частный полёт 25 минут", en: "Private flight, 25 minutes", uk: "Приватний політ 25 хвилин", id: "Penerbangan privat 25 menit" },
+      points: { ru: ["Скалы Улувату и GWK", "Пляжи Джимбарана и Куты", "Семиньяк и Чангу", "Храм Танах-Лот"], en: ["Uluwatu cliffs and GWK", "Jimbaran and Kuta beaches", "Seminyak and Canggu", "Tanah Lot temple"] },
       short: { ru: "Юг и западный берег до Чангу и Танах-Лота.", en: "The south plus the west coast up to Canggu and Tanah Lot." } },
     { id: "private-35", type: "private", minutes: 35, price: null, priceFrom: true, per: "heli", pad: "ungasan", img: "penida-islets",
       title: { ru: "Частный полёт 35 минут", en: "Private flight, 35 minutes", uk: "Приватний політ 35 хвилин", id: "Penerbangan privat 35 menit" },
+      points: { ru: ["Юг Бали и скалы Улувату", "Пролив Бадунг", "Берег Нуса-Пениды и её бухты", "Обратно над Нуса-Дуа"], en: ["South Bali and the Uluwatu cliffs", "The Badung Strait", "The Nusa Penida coast and its bays", "Back over Nusa Dua"] },
       short: { ru: "Юг Бали и пролив к Нуса-Пениде, маршрут подстроим под вас.", en: "South Bali and across the strait to Nusa Penida, shaped around you." } },
 
     /* ---------- ТРАНСФЕРЫ (цена по запросу) ---------- */

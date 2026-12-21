@@ -27,7 +27,8 @@
       bookNote: "Оплата и детали в переписке. Плохая погода: перенос или полный возврат.",
       ftAbout: "BaliLocal: сервис для туристов на Бали. Полёты выполняют наши партнёры-операторы с собственными вертолётами и лицензированными пилотами.",
       ftFlights: "Полёты", ftInfo: "Полезное", ftLicence: "Права на Бали", ftPhotos: "Фото: партнёры-операторы BaliLocal",
-      other: "Другие маршруты", notFound: "Маршрут не найден"
+      other: "Другие маршруты", notFound: "Маршрут не найден",
+      formOther: "Другой маршрут / пока не знаю", formDate: "Дата", formPeople: "Гостей", formHotel: "Отель"
     },
     en: {
       nav: [["shared.html", "Seat in a helicopter"], ["private.html", "Private helicopter"], ["transfers.html", "Transfers"], ["special.html", "Special flights"], ["safety.html", "Safety"], ["faq.html", "FAQ"]],
@@ -43,7 +44,8 @@
       bookNote: "Payment and details in the chat. Bad weather: new time or a full refund.",
       ftAbout: "BaliLocal is a service for travellers in Bali. Flights are operated by our partner operators with their own helicopters and licensed pilots.",
       ftFlights: "Flights", ftInfo: "Info", ftLicence: "Bali driving licence", ftPhotos: "Photos: BaliLocal partner operators",
-      other: "Other routes", notFound: "Route not found"
+      other: "Other routes", notFound: "Route not found",
+      formOther: "Another route / not sure yet", formDate: "Date", formPeople: "Guests", formHotel: "Hotel"
     }
   };
   T.uk = T.uk || T.ru; T.id = T.id || T.en;          // временно, пока нет своих текстов
@@ -63,6 +65,7 @@
   }
   function bookText(r) {
     if (!r) return t.helloGeneric;
+    if (r.type === "transfer") return t.hello + tx(r.title);
     var parts = [typeName(r)];
     if (r.minutes) parts.push(r.minutes + " " + t.minutes);
     parts.push(tx(r.title));
@@ -143,21 +146,25 @@
     var r = byId(a.getAttribute("data-book"));
     a.href = waLink(bookText(r)); a.target = "_blank"; a.rel = "noopener";
   });
+  document.querySelectorAll("[data-book-text]").forEach(function (a) {
+    a.href = waLink(t.hello + a.getAttribute("data-book-text")); a.target = "_blank"; a.rel = "noopener";
+  });
   document.querySelectorAll("[data-tg]").forEach(function (a) { a.href = tgLink(); a.target = "_blank"; a.rel = "noopener"; });
 
   /* ---------- карточки маршрутов ---------- */
   function card(r) {
-    var url = BASE[L] + "tour-" + r.id + ".html";
+    var url = r.type === "transfer" ? waLink(bookText(r)) : BASE[L] + "tour-" + r.id + ".html";
+    var ext = r.type === "transfer" ? ' target="_blank" rel="noopener"' : "";
     return '<article class="rcard" data-reveal>' +
-      '<a class="ph" href="' + url + '" tabindex="-1" aria-hidden="true">' + img(r.img, tx(r.title)) +
+      '<a class="ph" href="' + url + '"' + ext + ' tabindex="-1" aria-hidden="true">' + img(r.img, tx(r.title)) +
       '<span class="tag">' + typeName(r) + "</span>" + (r.minutes ? '<span class="dur">' + ICON.clock + r.minutes + " " + t.min + "</span>" : "") + "</a>" +
-      '<div class="body"><h3><a href="' + url + '">' + esc(tx(r.title)) + "</a></h3><p>" + esc(tx(r.short)) + "</p>" +
-      '<div class="foot"><div>' + priceHTML(r) + '</div><a class="go" href="' + url + '" aria-label="' + t.details + ": " + esc(tx(r.title)) + '">' + ICON.arrow + "</a></div></div></article>";
+      '<div class="body"><h3><a href="' + url + '"' + ext + '>' + esc(tx(r.title)) + "</a></h3><p>" + esc(tx(r.short)) + "</p>" +
+      '<div class="foot"><div>' + priceHTML(r) + '</div><a class="go" href="' + url + '"' + ext + ' aria-label="' + t.details + ": " + esc(tx(r.title)) + '">' + ICON.arrow + "</a></div></div></article>";
   }
   document.querySelectorAll("[data-routes]").forEach(function (box) {
     var f = box.getAttribute("data-routes"), list;
     if (f === "featured") list = H.routes.filter(function (r) { return r.featured; });
-    else if (f.indexOf("except:") === 0) { var ex = f.slice(7); list = H.routes.filter(function (r) { return r.type === "shared" && r.id !== ex; }).slice(0, 3); }
+    else if (f.indexOf("except:") === 0) { var ex = f.slice(7), cur = byId(ex), ty = cur ? cur.type : "shared"; list = H.routes.filter(function (r) { return r.type === ty && r.id !== ex; }).slice(0, 3); }
     else list = H.routes.filter(function (r) { return r.type === f; });
     box.innerHTML = list.map(card).join("");
   });
@@ -191,6 +198,35 @@
       set("[data-t=gallery]", gal);
       if (!gal) { var g = tourBox.querySelector("[data-t=gallery]"); if (g) g.remove(); }
     }
+  }
+
+  /* ---------- форма бронирования: открывает WhatsApp с готовым текстом ---------- */
+  var form = document.getElementById("bookform");
+  if (form) {
+    var sel = form.querySelector("[name=route]");
+    var groups = { shared: t.shared, private: t.private, transfer: t.transfer };
+    Object.keys(groups).forEach(function (g) {
+      var og = document.createElement("optgroup"); og.label = groups[g];
+      H.routes.filter(function (r) { return r.type === g; }).forEach(function (r) {
+        var o = document.createElement("option"); o.value = r.id;
+        o.textContent = tx(r.title) + (r.minutes ? ", " + r.minutes + " " + t.min : "") + (r.price ? " · " + fmt(r.price) + " IDR" : "");
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+    var other = document.createElement("option"); other.value = ""; other.textContent = t.formOther; sel.appendChild(other);
+    var want = new URLSearchParams(location.search).get("route"); if (want && byId(want)) sel.value = want;
+    var d = form.querySelector("[name=date]"); if (d) d.min = new Date().toISOString().slice(0, 10);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var r = byId(sel.value), f = form.elements;
+      var lines = [bookText(r)];
+      if (f.date.value) lines.push(t.formDate + ": " + f.date.value.split("-").reverse().join("."));
+      if (f.people.value) lines.push(t.formPeople + ": " + f.people.value);
+      if (f.hotel && f.hotel.value.trim()) lines.push(t.formHotel + ": " + f.hotel.value.trim());
+      if (f.note && f.note.value.trim()) lines.push(f.note.value.trim());
+      window.open(waLink(lines.join("\n")), "_blank", "noopener");
+    });
   }
 
   /* ---------- появление блоков при скролле ---------- */
