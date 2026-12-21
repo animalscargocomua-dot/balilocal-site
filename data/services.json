@@ -183,7 +183,26 @@
         "abroad_title": "Права работают не только на Бали",
         "abroad_text": "Индонезийский SIM признают страны АСЕАН по соглашению 1985 года. Летите дальше в Таиланд или Вьетнам — берите права с собой. Правила на месте у каждой страны свои, поэтому перед поездкой проверьте условия и возьмите паспорт.",
         "page": "prava/",
-        "soon": false
+        "soon": false,
+        "card": "Индонезийские права SIM C на байк и SIM A на машину за один визит в полицию. С любой визой, оплата после получения.",
+        "card_image": "/assets/photos/traffic-800.webp",
+        "nav": "Права",
+        "price_note": ""
+      },
+      {
+        "id": "helicopter",
+        "active": true,
+        "soon": false,
+        "page": "/ru/helicopter/",
+        "icon": "helicopter",
+        "title": "Полёты на вертолёте",
+        "nav": "Вертолёт",
+        "tagline": "Бали с высоты: общие и частные полёты, трансферы",
+        "summary": "",
+        "card": "Общие полёты от 10 минут над Чангу, Танах-Лот, Улувату и вулканом Батур, частный вертолёт или трансфер на Пениду и Гили.",
+        "card_image": "/helicopter/images/tanah-lot-s.webp",
+        "price_from": 1990000,
+        "price_note": "за место"
       },
       {
         "id": "bike",
@@ -401,7 +420,26 @@
         "abroad_title": "Ride beyond Bali",
         "abroad_text": "An Indonesian SIM is recognised across ASEAN under a 1985 agreement, so the same card works for a Thailand or Vietnam trip. Local rules still vary, so check the country you're heading to and keep your passport with the licence.",
         "page": "prava/",
-        "soon": false
+        "soon": false,
+        "card": "A real Indonesian SIM C (scooter) or SIM A (car) in one visit to the police, on any visa. You pay once it is in your hands.",
+        "card_image": "/assets/photos/traffic-800.webp",
+        "nav": "Licence",
+        "price_note": ""
+      },
+      {
+        "id": "helicopter",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "helicopter",
+        "title": "Helicopter flights",
+        "nav": "Helicopter",
+        "tagline": "Bali from the air: shared and private flights, transfers",
+        "summary": "",
+        "card": "Shared seats from 10 minutes over Canggu, Tanah Lot, Uluwatu and Mount Batur, a private helicopter, or a transfer to Penida and the Gilis.",
+        "card_image": "/helicopter/images/tanah-lot-s.webp",
+        "price_from": 1990000,
+        "price_note": "per seat"
       },
       {
         "id": "bike",
@@ -619,7 +657,26 @@
         "abroad_title": "Права знадобляться й поза Балі",
         "abroad_text": "Індонезійський SIM визнають країни АСЕАН за угодою 1985 року, тож у подорож до Таїланду чи В’єтнаму можна взяти ту саму картку. Правила в кожній країні свої, тому перед поїздкою перевірте умови й тримайте паспорт поруч із правами.",
         "page": "prava/",
-        "soon": false
+        "soon": false,
+        "card": "Індонезійські права SIM C на байк і SIM A на авто за один візит до поліції. З будь-якою візою, оплата після отримання.",
+        "card_image": "/assets/photos/traffic-800.webp",
+        "nav": "Права",
+        "price_note": ""
+      },
+      {
+        "id": "helicopter",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "helicopter",
+        "title": "Польоти на гелікоптері",
+        "nav": "Гелікоптер",
+        "tagline": "Балі з висоти: спільні й приватні польоти, трансфери",
+        "summary": "",
+        "card": "Спільні польоти від 10 хвилин над Чангу, Танах-Лот, Улувату й вулканом Батур, приватний гелікоптер або трансфер на Пеніду та Гілі.",
+        "card_image": "/helicopter/images/tanah-lot-s.webp",
+        "price_from": 1990000,
+        "price_note": "за місце"
       },
       {
         "id": "bike",
@@ -837,7 +894,26 @@
         "abroad_title": "Berlaku juga di negara ASEAN",
         "abroad_text": "Berdasarkan perjanjian ASEAN 1985, SIM Indonesia diakui di negara-negara tetangga. Aturan di lapangan bisa berbeda, jadi sebaiknya cek ketentuan negara tujuan dan selalu bawa paspor.",
         "page": "prava/",
-        "soon": false
+        "soon": false,
+        "card": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polresta. Visa apa pun, bayar setelah SIM jadi.",
+        "card_image": "/assets/photos/traffic-800.webp",
+        "nav": "SIM",
+        "price_note": ""
+      },
+      {
+        "id": "helicopter",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "helicopter",
+        "title": "Terbang dengan helikopter",
+        "nav": "Helikopter",
+        "tagline": "Bali dari udara: penerbangan bersama, privat, dan transfer",
+        "summary": "",
+        "card": "Kursi di penerbangan bersama mulai 10 menit di atas Canggu, Tanah Lot, Uluwatu dan Gunung Batur, helikopter pribadi, atau transfer ke Penida dan Gili.",
+        "card_image": "/helicopter/images/tanah-lot-s.webp",
+        "price_from": 1990000,
+        "price_note": "per kursi"
       },
       {
         "id": "bike",
