@@ -80,7 +80,7 @@ h1 b,h2 b{font-weight:600}
 .hdr.open .burger span{background:transparent}
 .hdr.open .burger span::before{transform:translateY(7px) rotate(45deg)}
 .hdr.open .burger span::after{transform:translateY(-7px) rotate(-45deg)}
-.hdr.open{background:var(--sky);color:var(--ink)}
+.hdr.open,.hdr.over.open,.hdr.over.scrolled.open{background:var(--sky);color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
 .hdr.open .nav{display:flex;flex-direction:column;position:fixed;inset:72px 0 0;background:var(--sky);padding:18px var(--gut) 32px;overflow:auto;gap:0}
 .hdr.open .nav>a{font:300 26px/1.2 var(--text);padding:14px 0;border-bottom:1px solid var(--line)}
 .hdr.open .nav>a[aria-current]{color:var(--red)}
