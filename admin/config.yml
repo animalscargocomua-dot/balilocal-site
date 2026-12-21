@@ -152,6 +152,8 @@ collections:
           - { name: partner_photo, label: "Настоящее фото партнёра или команды (страница «О нас»). Пусто — блок скрыт", widget: image, required: false, i18n: duplicate }
           - { name: partner_video, label: "Видео на YouTube (ссылка), например как проходит оформление. Пусто — блок скрыт", widget: string, required: false, i18n: duplicate }
           - { name: hero_image, label: Фото для главной (когда услуг несколько), widget: image, required: false }
+          - { name: licence_price, label: "ЦЕНА ПРАВ за одну категорию, IDR (меняется сразу на всём сайте: цены, статьи, вопросы, Google-разметка). В текстах вместо суммы пишите §P1§", widget: number, value_type: int, i18n: duplicate }
+          - { name: licence_price_both, label: "ЦЕНА ПРАВ за обе категории A + C, IDR (в текстах §P2§)", widget: number, value_type: int, i18n: duplicate }
           - { name: usd_rate, label: "Курс рупии к доллару (обновляется автоматически каждый день)", widget: number, value_type: int, i18n: duplicate }
           - { name: years, label: Сколько лет работаем, widget: number, value_type: int, i18n: duplicate }
           - { name: reply_note, label: Подпись у формы (например «Отвечаем в течение часа»), widget: string, required: false }
