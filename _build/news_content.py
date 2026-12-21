@@ -10,7 +10,7 @@ N = [
  dict(slug="sunset-road-night-raid-december-2026", date="2026-12-20", guide="fines",
   sources=[("Deteksipost, 21.12.2026 (со слов пресс-службы Polresta Denpasar)", "https://deteksipost.com/2026/12/21/polantas-tertibkan-pelanggaran-di-sunset-road-46-pengendara-ditilang-satu-wna-australia-terjaring/")],
   ru=dict(
-   title="Рейд на Sunset Road: 46 штрафов за вечер, 18 байков задержаны",
+   title="Рейд на Sunset Road: 46 штрафов за один день, 18 байков задержаны",
    desc="20 декабря 2026 дорожная полиция Денпасара провела рейд на Sunset Road от Куты до Имам Бонджол: 46 штрафов, среди нарушителей австралиец без шлема, задержано 18 байков.",
    h1="Sunset Road: 46 штрафов за один рейд, в основном за шлемы",
    lead="Sunset Road — главная дорога между Кутой, Семиньяком и Денпасаром. В воскресенье на ней стояла дорожная полиция.",
