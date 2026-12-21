@@ -276,7 +276,7 @@ def soon_html(lang):
     t = T[lang]; out = ''
     for s in soon_services(lang):
         out += (f'<div data-reveal>{ICONS.get(s["icon"], ICONS["document"])}<h3>{esc(s["title"])}</h3><p>{esc(s["tagline"])}</p>'
-                f'<span class="pill">{t["soon"]}</span> <a class="link small" style="margin-left:10px" href="{esc(wa_link(lang, msg(lang, svc=s["title"])) or tg_link(lang, s["id"] + "_x_" + lang) or url("contact", lang) + "#chat")}">{t["ask"]}</a></div>')
+                f'<span class="pill">{t["soon"]}</span></div>')
     return f'<div class="soon">{out}</div>'
 
 def cta_html(lang, general=False):

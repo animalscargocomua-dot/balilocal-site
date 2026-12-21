@@ -12,14 +12,19 @@
 <link rel="stylesheet" href="/helicopter/style.css?v=5">
 <style>
 .soonrow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-.soonrow > div,.glinks > a{background:var(--cloud);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px;text-decoration:none;color:inherit;display:block}
-.soonrow .n,.glinks .n{display:inline-block;font:600 11px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1.5px solid var(--line);padding:6px 9px;border-radius:999px;margin-bottom:14px}
-.soonrow h3,.glinks h3{margin-bottom:6px} .soonrow p,.glinks p{color:var(--muted);margin:0 0 12px;font-size:15px}
+.glinks > a{background:var(--cloud);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px;text-decoration:none;color:inherit;display:block}
+.glinks .n{display:inline-block;font:600 11px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1.5px solid var(--line);padding:6px 9px;border-radius:999px;margin-bottom:14px}
+.glinks h3{margin-bottom:6px} .glinks p{color:var(--muted);margin:0 0 12px;font-size:15px}
 .glinks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .glinks > a:hover{border-color:var(--ink)}
+.choice.soon-c{min-height:clamp(250px,24vw,300px);box-shadow:none}
+.choice.soon-c img{filter:saturate(.55)}
+.choice.soon-c h3{font-size:clamp(24px,2.2vw,28px);margin:12px 0 8px}
+.choice.soon-c p{margin:0;font-size:15px}
+.choice .chip{display:inline-block;font:600 11px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 .choice .k.ok{background:rgba(18,140,74,.85)}
 .testbar{position:fixed;right:12px;bottom:12px;z-index:300;background:#c3121f;color:#fff;font:600 12px/1 var(--text);padding:8px 12px;border-radius:999px;letter-spacing:.06em}
-@media (max-width:900px){.soonrow,.glinks{grid-template-columns:1fr}}
+@media (max-width:900px){.soonrow,.glinks{grid-template-columns:1fr}.choice.soon-c{min-height:200px}}
 </style>
 </head>
 <body class="on-dark">
@@ -46,7 +51,7 @@
       <div class="in"><span class="k">Работает · новое</span><h3>Полёты на вертолёте</h3><p>Место в общем полёте или весь вертолёт для вашей компании, трансферы на Пениду и Гили.</p><ul><li>10–55 минут</li><li>Чангу, Нуса-Дуа, Унгасан</li><li>До 4 гостей</li></ul>
       <div class="row"><b>от 1 990 000 IDR</b><span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></a>
   </div>
-  <div class="soonrow"><div data-reveal><span class="n">Скоро</span><h3>Аренда байка</h3><p>Скутер с доставкой к вашей вилле</p><a class="link" href="https://wa.me/6287768992943?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%C2%AB%D0%90%D1%80%D0%B5%D0%BD%D0%B4%D0%B0%20%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%C2%BB.%20%D0%9D%D0%B0%D1%88%D1%91%D0%BB%20%D0%B2%D0%B0%D1%81%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5." rel="noopener">Спросить в чате <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div data-reveal><span class="n">Скоро</span><h3>Помощь с жильём</h3><p>Найдём виллу или комнату под ваш бюджет</p><a class="link" href="https://wa.me/6287768992943?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%C2%AB%D0%9F%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D0%B6%D0%B8%D0%BB%D1%8C%D1%91%D0%BC%C2%BB.%20%D0%9D%D0%B0%D1%88%D1%91%D0%BB%20%D0%B2%D0%B0%D1%81%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5." rel="noopener">Спросить в чате <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div data-reveal><span class="n">Скоро</span><h3>Медицинская страховка</h3><p>Страховка для жизни на Бали, в том числе для езды на байке</p><a class="link" href="https://wa.me/6287768992943?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%C2%AB%D0%9C%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%BE%D0%B2%D0%BA%D0%B0%C2%BB.%20%D0%9D%D0%B0%D1%88%D1%91%D0%BB%20%D0%B2%D0%B0%D1%81%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5." rel="noopener">Спросить в чате <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+  <div class="soonrow"><div class="choice soon-c" data-reveal><img src="/helicopter/images/coast-green-s.webp" alt="Дорога вдоль побережья Бали" loading="lazy" decoding="async" width="800" height="533"><div class="in"><span class="chip">Скоро</span><h3>Аренда байка</h3><p>Скутер с доставкой к вашей вилле</p></div></div><div class="choice soon-c" data-reveal><img src="/helicopter/images/rice-aerial-s.webp" alt="Виллы среди рисовых полей Бали" loading="lazy" decoding="async" width="800" height="533"><div class="in"><span class="chip">Скоро</span><h3>Помощь с жильём</h3><p>Найдём виллу или комнату под ваш бюджет</p></div></div><div class="choice soon-c" data-reveal><img src="/helicopter/images/jungle-volcano-s.webp" alt="Джунгли и вулкан Бали" loading="lazy" decoding="async" width="800" height="533"><div class="in"><span class="chip">Скоро</span><h3>Медицинская страховка</h3><p>Страховка для жизни на Бали, в том числе для езды на байке</p></div></div></div>
 </div></section>
 <section class="sec dark"><div class="wrap">
   <div class="shead" data-reveal><div><p class="eyebrow">Почему BaliLocal</p><h2>Живём здесь, <b>а не продаём из офиса</b></h2></div><p>Мы не обещаем того, что нельзя проверить. Вот что можно.</p></div>
