@@ -11,7 +11,12 @@ import html, json, os
 DOMAIN = "https://gobalilocal.com"
 BASE = {"ru": "/ru/helicopter/", "en": "/helicopter/", "uk": "/uk/helicopter/", "id": "/id/helicopter/"}
 LOCALE = {"ru": "ru_RU", "en": "en_US", "uk": "uk_UA", "id": "id_ID"}
-V = "4"
+V = "5"
+
+# Скрипт «открыть на языке телефона» берём из основного сайта, чтобы логика была одна
+import re as _re
+_b = open(os.path.join(os.path.dirname(__file__), "build.py"), encoding="utf-8").read()
+LANG_JS = _re.search(r"LANG_JS = '''(.*?)'''", _b, _re.S).group(1)
 NOINDEX = True   # черновик: поставить False, когда раздел готов
 
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -34,6 +39,9 @@ def img(name, alt, sizes="100vw", eager=False, w=800, h=533, style=""):
 def page(lang, slug, title, desc, body, og_img="cabin-uluwatu", route=None, ld=None, langs=("ru",)):
     url = DOMAIN + BASE[lang] + ("" if slug == "index.html" else slug)
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{BASE[l]}{"" if slug == "index.html" else slug}">' for l in langs)
+    if "en" in langs:
+        alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{BASE["en"]}{"" if slug == "index.html" else slug}">'
+    alts += LANG_JS
     ldj = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ""
     robots = '<meta name="robots" content="noindex"><!-- черновик: убрать noindex, когда раздел готов -->\n' if NOINDEX else ""
     skip = {"ru": "К содержанию", "uk": "До змісту", "en": "Skip to content", "id": "Ke konten"}[lang]

@@ -146,6 +146,9 @@
       burger.setAttribute("aria-expanded", open ? "true" : "false");
       document.body.classList.toggle("lock", open);
     });
+    hdr.querySelectorAll(".lang a").forEach(function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("lang", a.getAttribute("hreflang")); localStorage.setItem("langHint", "no"); } catch (e) {} });
+    });
     hdr.querySelectorAll(".nav a").forEach(function (a) { a.addEventListener("click", function () { hdr.classList.remove("open"); document.body.classList.remove("lock"); }); });
     var onScroll = function () { hdr.classList.toggle("scrolled", window.scrollY > 40); };
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
