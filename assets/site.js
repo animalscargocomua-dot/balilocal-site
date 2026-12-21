@@ -100,3 +100,63 @@
     a.addEventListener('click', function () { try { localStorage.setItem('lang', a.getAttribute('hreflang')); localStorage.setItem('langHint', 'no'); } catch (e) {} });
   });
 })();
+
+/* helicopter following the cursor (desktop only), same as /helicopter/ */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- вертолёт за курсором (только компьютер) ---------- */
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)").matches;
+  if (fine && !reduce) {
+    var heli = document.createElement("div");
+    heli.className = "heli"; heli.setAttribute("aria-hidden", "true");
+    heli.innerHTML =
+      '<div class="heli-shadow"></div><div class="heli-body"><svg viewBox="-60 -60 120 120" width="110" height="110">' +
+      '<defs><radialGradient id="hg" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#a10f1a"/></radialGradient>' +
+      '<linearGradient id="hc" x1="0" x2="1"><stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#5aa9e6"/></linearGradient></defs>' +
+      /* хвостовая балка, стабилизатор, хвостовой винт */
+      '<path d="M-10 -3 L-46 -1.2 L-46 1.2 L-10 3 Z" fill="#a10f1a"/><path d="M-44 -1 L-50 -8 L-47 -8 L-40 -1 Z M-44 1 L-50 8 L-47 8 L-40 1 Z" fill="#7d0b14"/>' +
+      '<g class="tail-rotor"><rect x="-50.5" y="-9" width="2.2" height="18" rx="1.1" fill="#1b2430" opacity=".8"/></g>' +
+      /* лыжи */
+      '<rect x="-16" y="-15.5" width="36" height="2.4" rx="1.2" fill="#2c3a48"/><rect x="-16" y="13.1" width="36" height="2.4" rx="1.2" fill="#2c3a48"/>' +
+      '<rect x="-9" y="-14" width="1.6" height="5" fill="#2c3a48"/><rect x="9" y="-14" width="1.6" height="5" fill="#2c3a48"/><rect x="-9" y="9" width="1.6" height="5" fill="#2c3a48"/><rect x="9" y="9" width="1.6" height="5" fill="#2c3a48"/>' +
+      /* фюзеляж и остекление */
+      '<path d="M-14 0 C-14 -9 -4 -11.5 6 -11.5 C17 -11.5 25 -6 25 0 C25 6 17 11.5 6 11.5 C-4 11.5 -14 9 -14 0 Z" fill="url(#hg)"/>' +
+      '<path d="M10 -9.5 C19 -8.5 24.5 -4.5 24.5 0 C24.5 4.5 19 8.5 10 9.5 C12.5 4 12.5 -4 10 -9.5 Z" fill="url(#hc)"/>' +
+      '<path d="M-2 -6 C4 -8 8 -8 9 -7" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      /* несущий винт: размытый диск и две лопасти */
+      '<g class="rotor"><circle cx="0" cy="0" r="46" fill="#1b2430" opacity=".07"/><circle cx="0" cy="0" r="46" fill="none" stroke="#1b2430" stroke-opacity=".12"/>' +
+      '<path d="M-47 -1.3 L47 -1.3 L47 1.3 L-47 1.3 Z" fill="#1b2430" opacity=".85"/><path d="M-1.3 -47 L1.3 -47 L1.3 47 L-1.3 47 Z" fill="#1b2430" opacity=".25"/></g>' +
+      '<circle cx="0" cy="0" r="3.4" fill="#1b2430"/></svg></div>';
+    document.body.appendChild(heli);
+    var body = heli.querySelector(".heli-body"), shadow = heli.querySelector(".heli-shadow");
+    var mx = innerWidth / 2, my = innerHeight / 2, x = mx, y = my, vx = 0, vy = 0;
+    var ang = 0, bank = 0, pitch = 0, seen = false, tt = 0;
+    document.addEventListener("mousemove", function (e) {
+      mx = e.clientX - 30; my = e.clientY - 85;            // держится чуть позади и выше курсора
+      if (!seen) { seen = true; x = mx; y = my; heli.classList.add("on"); }
+    }, { passive: true });
+    document.addEventListener("mouseleave", function () { heli.classList.remove("on"); });
+    document.addEventListener("mouseenter", function () { if (seen) heli.classList.add("on"); });
+    var last = performance.now();
+    (function loop(now) {
+      var dt = Math.min(48, now - last) / 16.67; last = now; tt += dt;
+      /* пружина с затуханием: инерция и задержка */
+      vx += (mx - x) * 0.012 * dt; vy += (my - y) * 0.012 * dt;
+      vx *= Math.pow(0.88, dt); vy *= Math.pow(0.88, dt);
+      x += vx * dt; y += vy * dt;
+      var sp = Math.sqrt(vx * vx + vy * vy);
+      if (sp > 0.6) {                                        // разворот носом по курсу
+        var target = Math.atan2(vy, vx) * 180 / Math.PI;
+        var diff = ((target - ang + 540) % 360) - 180;
+        ang += diff * Math.min(1, 0.08 * dt);
+        bank += ((Math.max(-1, Math.min(1, diff / 60)) * 28) - bank) * 0.1 * dt;   // крен в поворот
+      } else { bank += (0 - bank) * 0.06 * dt; }
+      pitch += (Math.min(sp, 14) * 1.6 - pitch) * 0.1 * dt;  // наклон носом вниз при разгоне
+      var bob = Math.sin(tt * 0.05) * 2.2;                   // зависание
+      heli.style.transform = "translate3d(" + x.toFixed(1) + "px," + (y + bob).toFixed(1) + "px,0)";
+      body.style.transform = "rotate(" + ang.toFixed(1) + "deg) rotateX(" + bank.toFixed(1) + "deg) rotateY(" + (-pitch).toFixed(1) + "deg)";
+      shadow.style.transform = "translate(" + (14 + sp).toFixed(1) + "px," + (22 + sp).toFixed(1) + "px) rotate(" + ang.toFixed(1) + "deg) scale(" + (1 - Math.min(sp, 14) * 0.01).toFixed(3) + ")";
+      requestAnimationFrame(loop);
+    })(last);
+  }
+})();
