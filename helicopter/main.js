@@ -27,7 +27,8 @@
       bookNote: "Оплата и детали в переписке. Плохая погода: перенос или полный возврат.",
       ftAbout: "BaliLocal: сервис для туристов на Бали. Полёты выполняют наши партнёры-операторы с собственными вертолётами и лицензированными пилотами.",
       ftFlights: "Полёты", ftInfo: "Полезное", ftLicence: "Права на Бали", ftPhotos: "Фото: партнёры-операторы BaliLocal",
-      other: "Другие маршруты", notFound: "Маршрут не найден"
+      other: "Другие маршруты", notFound: "Маршрут не найден",
+      formOther: "Другой маршрут / пока не знаю", formDate: "Дата", formPeople: "Гостей", formHotel: "Отель"
     },
     en: {
       nav: [["shared.html", "Seat in a helicopter"], ["private.html", "Private helicopter"], ["transfers.html", "Transfers"], ["special.html", "Special flights"], ["safety.html", "Safety"], ["faq.html", "FAQ"]],
@@ -43,29 +44,64 @@
       bookNote: "Payment and details in the chat. Bad weather: new time or a full refund.",
       ftAbout: "BaliLocal is a service for travellers in Bali. Flights are operated by our partner operators with their own helicopters and licensed pilots.",
       ftFlights: "Flights", ftInfo: "Info", ftLicence: "Bali driving licence", ftPhotos: "Photos: BaliLocal partner operators",
-      other: "Other routes", notFound: "Route not found"
+      other: "Other routes", notFound: "Route not found",
+      formOther: "Another route / not sure yet", formDate: "Date", formPeople: "Guests", formHotel: "Hotel"
     }
   };
-  T.uk = T.uk || T.ru; T.id = T.id || T.en;          // временно, пока нет своих текстов
+  T.uk = {
+      nav: [["shared.html", "Місце в гелікоптері"], ["private.html", "Приватний гелікоптер"], ["transfers.html", "Трансфери"], ["special.html", "Особливі польоти"], ["safety.html", "Безпека"], ["faq.html", "Питання"]],
+      contact: "Контакти", book: "Забронювати", menu: "Меню", allServices: "Усі послуги BaliLocal",
+      min: "хв", minutes: "хвилин", from: "від", perSeat: "за місце", perHeli: "за гелікоптер", onRequest: "Ціна на запит",
+      shared: "Місце в гелікоптері", private: "Приватний гелікоптер", transfer: "Трансфер",
+      details: "Детальніше", pad: "Виліт", upTo4: "до 4 пасажирів",
+      hello: "Вітаю! Хочу забронювати політ: ",
+      helloGeneric: "Вітаю! Хочу забронювати політ на гелікоптері над Балі.",
+      wa: "Написати у WhatsApp", tg: "Написати в Telegram",
+      seeAll: "Усі маршрути", see: "Що побачите", included: "Що входить", duration: "Тривалість", price: "Ціна",
+      inc: ["Політ з ліцензованим пілотом", "Інструктаж з безпеки перед вильотом", "Навушники з внутрішнім зв'язком", "Фото й відео на свій телефон з вікна", "Трансфер з готелю на запит (за 2 дні)"],
+      bookNote: "Оплата й деталі в переписці. Погана погода: перенесення або повне повернення.",
+      ftAbout: "BaliLocal: сервіс для мандрівників на Балі. Польоти виконують наші партнери-оператори з власними гелікоптерами та ліцензованими пілотами.",
+      ftFlights: "Польоти", ftInfo: "Корисне", ftLicence: "Права на Балі", ftPhotos: "Фото: партнери-оператори BaliLocal",
+      other: "Інші маршрути", notFound: "Маршрут не знайдено",
+      formOther: "Інший маршрут / ще не знаю", formDate: "Дата", formPeople: "Гостей", formHotel: "Готель"
+  };
+  T.id = {
+      nav: [["shared.html", "Kursi di helikopter"], ["private.html", "Helikopter privat"], ["transfers.html", "Transfer"], ["special.html", "Penerbangan spesial"], ["safety.html", "Keselamatan"], ["faq.html", "FAQ"]],
+      contact: "Kontak", book: "Booking", menu: "Menu", allServices: "Semua layanan BaliLocal",
+      min: "mnt", minutes: "menit", from: "mulai", perSeat: "per kursi", perHeli: "per helikopter", onRequest: "Harga sesuai permintaan",
+      shared: "Kursi di helikopter", private: "Helikopter privat", transfer: "Transfer",
+      details: "Detail", pad: "Berangkat dari", upTo4: "maksimal 4 penumpang",
+      hello: "Halo! Saya ingin booking penerbangan: ",
+      helloGeneric: "Halo! Saya ingin booking tur helikopter di Bali.",
+      wa: "Chat via WhatsApp", tg: "Chat via Telegram",
+      seeAll: "Semua rute", see: "Yang akan dilihat", included: "Sudah termasuk", duration: "Durasi", price: "Harga",
+      inc: ["Penerbangan dengan pilot berlisensi", "Briefing keselamatan sebelum lepas landas", "Headset dengan interkom", "Foto dan video dengan ponsel Anda sendiri", "Antar-jemput hotel sesuai permintaan (2 hari sebelumnya)"],
+      bookNote: "Pembayaran dan detail lewat chat. Cuaca buruk: jadwal ulang atau uang kembali penuh.",
+      ftAbout: "BaliLocal adalah layanan untuk wisatawan di Bali. Penerbangan dilakukan oleh mitra operator kami dengan helikopter sendiri dan pilot berlisensi.",
+      ftFlights: "Penerbangan", ftInfo: "Info", ftLicence: "SIM di Bali", ftPhotos: "Foto: mitra operator BaliLocal",
+      other: "Rute lainnya", notFound: "Rute tidak ditemukan",
+      formOther: "Rute lain / belum tahu", formDate: "Tanggal", formPeople: "Jumlah tamu", formHotel: "Hotel"
+  };
   var t = T[L];
   function tx(o) { return !o ? "" : (o[L] || o.ru || o.en || ""); }
 
   /* ---------- форматирование ---------- */
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
-  function usd(n) { return H.usdRate ? "≈ $" + fmt(Math.round(n / H.usdRate)) : ""; }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L === "id" ? "." : (L === "en" ? "," : " ")); }
+  function usd(n) { return H.usdRate && L !== "id" ? "≈ $" + fmt(Math.round(n / H.usdRate)) : ""; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function typeName(r) { return r.type === "private" ? t.private : r.type === "transfer" ? t.transfer : t.shared; }
   function priceHTML(r, big) {
     if (!r.price) return '<span class="price ask">' + t.onRequest + "</span>";
     var per = r.per === "heli" ? t.perHeli : t.perSeat;
     return '<span class="price' + (big ? " big" : "") + '">' + (r.priceFrom || r.type === "private" ? '<small>' + t.from + " </small>" : "") +
-      fmt(r.price) + ' <small>IDR</small></span><span class="per">' + per + " · " + usd(r.price) + "</span>";
+      fmt(r.price) + ' <small>IDR</small></span><span class="per">' + per + (usd(r.price) ? " · " + usd(r.price) : "") + "</span>";
   }
   function bookText(r) {
     if (!r) return t.helloGeneric;
+    if (r.type === "transfer") return t.hello + tx(r.title);
     var parts = [typeName(r)];
     if (r.minutes) parts.push(r.minutes + " " + t.minutes);
-    parts.push(tx(r.title));
+    if (r.type !== "private") parts.push(tx(r.title));
     return t.hello + parts.join(", ");
   }
   function waLink(text) { return "https://wa.me/" + H.phone + "?text=" + encodeURIComponent(text || t.helloGeneric); }
@@ -143,21 +179,25 @@
     var r = byId(a.getAttribute("data-book"));
     a.href = waLink(bookText(r)); a.target = "_blank"; a.rel = "noopener";
   });
+  document.querySelectorAll("[data-book-text]").forEach(function (a) {
+    a.href = waLink(t.hello + a.getAttribute("data-book-text")); a.target = "_blank"; a.rel = "noopener";
+  });
   document.querySelectorAll("[data-tg]").forEach(function (a) { a.href = tgLink(); a.target = "_blank"; a.rel = "noopener"; });
 
   /* ---------- карточки маршрутов ---------- */
   function card(r) {
-    var url = BASE[L] + "tour-" + r.id + ".html";
+    var url = r.type === "transfer" ? waLink(bookText(r)) : BASE[L] + "tour-" + r.id + ".html";
+    var ext = r.type === "transfer" ? ' target="_blank" rel="noopener"' : "";
     return '<article class="rcard" data-reveal>' +
-      '<a class="ph" href="' + url + '" tabindex="-1" aria-hidden="true">' + img(r.img, tx(r.title)) +
+      '<a class="ph" href="' + url + '"' + ext + ' tabindex="-1" aria-hidden="true">' + img(r.img, tx(r.title)) +
       '<span class="tag">' + typeName(r) + "</span>" + (r.minutes ? '<span class="dur">' + ICON.clock + r.minutes + " " + t.min + "</span>" : "") + "</a>" +
-      '<div class="body"><h3><a href="' + url + '">' + esc(tx(r.title)) + "</a></h3><p>" + esc(tx(r.short)) + "</p>" +
-      '<div class="foot"><div>' + priceHTML(r) + '</div><a class="go" href="' + url + '" aria-label="' + t.details + ": " + esc(tx(r.title)) + '">' + ICON.arrow + "</a></div></div></article>";
+      '<div class="body"><h3><a href="' + url + '"' + ext + '>' + esc(tx(r.title)) + "</a></h3><p>" + esc(tx(r.short)) + "</p>" +
+      '<div class="foot"><div>' + priceHTML(r) + '</div><a class="go" href="' + url + '"' + ext + ' aria-label="' + t.details + ": " + esc(tx(r.title)) + '">' + ICON.arrow + "</a></div></div></article>";
   }
   document.querySelectorAll("[data-routes]").forEach(function (box) {
     var f = box.getAttribute("data-routes"), list;
     if (f === "featured") list = H.routes.filter(function (r) { return r.featured; });
-    else if (f.indexOf("except:") === 0) { var ex = f.slice(7); list = H.routes.filter(function (r) { return r.type === "shared" && r.id !== ex; }).slice(0, 3); }
+    else if (f.indexOf("except:") === 0) { var ex = f.slice(7), cur = byId(ex), ty = cur ? cur.type : "shared"; list = H.routes.filter(function (r) { return r.type === ty && r.id !== ex; }).slice(0, 3); }
     else list = H.routes.filter(function (r) { return r.type === f; });
     box.innerHTML = list.map(card).join("");
   });
@@ -181,7 +221,7 @@
       set("[data-t=type]", typeName(r));
       set("[data-t=facts]",
         '<div><span>' + t.duration + "</span><b>" + ICON.clock + r.minutes + " " + t.minutes + "</b></div>" +
-        '<div><span>' + t.price + "</span><b>" + (r.price ? fmt(r.price) + " IDR" : t.onRequest) + "</b><em>" + (r.price ? (r.per === "heli" ? t.perHeli : t.perSeat) + " · " + usd(r.price) : "") + "</em></div>" +
+        '<div><span>' + t.price + "</span><b>" + (r.price ? fmt(r.price) + " IDR" : t.onRequest) + "</b><em>" + (r.price ? (r.per === "heli" ? t.perHeli : t.perSeat) + (usd(r.price) ? " · " + usd(r.price) : "") : "") + "</em></div>" +
         '<div><span>' + t.pad + "</span><b>" + ICON.pin + esc(tx(H.pads[r.pad])) + "</b></div>" +
         '<div><span>' + typeName(r) + "</span><b>" + t.upTo4 + "</b></div>");
       set("[data-t=text]", esc(tx(r.text) || tx(r.short)));
@@ -191,6 +231,35 @@
       set("[data-t=gallery]", gal);
       if (!gal) { var g = tourBox.querySelector("[data-t=gallery]"); if (g) g.remove(); }
     }
+  }
+
+  /* ---------- форма бронирования: открывает WhatsApp с готовым текстом ---------- */
+  var form = document.getElementById("bookform");
+  if (form) {
+    var sel = form.querySelector("[name=route]");
+    var groups = { shared: t.shared, private: t.private, transfer: t.transfer };
+    Object.keys(groups).forEach(function (g) {
+      var og = document.createElement("optgroup"); og.label = groups[g];
+      H.routes.filter(function (r) { return r.type === g; }).forEach(function (r) {
+        var o = document.createElement("option"); o.value = r.id;
+        o.textContent = tx(r.title) + (r.minutes ? ", " + r.minutes + " " + t.min : "") + (r.price ? " · " + fmt(r.price) + " IDR" : "");
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+    var other = document.createElement("option"); other.value = ""; other.textContent = t.formOther; sel.appendChild(other);
+    var want = new URLSearchParams(location.search).get("route"); if (want && byId(want)) sel.value = want;
+    var d = form.querySelector("[name=date]"); if (d) d.min = new Date().toISOString().slice(0, 10);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var r = byId(sel.value), f = form.elements;
+      var lines = [bookText(r)];
+      if (f.date.value) lines.push(t.formDate + ": " + f.date.value.split("-").reverse().join("."));
+      if (f.people.value) lines.push(t.formPeople + ": " + f.people.value);
+      if (f.hotel && f.hotel.value.trim()) lines.push(t.formHotel + ": " + f.hotel.value.trim());
+      if (f.note && f.note.value.trim()) lines.push(f.note.value.trim());
+      window.open(waLink(lines.join("\n")), "_blank", "noopener");
+    });
   }
 
   /* ---------- появление блоков при скролле ---------- */
