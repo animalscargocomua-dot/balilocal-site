@@ -148,6 +148,7 @@ PH_H = {}
 if os.path.exists('assets/photos/sizes.json'): PH_H = json.load(open('assets/photos/sizes.json'))
 
 # ---------- layout ----------
+LANG_JS = '''<script>(function(){try{var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|google|bing|yandex|lighthouse|headless|preview/i.test(u))return;var S=["ru","uk","en","id"],cur=document.documentElement.lang,ls=localStorage;var want=ls.getItem("lang");if(!want){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(c=="ua")c="uk";if(S.indexOf(c)>-1){want=c;break}}}if(!want||want==cur)return;var a=document.querySelector('link[rel=alternate][hreflang="'+want+'"]');if(a)location.replace(new URL(a.href).pathname+location.hash)}catch(e){}})()</script>'''
 def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_img='/assets/photos/traffic-1200.jpg'):
     t = T[lang]
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
@@ -186,7 +187,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{DOMAIN}{path}">{alts}
+<link rel="canonical" href="{DOMAIN}{path}">{alts}{LANG_JS}
 <meta property="og:type" content="website"><meta property="og:site_name" content="BaliLocal"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:locale" content="{OG_LOCALE[lang]}">{f'<meta property="og:image" content="{DOMAIN}{og_img}">' if have("traffic") else ""}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f0e6">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
@@ -648,7 +649,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261221s'
+VERSION = '20261221t'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

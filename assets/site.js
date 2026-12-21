@@ -61,7 +61,7 @@
 
 // Language hint: if the browser language has its own version of this page, offer it once (no automatic redirect)
 (function () {
-  try { if (localStorage.getItem('langHint') === 'no') return; } catch (e) {}
+  try { if (localStorage.getItem('langHint') === 'no' || localStorage.getItem('lang')) return; } catch (e) {}
   var cur = document.documentElement.lang;
   var want = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
   if (want === 'ua') want = 'uk';
@@ -92,4 +92,11 @@
     if (window.clarity) window.clarity('event', 'contact_' + ev.contact_channel);
     if (window.ym && window.ymId) window.ym(window.ymId, 'reachGoal', 'contact_click', ev);
   }, true);
+})();
+
+// Remember a language the visitor picked by hand, so auto-language never overrides it
+(function () {
+  document.querySelectorAll('.lang a[hreflang]').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem('lang', a.getAttribute('hreflang')); localStorage.setItem('langHint', 'no'); } catch (e) {} });
+  });
 })();
