@@ -501,3 +501,8 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 }
 .faq-grid>div:empty{display:none}
 .faq-grid:has(>div:empty){grid-template-columns:1fr;max-width:860px}
+/* licence page: scooter photo behind the head, sample licence cards */
+.phead.ph-photo{background:linear-gradient(90deg,rgba(12,19,27,.97) 0%,rgba(12,19,27,.8) 42%,rgba(12,19,27,.25) 100%),url(/assets/photos/scooter-1200.webp) right 45%/cover var(--night)}
+.sim-cards{width:112%;max-width:none;margin:-4% -6% -6%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.card-lic{border-radius:0;box-shadow:none;transform:none;background:none;overflow:visible;width:72%}
+@media (max-width:900px){.sim-cards{width:100%;margin:8px 0 -10px}.phead.ph-photo{background:linear-gradient(180deg,rgba(12,19,27,.9),rgba(12,19,27,.96)),url(/assets/photos/scooter-800.webp) center/cover var(--night)}}

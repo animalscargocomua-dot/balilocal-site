@@ -88,6 +88,7 @@ PHOTOS = {  # file stem -> (alt per language, credit)
   'traffic': ({'ru': 'Байкеры на улице Бали', 'en': 'Scooter riders on a street in Bali', 'uk': 'Байкери на вулиці Балі', 'id': 'Pengendara motor di jalan Bali'}, 'Simon_sees, CC BY 2.0'),
   'temple': ({'ru': 'Балийский храм с расколотыми воротами', 'en': 'Balinese temple with a split gate', 'uk': 'Балійський храм із розколотою брамою', 'id': 'Pura Bali dengan candi bentar'}, 'Michael Gunther, CC BY-SA 4.0'),
   'rice': ({'ru': 'Рисовые террасы Тегаллаланг', 'en': 'Tegallalang rice terraces', 'uk': 'Рисові тераси Тегаллаланг', 'id': 'Sawah terasering Tegallalang'}, 'Philip Nalangan, CC BY 4.0'),
+  'scooter': ({'ru': 'Байкер на скутере над побережьем Бали', 'en': 'A rider on a scooter above the Bali coast', 'uk': 'Байкер на скутері над узбережжям Балі', 'id': 'Pengendara skuter di atas pesisir Bali'}, 'Artem Beliaikin, CC BY 2.0'),
   'beach': ({'ru': 'Пляж в Чангу', 'en': 'Beach in Canggu', 'uk': 'Пляж у Чангу', 'id': 'Pantai di Canggu'}, 'Mx. Granger, CC0'),
 }
 have = lambda k: os.path.exists(f'assets/photos/{k}-1200.webp')
@@ -293,7 +294,7 @@ def cta_html(lang, general=False):
             f'<div class="where"><b>{tr("Где оформляем", "Where it happens")}</b><span>Polresta Denpasar, Jl. Gunung Sanghyang, Denpasar</span>'
             f'<span class="muted">{tr("Если ехать неудобно, вызовем такси на мопеде или на машине.", "If it is hard to get there, we call you a bike or car taxi.")}</span></div></div></div></div></section>')
 
-def lic_img(): return '<img class="card-lic" src="/assets/img/sim-sample.webp" width="485" height="306" alt="" loading="lazy">'
+def lic_img(): return '<img class="card-lic" src="/assets/img/sim-cards.webp" width="1077" height="780" alt="" loading="lazy">'
 
 # ---------- pages ----------
 # Helicopter section pages that exist per language (the helicopter thread adds the rest).
@@ -426,10 +427,10 @@ def prava(lang):
     crumbs = [(t['home'], url('home', lang)), (s['title'], url('prava', lang))]
     countries = ''.join(f'<span>{esc(c["country"])}{f" <small>· {esc(c["note"])}</small>" if c.get("note") else ""}</span>' for c in s.get('abroad', []))
     body = f'''
-<section class="phead"><div class="wrap">{{{{CRUMBS}}}}
+<section class="phead ph-photo"><div class="wrap">{{{{CRUMBS}}}}
 <div class="hero" style="padding:0"><div class="grid">
 <div><h1 data-enter>{esc(s["title"])}</h1><p class="lead" data-enter="2">{esc(s["summary"])}</p><div class="btns" data-enter="3">{chat_buttons(lang)}</div></div>
-<div class="visual" data-enter="3"><img src="/assets/img/sim-sample.webp" width="485" height="306" alt="{tr("Индонезийские права SIM, образец с размытыми данными", "Indonesian SIM licence, sample with blurred details")}" style="width:100%;border-radius:18px;box-shadow:0 30px 60px -28px rgba(23,19,15,.5);transform:rotate(-2deg)" fetchpriority="high"></div>
+<div class="visual" data-enter="3"><img class="sim-cards" src="/assets/img/sim-cards.webp" width="1077" height="780" alt="{tr("Индонезийские права SIM A и SIM C, образец с размытыми данными", "Indonesian SIM A and SIM C licences, sample with blurred details")}" fetchpriority="high"></div>
 </div></div></div></section>
 
 <section class="sec tight" id="price"><div class="wrap">
