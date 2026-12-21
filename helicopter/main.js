@@ -123,22 +123,21 @@
 
   /* ---------- шапка ---------- */
   var here = location.pathname.split("/").pop() || "index.html";
-  var langs = [["ru", "RU"], ["en", "EN"], ["uk", "UA"], ["id", "ID"]].map(function (l) {
+  var langs = [["en", "EN"], ["ru", "RU"], ["uk", "UA"], ["id", "ID"]].map(function (l) {
     return '<a href="' + BASE[l[0]] + (here === "index.html" ? "" : here) + '" hreflang="' + l[0] + '" lang="' + l[0] + '"' + (l[0] === L ? ' aria-current="true"' : "") + ">" + l[1] + "</a>";
   }).join("");
-  var navLinks = t.nav.map(function (n) {
-    return '<a href="' + BASE[L] + n[0] + '"' + (here === n[0] ? ' aria-current="page"' : "") + ">" + n[1] + "</a>";
-  }).join("");
+  /* same menu as the rest of gobalilocal.com (services first; licence and helicopter live inside Services) */
+  var SITE_NAV = {"ru": {"nav": [["/ru/services/", "Услуги"], ["/ru/guides/", "Статьи"], ["/ru/faq/", "Вопросы"], ["/ru/about/", "О нас"], ["/ru/contact/", "Контакты"]], "write": "Написать"}, "en": {"nav": [["/services/", "Services"], ["/guides/", "Guides"], ["/faq/", "FAQ"], ["/about/", "About"], ["/contact/", "Contact"]], "write": "Message us"}, "uk": {"nav": [["/uk/services/", "Послуги"], ["/uk/guides/", "Статті"], ["/uk/faq/", "Питання"], ["/uk/about/", "Про нас"], ["/uk/contact/", "Контакти"]], "write": "Написати"}, "id": {"nav": [["/id/services/", "Layanan"], ["/id/guides/", "Artikel"], ["/id/faq/", "FAQ"], ["/id/about/", "Tentang"], ["/id/contact/", "Kontak"]], "write": "Hubungi kami"}}[L];
+  var navLinks = SITE_NAV.nav.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + "</a>"; }).join("");
   var hdr = document.getElementById("hdr");
   if (hdr) {
-    hdr.className = "hdr" + (document.body.classList.contains("on-dark") ? " over" : "");
+    hdr.className = "hdr site" + (document.body.classList.contains("on-dark") ? " over" : "");
     hdr.innerHTML = '<div class="wrap">' +
-      '<a class="logo" href="' + BASE[L] + '" aria-label="BaliLocal Sky"><i></i>BaliLocal<span>Sky</span></a>' +
+      '<a class="logo" href="' + SITE[L] + '" aria-label="BaliLocal"><i></i>BaliLocal</a>' +
       '<nav class="nav" id="nav" aria-label="' + t.menu + '">' + navLinks +
-      '<a class="nav-contact" href="' + BASE[L] + 'contact.html"' + (here === "contact.html" ? ' aria-current="page"' : "") + ">" + t.contact + "</a>" +
-      '<div class="nav-extra"><div class="lang">' + langs + '</div><a class="back" href="' + SITE[L] + '">' + t.allServices + "</a></div></nav>" +
+      '<div class="nav-extra"><div class="lang">' + langs + '</div></div></nav>' +
       '<div class="lang top">' + langs + "</div>" +
-      '<a class="btn red sm hide-m" href="' + BASE[L] + 'contact.html">' + t.book + "</a>" +
+      '<a class="btn red sm hide-m" href="' + SITE_NAV.nav[4][0] + '#chat">' + SITE_NAV.write + "</a>" +
       '<button class="burger" aria-expanded="false" aria-controls="nav" aria-label="' + t.menu + '"><span></span></button></div>';
     var burger = hdr.querySelector(".burger");
     burger.addEventListener("click", function () {

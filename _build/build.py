@@ -155,10 +155,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{p}">' for l, p in alt.items())
     if 'en' in alt or 'ru' in alt: alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alt.get("en") or alt["ru"]}">'
-    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key == "services" else ""}>{esc(dict(t["nav"])["services"])}</a>'
-    for x in live_services(lang):
-        h = svc_href(lang, x)
-        if h: nav += f'<a href="{esc(h)}"{" aria-current=page" if (key == "prava" and x["id"] == "sim") else ""}>{esc(x.get("nav") or x["title"])}</a>'
+    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key in ("services", "prava") else ""}>{esc(dict(t["nav"])["services"])}</a>'
     nav += ''.join(f'<a href="{url(k, lang)}"{" aria-current=page" if k == key else ""}>{esc(n)}</a>' for k, n in t['nav'] if k not in ('services', 'prava'))
     langs = ''.join(f'<a href="{alt.get(l, url("home", l))}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in LANGS)
     lds = list(ld)
@@ -675,7 +672,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}))
 
-VERSION = '20261221v4'
+VERSION = '20261221v5'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
