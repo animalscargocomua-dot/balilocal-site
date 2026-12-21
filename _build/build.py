@@ -294,7 +294,7 @@ def cta_html(lang, general=False):
             f'<div class="where"><b>{tr("Где оформляем", "Where it happens")}</b><span>Polresta Denpasar, Jl. Gunung Sanghyang, Denpasar</span>'
             f'<span class="muted">{tr("Если ехать неудобно, вызовем такси на мопеде или на машине.", "If it is hard to get there, we call you a bike or car taxi.")}</span></div></div></div></div></section>')
 
-def lic_img(): return '<img class="card-lic" src="/assets/img/sim-cards.webp" width="1077" height="780" alt="" loading="lazy">'
+def lic_img(): return '<img class="card-lic" src="/assets/img/sim-real.webp" width="796" height="494" alt="" loading="lazy">'
 
 # ---------- pages ----------
 # Helicopter section pages that exist per language (the helicopter thread adds the rest).
@@ -430,7 +430,7 @@ def prava(lang):
 <section class="phead ph-photo"><div class="wrap">{{{{CRUMBS}}}}
 <div class="hero" style="padding:0"><div class="grid">
 <div><h1 data-enter>{esc(s["title"])}</h1><p class="lead" data-enter="2">{esc(s["summary"])}</p><div class="btns" data-enter="3">{chat_buttons(lang)}</div></div>
-<div class="visual" data-enter="3"><img class="sim-cards" src="/assets/img/sim-cards.webp" width="1077" height="780" alt="{tr("Индонезийские права SIM A и SIM C, образец с размытыми данными", "Indonesian SIM A and SIM C licences, sample with blurred details")}" fetchpriority="high"></div>
+<div class="visual" data-enter="3"><img class="sim-real" src="/assets/img/sim-real.webp" width="796" height="494" alt="{tr("Настоящие индонезийские права SIM C, личные данные размыты", "A real Indonesian SIM C licence, personal details blurred")}" fetchpriority="high"></div>
 </div></div></div></section>
 
 <section class="sec tight" id="price"><div class="wrap">
