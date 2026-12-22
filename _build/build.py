@@ -33,7 +33,7 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID'}
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id'}
 SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
-GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence'}
+GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence'}
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
 NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita'}
 MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'}
@@ -575,7 +575,10 @@ UNTC68 = ("Реестр договоров ООН: Конвенция о дор�
 PDD_FEE = ("pddmaster.ru: госпошлина за МВУ с 1 сентября 2025 (271-ФЗ)", "https://pddmaster.ru/novoe/vu-0925.html")
 PDD_TERM = ("pddmaster.ru: срок действия МВУ (п. 33 Правил выдачи ВУ)", "https://pddmaster.ru/otvet/srok-mvu-22.html")
 PP76 = ("PP 76/2020: tarif PNBP Polri (peraturan.go.id)", "https://www.peraturan.go.id/files/pp76-2020bt.pdf")
-SRC = {"howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
+ANTARA_RENT = ("Antara Bali (12 Mar 2023): Gubernur Koster larang wisman gunakan motor sewaan", "https://bali.antaranews.com/berita/310509/gubernur-koster-larang-wisman-di-bali-gunakan-motor-sewaan")
+COCO_RENT = ("Coconuts Bali: officials to enforce international licence requirement for tourists renting motorbikes", "https://coconuts.co/bali/news/renting-a-motorbike-in-bali-officials-set-to-enforce-international-driving-license-requirement-for-foreign-tourists/")
+SBS_RENT = ("SBS (Mar 2025): action against motorbike rental for foreign tourists in Bali", "https://www.sbs.com.au/language/indonesian/en/podcast-episode/action-against-motorbike-rental-for-foreign-tourists-in-bali/ebdsmhy33")
+SRC = {"rental": [ANTARA_RENT, COCO_RENT, SBS_RENT, DETIK, NRMA], "howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
 def block(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
