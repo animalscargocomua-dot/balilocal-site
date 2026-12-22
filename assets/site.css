@@ -521,3 +521,12 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 @media (hover:none),(pointer:coarse),(max-width:899px),(prefers-reduced-motion:reduce){.heli{display:none}}
 /* language switch: active item always readable (dark text on the white pill), also inside the open mobile menu */
 .hdr .lang a[aria-current="true"],.hdr.open .nav .lang a[aria-current="true"]{background:#fff;color:var(--ink)}
+
+/* odd number of service cards: the last one spans the row */
+@media (min-width:860px){.choose .choice:last-child:nth-child(odd){grid-column:1/-1;min-height:clamp(320px,34vw,420px)}
+.choose .choice:last-child:nth-child(odd)::before{background:linear-gradient(90deg,rgba(8,13,19,.85) 0%,rgba(8,13,19,.5) 45%,rgba(8,13,19,.1) 100%),linear-gradient(180deg,rgba(8,13,19,0) 50%,rgba(8,13,19,.75) 100%)}}
+/* scooter lessons page */
+.phead.ph-lesson{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.72) 45%,rgba(12,19,27,.15) 100%),url(/assets/photos/lesson-1200.webp) center/cover var(--night)}
+@media (max-width:900px){.phead.ph-lesson{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/assets/photos/lesson-800.webp) center/cover var(--night)}}
+.incl4>div{background:var(--paper);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow)}
+.dark .checks li{border-color:var(--night-line)}

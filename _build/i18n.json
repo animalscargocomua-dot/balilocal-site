@@ -291,10 +291,6 @@
   "uk": "Послуги для іноземців на Балі | BaliLocal",
   "id": "Layanan untuk WNA di Bali | BaliLocal"
  },
- "Водительские права на Бали сейчас; скоро аренда байка, помощь с жильём и медицинская страховка.": {
-  "uk": "Права на Балі вже зараз. Незабаром оренда байка, пошук житла й медична страховка.",
-  "id": "SIM WNA di Bali tersedia sekarang. Segera: sewa motor, cari hunian dan asuransi kesehatan."
- },
  "Мы делаем Бали <em class=r>проще</em> для тех, кто приехал жить": {
   "uk": "Балі без <em class=r>бюрократії</em>",
   "id": "Urusan WNA di Bali, <em class=r>lebih mudah</em>"
@@ -583,17 +579,9 @@
   "uk": "Місцеві послуги на Балі для туристів і експатів: права SIM C і SIM A за один візит (§P1§ рупій, оплата після отримання), польоти на гелікоптері від 1 990 000 рупій.",
   "id": "Layanan lokal di Bali untuk WNA: SIM C dan SIM A dalam satu kunjungan (Rp§P1§, bayar setelah jadi) dan penerbangan helikopter mulai Rp1.990.000."
  },
- "Сейчас работают водительские права и полёты на вертолёте. Остальные услуги готовим и честно помечаем, пока они не заработали.": {
-  "uk": "Зараз працюють водійські права і польоти на гелікоптері. Інші послуги готуємо й чесно позначаємо, поки вони не запрацювали.",
-  "id": "Saat ini sudah buka: SIM dan penerbangan helikopter. Layanan lain sedang disiapkan dan kami tandai jelas sampai siap."
- },
  "Напишите, что нужно. <em class=r>Остальное</em> сделаем мы.": {
   "uk": "Напишіть, що потрібно. <em class=r>Решту</em> зробимо ми.",
   "id": "Tulis apa yang Anda perlukan. <em class=r>Sisanya</em> kami urus."
- },
- "Права, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем по-русски и по-английски.": {
-  "uk": "Права, політ на гелікоптері чи питання, якого немає у списку. Відповідаємо російською та англійською.",
-  "id": "SIM, penerbangan helikopter, atau hal lain yang tidak ada di daftar. Kami membalas dalam bahasa Inggris dan Rusia."
  },
  "Подробнее": {
   "uk": "Детальніше",
@@ -691,10 +679,6 @@
   "uk": "Балі <b>без метушні</b>",
   "id": "Urusan di Bali, <b>beres</b>"
  },
- "Местные права за одно утро, полёт на вертолёте над океаном, а скоро байк, жильё и страховка. Пишете в один чат, дальше всё на нас.": {
-  "uk": "Індонезійські права за один ранок, політ на вертольоті над океаном, а згодом байк, житло та страховка. Один чат, решту беремо на себе.",
-  "id": "SIM Indonesia dalam satu pagi, terbang helikopter di atas laut, dan segera sewa motor, hunian serta asuransi. Cukup satu chat, sisanya kami urus."
- },
  "Выбрать услугу": {
   "uk": "Обрати послугу",
   "id": "Pilih layanan"
@@ -754,5 +738,29 @@
  "услуг": {
   "uk": "послуг",
   "id": "layanan"
+ },
+ "Сейчас работают водительские права, уроки на скутере и полёты на вертолёте. Остальные услуги готовим и честно помечаем, пока они не заработали.": {
+  "uk": "Зараз працюють водійські права, уроки їзди на скутері та польоти на гелікоптері. Інші послуги готуємо й чесно позначаємо, поки вони не запрацювали.",
+  "id": "Saat ini sudah buka: SIM, les motor dan penerbangan helikopter. Layanan lain sedang disiapkan dan kami tandai jelas sampai siap."
+ },
+ "Водительские права, уроки вождения скутера и полёты на вертолёте на Бали. Скоро аренда байка, помощь с жильём и страховка.": {
+  "uk": "Права, уроки їзди на скутері та польоти на гелікоптері на Балі. Незабаром оренда байка, пошук житла й страховка.",
+  "id": "SIM WNA, les motor matic dan penerbangan helikopter di Bali. Segera: sewa motor, cari hunian dan asuransi."
+ },
+ "Местные права за одно утро, уроки на скутере с нуля, полёт на вертолёте над океаном. Скоро байк, жильё и страховка. Пишете в один чат, дальше всё на нас.": {
+  "uk": "Індонезійські права за один ранок, уроки на скутері для новачків, політ на вертольоті над океаном, а згодом байк, житло та страховка. Один чат, решту беремо на себе.",
+  "id": "SIM Indonesia dalam satu pagi, les motor untuk pemula, terbang helikopter di atas laut, dan segera sewa motor, hunian serta asuransi. Cukup satu chat, sisanya kami urus."
+ },
+ "Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем по-русски и по-английски.": {
+  "uk": "Права, урок на скутері, політ на гелікоптері чи питання, якого немає у списку. Відповідаємо російською та англійською.",
+  "id": "SIM, les motor, penerbangan helikopter, atau hal lain yang tidak ada di daftar. Kami membalas dalam bahasa Inggris dan Rusia."
+ },
+ "Ещё не умеете ездить? Есть": {
+  "uk": "Ще не їздили на скутері? Проводимо",
+  "id": "Belum bisa naik motor? Ada"
+ },
+ "уроки вождения скутера": {
+  "uk": "приватні уроки їзди",
+  "id": "les motor matic privat"
  }
 }

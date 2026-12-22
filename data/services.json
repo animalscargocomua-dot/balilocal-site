@@ -215,6 +215,92 @@
         ]
       },
       {
+        "id": "lessons",
+        "active": true,
+        "soon": false,
+        "page": "/ru/scooter-lessons/",
+        "icon": "scooter",
+        "title": "Уроки вождения скутера",
+        "nav": "Уроки на скутере",
+        "tagline": "Индивидуальные занятия для новичков",
+        "summary": "",
+        "card": "Научим ездить с нуля: сначала закрытая площадка, потом дорога с инструктором на связи. Скутер, шлем и защиту даём.",
+        "card_image": "/assets/photos/lesson-800.webp",
+        "price_from": 550000,
+        "price_note": "за урок",
+        "points": [
+          "2 часа один на один",
+          "Скутер и защита включены",
+          "Заберём из Чангу"
+        ],
+        "plans": [
+          {
+            "name": "1 урок",
+            "note": "2 часа",
+            "price": 550000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "2 урока",
+            "note": "2 занятия по 2 часа",
+            "price": 990000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "3 урока",
+            "note": "3 занятия по 2 часа",
+            "price": 1320000,
+            "old_price": 0,
+            "highlight": true,
+            "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Пишете нам",
+            "text": "Где живёте, какой день удобен, ездили ли раньше."
+          },
+          {
+            "title": "Забираем вас",
+            "text": "Из Чангу, Переренана и Умаласа бесплатно."
+          },
+          {
+            "title": "Катаемся на площадке",
+            "text": "Газ, повороты, торможение. Машин вокруг нет."
+          },
+          {
+            "title": "Выезжаем на дорогу",
+            "text": "Когда сами скажете, что готовы. Инструктор впереди и на связи."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Сколько уроков мне понадобится?",
+            "a": "Заранее не скажет никто: все учатся с разной скоростью. Начните с одного, а после него решите, брать ли ещё."
+          },
+          {
+            "q": "Я ни разу не сидел на скутере. Можно?",
+            "a": "Да, начинаем с самых основ. Условие одно: нужно уметь ездить на велосипеде, иначе с балансом будет тяжело."
+          },
+          {
+            "q": "А если я испугаюсь выезжать на дорогу?",
+            "a": "Ничего страшного, останемся на площадке. На дорогу выезжаем, только когда вы сами уверены."
+          },
+          {
+            "q": "Живу не в Чангу. Приедете за мной?",
+            "a": "Бесплатно забираем из Чангу, Переренана и Умаласа. Если вы в другом районе, пришлите локацию, скажем, как можно сделать."
+          },
+          {
+            "q": "После уроков дают права?",
+            "a": "Нет, права выдаёт полиция, это отдельная услуга. Их мы тоже оформляем."
+          }
+        ]
+      },
+      {
         "id": "bike",
         "active": true,
         "soon": true,
@@ -462,6 +548,92 @@
           "10–55 minutes",
           "Canggu, Nusa Dua, Ungasan",
           "Up to 4 guests"
+        ]
+      },
+      {
+        "id": "lessons",
+        "active": true,
+        "soon": false,
+        "page": "/scooter-lessons/",
+        "icon": "scooter",
+        "title": "Scooter lessons",
+        "nav": "Scooter lessons",
+        "tagline": "Private lessons for beginners",
+        "summary": "",
+        "card": "Never ridden? Learn in a closed lot with your own instructor, then try the street with an intercom in your helmet. Scooter and pads included.",
+        "card_image": "/assets/photos/lesson-800.webp",
+        "price_from": 550000,
+        "price_note": "per lesson",
+        "points": [
+          "2 hours, one-to-one",
+          "Scooter and pads included",
+          "Free pick-up in Canggu"
+        ],
+        "plans": [
+          {
+            "name": "1 lesson",
+            "note": "2 hours",
+            "price": 550000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "2 lessons",
+            "note": "2 × 2 hours",
+            "price": 990000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "3 lessons",
+            "note": "3 × 2 hours",
+            "price": 1320000,
+            "old_price": 0,
+            "highlight": true,
+            "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Message us",
+            "text": "Say where you stay, which day suits you and if you have ridden before."
+          },
+          {
+            "title": "We pick you up",
+            "text": "Free in Canggu, Pererenan and Umalas."
+          },
+          {
+            "title": "Train in the lot",
+            "text": "Controls, turns, braking. No cars around."
+          },
+          {
+            "title": "Ride the street",
+            "text": "Once you feel confident, with the instructor ahead and on the intercom."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How many lessons will I need?",
+            "a": "It depends on you. Take one, see how you feel, then decide. Some people are fine after the first, others prefer two or three."
+          },
+          {
+            "q": "Can a complete beginner join?",
+            "a": "Yes, the lessons are made for that. There is one condition: you should already be able to ride a bicycle, because balance is the base for everything else."
+          },
+          {
+            "q": "Will I be sent into traffic on day one?",
+            "a": "Only if you want to and feel ready. Otherwise the whole lesson stays in the closed lot."
+          },
+          {
+            "q": "I live outside Canggu. Can I still book?",
+            "a": "Free pick-up covers Canggu, Pererenan and Umalas. If you are elsewhere, send us your location and we will tell you what is possible."
+          },
+          {
+            "q": "Do I get a licence after the course?",
+            "a": "No, lessons and the licence are separate. The SIM C is issued by the police, and we can arrange that too."
+          }
         ]
       },
       {
@@ -715,6 +887,92 @@
         ]
       },
       {
+        "id": "lessons",
+        "active": true,
+        "soon": false,
+        "page": "/uk/scooter-lessons/",
+        "icon": "scooter",
+        "title": "Уроки їзди на скутері",
+        "nav": "Уроки їзди",
+        "tagline": "Приватні заняття для новачків",
+        "summary": "",
+        "card": "Перші кілометри без стресу: закритий майданчик, свій інструктор, а далі вулиця з підказками через інтерком. Скутер і захист наші.",
+        "card_image": "/assets/photos/lesson-800.webp",
+        "price_from": 550000,
+        "price_note": "за урок",
+        "points": [
+          "2 години, лише ви й інструктор",
+          "Скутер і захист у ціні",
+          "Заберемо з Чангу"
+        ],
+        "plans": [
+          {
+            "name": "1 урок",
+            "note": "2 години",
+            "price": 550000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "2 уроки",
+            "note": "двічі по 2 години",
+            "price": 990000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "3 уроки",
+            "note": "тричі по 2 години",
+            "price": 1320000,
+            "old_price": 0,
+            "highlight": true,
+            "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Напишіть у чат",
+            "text": "Район, бажаний день і ваш досвід."
+          },
+          {
+            "title": "Ми приїдемо по вас",
+            "text": "Чангу, Переренан, Умалас: безкоштовно."
+          },
+          {
+            "title": "Тренування на майданчику",
+            "text": "Керування, розвороти, гальмування без машин поруч."
+          },
+          {
+            "title": "Перша поїздка вулицею",
+            "text": "Коли відчуєте впевненість. Інструктор поруч на зв’язку."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Скількох уроків вистачить?",
+            "a": "Це індивідуально. Радимо взяти один, оцінити відчуття і тоді вирішувати щодо наступних."
+          },
+          {
+            "q": "Чи підійде тим, хто ніколи не їздив?",
+            "a": "Так. Єдина вимога: ви вже вмієте кататися на велосипеді."
+          },
+          {
+            "q": "Коли виїжджаємо на вулицю?",
+            "a": "Тоді, коли ви впевнено тримаєтеся на майданчику і самі цього хочете. Поспішати не будемо."
+          },
+          {
+            "q": "Чи можна з іншого району?",
+            "a": "Безкоштовний трансфер діє для Чангу, Переренана й Умаласу. Для інших районів надішліть геолокацію, підкажемо варіант."
+          },
+          {
+            "q": "Чи отримаю я права після курсу?",
+            "a": "Ні. Права видає поліція, оформлення йде окремо. З ним теж допоможемо."
+          }
+        ]
+      },
+      {
         "id": "bike",
         "active": true,
         "soon": true,
@@ -962,6 +1220,92 @@
           "10–55 menit",
           "Canggu, Nusa Dua, Ungasan",
           "Hingga 4 tamu"
+        ]
+      },
+      {
+        "id": "lessons",
+        "active": true,
+        "soon": false,
+        "page": "/id/scooter-lessons/",
+        "icon": "scooter",
+        "title": "Les motor matic",
+        "nav": "Les motor",
+        "tagline": "Les privat untuk WNA pemula",
+        "summary": "",
+        "card": "Les privat untuk WNA yang belum pernah naik motor. Mulai di area tertutup, lalu ke jalan dengan panduan instruktur lewat interkom.",
+        "card_image": "/assets/photos/lesson-800.webp",
+        "price_from": 550000,
+        "price_note": "per pertemuan",
+        "points": [
+          "2 jam, satu lawan satu",
+          "Motor dan pelindung tersedia",
+          "Jemput gratis di Canggu"
+        ],
+        "plans": [
+          {
+            "name": "1 pertemuan",
+            "note": "2 jam",
+            "price": 550000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "2 pertemuan",
+            "note": "2 × 2 jam",
+            "price": 990000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "3 pertemuan",
+            "note": "3 × 2 jam",
+            "price": 1320000,
+            "old_price": 0,
+            "highlight": true,
+            "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Kirim pesan",
+            "text": "Sebutkan lokasi, hari dan pengalaman murid."
+          },
+          {
+            "title": "Kami jemput",
+            "text": "Gratis untuk Canggu, Pererenan dan Umalas."
+          },
+          {
+            "title": "Latihan di area tertutup",
+            "text": "Kontrol, belok, rem, tanpa kendaraan lain."
+          },
+          {
+            "title": "Praktik di jalan",
+            "text": "Setelah murid siap, instruktur memandu lewat interkom."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Berapa kali pertemuan sampai lancar?",
+            "a": "Tergantung murid. Sebaiknya coba satu kali dulu, lalu putuskan perlu tambah atau tidak."
+          },
+          {
+            "q": "Apa syarat ikut les?",
+            "a": "Murid harus sudah bisa naik sepeda. Pengalaman naik motor tidak diperlukan."
+          },
+          {
+            "q": "Apakah langsung ke jalan raya?",
+            "a": "Tidak. Latihan dimulai di area tertutup dan baru pindah ke jalan jika murid sudah percaya diri."
+          },
+          {
+            "q": "Lokasi murid di luar Canggu, bisa?",
+            "a": "Jemput gratis berlaku di Canggu, Pererenan dan Umalas. Untuk area lain, kirim lokasi dan kami cek dulu."
+          },
+          {
+            "q": "Apakah les ini termasuk SIM?",
+            "a": "Tidak. SIM diterbitkan oleh kepolisian dan diurus terpisah. Kami juga melayani pengurusan SIM C untuk WNA."
+          }
         ]
       },
       {
