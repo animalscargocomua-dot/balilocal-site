@@ -149,7 +149,13 @@ def build(L):
     why = "".join(f'<div data-reveal><span class="n">{i+1:02d}</span><h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(c["why"]))
     steps = "".join(f"<li data-reveal><h3>{h}</h3><p>{p}</p></li>" for h, p in c["steps"])
     strip = "".join(f'<figure data-reveal>{img(i, alt, "340px")}<figcaption>{cap}</figcaption></figure>' for i, cap, alt in c["strip"])
-    revs = "".join(f'<div class="review" data-reveal><span class="q">“</span><p>{c["rev_stub"]}</p></div>' for _ in range(3))
+    # Reviews block shows only real reviews: add c["reviews"] = [(text, name), ...] when they exist.
+    revs = "".join(f'<div class="review" data-reveal><span class="q">“</span><p>{t}</p><b>{n}</b></div>' for t, n in c.get("reviews", []))
+    rev_sec = f"""<section class="sec" style="padding-top:0"><div class="wrap">
+  {shead(c["rev_eyebrow"], c["rev_h2"])}
+  <div class="reviews">{revs}</div>
+</div></section>
+""" if revs else ""
     body = f"""<section class="hero">
   <div class="bg">{img("beach-cliffs", c["hero_alt"], eager=True, w=1600, h=1067)}</div>
   <div class="wrap">
@@ -187,11 +193,7 @@ def build(L):
   {shead(c["see_eyebrow"], c["see_h2"])}
   <div class="strip">{strip}</div>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
-  {shead(c["rev_eyebrow"], c["rev_h2"], c["rev_p"])}
-  <div class="reviews">{revs}</div>
-</div></section>
-{cta(L, c["cta_h2"], c["cta_p"])}"""
+{rev_sec}{cta(L, c["cta_h2"], c["cta_p"])}"""
     ld = {"@context": "https://schema.org", "@type": "TouristTrip", "name": c["title"].split(" | ")[0], "description": c["desc"],
           "provider": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + "/"},
           "offers": {"@type": "AggregateOffer", "priceCurrency": "IDR", "lowPrice": "1990000", "highPrice": "9990000"}}
