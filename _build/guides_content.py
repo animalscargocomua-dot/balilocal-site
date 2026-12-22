@@ -156,6 +156,7 @@ G = [
    ("ol",["Does my licence or IDP list the motorcycle class? A car-only IDP is the same as no licence for a scooter.",
           "Does my travel insurance cover motorbikes, and on what licence condition?",
           "If the rules tighten mid-trip, do I have a document Bali police already accept?"]),
+   ("pa",["Never ridden a scooter before? Learn on a closed lot first, not in Canggu traffic. Our partner instructor runs private 2-hour lessons with the scooter, helmet and pads included. ","Scooter lessons in Bali","/scooter-lessons/","."]),
    ("h2","A licence you can get here"),
    ("pa",["If the honest answer to any of those is no, an Indonesian SIM C fixes it. It is a police-issued motorbike licence valid for 5 years. We arrange it at Polresta Denpasar with any visa, you bring only your passport and visa, it takes about 1 to 1.5 hours, and you pay after it is issued. ","See prices and steps","/license/","."]),
   ]),
