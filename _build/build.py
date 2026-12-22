@@ -98,7 +98,7 @@ PHOTOS = {  # file stem -> (alt per language, credit)
   'temple': ({'ru': 'Балийский храм с расколотыми воротами', 'en': 'Balinese temple with a split gate', 'uk': 'Балійський храм із розколотою брамою', 'id': 'Pura Bali dengan candi bentar'}, 'Michael Gunther, CC BY-SA 4.0'),
   'rice': ({'ru': 'Рисовые террасы Тегаллаланг', 'en': 'Tegallalang rice terraces', 'uk': 'Рисові тераси Тегаллаланг', 'id': 'Sawah terasering Tegallalang'}, 'Philip Nalangan, CC BY 4.0'),
   'scooter': ({'ru': 'Байкер на скутере над побережьем Бали', 'en': 'A rider on a scooter above the Bali coast', 'uk': 'Байкер на скутері над узбережжям Балі', 'id': 'Pengendara skuter di atas pesisir Bali'}, 'Artem Beliaikin, CC BY 2.0'),
-  'lesson': ({'ru': 'Девушка едет на скутере на Бали', 'en': 'A woman riding a scooter in Bali', 'uk': 'Дівчина їде на скутері на Балі', 'id': 'Perempuan mengendarai skuter di Bali'}, 'Artem Beliaikin, CC0'),
+  'training': ({'ru': 'Ученица в шлеме на скутере на учебной площадке', 'en': 'A learner in a helmet on a scooter at a training lot', 'uk': 'Учениця в шоломі на скутері на навчальному майданчику', 'id': 'Murid berhelm naik skuter di area latihan'}, 'thomasrdotorg, CC BY 2.0 (cropped)'),
   'beach': ({'ru': 'Пляж в Чангу', 'en': 'Beach in Canggu', 'uk': 'Пляж у Чангу', 'id': 'Pantai di Canggu'}, 'Mx. Granger, CC0'),
 }
 have = lambda k: os.path.exists(f'assets/photos/{k}-1200.webp')
@@ -507,13 +507,17 @@ def lessons(lang):
         rows += (f'<div class="plan" data-reveal><div><h3>{esc(p["name"])}{f"<span class=tag>{t['best']}</span>" if p.get("highlight") else ""}</h3></div>'
                  f'<div class="note">{esc(p["note"])}{each}</div><div class="amt">{money(p["price"], lang)}<small>IDR</small><span class="usd">{usd(p["price"])}</span></div>'
                  f'<div class="btns">{btns(p["name"], f"lessons{i}", True)}</div></div>')
+    # lessons + SIM C = plain sum: licence price from data/site.json plus the biggest lesson pack
+    last = s['plans'][-1]; both = last['price'] + P1; cname = f'{last["name"]} + SIM C'
+    combo = (f'<div class="plan" data-reveal><div><h3>{esc(cname)}</h3></div><div class="note">{esc(c["combo"])}</div>'
+             f'<div class="amt">{money(both, lang)}<small>IDR</small><span class="usd">{usd(both)}</span></div><div class="btns">{btns(cname, "lessons_sim", True)}</div></div>')
     li = lambda xs: ''.join(f'<li>{esc(x)}</li>' for x in xs)
     body = f'''
 <section class="phead ph-lesson"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{c["h1"]}</h1><p class="lead" data-enter="2">{esc(c["lead"])}</p><div class="btns" style="margin-top:26px" data-enter="3">{btns()}</div></div></section>
 
 <section class="sec tight" id="price"><div class="wrap">
 <div class="shead" data-reveal><h2>{c["price_h"]}</h2><p>{esc(c["price_p"])}</p></div>
-<div class="plans">{rows}</div><p class="incl">{esc(c["bike"])}</p>
+<div class="plans">{rows}{combo}</div><p class="incl">{esc(c["any"])}</p><p class="incl">{esc(c["bike"])}</p>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
@@ -541,8 +545,8 @@ def lessons(lang):
 <img src="/helicopter/images/coast-green-s.webp" srcset="/helicopter/images/coast-green-s.webp 800w, /helicopter/images/coast-green-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
 <h2>{c["cta_h"]}</h2><p>{esc(c["cta_p"])}</p><div class="btns">{btns()}</div></div></div></section>'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": fill_prices(c["desc"], lang), "url": DOMAIN + path, "areaServed": ["Canggu", "Pererenan", "Umalas"], "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
-          "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
-    write(path, page(lang, 'lessons', path, c['title'], c['desc'], body, ld=[ld, faq_ld(s['faq'])], crumbs=crumbs, og_img='/assets/photos/lesson-1200.jpg'))
+          "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"] + [{"name": cname, "price": both}]]}
+    write(path, page(lang, 'lessons', path, c['title'], c['desc'], body, ld=[ld, faq_ld(s['faq'])], crumbs=crumbs, og_img='/assets/photos/training-1200.jpg'))
 
 def services(lang):
     ru = lang == 'ru'; t = T[lang]; s = svc_of(lang)
@@ -754,7 +758,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261222v1'
+VERSION = '20261222v2'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

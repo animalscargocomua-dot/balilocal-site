@@ -225,7 +225,7 @@
         "tagline": "Индивидуальные занятия для новичков",
         "summary": "",
         "card": "Научим ездить с нуля: сначала закрытая площадка, потом дорога с инструктором на связи. Скутер, шлем и защиту даём.",
-        "card_image": "/assets/photos/lesson-800.webp",
+        "card_image": "/assets/photos/training-800.webp",
         "price_from": 550000,
         "price_note": "за урок",
         "points": [
@@ -561,7 +561,7 @@
         "tagline": "Private lessons for beginners",
         "summary": "",
         "card": "Never ridden? Learn in a closed lot with your own instructor, then try the street with an intercom in your helmet. Scooter and pads included.",
-        "card_image": "/assets/photos/lesson-800.webp",
+        "card_image": "/assets/photos/training-800.webp",
         "price_from": 550000,
         "price_note": "per lesson",
         "points": [
@@ -897,7 +897,7 @@
         "tagline": "Приватні заняття для новачків",
         "summary": "",
         "card": "Перші кілометри без стресу: закритий майданчик, свій інструктор, а далі вулиця з підказками через інтерком. Скутер і захист наші.",
-        "card_image": "/assets/photos/lesson-800.webp",
+        "card_image": "/assets/photos/training-800.webp",
         "price_from": 550000,
         "price_note": "за урок",
         "points": [
@@ -1233,7 +1233,7 @@
         "tagline": "Les privat untuk WNA pemula",
         "summary": "",
         "card": "Les privat untuk WNA yang belum pernah naik motor. Mulai di area tertutup, lalu ke jalan dengan panduan instruktur lewat interkom.",
-        "card_image": "/assets/photos/lesson-800.webp",
+        "card_image": "/assets/photos/training-800.webp",
         "price_from": 550000,
         "price_note": "per pertemuan",
         "points": [
