@@ -68,7 +68,7 @@
   if (!want || want === cur) return;
   var link = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
   if (!link) return;
-  var T = { ru: ['Эта страница есть на русском', 'Открыть'], uk: ['Ця сторінка є українською', 'Відкрити'], id: ['Halaman ini tersedia dalam Bahasa Indonesia', 'Buka'], en: ['This page is available in English', 'Open'] }[want];
+  var T = { ru: ['Эта страница есть на русском', 'Открыть'], uk: ['Ця сторінка є українською', 'Відкрити'], id: ['Halaman ini tersedia dalam Bahasa Indonesia', 'Buka'], en: ['This page is available in English', 'Open'], zh: ['本页有中文版', '打开'] }[want];
   if (!T) return;
   var bar = document.createElement('div');
   bar.className = 'langhint'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', T[0]);

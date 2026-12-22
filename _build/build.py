@@ -5,6 +5,7 @@ GitHub Actions runs it on every push, so edits made in /admin go live without ma
 import json, html, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 import guides_content as GC
+import guides_zh
 import news_content as NC
 import lessons_content as LC
 from details import DETAILS, PRIVACY
@@ -21,25 +22,27 @@ for _l in V:
             _x['price_from'] = P1
             for _i, _pl in enumerate(_x.get('plans', [])): _pl['price'] = P2 if (_i == 2 or '+' in _pl.get('name', '')) else P1
 esc = lambda s: html.escape(str(s or ''), quote=True)
-LANGS = ('en', 'ru', 'uk', 'id')
+GC.G += guides_zh.G
+LANGS = ('en', 'ru', 'uk', 'id', 'zh')
 UPDATED = '2026-12-19'
 LASTMOD = {}
 def human_date(d, lang):
-    y, m, dd = d.split('-'); return f"{int(dd)} {MONTHS[lang].split()[int(m) - 1]} {y}"
-UPDATED_H = {'ru': '19 декабря 2026', 'en': '19 December 2026', 'uk': '19 грудня 2026', 'id': '19 Desember 2026'}
-OG_LOCALE = {'ru': 'ru_RU', 'en': 'en_US', 'uk': 'uk_UA', 'id': 'id_ID'}
-LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID'}
+    y, m, dd = d.split('-')
+    if lang == 'zh': return f'{int(y)} 年 {int(m)} 月 {int(dd)} 日'
+    return f"{int(dd)} {MONTHS[lang].split()[int(m) - 1]} {y}"
+UPDATED_H = {'ru': '19 декабря 2026', 'en': '19 December 2026', 'uk': '19 грудня 2026', 'id': '19 Desember 2026', 'zh': '2026 年 12 月 19 日'}
+OG_LOCALE = {'ru': 'ru_RU', 'en': 'en_US', 'uk': 'uk_UA', 'id': 'id_ID', 'zh': 'zh_CN'}
+LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID', 'zh': '中文'}
 
 # Dec 19: English is the main language at the root; Russian moved to /ru/. All slugs are English.
-PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id'}
+PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id', 'zh': '/zh'}
 SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/', 'lessons': '/scooter-lessons/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
-GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence'}
+GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence', 'cnlic': 'chinese-licence-in-bali'}
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
-NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita'}
+NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita', 'zh': '资讯'}
 MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'}
-def hdate(d, lang):
-    y, m, dd = d.split('-'); return f"{int(dd)} {MONTHS[lang].split()[int(m) - 1]} {y}"
+hdate = human_date
 def gpath(g): return f"{PFX[g['lang']]}/guides/{GSLUG[g['group']]}/"
 # Old addresses -> (page, language). The build writes a redirect page at each one.
 OLD = {'/prava/': ('prava', 'ru'), '/uslugi/': ('services', 'ru'), '/o-nas/': ('about', 'ru'), '/voprosy/': ('faq', 'ru'), '/kontakty/': ('contact', 'ru'),
@@ -48,9 +51,9 @@ OLD = {'/prava/': ('prava', 'ru'), '/uslugi/': ('services', 'ru'), '/o-nas/': ('
        '/id/sim/': ('prava', 'id'), '/id/layanan/': ('services', 'id'), '/id/tentang/': ('about', 'id'), '/id/kontak/': ('contact', 'id'),
        '/guides/index-en.html': ('guides', 'en'), '/guides/index-uk.html': ('guides', 'uk'), '/guides/index-id.html': ('guides', 'id')}
 url = lambda key, lang: R[key][lang]
-GUIDES_IN = {'ru': 'Статьи на русском', 'en': 'Guides in English', 'uk': 'Статті українською', 'id': 'Artikel bahasa Indonesia'}
+GUIDES_IN = {'ru': 'Статьи на русском', 'en': 'Guides in English', 'uk': 'Статті українською', 'id': 'Artikel bahasa Indonesia', 'zh': '中文指南'}
 
-# Page text is written as tr("русский", "English"); Ukrainian and Indonesian come from _build/i18n.json, keyed by the Russian text.
+# Page text is written as tr("русский", "English"); Ukrainian, Indonesian and Chinese come from _build/i18n.json, keyed by the Russian text.
 CUR = 'ru'
 TRX = json.load(open(os.path.join(os.path.dirname(__file__), 'i18n.json')))
 def tr(ru, en):
@@ -91,22 +94,30 @@ T = {
    credits='Foto', updated='Diperbarui', by='Penulis: tim BaliLocal, 6 tahun mengurus SIM untuk warga asing.',
    sources='Sumber', guides='Artikel', services='Layanan', learn='Info', mainmenu='Menu utama', sample='contoh SIM',
    best='lebih hemat', read='Baca', idr_word='rupiah'),
+ 'zh': dict(nav=[('prava', '驾照'), ('services', '服务'), ('guides', '指南'), ('faq', '常见问题'), ('about', '关于我们'), ('contact', '联系')],
+   write='发消息', skip='跳到正文', menu='菜单', home='首页',
+   wa='WhatsApp 联系', tg='Telegram 联系',
+   soon='即将推出', ask='在线咨询', all_faq='全部问题', all_guides='全部指南',
+   footer_note='驾照由印尼国家警察（POLRI）签发。BaliLocal 负责准备材料、预约和全程陪同。',
+   credits='图片', updated='更新于', by='作者：BaliLocal 团队，为外国人办理印尼驾照 6 年。',
+   sources='资料来源', guides='指南', services='服务', learn='实用信息', mainmenu='主菜单', sample='驾照样本',
+   best='一次办齐', read='阅读', idr_word='印尼盾'),
 }
 
 PHOTOS = {  # file stem -> (alt per language, credit)
-  'traffic': ({'ru': 'Байкеры на улице Бали', 'en': 'Scooter riders on a street in Bali', 'uk': 'Байкери на вулиці Балі', 'id': 'Pengendara motor di jalan Bali'}, 'Simon_sees, CC BY 2.0'),
-  'temple': ({'ru': 'Балийский храм с расколотыми воротами', 'en': 'Balinese temple with a split gate', 'uk': 'Балійський храм із розколотою брамою', 'id': 'Pura Bali dengan candi bentar'}, 'Michael Gunther, CC BY-SA 4.0'),
-  'rice': ({'ru': 'Рисовые террасы Тегаллаланг', 'en': 'Tegallalang rice terraces', 'uk': 'Рисові тераси Тегаллаланг', 'id': 'Sawah terasering Tegallalang'}, 'Philip Nalangan, CC BY 4.0'),
-  'scooter': ({'ru': 'Байкер на скутере над побережьем Бали', 'en': 'A rider on a scooter above the Bali coast', 'uk': 'Байкер на скутері над узбережжям Балі', 'id': 'Pengendara skuter di atas pesisir Bali'}, 'Artem Beliaikin, CC BY 2.0'),
-  'training': ({'ru': 'Ученица в шлеме на скутере на учебной площадке', 'en': 'A learner in a helmet on a scooter at a training lot', 'uk': 'Учениця в шоломі на скутері на навчальному майданчику', 'id': 'Murid berhelm naik skuter di area latihan'}, 'thomasrdotorg, CC BY 2.0 (cropped)'),
-  'beach': ({'ru': 'Пляж в Чангу', 'en': 'Beach in Canggu', 'uk': 'Пляж у Чангу', 'id': 'Pantai di Canggu'}, 'Mx. Granger, CC0'),
+  'traffic': ({'ru': 'Байкеры на улице Бали', 'en': 'Scooter riders on a street in Bali', 'uk': 'Байкери на вулиці Балі', 'id': 'Pengendara motor di jalan Bali', 'zh': '巴厘岛街头的摩托车'}, 'Simon_sees, CC BY 2.0'),
+  'temple': ({'ru': 'Балийский храм с расколотыми воротами', 'en': 'Balinese temple with a split gate', 'uk': 'Балійський храм із розколотою брамою', 'id': 'Pura Bali dengan candi bentar', 'zh': '巴厘岛寺庙的善恶门'}, 'Michael Gunther, CC BY-SA 4.0'),
+  'rice': ({'ru': 'Рисовые террасы Тегаллаланг', 'en': 'Tegallalang rice terraces', 'uk': 'Рисові тераси Тегаллаланг', 'id': 'Sawah terasering Tegallalang', 'zh': '德格拉朗梯田'}, 'Philip Nalangan, CC BY 4.0'),
+  'scooter': ({'ru': 'Байкер на скутере над побережьем Бали', 'en': 'A rider on a scooter above the Bali coast', 'uk': 'Байкер на скутері над узбережжям Балі', 'id': 'Pengendara skuter di atas pesisir Bali', 'zh': '在巴厘岛海岸高处骑踏板车的人'}, 'Artem Beliaikin, CC BY 2.0'),
+  'training': ({'ru': 'Ученица в шлеме на скутере на учебной площадке', 'en': 'A learner in a helmet on a scooter at a training lot', 'uk': 'Учениця в шоломі на скутері на навчальному майданчику', 'id': 'Murid berhelm naik skuter di area latihan', 'zh': '戴头盔的学员在练习场骑踏板车'}, 'thomasrdotorg, CC BY 2.0 (cropped)'),
+  'beach': ({'ru': 'Пляж в Чангу', 'en': 'Beach in Canggu', 'uk': 'Пляж у Чангу', 'id': 'Pantai di Canggu', 'zh': '仓古海滩'}, 'Mx. Granger, CC0'),
 }
 have = lambda k: os.path.exists(f'assets/photos/{k}-1200.webp')
 
 def usd(n):
     r = int(S['ru'].get('usd_rate') or 0)
     return f'<span data-idr="{n}">≈ ${round(n / r)}</span>' if r > 0 else ''
-def money(n, lang): return f'{n:,}'.replace(',', {'ru': ' ', 'uk': ' ', 'en': ',', 'id': '.'}[lang])
+def money(n, lang): return f'{n:,}'.replace(',', {'ru': ' ', 'uk': ' ', 'en': ',', 'id': '.', 'zh': ','}[lang])
 
 # ---------- messengers ----------
 def wa_link(lang, text):
@@ -122,10 +133,24 @@ MSG = {
  'en': ('Hi! I\'d like to ask about "{svc}". Found you on your website.', 'Hi! I\'d like to get a {plan} driving licence. Found you on your website.', 'Hi! I\'d like to get a driving licence in Bali. Found you on your website.'),
  'uk': ('Вітаю! Хочу дізнатися про «{svc}». Знайшов вас на сайті.', 'Вітаю! Хочу оформити права {plan}. Знайшов вас на сайті.', 'Вітаю! Хочу оформити права на Балі. Знайшов вас на сайті.'),
  'id': ('Halo! Saya ingin tanya tentang "{svc}". Saya menemukan Anda dari situs web.', 'Halo! Saya ingin mengurus {plan}. Saya menemukan Anda dari situs web.', 'Halo! Saya ingin mengurus SIM di Bali. Saya menemukan Anda dari situs web.'),
+ # Chinese visitors: we read English, so the message carries both languages (msg() adds the English half)
+ 'zh': ('你好！我想咨询「{svc}」。', '你好！我想办理 {plan} 驾照。', '你好！我想在巴厘岛办驾照。'),
 }
 GEN_MSG = {'ru': 'Здравствуйте! Нашёл вас на сайте BaliLocal, хочу кое-что спросить.', 'en': 'Hi! Found you on the BaliLocal website and have a question.',
-           'uk': 'Вітаю! Знайшов вас на сайті BaliLocal, хочу дещо запитати.', 'id': 'Halo! Saya menemukan BaliLocal dari situs web dan ingin bertanya.'}
+           'uk': 'Вітаю! Знайшов вас на сайті BaliLocal, хочу дещо запитати.', 'id': 'Halo! Saya menemukan BaliLocal dari situs web dan ingin bertanya.', 'zh': '你好！我在 BaliLocal 网站上看到你们，想咨询一下。'}
+def zh_to_en(x):
+    """Chinese service and plan names -> English ones, for the English half of a prefilled message."""
+    if not x: return x
+    names = {}
+    for a, b in zip(V['zh']['services'], V['en']['services']):
+        names[a['title']] = b['title']
+        for pa, pb in zip(a.get('plans', []), b.get('plans', [])): names[pa['name']] = pb['name']
+    for k in sorted(names, key=len, reverse=True): x = x.replace(k, names[k])
+    return x
 def msg(lang, plan=None, svc=None):
+    if lang == 'zh': return msg_text('zh', plan, svc) + ' / ' + msg_text('en', zh_to_en(plan), zh_to_en(svc))
+    return msg_text(lang, plan, svc)
+def msg_text(lang, plan=None, svc=None):
     m = MSG[lang]
     if svc == '*': return GEN_MSG[lang]
     if svc: return m[0].format(svc=svc)
@@ -159,7 +184,10 @@ PH_H = {}
 if os.path.exists('assets/photos/sizes.json'): PH_H = json.load(open('assets/photos/sizes.json'))
 
 # ---------- layout ----------
-LANG_JS = '''<script>(function(){try{var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|google|bing|yandex|lighthouse|headless|preview/i.test(u))return;var S=["ru","uk","en","id"],cur=document.documentElement.lang,ls=localStorage;var want=ls.getItem("lang");if(!want){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(c=="ua")c="uk";if(S.indexOf(c)>-1){want=c;break}}}if(!want||want==cur)return;var a=document.querySelector('link[rel=alternate][hreflang="'+want+'"]');if(a)location.replace(new URL(a.href).pathname+location.hash)}catch(e){}})()</script>'''
+def h1_txt(x):
+    """Heading text; in Chinese adds break points so a line never splits a word (CSS uses keep-all)."""
+    return re.sub('(巴厘岛|办理)', r'\1<wbr>', esc(x))
+LANG_JS = '''<script>(function(){try{var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|google|bing|yandex|lighthouse|headless|preview/i.test(u))return;var S=["ru","uk","en","id","zh"],cur=document.documentElement.lang,ls=localStorage;var want=ls.getItem("lang");if(!want){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(c=="ua")c="uk";if(S.indexOf(c)>-1){want=c;break}}}if(!want||want==cur)return;var a=document.querySelector('link[rel=alternate][hreflang="'+want+'"]');if(a)location.replace(new URL(a.href).pathname+location.hash)}catch(e){}})()</script>'''
 def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_img='/assets/photos/traffic-1200.jpg'):
     t = T[lang]
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
@@ -232,7 +260,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 '''
 
 SHORT = {'ru': lambda n: f"{n / 1e6:g} млн".replace('.', ','), 'uk': lambda n: f"{n / 1e6:g} млн".replace('.', ','),
-         'en': lambda n: f"{n / 1e6:g}M", 'id': lambda n: f"{n / 1e6:g} juta".replace('.', ',')}
+         'en': lambda n: f"{n / 1e6:g}M", 'id': lambda n: f"{n / 1e6:g} juta".replace('.', ','), 'zh': lambda n: f"{n / 1e4:g} 万"}
 def fill_prices(text, lang):
     r = int(S['ru'].get('usd_rate') or 0) or 18400
     lp = [p['price'] for p in (svc_by_id(lang, 'lessons') or {}).get('plans', [])]
@@ -242,7 +270,7 @@ def fill_prices(text, lang):
     return text
 def lang_of(path):
     seg = path.strip('/').split('/')[0]
-    return seg if seg in ('ru', 'uk', 'id') else 'en'
+    return seg if seg in ('ru', 'uk', 'id', 'zh') else 'en'
 
 def write(path, content):
     content = fill_prices(content, lang_of(path))
@@ -454,7 +482,7 @@ def prava(lang):
     body = f'''
 <section class="phead ph-photo"><div class="wrap">{{{{CRUMBS}}}}
 <div class="hero" style="padding:0"><div class="grid">
-<div><h1 data-enter>{esc(s["title"])}</h1><p class="lead" data-enter="2">{esc(s["summary"])}</p><div class="btns" data-enter="3">{chat_buttons(lang)}</div></div>
+<div><h1 data-enter>{h1_txt(s["title"])}</h1><p class="lead" data-enter="2">{esc(s["summary"])}</p><div class="btns" data-enter="3">{chat_buttons(lang)}</div></div>
 <div class="visual" data-enter="3"><img class="sim-real" src="/assets/img/sim-real.webp" width="1012" height="638" alt="{tr("Настоящие индонезийские права SIM C, личные данные размыты", "A real Indonesian SIM C licence, personal details blurred")}" fetchpriority="high"></div>
 </div></div></div></section>
 
@@ -666,10 +694,10 @@ def guide(g):
     mod = max(UPDATED, g.get('published', UPDATED)); LASTMOD[path] = mod
     crumbs = [(t['home'], url('home', lang)), (t['guides'], url('guides', lang)), (g['h1'], path)]
     alt = {x['lang']: gpath(x) for x in GC.G if x['group'] == g['group']}
-    src = SRC.get(g['group'], [])
+    src = g.get('src') or SRC.get(g['group'], [])
     others = [x for x in guides_of(lang) if x['slug'] != g['slug']]
     body = f'''
-<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{esc(g["h1"])}</h1><p class="lead" data-enter="2">{esc(g["lead"])}</p></div></section>
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{h1_txt(g["h1"])}</h1><p class="lead" data-enter="2">{esc(g["lead"])}</p></div></section>
 <section class="sec tight"><div class="wrap split" style="align-items:start">
 <article class="prose"><p class="byline">{esc(t["by"])} {t["updated"]} {human_date(mod, lang)}.</p>
 {"".join(block(k, v) for k, v in g["body"])}
@@ -692,7 +720,7 @@ def guides_index(lang):
 <p class="lead" data-enter="2">{tr("Коротко и по делу: что можно туристу, какие штрафы и где действуют индонезийские права.", "What tourists can legally ride, the fines, and where your Indonesian SIM works.")}</p></div></section>
 <section class="sec tight"><div class="wrap"><div class="art-list">{"".join(f'<a href="{gpath(g)}" data-reveal><h3>{esc(g["h1"])}</h3><span>{esc(g["lead"])}</span></a>' for g in gs)}</div>
 <p class="other-langs" style="margin-top:32px;display:flex;gap:24px;flex-wrap:wrap">{"".join(f'<a class="link arrow" href="{url("guides", l)}" hreflang="{l}" lang="{l}">{GUIDES_IN[l]}</a>' for l in LANGS if l != lang)}</p></div></section>
-<section class="sec tight"><div class="wrap"><h2>{NEWS_T[lang]["h1"]}</h2>{news_list_html(lang, news_sorted()[:3])}<p style="margin-top:16px"><a class="link arrow" href="{url("news", lang)}">{NEWS_T[lang]["all"]}</a></p></div></section>
+<section class="sec tight"><div class="wrap"><h2>{NEWS_T[lang]["h1"]}</h2>{news_list_html(lang, [n for n in news_sorted() if lang in n][:3])}<p style="margin-top:16px"><a class="link arrow" href="{url("news", lang)}">{NEWS_T[lang]["all"]}</a></p></div></section>
 {cta_html(lang)}'''
     write(path, page(lang, 'guides', path, tr('Статьи о правах на Бали — BaliLocal', 'Bali Driving Guides for Foreigners | BaliLocal'),
           tr('Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.', 'IDP vs local SIM, police fines in Bali and ASEAN recognition, explained by people who do this daily.'), body, crumbs=crumbs))
@@ -701,6 +729,7 @@ NEWS_T = {
  'ru': dict(h1='Новости: права и дороги Бали', lead='Рейды, штрафы и правила для иностранцев за рулём на Бали. Только то, что подтверждено источником, со ссылкой.', title='Новости о правах и рейдах на Бали — BaliLocal', desc='Свежие новости для иностранцев на Бали: рейды полиции, штрафы, правила вождения и права. Со ссылками на источники.', guide='По теме', cta='Права за один визит в полицию', pay='оплата после получения.', all='Все новости'),
  'en': dict(h1='Bali road news for foreigners', lead='Police operations, fines and riding rules in Bali, in plain words. Every item links to its source.', title='Bali Traffic & Licence News for Foreigners | BaliLocal', desc='Latest Bali news for foreign riders: police raids, fines, licence and IDP rules. Each story with its source.', guide='Related guide', cta='Your licence in one police visit', pay='pay after you get it.', all='All news'),
  'uk': dict(h1='Новини: права і дороги Балі', lead='Рейди, штрафи і правила для іноземців за кермом на Балі. Тільки підтверджене, з посиланням на джерело.', title='Новини про права і рейди на Балі — BaliLocal', desc='Свіжі новини для іноземців на Балі: рейди поліції, штрафи, правила та права. З посиланнями на джерела.', guide='На тему', cta='Права за один візит до поліції', pay='оплата після отримання.', all='Усі новини'),
+ 'zh': dict(h1='巴厘岛交通资讯', lead='查车行动、罚款和骑行规定，只写有来源的消息，每条都附原文链接。', title='巴厘岛交通与驾照资讯（中文） | BaliLocal', desc='给在巴厘岛骑车、开车的中国游客：最近的警方查车、罚款和驾照规定，附消息来源。', guide='相关指南', cta='跑一趟警局，把驾照办好', pay='拿到驾照后付款。', all='全部资讯'),
  'id': dict(h1='Berita lalu lintas Bali untuk WNA', lead='Razia, tilang dan aturan berkendara bagi WNA di Bali. Setiap berita disertai sumbernya.', title='Berita Razia & SIM WNA di Bali | BaliLocal', desc='Berita terbaru untuk WNA di Bali: razia polisi, tilang, aturan SIM. Lengkap dengan sumber.', guide='Artikel terkait', cta='SIM dalam satu kunjungan', pay='dibayar setelah SIM terbit.', all='Semua berita'),
 }
 def news_sorted(): return sorted(NC.N, key=lambda n: n['date'], reverse=True)
@@ -715,7 +744,7 @@ def news_item(n, lang):
     others = [o for o in news_sorted() if o['slug'] != n['slug'] and lang in o][:4]
     src = '; '.join(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(nm)}</a>' for nm, u in n['sources'])
     body = f"""
-<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{esc(x["h1"])}</h1><p class="lead" data-enter="2">{esc(x["lead"])}</p></div></section>
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{h1_txt(x["h1"])}</h1><p class="lead" data-enter="2">{esc(x["lead"])}</p></div></section>
 <section class="sec tight"><div class="wrap split" style="align-items:start">
 <article class="prose"><p class="byline"><time datetime="{n["date"]}">{hdate(n["date"], lang)}</time> · BaliLocal</p>
 {"".join(block(k, v) for k, v in x["body"])}
@@ -755,10 +784,10 @@ def redirect(old, new):
     open(f, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>BaliLocal</title><meta name="robots" content="noindex"><link rel="canonical" href="{DOMAIN}{new}"><meta http-equiv="refresh" content="0; url={new}"><script>location.replace("{new}"+location.hash)</script></head><body><a href="{new}">{DOMAIN}{new}</a></body></html>')
 
 def notfound():
-    body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a></div></div></section>"""
+    body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261222v2'
+VERSION = '20261222v3'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
@@ -769,7 +798,7 @@ if __name__ == '__main__':
     for g in GC.G:
         CUR = g['lang']; guide(g)
     CUR = 'en'; notfound()
-    old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G}
+    old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G if g['lang'] != 'zh'}  # Chinese pages never had old addresses
     for old, new in list({o: url(k, l) for o, (k, l) in OLD.items()}.items()) + list(old_guides.items()):
         redirect(old, new)
     open('llms.txt', 'w').write(fill_prices(open('_build/llms.template.txt').read(), 'en'))

@@ -11,7 +11,7 @@ public_folder: /assets/uploads
 
 i18n:
   structure: single_file
-  locales: [ru, en, uk, id]
+  locales: [ru, en, uk, id, zh]
   default_locale: ru
 
 collections:

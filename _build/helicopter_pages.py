@@ -9,9 +9,9 @@
 import html, json, os
 
 DOMAIN = "https://gobalilocal.com"
-BASE = {"ru": "/ru/helicopter/", "en": "/helicopter/", "uk": "/uk/helicopter/", "id": "/id/helicopter/"}
-LOCALE = {"ru": "ru_RU", "en": "en_US", "uk": "uk_UA", "id": "id_ID"}
-V = "7"
+BASE = {"ru": "/ru/helicopter/", "en": "/helicopter/", "uk": "/uk/helicopter/", "id": "/id/helicopter/", "zh": "/zh/helicopter/"}
+LOCALE = {"ru": "ru_RU", "en": "en_US", "uk": "uk_UA", "id": "id_ID", "zh": "zh_CN"}
+V = "8"
 
 # Скрипт «открыть на языке телефона» берём из основного сайта, чтобы логика была одна
 import re as _re
@@ -44,7 +44,7 @@ def page(lang, slug, title, desc, body, og_img="cabin-uluwatu", route=None, ld=N
     alts += LANG_JS
     ldj = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ""
     robots = '<meta name="robots" content="noindex"><!-- черновик: убрать noindex, когда раздел готов -->\n' if NOINDEX else ""
-    skip = {"ru": "К содержанию", "uk": "До змісту", "en": "Skip to content", "id": "Ke konten"}[lang]
+    skip = {"ru": "К содержанию", "uk": "До змісту", "en": "Skip to content", "id": "Ke konten", "zh": "跳到正文"}[lang]
     rattr = f' data-route="{route}"' if route else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -123,7 +123,7 @@ def write(lang, slug, text):
 # ---------------------------------------------------------------------------
 import helicopter_content as HC
 
-LANGS = ("ru", "en", "uk", "id")
+LANGS = ("ru", "en", "uk", "id", "zh")
 CONTENT = {l: getattr(HC, l.upper()) for l in LANGS if hasattr(HC, l.upper())}
 IMG = {"canggu-tanah-lot": "tanah-lot", "south-gwk-melasti": "gwk", "west-coast-kuta": "waves", "gwk-uluwatu": "cabin-uluwatu",
        "batur-rice-terraces": "volcano", "private-12": "beach-cliffs", "private-18": "cove", "private-25": "waves", "private-35": "penida-islets"}

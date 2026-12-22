@@ -1,79 +1,98 @@
 {
  "Навигация": {
   "uk": "Навігація",
-  "id": "Navigasi"
+  "id": "Navigasi",
+  "zh": "当前位置"
  },
  "В цену входят госпошлина, медосмотр, психотест, сопровождение в полиции и перевод. Платите только после того, как права у вас в руках.": {
   "uk": "У ціну входять держмито, медогляд, психотест, супровід у поліції та переклад. Платите тільки після того, як права у вас у руках.",
-  "id": "Harga sudah termasuk biaya resmi, tes kesehatan, tes psikologi, pendampingan di Polresta dan terjemahan. Bayar hanya setelah SIM ada di tangan Anda."
+  "id": "Harga sudah termasuk biaya resmi, tes kesehatan, tes psikologi, pendampingan di Polresta dan terjemahan. Bayar hanya setelah SIM ada di tangan Anda.",
+  "zh": "价格已含政府规费、体检、心理测试、警局全程陪同和现场翻译（英语）。驾照拿到手之后再付款。"
  },
  "фото": {
   "uk": "фото",
-  "id": "foto"
+  "id": "foto",
+  "zh": "照片"
  },
  "Коротко": {
   "uk": "Коротко",
-  "id": "Ringkasnya"
+  "id": "Ringkasnya",
+  "zh": "一眼看懂"
  },
  "от": {
   "uk": "від",
-  "id": "mulai"
+  "id": "mulai",
+  "zh": "起价"
  },
  "за одну категорию, оплата после получения": {
   "uk": "за одну категорію, оплата після отримання",
-  "id": "per golongan, bayar setelah SIM terbit"
+  "id": "per golongan, bayar setelah SIM terbit",
+  "zh": "单一类别，拿到驾照后付款"
  },
  "Нужно от вас": {
   "uk": "Потрібно від вас",
-  "id": "Yang kami perlukan"
+  "id": "Yang kami perlukan",
+  "zh": "你只需准备"
  },
  "По времени": {
   "uk": "За часом",
-  "id": "Waktu"
+  "id": "Waktu",
+  "zh": "时间"
  },
  "В полиции": {
   "uk": "У поліції",
-  "id": "Di Polresta"
+  "id": "Di Polresta",
+  "zh": "警局停留"
  },
  "1–1,5 часа": {
   "uk": "1–1,5 години",
-  "id": "1–1,5 jam"
+  "id": "1–1,5 jam",
+  "zh": "1 至 1.5 小时"
  },
  "Права": {
   "uk": "Права",
-  "id": "SIM"
+  "id": "SIM",
+  "zh": "出证"
  },
  "в тот же день": {
   "uk": "того ж дня",
-  "id": "hari itu juga"
+  "id": "hari itu juga",
+  "zh": "当天"
  },
  "Срок действия": {
   "uk": "Термін дії",
-  "id": "Masa berlaku"
+  "id": "Masa berlaku",
+  "zh": "有效期"
  },
  "5 лет": {
   "uk": "5 років",
-  "id": "5 tahun"
+  "id": "5 tahun",
+  "zh": "5 年"
  },
  "Связаться": {
   "uk": "Зв’язатися",
-  "id": "Hubungi kami"
+  "id": "Hubungi kami",
+  "zh": "联系我们"
  },
  "Напишите, какие права нужны. <em class=r>Остальное</em> сделаем мы.": {
   "uk": "Байк, авто чи обидва? <em class=r>Напишіть</em>, і ми запишемо.",
-  "id": "Motor, mobil atau keduanya? <em class=r>Kabari kami</em>, kami jadwalkan."
+  "id": "Motor, mobil atau keduanya? <em class=r>Kabari kami</em>, kami jadwalkan.",
+  "zh": "骑车、开车，还是都要？<em class=r>说一声</em>，我们来约时间。"
  },
  "Сообщение уже будет набрано, останется нажать «Отправить». Отвечаем по-русски и по-английски.": {
   "uk": "Текст уже набраний, залишиться натиснути «Надіслати». Відповідаємо російською та англійською.",
-  "id": "Pesan sudah terisi, tinggal kirim. Kami membalas dalam bahasa Inggris dan Rusia."
+  "id": "Pesan sudah terisi, tinggal kirim. Kami membalas dalam bahasa Inggris dan Rusia.",
+  "zh": "消息已经替你写好，点发送就行。我们用英语和俄语回复。"
  },
  "Где оформляем": {
   "uk": "Де оформлюємо",
-  "id": "Lokasi pengurusan"
+  "id": "Lokasi pengurusan",
+  "zh": "办理地点"
  },
  "Если ехать неудобно, вызовем такси на мопеде или на машине.": {
   "uk": "Якщо їхати незручно, викличемо таксі на мопеді чи на машині.",
-  "id": "Jika sulit ke sana, kami pesankan ojek atau taksi mobil."
+  "id": "Jika sulit ke sana, kami pesankan ojek atau taksi mobil.",
+  "zh": "不方便过去的话，我们帮你叫摩托车或汽车接送。"
  },
  "Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.": {
   "uk": "Місцеве посвідчення SIM C на байк або SIM A на авто з будь-якою візою. Ми записуємо в поліцію Денпасара, заповнюємо анкету й перекладаємо біля кожного віконця.",
@@ -81,7 +100,8 @@
  },
  "рупий": {
   "uk": "рупій",
-  "id": "rupiah"
+  "id": "rupiah",
+  "zh": "印尼盾"
  },
  "за категорию, всё включено": {
   "uk": "за категорію, усе включено",
@@ -89,7 +109,8 @@
  },
  "0 IDR": {
   "uk": "0 IDR",
-  "id": "Rp 0"
+  "id": "Rp 0",
+  "zh": "0 印尼盾"
  },
  "заранее: платите после получения": {
   "uk": "наперед: платите після отримання",
@@ -97,7 +118,8 @@
  },
  "в полиции Денпасара": {
   "uk": "у поліції Денпасара",
-  "id": "di Polresta Denpasar"
+  "id": "di Polresta Denpasar",
+  "zh": "在登巴萨警局"
  },
  "срок действия прав": {
   "uk": "термін дії прав",
@@ -125,7 +147,8 @@
  },
  "Цены": {
   "uk": "Скільки коштують права",
-  "id": "Biaya SIM WNA"
+  "id": "Biaya SIM WNA",
+  "zh": "价格"
  },
  "Одна цена, без доплат на месте. Выберите права, и откроется чат с готовым сообщением.": {
   "uk": "Ціна остаточна, без доплат у поліції. Натисніть на потрібні права, і відкриється чат із готовим текстом.",
@@ -137,11 +160,13 @@
  },
  "Мы не обещаем того, что нельзя проверить. Вот что можно.": {
   "uk": "Без обіцянок, які не можна перевірити.",
-  "id": "Tanpa janji yang tidak bisa dibuktikan."
+  "id": "Tanpa janji yang tidak bisa dibuktikan.",
+  "zh": "说得出口的，都经得起核对。"
  },
  "Права выдаёт полиция": {
   "uk": "Права видає поліція",
-  "id": "SIM diterbitkan polisi"
+  "id": "SIM diterbitkan polisi",
+  "zh": "驾照由警方签发"
  },
  "Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы, его вы и показываете при проверке на дороге.": {
   "uk": "Картку SIM друкує поліція Індонезії (POLRI). Це офіційний документ з її бази, його ви й показуєте під час перевірки на дорозі.",
@@ -149,7 +174,8 @@
  },
  "Платите после получения": {
   "uk": "Платите після отримання",
-  "id": "Bayar setelah SIM terbit"
+  "id": "Bayar setelah SIM terbit",
+  "zh": "先拿证，后付款"
  },
  "Никакой предоплаты. Если права по какой-то причине не выдадут, вы ничего не платите.": {
   "uk": "Жодної передоплати. Якщо права з якоїсь причини не видадуть, ви нічого не платите.",
@@ -157,11 +183,13 @@
  },
  "6 лет оформляем права": {
   "uk": "6 років оформлюємо права",
-  "id": "6 tahun mengurus SIM"
+  "id": "6 tahun mengurus SIM",
+  "zh": "办驾照 6 年"
  },
  "Знаем, какие бумаги нужны, в какое окно идти и что меняется в правилах.": {
   "uk": "Знаємо, які папери потрібні, до якого віконця йти і що змінюється в правилах.",
-  "id": "Kami tahu dokumen apa yang perlu, loket mana yang dituju, dan aturan apa yang berubah."
+  "id": "Kami tahu dokumen apa yang perlu, loket mana yang dituju, dan aturan apa yang berubah.",
+  "zh": "要哪些材料、先去哪个窗口、规定又改了什么，我们心里有数。"
  },
  "Русский и английский": {
   "uk": "Російська та англійська",
@@ -189,7 +217,8 @@
  },
  "Полезно знать": {
   "uk": "Варто знати перед поїздкою",
-  "id": "Info penting"
+  "id": "Info penting",
+  "zh": "出发前看看"
  },
  "Короткие статьи о правах на Бали: что можно туристу, какие штрафы и где ещё действуют индонезийские права.": {
   "uk": "Про штрафи, міжнародне посвідчення і країни, де діють індонезійські права.",
@@ -197,7 +226,8 @@
  },
  "Частые вопросы": {
   "uk": "Що питають найчастіше",
-  "id": "Pertanyaan yang sering diajukan"
+  "id": "Pertanyaan yang sering diajukan",
+  "zh": "常见问题"
  },
  "BaliLocal: водительские права на Бали для иностранцев": {
   "uk": "Права на Балі для іноземців: SIM C і SIM A | BaliLocal",
@@ -213,51 +243,63 @@
  },
  "Сколько стоит": {
   "uk": "Ціна",
-  "id": "Biaya"
+  "id": "Biaya",
+  "zh": "费用"
  },
  "Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.": {
   "uk": "Агенції на Балі зазвичай просять за ту саму картку 1,8–2,6 млн рупій.",
-  "id": "Agen lain di Bali umumnya mematok Rp 1,8–2,6 juta untuk SIM yang sama."
+  "id": "Agen lain di Bali umumnya mematok Rp 1,8–2,6 juta untuk SIM yang sama.",
+  "zh": "巴厘岛多数中介同样的驾照报价在 180 万至 260 万印尼盾之间。"
  },
  "Как проходит день": {
   "uk": "Як проходить оформлення",
-  "id": "Langkah-langkahnya"
+  "id": "Langkah-langkahnya",
+  "zh": "办理当天怎么走"
  },
  "Пять шагов, большая часть которых занимает пару минут вашего времени.": {
   "uk": "У поліції ви проведете 1–1,5 години. Решта — кілька повідомлень.",
-  "id": "Di Polresta 1–1,5 jam. Selebihnya cukup lewat pesan."
+  "id": "Di Polresta 1–1,5 jam. Selebihnya cukup lewat pesan.",
+  "zh": "真正要你到场的只有一个上午，其余都在手机上完成。"
  },
  "Кому оформляем": {
   "uk": "Кому оформлюємо",
-  "id": "Siapa yang bisa"
+  "id": "Siapa yang bisa",
+  "zh": "哪些人可以办"
  },
  "Источник": {
   "uk": "Джерело",
-  "id": "Sumber"
+  "id": "Sumber",
+  "zh": "来源"
  },
  "заявление дорожной полиции Индонезии": {
   "uk": "заява дорожньої поліції Індонезії",
-  "id": "pernyataan Korlantas Polri"
+  "id": "pernyataan Korlantas Polri",
+  "zh": "印尼交警部门声明"
  },
  "Проверено": {
   "uk": "Перевірено",
-  "id": "Dicek"
+  "id": "Dicek",
+  "zh": "核对日期"
  },
  "Вопросы": {
   "uk": "Питання",
-  "id": "Pertanyaan"
+  "id": "Pertanyaan",
+  "zh": "常见问题"
  },
  "Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal": {
   "uk": "Як отримати права на Балі: SIM C на байк, SIM A на авто | BaliLocal",
-  "id": "Syarat & Biaya SIM WNA di Polresta Denpasar 2026 | BaliLocal"
+  "id": "Syarat & Biaya SIM WNA di Polresta Denpasar 2026 | BaliLocal",
+  "zh": "巴厘岛驾照办理：中国游客也能考领印尼摩托车驾照 SIM C | BaliLocal"
  },
  "Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Денпасара. §P1§ рупий, оплата после получения.": {
   "uk": "Українські права на Балі без IDP не діють. Оформимо індонезійські SIM C чи SIM A за один візит до поліції Денпасара. §P1§ рупій, оплата після.",
-  "id": "Syarat, biaya dan alur pembuatan SIM C/SIM A untuk WNA di Polresta Denpasar. Semua visa, Rp §P1§, bayar setelah SIM terbit."
+  "id": "Syarat, biaya dan alur pembuatan SIM C/SIM A untuk WNA di Polresta Denpasar. Semua visa, Rp §P1§, bayar setelah SIM terbit.",
+  "zh": "中国大陆驾照换不了国际驾照，在巴厘岛骑摩托车怎么办？到登巴萨警局办一张印尼驾照：摩托车 SIM C、汽车 SIM A，每类 §P1§ 印尼盾，当天出证，拿证后付款。"
  },
  "Услуги BaliLocal": {
   "uk": "Послуги BaliLocal",
-  "id": "Layanan BaliLocal"
+  "id": "Layanan BaliLocal",
+  "zh": "BaliLocal 能帮你做什么"
  },
  "Сейчас мы оформляем водительские права. Остальные услуги готовим и честно помечаем, пока они не заработали.": {
   "uk": "Зараз — водійські права. Інші послуги в роботі, і поки вони не запущені, ми так і пишемо.",
@@ -269,15 +311,18 @@
  },
  "От": {
   "uk": "Від",
-  "id": "Mulai"
+  "id": "Mulai",
+  "zh": "起价"
  },
  "оплата после получения.": {
   "uk": "оплата після отримання.",
-  "id": "bayar setelah SIM terbit."
+  "id": "bayar setelah SIM terbit.",
+  "zh": "拿到驾照后付款。"
  },
  "Цены и шаги": {
   "uk": "Ціни й кроки",
-  "id": "Harga dan langkah"
+  "id": "Harga dan langkah",
+  "zh": "价格和步骤"
  },
  "Готовим к запуску": {
   "uk": "Готуємо до запуску",
@@ -289,131 +334,163 @@
  },
  "Услуги для иностранцев на Бали — BaliLocal": {
   "uk": "Послуги для іноземців на Балі | BaliLocal",
-  "id": "Layanan untuk WNA di Bali | BaliLocal"
+  "id": "Layanan untuk WNA di Bali | BaliLocal",
+  "zh": "巴厘岛本地服务：驾照、摩托车课、直升机 | BaliLocal"
  },
  "Мы делаем Бали <em class=r>проще</em> для тех, кто приехал жить": {
   "uk": "Балі без <em class=r>бюрократії</em>",
-  "id": "Urusan WNA di Bali, <em class=r>lebih mudah</em>"
+  "id": "Urusan WNA di Bali, <em class=r>lebih mudah</em>",
+  "zh": "把巴厘岛的麻烦事，<em class=r>变简单</em>"
  },
  "Мы записываем вас в полицию Денпасара, готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.": {
   "uk": "Права видає поліція. Наша частина — усе довкола: запис, анкета, правильні віконця в правильному порядку й переклад. Так замість тижня виходить один ранок.",
-  "id": "SIM diterbitkan oleh Polri. Bagian kami adalah semua prosesnya: pendaftaran, formulir, urutan loket yang benar dan penerjemahan, sehingga cukup satu pagi."
+  "id": "SIM diterbitkan oleh Polri. Bagian kami adalah semua prosesnya: pendaftaran, formulir, urutan loket yang benar dan penerjemahan, sehingga cukup satu pagi.",
+  "zh": "驾照由印尼警方签发，我们负责其余的一切：预约、填表、带你按顺序走完每个窗口，并在现场用英语翻译。自己摸索可能要好几天，和我们一起，一个上午就够。"
  },
  "Как мы работаем": {
   "uk": "Наші правила",
-  "id": "Prinsip kami"
+  "id": "Prinsip kami",
+  "zh": "我们的做法"
  },
  "Платите только после того, как права у вас в руках.": {
   "uk": "Платите тільки після того, як права у вас у руках.",
-  "id": "Bayar hanya setelah SIM ada di tangan Anda."
+  "id": "Bayar hanya setelah SIM ada di tangan Anda.",
+  "zh": "驾照到你手里，再付款。"
  },
  "Называем цену сразу и без доплат на месте.": {
   "uk": "Називаємо ціну одразу й без доплат на місці.",
-  "id": "Harga disebutkan di awal, tanpa biaya tambahan di lokasi."
+  "id": "Harga disebutkan di awal, tanpa biaya tambahan di lokasi.",
+  "zh": "价格事先讲清，当天不加价。"
  },
  "Пишем и говорим по-русски и по-английски.": {
   "uk": "Пишемо й говоримо російською та англійською.",
-  "id": "Kami menulis dan berbicara dalam bahasa Rusia dan Inggris."
+  "id": "Kami menulis dan berbicara dalam bahasa Rusia dan Inggris.",
+  "zh": "沟通语言为英语和俄语。"
  },
  "Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.": {
   "uk": "Не обіцяємо того, чого не можемо зробити, і чесно кажемо, коли щось залежить від поліції.",
-  "id": "Kami tidak menjanjikan yang tidak bisa kami lakukan, dan terus terang jika sesuatu bergantung pada polisi."
+  "id": "Kami tidak menjanjikan yang tidak bisa kami lakukan, dan terus terang jika sesuatu bergantung pada polisi.",
+  "zh": "做不到的不承诺；要由警方决定的事，会如实告诉你。"
  },
  "Что дальше": {
   "uk": "Що далі",
-  "id": "Ke depan"
+  "id": "Ke depan",
+  "zh": "接下来"
  },
  "Готовим аренду байков, помощь с жильём и медицинскую страховку. Пока они не запущены, на сайте они помечены как «скоро».": {
   "uk": "Оренда байків, пошук житла й медична страховка. Кожна послуга позначена «незабаром», доки справді не запрацює.",
-  "id": "Sewa motor, bantuan cari hunian dan asuransi kesehatan. Masing-masing ditandai «segera hadir» sampai benar-benar berjalan."
+  "id": "Sewa motor, bantuan cari hunian dan asuransi kesehatan. Masing-masing ditandai «segera hadir» sampai benar-benar berjalan.",
+  "zh": "摩托车租赁、找房和医疗保险正在筹备。真正开始之前，网站上都会标着“即将推出”。"
  },
  "О нас — BaliLocal": {
   "uk": "Про BaliLocal: 6 років оформлюємо права на Балі",
-  "id": "Tentang BaliLocal: 6 Tahun Mengurus SIM WNA"
+  "id": "Tentang BaliLocal: 6 Tahun Mengurus SIM WNA",
+  "zh": "关于我们：在巴厘岛办驾照 6 年 | BaliLocal"
  },
  "BaliLocal 6 лет оформляет водительские права иностранцам на Бали. Как мы работаем.": {
   "uk": "Хто ми, як працюємо і чому оплата лише після видачі прав.",
-  "id": "Siapa kami, cara kerja kami, dan kenapa pembayaran baru dilakukan setelah SIM terbit."
+  "id": "Siapa kami, cara kerja kami, dan kenapa pembayaran baru dilakukan setelah SIM terbit.",
+  "zh": "BaliLocal 是谁、怎么工作，以及为什么我们坚持先拿证后付款。"
  },
  "Частые вопросы о правах на Бали": {
   "uk": "Права на Балі: відповіді на часті питання",
-  "id": "Tanya jawab SIM WNA di Bali"
+  "id": "Tanya jawab SIM WNA di Bali",
+  "zh": "巴厘岛驾照：中国游客常问的问题"
  },
  "Если ответа нет, напишите нам. Ответим в чате.": {
   "uk": "Не знайшли відповідь? Напишіть у чат.",
-  "id": "Tidak menemukan jawaban? Tanyakan lewat chat."
+  "id": "Tidak menemukan jawaban? Tanyakan lewat chat.",
+  "zh": "没找到答案？直接发消息问我们。"
  },
  "Вопросы о правах на Бали — BaliLocal": {
   "uk": "Права на Балі: питання й відповіді | BaliLocal",
-  "id": "FAQ SIM WNA Bali: Syarat, Biaya, Masa Berlaku | BaliLocal"
+  "id": "FAQ SIM WNA Bali: Syarat, Biaya, Masa Berlaku | BaliLocal",
+  "zh": "巴厘岛驾照常见问题：中国驾照、签证、费用 | BaliLocal"
  },
  "Ответы на частые вопросы: законно ли, нужен ли экзамен, как платить, сколько действуют права, где они работают.": {
   "uk": "Чи діють українські права на Балі, чи потрібен іспит, як платити і де ще діє індонезійський SIM.",
-  "id": "Syarat SIM untuk WNA, biaya, perlu ujian atau tidak, masa berlaku dan negara yang mengakui SIM Indonesia."
+  "id": "Syarat SIM untuk WNA, biaya, perlu ujian atau tidak, masa berlaku dan negara yang mengakui SIM Indonesia.",
+  "zh": "中国驾照在巴厘岛有效吗？旅游签能办吗？要考试吗？什么时候付款？一次说清。"
  },
  "Контакты": {
   "uk": "Контакти",
-  "id": "Kontak"
+  "id": "Kontak",
+  "zh": "联系我们"
  },
  "Удобнее всего написать в WhatsApp или Telegram. Сообщение уже будет набрано.": {
   "uk": "Найшвидше через WhatsApp або Telegram. Перше повідомлення вже написане.",
-  "id": "Paling cepat lewat WhatsApp atau Telegram. Pesan pertama sudah terisi."
+  "id": "Paling cepat lewat WhatsApp atau Telegram. Pesan pertama sudah terisi.",
+  "zh": "通过 WhatsApp 或 Telegram 联系最快，第一条消息已替你写好。两个都没有？发邮件也可以。"
  },
  "Когда": {
   "uk": "Коли",
-  "id": "Kapan"
+  "id": "Kapan",
+  "zh": "时间"
  },
  "полиция принимает по будням утром, день выбираем вместе": {
   "uk": "поліція приймає в будні зранку, день обираємо разом",
-  "id": "Polresta melayani hari kerja di pagi hari, harinya kita pilih bersama"
+  "id": "Polresta melayani hari kerja di pagi hari, harinya kita pilih bersama",
+  "zh": "警局工作日上午受理，具体哪天和你一起定"
  },
  "Как добраться": {
   "uk": "Як дістатися",
-  "id": "Cara ke sana"
+  "id": "Cara ke sana",
+  "zh": "怎么去"
  },
  "если неудобно ехать самому, вызовем такси на мопеде или на машине": {
   "uk": "якщо незручно їхати самому, викличемо таксі на мопеді чи на машині",
-  "id": "jika sulit berangkat sendiri, kami pesankan ojek atau taksi mobil"
+  "id": "jika sulit berangkat sendiri, kami pesankan ojek atau taksi mobil",
+  "zh": "不方便自己过去，我们帮你叫摩托车或汽车"
  },
  "Языки": {
   "uk": "Мови",
-  "id": "Bahasa"
+  "id": "Bahasa",
+  "zh": "沟通语言"
  },
  "русский, английский": {
   "uk": "російська, англійська",
-  "id": "Rusia, Inggris"
+  "id": "Rusia, Inggris",
+  "zh": "英语、俄语"
  },
  "Контакты — BaliLocal": {
   "uk": "Контакти BaliLocal: WhatsApp і Telegram",
-  "id": "Kontak BaliLocal: WhatsApp & Telegram"
+  "id": "Kontak BaliLocal: WhatsApp & Telegram",
+  "zh": "联系 BaliLocal：WhatsApp、Telegram、邮箱"
  },
  "Напишите BaliLocal в WhatsApp или Telegram. Оформление прав в полиции Денпасара.": {
   "uk": "Напишіть, щоб записатися на оформлення прав. Усе відбувається в Polresta Denpasar, Jl. Gunung Sanghyang.",
-  "id": "Hubungi kami untuk jadwal pembuatan SIM WNA di Polresta Denpasar, Jl. Gunung Sanghyang."
+  "id": "Hubungi kami untuk jadwal pembuatan SIM WNA di Polresta Denpasar, Jl. Gunung Sanghyang.",
+  "zh": "发消息预约办理巴厘岛驾照，地点在登巴萨警局（Polresta Denpasar），Jl. Gunung Sanghyang。"
  },
  "Права за один визит в полицию": {
   "uk": "Права за один візит до поліції",
-  "id": "SIM dalam satu kunjungan ke Polresta"
+  "id": "SIM dalam satu kunjungan ke Polresta",
+  "zh": "跑一趟警局，把驾照办好"
  },
  "Ещё по теме": {
   "uk": "Ще на тему",
-  "id": "Artikel terkait"
+  "id": "Artikel terkait",
+  "zh": "继续阅读"
  },
  "Статьи о правах на Бали": {
   "uk": "Корисне про права на Балі",
-  "id": "Panduan SIM dan berkendara di Bali"
+  "id": "Panduan SIM dan berkendara di Bali",
+  "zh": "巴厘岛骑行指南"
  },
  "Коротко и по делу: что можно туристу, какие штрафы и где действуют индонезийские права.": {
   "uk": "Що потрібно, щоб легально їздити на Балі, які штрафи і де ще діє індонезійський SIM.",
-  "id": "Syarat SIM WNA, denda razia, dan di mana SIM Indonesia berlaku."
+  "id": "Syarat SIM WNA, denda razia, dan di mana SIM Indonesia berlaku.",
+  "zh": "中国驾照能不能用、被查会罚多少、租车要注意什么，都在这里。"
  },
  "Статьи о правах на Бали — BaliLocal": {
   "uk": "Статті про права на Балі | BaliLocal",
-  "id": "Panduan SIM WNA di Bali | BaliLocal"
+  "id": "Panduan SIM WNA di Bali | BaliLocal",
+  "zh": "巴厘岛驾照与骑行指南（中文） | BaliLocal"
  },
  "Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.": {
   "uk": "Права на Балі для українців та інших іноземців: IDP, штрафи, країни, де діє SIM.",
-  "id": "Panduan syarat SIM WNA, denda razia dan pengakuan SIM Indonesia di ASEAN."
+  "id": "Panduan syarat SIM WNA, denda razia dan pengakuan SIM Indonesia di ASEAN.",
+  "zh": "写给中国游客：中国驾照与国际驾照、巴厘岛交通罚款、租摩托车、印尼驾照在东南亚的使用范围。"
  },
  "Местные права на Бали <em class=\"r\">за один визит</em>": {
   "uk": "Права на Балі <em class=\"r\">без черг і перекладачів</em>",
@@ -425,15 +502,18 @@
  },
  "BaliLocal вырос из водительских прав для иностранцев. Оформляем их уже 6 лет и знаем в полиции Денпасара каждое окно.": {
   "uk": "Ми почали з того, з чим стикається кожен новоприбулий: як легально їздити. Уже 6 років це наша головна справа.",
-  "id": "Kami memulai dari masalah yang dialami hampir setiap WNA: cara berkendara secara legal. Sudah 6 tahun ini menjadi pekerjaan utama kami."
+  "id": "Kami memulai dari masalah yang dialami hampir setiap WNA: cara berkendara secara legal. Sudah 6 tahun ini menjadi pekerjaan utama kami.",
+  "zh": "每个想在巴厘岛骑车的外国人，都会先卡在驾照这一关。我们就是从解决这件事开始的，一做就是 6 年。"
  },
  "Сама государственная пошлина за новые права — 100 000 IDR за SIM C и 120 000 IDR за SIM A. Остальное — медосмотр, психотест и наша работа: запись, документы, сопровождение и перевод. Пошлина по": {
   "uk": "Саме державне мито за нові права — 100 000 IDR за SIM C і 120 000 IDR за SIM A. Решта — медогляд, психотест і наша робота: запис, документи, супровід і переклад. Мито згідно з",
-  "id": "Biaya resmi negara (PNBP) untuk SIM baru: Rp100.000 untuk SIM C dan Rp120.000 untuk SIM A. Sisanya untuk tes kesehatan, tes psikologi, dan pekerjaan kami: pendaftaran, berkas, pendampingan, dan penerjemahan. Dasar tarif:"
+  "id": "Biaya resmi negara (PNBP) untuk SIM baru: Rp100.000 untuk SIM C dan Rp120.000 untuk SIM A. Sisanya untuk tes kesehatan, tes psikologi, dan pekerjaan kami: pendaftaran, berkas, pendampingan, dan penerjemahan. Dasar tarif:",
+  "zh": "其中官方规费只占一小部分：新办 SIM C 为 100,000 印尼盾，SIM A 为 120,000 印尼盾。其余用于体检、心理测试，以及我们的预约、材料、陪同和翻译工作。规费依据："
  },
  "проверено 20.12.2026": {
   "uk": "перевірено 20.12.2026",
-  "id": "dicek 20 Des 2026"
+  "id": "dicek 20 Des 2026",
+  "zh": "2026 年 12 月 20 日核对"
  },
  "Полёты на вертолёте": {
   "uk": "Польоти на гелікоптері",
@@ -457,11 +537,13 @@
  },
  "за место": {
   "uk": "за місце",
-  "id": "per kursi"
+  "id": "per kursi",
+  "zh": "每座"
  },
  "Работает": {
   "uk": "Працює",
-  "id": "Sudah buka"
+  "id": "Sudah buka",
+  "zh": "可预订"
  },
  "Услуги на Бали <em class=\"r\">без беготни</em>": {
   "uk": "Послуги на Балі <em class=\"r\">без біганини</em>",
@@ -481,7 +563,8 @@
  },
  "рупий за права": {
   "uk": "рупій за права",
-  "id": "rupiah untuk SIM"
+  "id": "rupiah untuk SIM",
+  "zh": "印尼盾，一类驾照"
  },
  "предоплаты за права: платите после получения": {
   "uk": "передоплати за права: платите після отримання",
@@ -489,7 +572,8 @@
  },
  "RU · EN": {
   "uk": "RU · EN",
-  "id": "EN · RU"
+  "id": "EN · RU",
+  "zh": "EN · RU"
  },
  "отвечаем в чате на понятном языке": {
   "uk": "відповідаємо в чаті простою мовою",
@@ -505,7 +589,8 @@
  },
  "Рисовые террасы Бали с высоты": {
   "uk": "Рисові тераси Балі з висоти",
-  "id": "Sawah terasering Bali dari udara"
+  "id": "Sawah terasering Bali dari udara",
+  "zh": "俯瞰巴厘岛梯田"
  },
  "Права, вертолёт <b>и не только</b>": {
   "uk": "Права, гелікоптер <b>і не тільки</b>",
@@ -513,7 +598,8 @@
  },
  "Услуги": {
   "uk": "Послуги",
-  "id": "Layanan"
+  "id": "Layanan",
+  "zh": "服务"
  },
  "Выберите, что нужно. Каждая услуга открывается в чате с уже набранным сообщением.": {
   "uk": "Оберіть, що потрібно. Кожна кнопка відкриває чат із уже набраним повідомленням.",
@@ -521,15 +607,18 @@
  },
  "Права на Бали": {
   "uk": "Права на Балі",
-  "id": "SIM di Bali"
+  "id": "SIM di Bali",
+  "zh": "巴厘岛驾照"
  },
  "Главная услуга, с которой мы начинали. Оформляем права иностранцам 6 лет, в том числе с туристической визой. От вас только фото паспорта и визы.": {
   "uk": "З цього ми починали, і це досі наша головна послуга. 6 років оформлюємо права іноземцям, зокрема з туристичною візою. Від вас лише фото паспорта і візи.",
-  "id": "Layanan pertama kami. Sudah 6 tahun mengurus SIM WNA, termasuk pemegang visa turis. Yang kami perlukan hanya foto paspor dan visa."
+  "id": "Layanan pertama kami. Sudah 6 tahun mengurus SIM WNA, termasuk pemegang visa turis. Yang kami perlukan hanya foto paspor dan visa.",
+  "zh": "这是我们的老本行。6 年来一直在为外国人办理印尼驾照，持旅游签的客人也办。你只要拍两张照片：护照和签证。"
  },
  "Как проходит день в полиции и что взять": {
   "uk": "Як проходить день у поліції і що взяти",
-  "id": "Alur di Polresta dan apa yang perlu dibawa"
+  "id": "Alur di Polresta dan apa yang perlu dibawa",
+  "zh": "当天流程和需要带的东西"
  },
  "Новое": {
   "uk": "Нове",
@@ -553,7 +642,8 @@
  },
  "Почему BaliLocal": {
   "uk": "Чому BaliLocal",
-  "id": "Kenapa BaliLocal"
+  "id": "Kenapa BaliLocal",
+  "zh": "为什么找我们"
  },
  "Живём здесь, <em class=r>а не продаём из офиса</em>": {
   "uk": "Живемо тут, <em class=r>а не продаємо з офісу</em>",
@@ -565,7 +655,8 @@
  },
  "Один чат на всё": {
   "uk": "Один чат на все",
-  "id": "Satu chat untuk semua"
+  "id": "Satu chat untuk semua",
+  "zh": "一个聊天窗口就够"
  },
  "Права, полёт или вопрос про жильё: пишете в один WhatsApp или Telegram, отвечаем по-русски и по-английски.": {
   "uk": "Права, політ чи питання про житло: пишете в один WhatsApp або Telegram, відповідаємо російською та англійською.",
@@ -573,15 +664,18 @@
  },
  "BaliLocal: услуги на Бали — права, полёты на вертолёте": {
   "uk": "BaliLocal: послуги на Балі — права, польоти на гелікоптері",
-  "id": "BaliLocal: Layanan di Bali untuk WNA — SIM, Helikopter"
+  "id": "BaliLocal: Layanan di Bali untuk WNA — SIM, Helikopter",
+  "zh": "BaliLocal 巴厘岛本地服务：印尼驾照、摩托车课、直升机观光"
  },
  "Местные услуги на Бали для туристов и экспатов: индонезийские права SIM C и SIM A за один визит (§P1§ рупий, оплата после получения), полёты на вертолёте от 1 990 000 рупий.": {
   "uk": "Місцеві послуги на Балі для туристів і експатів: права SIM C і SIM A за один візит (§P1§ рупій, оплата після отримання), польоти на гелікоптері від 1 990 000 рупій.",
-  "id": "Layanan lokal di Bali untuk WNA: SIM C dan SIM A dalam satu kunjungan (Rp§P1§, bayar setelah jadi) dan penerbangan helikopter mulai Rp1.990.000."
+  "id": "Layanan lokal di Bali untuk WNA: SIM C dan SIM A dalam satu kunjungan (Rp§P1§, bayar setelah jadi) dan penerbangan helikopter mulai Rp1.990.000.",
+  "zh": "为来巴厘岛旅行和长住的人服务：印尼驾照 SIM C / SIM A（每类 §P1§ 印尼盾，拿证后付款）、一对一摩托车课，以及 1,990,000 印尼盾起的直升机观光。"
  },
  "Напишите, что нужно. <em class=r>Остальное</em> сделаем мы.": {
   "uk": "Напишіть, що потрібно. <em class=r>Решту</em> зробимо ми.",
-  "id": "Tulis apa yang Anda perlukan. <em class=r>Sisanya</em> kami urus."
+  "id": "Tulis apa yang Anda perlukan. <em class=r>Sisanya</em> kami urus.",
+  "zh": "需要什么，写给我们。<em class=r>剩下的</em>交给我们。"
  },
  "Подробнее": {
   "uk": "Детальніше",
@@ -593,174 +687,217 @@
  },
  "работают": {
   "uk": "працюють",
-  "id": "aktif"
+  "id": "aktif",
+  "zh": "已开放"
  },
  "ещё": {
   "uk": "ще",
-  "id": ""
+  "id": "",
+  "zh": "另有"
  },
  "готовим": {
   "uk": "готуємо",
-  "id": "lagi disiapkan"
+  "id": "lagi disiapkan",
+  "zh": "项筹备中"
  },
  "рупий за место в вертолёте": {
   "uk": "рупій за місце у вертольоті",
-  "id": "rupiah per kursi helikopter"
+  "id": "rupiah per kursi helikopter",
+  "zh": "印尼盾，直升机单座"
  },
  "отвечает человек, а не бот": {
   "uk": "відповідає жива людина",
-  "id": "dibalas orang, bukan bot"
+  "id": "dibalas orang, bukan bot",
+  "zh": "真人回复，不是机器人"
  },
  "Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы.": {
   "uk": "Картку SIM друкує поліція Індонезії (POLRI), запис є в її базі. Це не сувенір, а справжній документ.",
-  "id": "Kartu SIM dicetak langsung oleh POLRI dan tercatat di database kepolisian. Dokumen resmi, bukan kartu tiruan."
+  "id": "Kartu SIM dicetak langsung oleh POLRI dan tercatat di database kepolisian. Dokumen resmi, bukan kartu tiruan.",
+  "zh": "SIM 卡由印尼国家警察（POLRI）制作，记录在警方系统里，是正式证件。"
  },
  "За права никакой предоплаты. Не выдали, значит вы ничего не платите.": {
   "uk": "Жодної передоплати за права. Якщо картку не видали, ви не платите нічого.",
-  "id": "Tanpa uang muka untuk SIM. Kalau SIM tidak terbit, Anda tidak membayar apa pun."
+  "id": "Tanpa uang muka untuk SIM. Kalau SIM tidak terbit, Anda tidak membayar apa pun.",
+  "zh": "办驾照不收订金。没办下来，一分钱不用付。"
  },
  "Вертолёты партнёров": {
   "uk": "Вертольоти партнерів",
-  "id": "Helikopter mitra"
+  "id": "Helikopter mitra",
+  "zh": "直升机由合作方执飞"
  },
  "Летают операторы с собственными вертолётами и лицензированными пилотами.": {
   "uk": "Польоти виконують оператори з власними вертольотами та ліцензованими пілотами.",
-  "id": "Penerbangan dilakukan operator dengan helikopter sendiri dan pilot berlisensi."
+  "id": "Penerbangan dilakukan operator dengan helikopter sendiri dan pilot berlisensi.",
+  "zh": "运营方自有直升机，飞行员持有执照。"
  },
  "Права, полёт или вопрос про жильё: всё в один WhatsApp или Telegram.": {
   "uk": "Права, політ чи питання про житло: усе пишете в один WhatsApp або Telegram.",
-  "id": "SIM, terbang, atau tanya soal tempat tinggal: cukup satu chat WhatsApp atau Telegram."
+  "id": "SIM, terbang, atau tanya soal tempat tinggal: cukup satu chat WhatsApp atau Telegram.",
+  "zh": "驾照、飞行，或者想问问房子，都在同一个 WhatsApp 或 Telegram 里说。"
  },
  "Честная цена": {
   "uk": "Чесна ціна",
-  "id": "Harga jelas"
+  "id": "Harga jelas",
+  "zh": "价格公开"
  },
  "Цены видны на сайте, никаких доплат на месте.": {
   "uk": "Ціни вказані на сайті, на місці нічого не доплачуєте.",
-  "id": "Harga tertera di situs, tidak ada biaya tambahan di tempat."
+  "id": "Harga tertera di situs, tidak ada biaya tambahan di tempat.",
+  "zh": "价格写在网站上，当天不另外加钱。"
  },
  "Выбираете услугу": {
   "uk": "Обираєте послугу",
-  "id": "Pilih layanan"
+  "id": "Pilih layanan",
+  "zh": "选一项服务"
  },
  "Права, полёт или что-то из списка «скоро».": {
   "uk": "Права, політ або щось із розділу «незабаром».",
-  "id": "SIM, penerbangan, atau layanan yang segera hadir."
+  "id": "SIM, penerbangan, atau layanan yang segera hadir.",
+  "zh": "驾照、摩托车课、飞行，或者还在筹备的项目。"
  },
  "Пишете нам": {
   "uk": "Пишете нам",
-  "id": "Kirim pesan"
+  "id": "Kirim pesan",
+  "zh": "发消息"
  },
  "Кнопка откроет WhatsApp или Telegram с готовым сообщением.": {
   "uk": "Кнопка відкриє WhatsApp або Telegram, текст уже набраний.",
-  "id": "Tombol membuka WhatsApp atau Telegram dengan pesan yang sudah terisi."
+  "id": "Tombol membuka WhatsApp atau Telegram dengan pesan yang sudah terisi.",
+  "zh": "点按钮就会打开 WhatsApp 或 Telegram，内容已填好。"
  },
  "Мы всё организуем": {
   "uk": "Ми все організовуємо",
-  "id": "Kami yang atur"
+  "id": "Kami yang atur",
+  "zh": "我们来安排"
  },
  "Запись в полицию, бронь вертолёта, время и адрес присылаем в чат.": {
   "uk": "Запис у поліцію, бронювання вертольота, час і адреса приходять вам у чат.",
-  "id": "Jadwal di Polresta, booking helikopter, jam dan alamat kami kirim lewat chat."
+  "id": "Jadwal di Polresta, booking helikopter, jam dan alamat kami kirim lewat chat.",
+  "zh": "警局预约、直升机座位、时间和地址，都发到聊天里。"
  },
  "Платите по факту": {
   "uk": "Оплата за результат",
-  "id": "Bayar setelah beres"
+  "id": "Bayar setelah beres",
+  "zh": "办妥再付"
  },
  "За права после получения, за полёт по условиям брони.": {
   "uk": "За права після отримання, за політ за умовами бронювання.",
-  "id": "SIM dibayar setelah terbit, penerbangan sesuai ketentuan booking."
+  "id": "SIM dibayar setelah terbit, penerbangan sesuai ketentuan booking.",
+  "zh": "驾照拿到后付款；飞行按预订时的约定付款。"
  },
  "BaliLocal · услуги на Бали": {
   "uk": "BaliLocal · послуги на Балі",
-  "id": "BaliLocal · layanan di Bali"
+  "id": "BaliLocal · layanan di Bali",
+  "zh": "BaliLocal · 巴厘岛本地服务"
  },
  "Бали <b>без беготни</b>": {
   "uk": "Балі <b>без метушні</b>",
-  "id": "Urusan di Bali, <b>beres</b>"
+  "id": "Urusan di Bali, <b>beres</b>",
+  "zh": "巴厘岛的事，<b>交给本地人</b>"
  },
  "Выбрать услугу": {
   "uk": "Обрати послугу",
-  "id": "Pilih layanan"
+  "id": "Pilih layanan",
+  "zh": "看看有哪些服务"
  },
  "Что нужно <b>на Бали?</b>": {
   "uk": "Що потрібно <b>на Балі?</b>",
-  "id": "Butuh apa <b>di Bali?</b>"
+  "id": "Butuh apa <b>di Bali?</b>",
+  "zh": "在巴厘岛，<b>你需要什么？</b>"
  },
  "Выберите услугу. Каждая кнопка открывает чат с уже набранным сообщением.": {
   "uk": "Оберіть послугу. Кожна кнопка відкриває чат із готовим повідомленням.",
-  "id": "Pilih layanan. Setiap tombol membuka chat dengan pesan yang sudah siap."
+  "id": "Pilih layanan. Setiap tombol membuka chat dengan pesan yang sudah siap.",
+  "zh": "选一项，点开就能聊，第一句话已经替你写好。"
  },
  "Цены <b>на права</b>": {
   "uk": "Ціни <b>на права</b>",
-  "id": "Biaya <b>SIM</b>"
+  "id": "Biaya <b>SIM</b>",
+  "zh": "驾照<b>价格</b>"
  },
  "Живём здесь, <b>а не продаём из офиса</b>": {
   "uk": "Ми живемо тут, <b>а не в кол-центрі</b>",
-  "id": "Kami di Bali, <b>bukan call center</b>"
+  "id": "Kami di Bali, <b>bukan call center</b>",
+  "zh": "我们就住在岛上，<b>不是远程客服</b>"
  },
  "Как это работает": {
   "uk": "Як це працює",
-  "id": "Cara kerjanya"
+  "id": "Cara kerjanya",
+  "zh": "怎么开始"
  },
  "Четыре шага, <b>и готово</b>": {
   "uk": "Чотири кроки, <b>і все</b>",
-  "id": "Empat langkah, <b>selesai</b>"
+  "id": "Empat langkah, <b>selesai</b>",
+  "zh": "四步<b>搞定</b>"
  },
  "Обычно всё решается в одной переписке.": {
   "uk": "Зазвичай вистачає одного листування.",
-  "id": "Biasanya semua beres dalam satu percakapan."
+  "id": "Biasanya semua beres dalam satu percakapan.",
+  "zh": "通常一段聊天就能谈妥。"
  },
  "Перед тем как <b>сесть за руль</b>": {
   "uk": "Перш ніж <b>сісти за кермо</b>",
-  "id": "Sebelum <b>berkendara</b>"
+  "id": "Sebelum <b>berkendara</b>",
+  "zh": "上路之前，<b>先看这几篇</b>"
  },
  "Частые <b>вопросы</b>": {
   "uk": "Часті <b>питання</b>",
-  "id": "Pertanyaan <b>umum</b>"
+  "id": "Pertanyaan <b>umum</b>",
+  "zh": "大家<b>常问</b>"
  },
  "Напишите, что нужно, <b>остальное на нас</b>": {
   "uk": "Напишіть, що потрібно, <b>решта на нас</b>",
-  "id": "Tulis kebutuhan Anda, <b>sisanya kami urus</b>"
+  "id": "Tulis kebutuhan Anda, <b>sisanya kami urus</b>",
+  "zh": "告诉我们你要什么，<b>其余我们来办</b>"
  },
  "Наша команда на Бали": {
   "uk": "Наша команда на Балі",
-  "id": "Tim kami di Bali"
+  "id": "Tim kami di Bali",
+  "zh": "我们在巴厘岛的团队"
  },
  "Кто оформляет ваши права": {
   "uk": "Хто оформлює ваші права",
-  "id": "Siapa yang mengurus SIM Anda"
+  "id": "Siapa yang mengurus SIM Anda",
+  "zh": "谁来帮你办驾照"
  },
  "услуги": {
   "uk": "послуги",
-  "id": "layanan"
+  "id": "layanan",
+  "zh": "项服务"
  },
  "услуг": {
   "uk": "послуг",
-  "id": "layanan"
+  "id": "layanan",
+  "zh": "项服务"
  },
  "Сейчас работают водительские права, уроки на скутере и полёты на вертолёте. Остальные услуги готовим и честно помечаем, пока они не заработали.": {
   "uk": "Зараз працюють водійські права, уроки їзди на скутері та польоти на гелікоптері. Інші послуги готуємо й чесно позначаємо, поки вони не запрацювали.",
-  "id": "Saat ini sudah buka: SIM, les motor dan penerbangan helikopter. Layanan lain sedang disiapkan dan kami tandai jelas sampai siap."
+  "id": "Saat ini sudah buka: SIM, les motor dan penerbangan helikopter. Layanan lain sedang disiapkan dan kami tandai jelas sampai siap.",
+  "zh": "目前可以预订：印尼驾照、摩托车课和直升机观光。其他服务还在准备，没上线之前都会清楚标明。"
  },
  "Водительские права, уроки вождения скутера и полёты на вертолёте на Бали. Скоро аренда байка, помощь с жильём и страховка.": {
   "uk": "Права, уроки їзди на скутері та польоти на гелікоптері на Балі. Незабаром оренда байка, пошук житла й страховка.",
-  "id": "SIM WNA, les motor matic dan penerbangan helikopter di Bali. Segera: sewa motor, cari hunian dan asuransi."
+  "id": "SIM WNA, les motor matic dan penerbangan helikopter di Bali. Segera: sewa motor, cari hunian dan asuransi.",
+  "zh": "在巴厘岛办印尼驾照、一对一学骑摩托车、坐直升机看海岸。租车、找房和医疗保险即将推出。"
  },
  "Местные права за одно утро, уроки на скутере с нуля, полёт на вертолёте над океаном. Скоро байк, жильё и страховка. Пишете в один чат, дальше всё на нас.": {
   "uk": "Індонезійські права за один ранок, уроки на скутері для новачків, політ на вертольоті над океаном, а згодом байк, житло та страховка. Один чат, решту беремо на себе.",
-  "id": "SIM Indonesia dalam satu pagi, les motor untuk pemula, terbang helikopter di atas laut, dan segera sewa motor, hunian serta asuransi. Cukup satu chat, sisanya kami urus."
+  "id": "SIM Indonesia dalam satu pagi, les motor untuk pemula, terbang helikopter di atas laut, dan segera sewa motor, hunian serta asuransi. Cukup satu chat, sisanya kami urus.",
+  "zh": "一个上午办好印尼驾照，从零学会骑踏板摩托，或者坐直升机从海面上看悬崖和神庙。发一条消息，后面的事我们来跑。"
  },
  "Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем по-русски и по-английски.": {
   "uk": "Права, урок на скутері, політ на гелікоптері чи питання, якого немає у списку. Відповідаємо російською та англійською.",
-  "id": "SIM, les motor, penerbangan helikopter, atau hal lain yang tidak ada di daftar. Kami membalas dalam bahasa Inggris dan Rusia."
+  "id": "SIM, les motor, penerbangan helikopter, atau hal lain yang tidak ada di daftar. Kami membalas dalam bahasa Inggris dan Rusia.",
+  "zh": "驾照、摩托车课、直升机，或者清单上没有的事，都可以问。我们用英语和俄语回复。"
  },
  "Ещё не умеете ездить? Есть": {
   "uk": "Ще не їздили на скутері? Проводимо",
-  "id": "Belum bisa naik motor? Ada"
+  "id": "Belum bisa naik motor? Ada",
+  "zh": "还不会骑？我们也有"
  },
  "уроки вождения скутера": {
   "uk": "приватні уроки їзди",
-  "id": "les motor matic privat"
+  "id": "les motor matic privat",
+  "zh": "一对一摩托车课"
  }
 }
