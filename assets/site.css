@@ -524,9 +524,10 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 
 /* odd number of service cards: the last one spans the row */
 @media (min-width:860px){.choose .choice:last-child:nth-child(odd){grid-column:1/-1;min-height:clamp(320px,34vw,420px)}
+.choose .choice:last-child:nth-child(odd) img{object-position:50% 4%}
 .choose .choice:last-child:nth-child(odd)::before{background:linear-gradient(90deg,rgba(8,13,19,.85) 0%,rgba(8,13,19,.5) 45%,rgba(8,13,19,.1) 100%),linear-gradient(180deg,rgba(8,13,19,0) 50%,rgba(8,13,19,.75) 100%)}}
 /* scooter lessons page */
-.phead.ph-lesson{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.72) 45%,rgba(12,19,27,.15) 100%),url(/assets/photos/lesson-1200.webp) center/cover var(--night)}
-@media (max-width:900px){.phead.ph-lesson{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/assets/photos/lesson-800.webp) center/cover var(--night)}}
+.phead.ph-lesson{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.72) 45%,rgba(12,19,27,.15) 100%),url(/assets/photos/training-1200.webp) center top/cover var(--night)}
+@media (max-width:900px){.phead.ph-lesson{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/assets/photos/training-800.webp) center top/cover var(--night)}}
 .incl4>div{background:var(--paper);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow)}
 .dark .checks li{border-color:var(--night-line)}
