@@ -5,12 +5,12 @@
   var H = window.HELI || { routes: [] };
   var doc = document.documentElement;
   var L = (doc.lang || "ru").slice(0, 2);
-  if (["ru", "en", "uk", "id"].indexOf(L) < 0) L = "ru";
+  if (["ru", "en", "uk", "id", "zh"].indexOf(L) < 0) L = "ru";
 
   /* ---------- языки и адреса ---------- */
-  var BASE = { ru: "/ru/helicopter/", en: "/helicopter/", uk: "/uk/helicopter/", id: "/id/helicopter/" };
-  var SITE = { ru: "/ru/", en: "/", uk: "/uk/", id: "/id/" };
-  var LICENCE = { ru: "/ru/license/", en: "/license/", uk: "/uk/license/", id: "/id/license/" };
+  var BASE = { ru: "/ru/helicopter/", en: "/helicopter/", uk: "/uk/helicopter/", id: "/id/helicopter/", zh: "/zh/helicopter/" };
+  var SITE = { ru: "/ru/", en: "/", uk: "/uk/", id: "/id/", zh: "/zh/" };
+  var LICENCE = { ru: "/ru/license/", en: "/license/", uk: "/uk/license/", id: "/id/license/", zh: "/zh/license/" };
 
   var T = {
     ru: {
@@ -82,11 +82,28 @@
       other: "Rute lainnya", notFound: "Rute tidak ditemukan",
       formOther: "Rute lain / belum tahu", formDate: "Tanggal", formPeople: "Jumlah tamu", formHotel: "Hotel"
   };
+  T.zh = {
+      nav: [["shared.html", "拼座"], ["private.html", "包机"], ["transfers.html", "接送"], ["special.html", "特别飞行"], ["safety.html", "安全须知"], ["faq.html", "常见问题"]],
+      contact: "联系", book: "预订", menu: "菜单", allServices: "BaliLocal 全部服务",
+      min: "分钟", minutes: "分钟", from: "起价", perSeat: "每座", perHeli: "每架", onRequest: "价格请咨询",
+      shared: "拼座", private: "包机", transfer: "接送",
+      details: "查看详情", pad: "起飞地点", upTo4: "最多 4 位乘客",
+      hello: "你好！我想预订直升机：",
+      helloGeneric: "你好！我想预订巴厘岛直升机观光。",
+      wa: "WhatsApp 联系", tg: "Telegram 联系",
+      seeAll: "全部航线", see: "沿途看点", included: "费用包含", duration: "时长", price: "价格",
+      inc: ["持照飞行员执飞", "起飞前安全说明", "带通话功能的耳机", "可用自己的手机拍照和录像", "酒店接送（提前 2 天预约）"],
+      bookNote: "付款和细节在聊天里确认。天气不好可改期或全额退款。",
+      ftAbout: "BaliLocal 为来巴厘岛的旅客提供服务。飞行由合作运营方执行，使用自有直升机，飞行员持有执照。",
+      ftFlights: "飞行", ftInfo: "实用信息", ftLicence: "巴厘岛驾照", ftPhotos: "图片：BaliLocal 合作运营方",
+      other: "其他航线", notFound: "没有找到这条航线",
+      formOther: "其他航线 / 还没决定", formDate: "日期", formPeople: "人数", formHotel: "酒店"
+  };
   var t = T[L];
   function tx(o) { return !o ? "" : (o[L] || o.ru || o.en || ""); }
 
   /* ---------- форматирование ---------- */
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L === "id" ? "." : (L === "en" ? "," : " ")); }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L === "id" ? "." : (L === "en" || L === "zh" ? "," : " ")); }
   function usd(n) { return H.usdRate && L !== "id" ? "≈ $" + fmt(Math.round(n / H.usdRate)) : ""; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function typeName(r) { return r.type === "private" ? t.private : r.type === "transfer" ? t.transfer : t.shared; }
@@ -97,6 +114,12 @@
       fmt(r.price) + ' <small>IDR</small></span><span class="per">' + per + (usd(r.price) ? " · " + usd(r.price) : "") + "</span>";
   }
   function bookText(r) {
+    /* Chinese visitors: we read English, so the English text goes along with the Chinese one */
+    return L === "zh" ? bookIn(r, t, "zh") + " / " + bookIn(r, T.en, "en") : bookIn(r, t, L);
+  }
+  function bookIn(r, t, l) {
+    var tx = function (o) { return !o ? "" : (o[l] || o.en || ""); };
+    var typeName = function (r) { return r.type === "private" ? t.private : r.type === "transfer" ? t.transfer : t.shared; };
     if (!r) return t.helloGeneric;
     if (r.type === "transfer") return t.hello + tx(r.title);
     var parts = [typeName(r)];
@@ -123,11 +146,11 @@
 
   /* ---------- шапка ---------- */
   var here = location.pathname.split("/").pop() || "index.html";
-  var langs = [["en", "EN"], ["ru", "RU"], ["uk", "UA"], ["id", "ID"]].map(function (l) {
+  var langs = [["en", "EN"], ["ru", "RU"], ["uk", "UA"], ["id", "ID"], ["zh", "中文"]].map(function (l) {
     return '<a href="' + BASE[l[0]] + (here === "index.html" ? "" : here) + '" hreflang="' + l[0] + '" lang="' + l[0] + '"' + (l[0] === L ? ' aria-current="true"' : "") + ">" + l[1] + "</a>";
   }).join("");
   /* same menu as the rest of gobalilocal.com (services first; licence and helicopter live inside Services) */
-  var SITE_NAV = {"ru": {"nav": [["/ru/services/", "Услуги"], ["/ru/guides/", "Статьи"], ["/ru/faq/", "Вопросы"], ["/ru/about/", "О нас"], ["/ru/contact/", "Контакты"]], "write": "Написать"}, "en": {"nav": [["/services/", "Services"], ["/guides/", "Guides"], ["/faq/", "FAQ"], ["/about/", "About"], ["/contact/", "Contact"]], "write": "Message us"}, "uk": {"nav": [["/uk/services/", "Послуги"], ["/uk/guides/", "Статті"], ["/uk/faq/", "Питання"], ["/uk/about/", "Про нас"], ["/uk/contact/", "Контакти"]], "write": "Написати"}, "id": {"nav": [["/id/services/", "Layanan"], ["/id/guides/", "Artikel"], ["/id/faq/", "FAQ"], ["/id/about/", "Tentang"], ["/id/contact/", "Kontak"]], "write": "Hubungi kami"}}[L];
+  var SITE_NAV = {"ru": {"nav": [["/ru/services/", "Услуги"], ["/ru/guides/", "Статьи"], ["/ru/faq/", "Вопросы"], ["/ru/about/", "О нас"], ["/ru/contact/", "Контакты"]], "write": "Написать"}, "en": {"nav": [["/services/", "Services"], ["/guides/", "Guides"], ["/faq/", "FAQ"], ["/about/", "About"], ["/contact/", "Contact"]], "write": "Message us"}, "uk": {"nav": [["/uk/services/", "Послуги"], ["/uk/guides/", "Статті"], ["/uk/faq/", "Питання"], ["/uk/about/", "Про нас"], ["/uk/contact/", "Контакти"]], "write": "Написати"}, "id": {"nav": [["/id/services/", "Layanan"], ["/id/guides/", "Artikel"], ["/id/faq/", "FAQ"], ["/id/about/", "Tentang"], ["/id/contact/", "Kontak"]], "write": "Hubungi kami"}, "zh": {"nav": [["/zh/services/", "服务"], ["/zh/guides/", "指南"], ["/zh/faq/", "常见问题"], ["/zh/about/", "关于我们"], ["/zh/contact/", "联系"]], "write": "发消息"}}[L];
   var navLinks = SITE_NAV.nav.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + "</a>"; }).join("");
   var hdr = document.getElementById("hdr");
   if (hdr) {

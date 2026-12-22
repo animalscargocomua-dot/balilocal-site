@@ -531,3 +531,16 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 @media (max-width:900px){.phead.ph-lesson{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/assets/photos/training-800.webp) center top/cover var(--night)}}
 .incl4>div{background:var(--paper);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow)}
 .dark .checks li{border-color:var(--night-line)}
+
+/* Chinese: system CJK fonts (Onest has no Chinese glyphs), no negative tracking, looser lines */
+:lang(zh){--text:"Onest","PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+html:lang(zh) :is(h1,h2,h3,.choice h3,.stats b,.steps li::before){letter-spacing:0}
+html:lang(zh) :is(h1,h2){line-height:1.25;font-weight:400}
+html:lang(zh) h1{font-size:clamp(32px,5vw,62px)}
+html:lang(zh) h2{font-size:clamp(25px,3.4vw,42px)}
+html:lang(zh) .choice h3{line-height:1.25;font-weight:400}
+html:lang(zh) h3{line-height:1.4}
+html:lang(zh) :is(.eyebrow,.tag,.pill,.chip,.choice .chip,.ftr h4){letter-spacing:.04em}
+html:lang(zh) body{line-height:1.75}
+/* headings break at punctuation, not in the middle of a word */
+html:lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}
