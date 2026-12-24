@@ -48,6 +48,7 @@ collections:
                   - { label: Дом / вилла, value: home }
                   - { label: Медицина / страховка, value: medical }
                   - { label: Вертолёт, value: helicopter }
+                  - { label: Море / снорклинг, value: sea }
               - { name: title, label: Название, widget: string }
               - { name: nav, label: "Короткое имя для меню сайта (например «Вертолёт»). Пункт меню появится, если у услуги есть страница", widget: string, required: false }
               - { name: card, label: "Текст карточки на главной (1–2 предложения)", widget: text, required: false }

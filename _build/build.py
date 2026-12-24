@@ -110,6 +110,7 @@ PHOTOS = {  # file stem -> (alt per language, credit)
   'rice': ({'ru': 'Рисовые террасы Тегаллаланг', 'en': 'Tegallalang rice terraces', 'uk': 'Рисові тераси Тегаллаланг', 'id': 'Sawah terasering Tegallalang', 'zh': '德格拉朗梯田'}, 'Philip Nalangan, CC BY 4.0'),
   'scooter': ({'ru': 'Байкер на скутере над побережьем Бали', 'en': 'A rider on a scooter above the Bali coast', 'uk': 'Байкер на скутері над узбережжям Балі', 'id': 'Pengendara skuter di atas pesisir Bali', 'zh': '在巴厘岛海岸高处骑踏板车的人'}, 'Artem Beliaikin, CC BY 2.0'),
   'training': ({'ru': 'Ученица в шлеме на скутере на учебной площадке', 'en': 'A learner in a helmet on a scooter at a training lot', 'uk': 'Учениця в шоломі на скутері на навчальному майданчику', 'id': 'Murid berhelm naik skuter di area latihan', 'zh': '戴头盔的学员在练习场骑踏板车'}, 'thomasrdotorg, CC BY 2.0 (cropped)'),
+  'manta': ({'ru': 'Манта в море у Нуса-Пениды', 'en': 'A manta ray in the sea off Nusa Penida', 'uk': 'Манта в морі біля Нуса-Пеніди', 'id': 'Pari manta di laut Nusa Penida', 'zh': '佩尼达岛海中的蝠鲼'}, 'Sasuke shinozawa, CC BY-SA 4.0 (cropped)'),
   'beach': ({'ru': 'Пляж в Чангу', 'en': 'Beach in Canggu', 'uk': 'Пляж у Чангу', 'id': 'Pantai di Canggu', 'zh': '仓古海滩'}, 'Mx. Granger, CC0'),
 }
 have = lambda k: os.path.exists(f'assets/photos/{k}-1200.webp')
@@ -169,6 +170,7 @@ def chat_buttons(lang, plan=None, code='x', svc=None, sm=False, payload=None):
 ICONS = {
  'helicopter': '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h48" stroke="#17130f" stroke-width="4" stroke-linecap="round"/><path d="M32 14v8" stroke="#17130f" stroke-width="4"/><path d="M14 34c0-7 7-12 18-12s16 6 16 13-6 11-16 11H22c-5 0-8-5-8-12z" fill="#c3121f"/><path d="M48 34h10" stroke="#17130f" stroke-width="4" stroke-linecap="round"/><path d="M22 50h24M26 46v4M40 46v4" stroke="#17130f" stroke-width="4" stroke-linecap="round"/></svg>',
  'scooter': '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="46" r="9" fill="#17130f"/><circle cx="50" cy="46" r="9" fill="#17130f"/><path d="M14 42c3-12 12-18 26-18h6l8 18H42c-2-6-6-9-12-9H24c-6 0-9 4-10 9z" fill="#c3121f"/><path d="M46 24l-6-14h6" stroke="#17130f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+ 'sea': '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30c12-2 18-12 28-12s16 10 28 12c-12 2-18 12-28 12S16 32 4 30z" fill="#c3121f"/><path d="M32 42v14" stroke="#17130f" stroke-width="4" stroke-linecap="round"/></svg>',
  'home': '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30L32 12l22 18v26H10z" fill="#ece2d2"/><path d="M6 32L32 9l26 23" stroke="#c3121f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="38" width="12" height="18" fill="#17130f"/></svg>',
  'medical': '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="#c3121f"/><path d="M28 20h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/></svg>',
  'document': '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h24l10 10v42H16z" fill="#fffaf2" stroke="#17130f" stroke-width="3"/><path d="M22 26h20M22 34h20M22 42h12" stroke="#17130f" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="48" r="8" fill="#c3121f"/></svg>',
@@ -373,7 +375,7 @@ def portal_html(lang):
     for x in live_services(lang):
         page_url = svc_href(lang, x); h = page_url or svc_chat(lang, x)
         pf = x.get('price_from') or 0
-        price = (f'{tr("от", "from")} {money(pf, lang)} IDR' + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '')) if pf else ''
+        price = (f'{tr("от", "from")} {money(pf, lang)} IDR' + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '')) if pf else tr("Цена по запросу в чате", "Ask for the price in chat")
         pts = ''.join(f'<li>{esc(pt)}</li>' for pt in (x.get('points') or []))
         out += (f'<a class="choice" href="{esc(h)}"{" rel=noopener" if h.startswith("http") else ""} data-reveal>{card_img(x)}<div class="in"><span class="chip ok">{tr("Работает", "Open now")}</span>'
                 f'<h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("summary") or x.get("tagline") or "")}</p>{f"<ul>{pts}</ul>" if pts else ""}'
@@ -394,7 +396,7 @@ def home(lang):
            (tr("6 лет оформляем права", "6 years doing licences"), tr("Знаем, какие бумаги нужны, в какое окно идти и что меняется в правилах.", "We know the paperwork, the right desk and what changes in the rules.")),
            (tr("Вертолёты партнёров", "Partner helicopters"), tr("Летают операторы с собственными вертолётами и лицензированными пилотами.", "Flights are run by operators with their own helicopters and licensed pilots.")),
            (tr("Один чат на всё", "One chat for everything"), tr("Права, полёт или вопрос про жильё: всё в один WhatsApp или Telegram.", "Licence, flight or a housing question: it all goes to one WhatsApp or Telegram.")),
-           (tr("Честная цена", "Honest prices"), tr("Цены видны на сайте, никаких доплат на месте.", "Prices are on the site, nothing extra on the day."))]
+           (tr("Честная цена", "Honest prices"), tr("Цену знаете до начала, никаких доплат на месте.", "You know the price before you start, nothing extra on the day."))]
     steps = [(tr("Выбираете услугу", "Pick a service"), tr("Права, полёт или что-то из списка «скоро».", "A licence, a flight, or something from the coming-soon list.")),
              (tr("Пишете нам", "Message us"), tr("Кнопка откроет WhatsApp или Telegram с готовым сообщением.", "The button opens WhatsApp or Telegram with your message already typed.")),
              (tr("Мы всё организуем", "We arrange it"), tr("Запись в полицию, бронь вертолёта, время и адрес присылаем в чат.", "Police appointment, helicopter booking, time and address, all sent to your chat.")),
@@ -581,11 +583,11 @@ def services(lang):
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang))]
     body = f'''
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Услуги BaliLocal", "What BaliLocal does")}</h1>
-<p class="lead" data-enter="2">{tr("Сейчас работают водительские права, уроки на скутере и полёты на вертолёте. Остальные услуги готовим и честно помечаем, пока они не заработали.", "Open now: driving licences, scooter lessons and helicopter flights. More services are coming, and we label them clearly until they’re live.")}</p></div></section>
+<p class="lead" data-enter="2">{tr("Сейчас работают водительские права, уроки на скутере, полёты на вертолёте, а на Нуса-Пениде снорклинг с мантами и аренда скутера. Остальное готовим и честно помечаем, пока не заработало.", "Open now: driving licences, scooter lessons, helicopter flights, plus manta snorkelling and scooter rental on Nusa Penida. More is coming, and we label it clearly until it’s live.")}</p></div></section>
 <section class="sec tight"><div class="wrap">{portal_html(lang)}</div></section>
 {cta_html(lang, general=True)}'''
     write(url('services', lang), page(lang, 'services', url('services', lang), tr('Услуги для иностранцев на Бали — BaliLocal', 'Services for Expats and Travellers in Bali | BaliLocal'),
-          tr('Водительские права, уроки вождения скутера и полёты на вертолёте на Бали. Скоро аренда байка, помощь с жильём и страховка.', 'Driving licences, scooter lessons and helicopter flights in Bali. Scooter rental, housing help and health insurance on the way.'), body, crumbs=crumbs))
+          tr('Водительские права, уроки вождения скутера и полёты на вертолёте на Бали, снорклинг с мантами и аренда скутера на Нуса-Пениде.', 'Driving licences, scooter lessons and helicopter flights in Bali, plus manta ray snorkelling and scooter rental on Nusa Penida.'), body, crumbs=crumbs))
 
 def yt_id(u):
     m = re.search(r'(?:youtu\.be/|v=|shorts/|embed/)([\w-]{11})', u or '')
