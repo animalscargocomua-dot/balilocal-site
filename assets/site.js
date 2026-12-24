@@ -160,3 +160,25 @@
     })(last);
   }
 })();
+
+// Phone bar: while a card with its own WhatsApp (a[data-own]) is on screen, the bar drops Telegram and opens that WhatsApp
+(function () {
+  var bar = document.querySelector('.mbar'), cards = [].slice.call(document.querySelectorAll('a[data-own]'));
+  var wa = bar && bar.querySelector('.wa'), tg = bar && bar.querySelector('.tg');
+  if (!wa || !tg || !cards.length) return;
+  var href = wa.getAttribute('href'), plan = wa.getAttribute('data-plan'), queued = false;
+  function update() {
+    queued = false;
+    var best = null, most = 80;
+    cards.forEach(function (c) {
+      var r = c.getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+      if (seen > most) { most = seen; best = c }
+    });
+    tg.style.display = best ? 'none' : '';
+    wa.style.gridColumn = best ? '1 / -1' : '';
+    wa.setAttribute('href', best ? best.getAttribute('href') : href);
+    wa.setAttribute('data-plan', best ? best.getAttribute('data-own') : plan);
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update) } }
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); update();
+})();

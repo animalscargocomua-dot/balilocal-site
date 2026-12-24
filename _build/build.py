@@ -382,9 +382,10 @@ def portal_html(lang):
     for x in live_services(lang):
         page_url = svc_href(lang, x); h = page_url or svc_chat(lang, x)
         pf = x.get('price_from') or 0
+        own = f' data-own="{esc(x["id"])}"' if x.get('whatsapp') and not page_url else ''  # site.js: phone bar shows only this WhatsApp
         price = (f'{tr("от", "from")} {money(pf, lang)} IDR' + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '')) if pf else tr("Цена по запросу в чате", "Ask for the price in chat")
         pts = ''.join(f'<li>{esc(pt)}</li>' for pt in (x.get('points') or []))
-        out += (f'<a class="choice" href="{esc(h)}"{" rel=noopener" if h.startswith("http") else ""} data-reveal>{card_img(x)}<div class="in"><span class="chip ok">{tr("Работает", "Open now")}</span>'
+        out += (f'<a class="choice" href="{esc(h)}"{" rel=noopener" if h.startswith("http") else ""}{own} data-reveal>{card_img(x)}<div class="in"><span class="chip ok">{tr("Работает", "Open now")}</span>'
                 f'<h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("summary") or x.get("tagline") or "")}</p>{f"<ul>{pts}</ul>" if pts else ""}'
                 f'<div class="row"><b>{price}</b><span class="go">{GO_SVG}</span></div></div></a>')
     return f'<div class="choose">{out}</div>{soon_html(lang)}'
@@ -797,7 +798,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261222v3'
+VERSION = '20261224v1'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
