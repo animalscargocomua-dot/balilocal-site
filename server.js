@@ -117,7 +117,12 @@ for (const lang of LANGS) {
 
     app.get(P[deal] + ':slug/', (req, res) => {
       const v = V.bySlug(req.params.slug);
-      if (!v || !V.isPublic(v)) return notFound(res, lang);
+      if (!v) {
+        const moved = V.redirectTarget(req.params.slug);
+        if (moved && V.isPublic(moved)) return res.redirect(301, pub.villaUrl(moved, moved[`title_${lang}`] ? lang : (moved.title_en && lang !== 'ru' ? 'en' : 'ru')));
+        return notFound(res, lang);
+      }
+      if (!V.isPublic(v)) return notFound(res, lang);
       if (v.deal_type !== deal) return res.redirect(301, pub.villaUrl(v, lang));
       if (!v[`title_${lang}`]) return res.redirect(302, pub.villaUrl(v, v.title_en && lang !== 'ru' ? 'en' : 'ru'));
       renderVilla(res, lang, v, {});
@@ -317,8 +322,19 @@ app.get('/admin/villas/new', auth.requireAdmin, (req, res) => {
   res.type('html').send(adm.villaForm({ v: { ...EMPTY_VILLA, deal_type: deal }, csrf: req.session.csrf, isNew: true, siteUrl: getSettings().site_url }));
 });
 
+// Поля, которых нет в форме (SEO, контакты объявления и т. п.), сохраняют прежние значения
+function withHidden(body, old) {
+  const b = { ...body };
+  for (const f of V.TEXT_FIELDS) if (!(f in b)) b[f] = old[f] ?? '';
+  if (!('slug' in b)) b.slug = old.slug || '';
+  if (Array.isArray(b.slug)) b.slug = b.slug[0];
+  if (!('show_area' in b)) b.show_area = String(old.show_area ?? 1);
+  if (!b.is_example_shown && !('is_example' in b) && old.is_example) b.is_example = '1';
+  return b;
+}
+
 app.post('/admin/villas', auth.requireAdmin, (req, res) => {
-  const { data, errors } = V.parseForm(req.body);
+  const { data, errors } = V.parseForm(withHidden(req.body, { country: 'Индонезия', island: 'Бали', show_area: 1 }));
   let problems = [];
   if (V.PUBLIC_STATUSES.includes(data.status)) { problems = V.publishProblems(data, 0); if (problems.length) data.status = 'draft'; }
   if (Object.keys(errors).length) {
@@ -341,7 +357,7 @@ app.get('/admin/villas/:id', auth.requireAdmin, (req, res) => {
 
 app.post('/admin/villas/:id', auth.requireAdmin, (req, res) => {
   const v = loadVilla(req, res); if (!v) return;
-  const { data, errors } = V.parseForm(req.body, { id: v.id });
+  const { data, errors } = V.parseForm(withHidden(req.body, v), { id: v.id });
   const photos = V.photos(v.id);
   let problems = [];
   if (V.PUBLIC_STATUSES.includes(data.status)) { problems = V.publishProblems(data, photos.length); if (problems.length) data.status = v.status === 'draft' || !V.PUBLIC_STATUSES.includes(v.status) ? 'draft' : v.status; }
@@ -349,6 +365,8 @@ app.post('/admin/villas/:id', auth.requireAdmin, (req, res) => {
     return res.status(422).type('html').send(adm.villaForm({ v: { ...v, ...data, slug: req.body.slug }, photos, errors, csrf: req.session.csrf, siteUrl: getSettings().site_url }));
   }
   V.update(v.id, data);
+  V.forgetSlug(data.slug);
+  if (data.slug !== v.slug && v.published_at) V.rememberSlug(v.slug, v.id);
   if (problems.length) {
     return res.status(200).type('html').send(adm.villaForm({ v: V.get(v.id), photos, problems, csrf: req.session.csrf, siteUrl: getSettings().site_url }));
   }
@@ -501,7 +519,9 @@ app.get('/admin/articles/:id', auth.requireAdmin, (req, res) => {
 app.post('/admin/articles/:id', auth.requireAdmin, (req, res) => {
   const a = db.prepare('SELECT * FROM articles WHERE id = ?').get(Number(req.params.id));
   if (!a) return res.status(404).send('Статья не найдена');
-  const { data, errors } = parseArticle(req.body, a.id);
+  const b = { ...req.body };
+  for (const f of ['slug', ...LANGS.flatMap((l) => [`seo_title_${l}`, `seo_desc_${l}`])]) if (!(f in b)) b[f] = a[f] ?? '';
+  const { data, errors } = parseArticle(b, a.id);
   if (Object.keys(errors).length) return res.status(422).type('html').send(adm.articleForm({ a: { ...a, ...data }, errors, csrf: req.session.csrf }));
   const set = Object.keys(data).map((c) => `${c} = @${c}`).join(', ');
   db.prepare(`UPDATE articles SET ${set}, updated_at = datetime('now'), published_at = CASE WHEN @status = 'published' AND published_at IS NULL THEN datetime('now') ELSE published_at END WHERE id = @id`).run({ ...data, id: a.id });

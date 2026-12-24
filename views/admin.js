@@ -128,7 +128,6 @@ function villaForm({ v, photos = [], errors = {}, csrf, flash, isNew, siteUrl, p
       <div>
         <p class="muted small"><a href="/admin/villas">← Все объявления</a></p>
         <h1>${isNew ? 'Новая вилла' : esc(v.title_ru || 'Без названия')}</h1>
-        ${!isNew ? `<p class="muted small">Создано ${formatDate(v.created_at, 'ru', true)} · обновлено ${formatDate(v.updated_at, 'ru', true)}${v.published_at ? ` · впервые опубликовано ${formatDate(v.published_at, 'ru')}` : ''}</p>` : ''}
       </div>
     </header>
     ${errCount ? `<div class="flash flash-err" role="alert">Не сохранено: проверьте ${errCount} ${errCount === 1 ? 'поле' : 'поля'}, отмеченные красным.</div>` : ''}
@@ -161,6 +160,9 @@ function villaForm({ v, photos = [], errors = {}, csrf, flash, isNew, siteUrl, p
             ${field('title_en', 'Title', v, errors, { max: 120 })}
             ${field('summary_en', 'Short description', v, errors, { type: 'textarea', max: 300, attrs: 'rows="2"' })}
             ${field('description_en', 'Full description', v, errors, { type: 'textarea', attrs: 'rows="10"' })}
+            ${field('location_public_en', 'Location note', v, errors)}
+            <div class="only-sale">${field('sale_terms_en', 'Sale terms', v, errors, { type: 'textarea' })}</div>
+            <div class="only-rent">${field('rent_terms_en', 'Rental terms', v, errors, { type: 'textarea' })}</div>
           </div>
           ${[['uk', 'Українська', 'Назва', 'Короткий опис', 'Повний опис', 'Уточнення локації', 'Умови продажу', 'Умови оренди'], ['id', 'Bahasa Indonesia', 'Judul', 'Deskripsi singkat', 'Deskripsi lengkap', 'Keterangan lokasi', 'Ketentuan penjualan', 'Ketentuan sewa']].map(([l, name, t1, t2, t3, t4, t5, t6]) => `
           <div class="lang-pane" data-pane="${l}" hidden>
@@ -171,8 +173,15 @@ function villaForm({ v, photos = [], errors = {}, csrf, flash, isNew, siteUrl, p
             ${field('location_public_' + l, t4, v, errors)}
             <div class="only-sale">${field('sale_terms_' + l, t5, v, errors, { type: 'textarea' })}</div>
             <div class="only-rent">${field('rent_terms_' + l, t6, v, errors, { type: 'textarea' })}</div>
-            <div class="row2">${field('seo_title_' + l, 'SEO title (' + l.toUpperCase() + ')', v, errors, { max: 70 })}${field('seo_desc_' + l, 'SEO description (' + l.toUpperCase() + ')', v, errors, { type: 'textarea', max: 170, attrs: 'rows="2"' })}</div>
           </div>`).join('')}
+        </section>
+
+        <section class="panel">
+          <h2>Адрес страницы</h2>
+          <div class="fld${errors.slug ? ' has-err' : ''}"><label for="f_slug">Адрес (slug)</label>
+            <div class="slug"><span>${esc(siteUrl.replace(/\/$/, ''))}<span class="slug-base">${urlBase}</span></span><input id="f_slug" name="slug" value="${esc(v.slug || '')}" maxlength="80" placeholder="создастся из названия"></div>
+            ${errors.slug ? `<p class="hint"><span class="err">${esc(errors.slug)}</span></p>` : ''}
+            <p class="hint">Латиница, цифры и дефисы, например <b>pandawa-hills-301</b>. Оставьте пустым, чтобы адрес создался из названия. Если сменить адрес у опубликованного объекта, старая ссылка будет перенаправлять на новую.</p></div>
         </section>
 
         <section class="panel">
@@ -188,16 +197,14 @@ function villaForm({ v, photos = [], errors = {}, csrf, flash, isNew, siteUrl, p
               ${selectField('ownership', 'Форма владения', v, errors, [['leasehold', 'Лизхолд'], ['freehold', 'Фрихолд']], { empty: '- не указано -' })}
               ${field('lease_years', 'Срок лизхолда, лет', v, errors, { attrs: 'inputmode="numeric"' })}
             </div>
-            ${field('sale_terms_ru', 'Условия продажи (RU)', v, errors, { type: 'textarea', hint: 'Порядок оплаты, что входит в цену, налоги и сборы - только подтверждённые сведения' })}
-            ${field('sale_terms_en', 'Sale terms (EN)', v, errors, { type: 'textarea' })}
+            ${field('sale_terms_ru', 'Условия продажи', v, errors, { type: 'textarea', hint: 'Порядок оплаты, что входит в цену' })}
           </div>
           <div class="only-rent">
             <div class="row3">
               ${field('min_term', 'Минимальный срок', v, errors, { attrs: 'inputmode="numeric"' })}
               ${selectField('min_term_unit', 'Единица', v, errors, [['day', 'дней'], ['month', 'месяцев'], ['year', 'лет']])}
             </div>
-            ${field('rent_terms_ru', 'Условия аренды (RU)', v, errors, { type: 'textarea', hint: 'Депозит, предоплата, что входит в стоимость (уборка, интернет, электричество)' })}
-            ${field('rent_terms_en', 'Rental terms (EN)', v, errors, { type: 'textarea' })}
+            ${field('rent_terms_ru', 'Условия аренды', v, errors, { type: 'textarea', hint: 'Депозит, предоплата, что входит в стоимость' })}
           </div>
         </section>
 
@@ -216,50 +223,21 @@ function villaForm({ v, photos = [], errors = {}, csrf, flash, isNew, siteUrl, p
 
         <section class="panel">
           <h2>Локация</h2>
-          <div class="row3">
-            ${field('country', 'Страна', v, errors)}
-            ${field('island', 'Остров', v, errors)}
-            ${field('area', 'Район', v, errors, { req: true, hint: 'Например: Чангу, Убуд, Улувату. Используется в фильтрах', attrs: 'list="areas"' })}
-          </div>
           <div class="row2">
-            ${field('location_public', 'Уточнение для сайта (RU)', v, errors, { hint: 'Например: «5 минут до пляжа». Без точного адреса' })}
-            ${field('location_public_en', 'Location note (EN)', v, errors)}
+            ${field('area', 'Район', v, errors, { req: true, hint: 'Чангу, Убуд, Улувату...', attrs: 'list="areas"' })}
+            ${field('location_public', 'Уточнение для сайта', v, errors, { hint: 'Например: «5 минут до пляжа». Без точного адреса' })}
           </div>
-          <label class="check"><input type="checkbox" name="show_area" value="0"${v.show_area === 0 ? ' checked' : ''}><span>Скрыть район на сайте (показывать только «Бали»)</span></label>
           <div class="private">
-            ${field('address_private', 'Точный адрес - только для админки', v, errors, { type: 'textarea', attrs: 'rows="2"', hint: 'Никогда не показывается на сайте' })}
+            ${field('address_private', 'Точный адрес (на сайте не показывается)', v, errors, { type: 'textarea', attrs: 'rows="2"' })}
           </div>
         </section>
 
         ${isNew ? `<section class="panel"><h2>Фотографии</h2><p class="muted">Сохраните черновик - после этого здесь появится загрузка фото.</p></section>` : photoPanel(v, photos, csrf)}
 
-        <section class="panel">
-          <h2>Контакт для этого объявления</h2>
-          <p class="muted small">Оставьте пустым, чтобы использовать общие контакты из настроек.</p>
-          <div class="row3">
-            ${field('contact_whatsapp', 'WhatsApp', v, errors, { ph: '+62...' })}
-            ${field('contact_telegram', 'Telegram', v, errors, { ph: '@username' })}
-            ${field('contact_email', 'Email', v, errors, { type: 'email' })}
-          </div>
-        </section>
+
 
         <section class="panel">
-          <h2>SEO</h2>
-          <div class="fld${errors.slug ? ' has-err' : ''}"><label for="f_slug">URL объекта</label>
-            <div class="slug"><span>${esc(siteUrl.replace(/\/$/, ''))}<span class="slug-base">${urlBase}</span></span><input id="f_slug" name="slug" value="${esc(v.slug || '')}" pattern="[a-z0-9-]*" placeholder="создастся из названия"></div>
-            <p class="hint">Латиница, цифры и дефисы. Общий для RU и EN.</p></div>
-          <div class="row2">
-            <div>${field('seo_title_ru', 'SEO-заголовок (RU)', v, errors, { max: 70, hint: 'Если пусто - берётся название' })}
-            ${field('seo_desc_ru', 'SEO-описание (RU)', v, errors, { type: 'textarea', max: 170, attrs: 'rows="3"', hint: 'Если пусто - берётся краткое описание' })}</div>
-            <div>${field('seo_title_en', 'SEO title (EN)', v, errors, { max: 70 })}
-            ${field('seo_desc_en', 'SEO description (EN)', v, errors, { type: 'textarea', max: 170, attrs: 'rows="3"' })}</div>
-          </div>
-          <div class="serp" aria-label="Как может выглядеть в поиске"><span class="serp-url"></span><span class="serp-title"></span><span class="serp-desc"></span></div>
-        </section>
-
-        <section class="panel">
-          <h2>Заметки</h2>
-          ${field('admin_notes', 'Внутренние заметки', v, errors, { type: 'textarea', attrs: 'rows="3"', hint: 'Видны только в админке: владелец, комиссия, ключи и т. п.' })}
+          ${field('admin_notes', 'Заметки (видны только вам)', v, errors, { type: 'textarea', attrs: 'rows="3"', hint: 'Владелец, комиссия, ключи' })}
         </section>
       </div>
 
@@ -267,15 +245,14 @@ function villaForm({ v, photos = [], errors = {}, csrf, flash, isNew, siteUrl, p
         <div class="panel sticky">
           <h2>Публикация</h2>
           ${selectField('status', 'Статус', v, errors, [
-            ['draft', 'Черновик - не виден на сайте'], ['published', 'Опубликован - доступен'], ['reserved', 'Забронирован - виден с меткой'],
-            ['closed', 'Продан / сдан - виден с меткой'], ['unpublished', 'Снят с публикации'], ['archived', 'В архиве'],
-          ], { hint: 'Для публикации нужны описание и хотя бы одно фото' })}
-          <label class="check"><input type="checkbox" name="is_example" value="1"${v.is_example ? ' checked' : ''}><span>Пример объявления (не реальный объект) - на сайте будет метка «Пример»</span></label>
+            ['draft', 'Черновик (не на сайте)'], ['published', 'Опубликован'], ['reserved', 'Забронирован'], ['closed', 'Продан / сдан'],
+            ...(['unpublished', 'archived'].includes(v.status) ? [[v.status, STATUS[v.status]]] : []),
+          ], { hint: 'Нужны описание и хотя бы одно фото' })}
+          ${v.is_example ? `<input type="hidden" name="is_example_shown" value="1"><label class="check"><input type="checkbox" name="is_example" value="1" checked><span>Пример (не реальный объект)</span></label>` : ''}
           <button class="btn btn-primary btn-block" type="submit" name="_action" value="save">Сохранить</button>
-          ${!isNew ? `<a class="btn btn-block" href="/admin/villas/${v.id}/preview" target="_blank" rel="noopener">Предпросмотр RU ↗</a>
-          ${['en', 'uk', 'id'].filter((l) => v['title_' + l]).map((l) => `<a class="btn btn-block btn-ghost" href="/admin/villas/${v.id}/preview?lang=${l}" target="_blank" rel="noopener">Предпросмотр ${l.toUpperCase()} ↗</a>`).join('')}
+          ${!isNew ? `<a class="btn btn-block" href="/admin/villas/${v.id}/preview" target="_blank" rel="noopener">Предпросмотр ↗</a>
           ${['published', 'reserved', 'closed'].includes(v.status) ? `<a class="btn btn-block btn-ghost" href="${v.deal_type === 'rent' ? '/ru/arenda-vill/' : '/ru/prodazha-vill/'}${esc(v.slug)}/" target="_blank" rel="noopener">Страница на сайте ↗</a>` : ''}` : ''}
-          ${!isNew ? `<hr><button class="btn btn-block btn-danger" type="submit" form="del-form">Удалить в корзину</button><p class="hint">Можно восстановить из корзины.</p>` : ''}
+          ${!isNew ? `<hr><button class="btn btn-block btn-danger" type="submit" form="del-form">Удалить в корзину</button>` : ''}
         </div>
       </aside>
     </div>
@@ -302,8 +279,6 @@ function photoPanel(v, photos, csrf) {
           <button type="button" class="btn btn-xs" data-cover="${p.id}"${p.is_cover ? ' disabled' : ''}>Сделать обложкой</button>
           <button type="button" class="btn btn-xs btn-danger" data-del="${p.id}" aria-label="Удалить фото">Удалить</button>
         </div>
-        <label class="alt"><span>Описание фото (alt)</span><input data-alt="ru" data-id="${p.id}" value="${esc(p.alt_ru)}" placeholder="Например: гостиная с выходом к бассейну"></label>
-        <label class="alt"><span>Alt (EN)</span><input data-alt="en" data-id="${p.id}" value="${esc(p.alt_en)}"></label>
         <span class="move"><button type="button" class="btn btn-xs" data-move="-1" aria-label="Переместить левее">←</button><button type="button" class="btn btn-xs" data-move="1" aria-label="Переместить правее">→</button></span>
       </li>`).join('')}
     </ul>
@@ -353,17 +328,11 @@ function articleForm({ a, errors = {}, csrf, flash, isNew }) {
           ${field('title_' + l, t1, a, errors, { max: 140 })}
           ${field('excerpt_' + l, t2, a, errors, { type: 'textarea', max: 300, attrs: 'rows="2"' })}
           ${field('body_' + l, t3, a, errors, { type: 'textarea', attrs: 'rows="18"' })}
-          <div class="row2">${field('seo_title_' + l, 'SEO title (' + l.toUpperCase() + ')', a, errors, { max: 70 })}${field('seo_desc_' + l, 'SEO description (' + l.toUpperCase() + ')', a, errors, { type: 'textarea', max: 170, attrs: 'rows="2"' })}</div>
         </div>`).join('')}
       </section>
       <section class="panel"><h2>Автор и источники</h2>
         ${field('author', 'Автор', a, errors, { req: true, hint: 'Имя автора показывается на странице статьи' })}
         ${field('sources', 'Источники', a, errors, { type: 'textarea', attrs: 'rows="4"', hint: 'По одному в строке: Название | https://ссылка' })}
-      </section>
-      <section class="panel"><h2>SEO</h2>
-        <div class="fld"><label for="f_slug">URL</label><div class="slug"><span>/ru/stati/</span><input id="f_slug" name="slug" value="${esc(a.slug || '')}" placeholder="создастся из заголовка"></div></div>
-        <div class="row2"><div>${field('seo_title_ru', 'SEO-заголовок (RU)', a, errors, { max: 70 })}${field('seo_desc_ru', 'SEO-описание (RU)', a, errors, { type: 'textarea', max: 170, attrs: 'rows="3"' })}</div>
-        <div>${field('seo_title_en', 'SEO title (EN)', a, errors, { max: 70 })}${field('seo_desc_en', 'SEO description (EN)', a, errors, { type: 'textarea', max: 170, attrs: 'rows="3"' })}</div></div>
       </section>
     </div>
     <aside class="form-side"><div class="panel sticky"><h2>Публикация</h2>

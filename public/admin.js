@@ -168,8 +168,6 @@
         '<img src="' + p.src + '" alt="">' + (cover ? '<span class="cover-tag">Обложка</span>' : '') +
         '<div class="photo-tools"><button type="button" class="btn btn-xs" data-cover="' + p.id + '"' + (cover ? ' disabled' : '') + '>Сделать обложкой</button>' +
         '<button type="button" class="btn btn-xs btn-danger" data-del="' + p.id + '" aria-label="Удалить фото">Удалить</button></div>' +
-        '<label class="alt"><span>Описание фото (alt)</span><input data-alt="ru" data-id="' + p.id + '" value="' + esc(p.alt_ru) + '" placeholder="Например: гостиная с выходом к бассейну"></label>' +
-        '<label class="alt"><span>Alt (EN)</span><input data-alt="en" data-id="' + p.id + '" value="' + esc(p.alt_en) + '"></label>' +
         '<span class="move"><button type="button" class="btn btn-xs" data-move="-1" aria-label="Переместить левее">←</button><button type="button" class="btn btn-xs" data-move="1" aria-label="Переместить правее">→</button></span></li>';
     }).join('');
     var h = box.querySelector('h2 .small'); if (h) h.textContent = '(' + photos.length + ')';

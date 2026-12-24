@@ -2,6 +2,13 @@
 // Небольшая замена Express для Cloudflare: тот же API маршрутов (get/post/use/param),
 // чтобы код сайта остался прежним.
 
+// Повторяющееся поле (несколько галочек с одним именем) превращается в массив
+function addField(o, k, v) {
+  if (!(k in o)) o[k] = v;
+  else if (Array.isArray(o[k])) o[k].push(v);
+  else o[k] = [o[k], v];
+}
+
 function compile(pattern) {
   const keys = [];
   const src = pattern.replace(/\/$/, '').replace(/[.*+?^${}()|[\]\\]/g, (c) => (c === ':' ? c : '\\' + c))
@@ -60,14 +67,14 @@ function createApp() {
         if (ct.includes('application/x-www-form-urlencoded')) {
           if (len > 1024 * 1024) return new Response('Слишком большой запрос', { status: 413 });
           const sp = new URLSearchParams(await request.text());
-          for (const [k, v] of sp) if (!(k in req.body)) req.body[k] = v;
+          for (const [k, v] of sp) addField(req.body, k, v);
         } else if (ct.includes('application/json')) {
           if (len > (url.pathname === '/admin/api/import' ? 4 * 1024 * 1024 : 100 * 1024)) return new Response('Слишком большой запрос', { status: 413 });
           try { req.body = JSON.parse(await request.text()) || {}; } catch { req.body = {}; }
         } else if (ct.includes('multipart/form-data')) {
           if (len > 90 * 1024 * 1024) return new Response('Слишком большой запрос', { status: 413 });
           try { req.form = await request.formData(); } catch { req.form = new FormData(); }
-          for (const [k, v] of req.form) if (typeof v === 'string' && !(k in req.body)) req.body[k] = v;
+          for (const [k, v] of req.form) if (typeof v === 'string') addField(req.body, k, v);
         }
       }
       const layers = [];

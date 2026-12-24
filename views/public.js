@@ -87,9 +87,9 @@ function card(v, lang, { eager = false } = {}) {
         ${st ? `<span class="card-flag${v.is_example ? ' is-example' : ''}">${esc(st.text)}</span>` : ''}
       </div>
       <div class="card-body">
-        <p class="card-loc">${esc(locText(v, lang))}</p>
-        <h3 class="card-title">${esc(title)}</h3>
-        <p class="card-line"><span class="card-price">${esc(pr.main)}${pr.per ? ` <small>${esc(pr.per)}</small>` : ''}</span>${facts.length ? `<span class="card-facts">${facts.map(esc).join(' · ')}</span>` : ''}</p>
+        <p class="card-loc" title="${esc(locText(v, lang))}">${esc(locText(v, lang))}</p>
+        <h3 class="card-title" title="${esc(title)}">${esc(title)}</h3>
+        <p class="card-line"><span class="card-price">${esc(pr.main)}${pr.per ? ` <small>${esc(pr.per)}</small>` : ''}</span>${facts.length ? `<span class="card-facts" title="${esc(facts.join(' · '))}">${facts.map(esc).join(' · ')}</span>` : ''}</p>
       </div>
     </a>
   </article>`;
