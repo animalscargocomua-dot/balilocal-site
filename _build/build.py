@@ -360,7 +360,14 @@ def svc_href(lang, x):
     p = (x.get('page') or '').strip()
     if not p: return ''
     return p if p.startswith('http') else '/' + p.lstrip('/')
-def svc_chat(lang, x): return wa_link(lang, msg(lang, svc=x['title'])) or url('contact', lang) + '#chat'
+SITE_WORD = {'ru': ('на сайте.', 'на сайте BaliLocal.'), 'en': ('on your website.', 'on the BaliLocal website.'), 'uk': ('на сайті.', 'на сайті BaliLocal.'), 'id': ('dari situs web.', 'dari situs web BaliLocal.')}
+def svc_chat(lang, x):
+    text = msg(lang, svc=x['title'])
+    own = re.sub(r'\D', '', x.get('whatsapp') or '')  # a service run by a partner can have its own WhatsApp
+    if own:
+        a, b = SITE_WORD.get(lang, SITE_WORD['en'])
+        return f'https://wa.me/{own}?text={urllib.parse.quote(text.replace(a, b))}'
+    return wa_link(lang, text) or url('contact', lang) + '#chat'
 
 GO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>'
 def card_img(x, eager=False):
