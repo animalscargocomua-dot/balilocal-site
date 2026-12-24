@@ -36,6 +36,7 @@ collections:
               - { name: active, label: Показывать на сайте, widget: boolean, default: true }
               - { name: soon, label: "Пометка «Скоро» (услуга ещё не работает)", widget: boolean, default: false }
               - { name: page, label: "Страница услуги на сайте (например /ru/helicopter/). Пусто — кнопка на карточке открывает чат", widget: string, required: false }
+              - { name: whatsapp, label: "Свой номер WhatsApp для этой услуги (например +6285337735147). Пусто — общий номер сайта. Работает, пока у услуги нет страницы", widget: string, required: false }
               - name: icon
                 label: Иконка
                 widget: select
