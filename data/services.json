@@ -301,6 +301,42 @@
         ]
       },
       {
+        "id": "manta",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "sea",
+        "summary": "",
+        "card_image": "/assets/photos/manta-800.webp",
+        "title": "Снорклинг с мантами",
+        "nav": "Манты",
+        "tagline": "Выход в море с острова Нуса-Пенида",
+        "card": "Вы уже на Нуса-Пениде или едете туда сами? Вывезем поплавать с маской там, где держатся манты. Напишите дату и сколько вас.",
+        "points": [
+          "Нуса-Пенида",
+          "Без тура с Бали",
+          "Дату согласуем в чате"
+        ]
+      },
+      {
+        "id": "penida-scooter",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "scooter",
+        "summary": "",
+        "card_image": "/helicopter/images/penida-pool-s.webp",
+        "title": "Скутер на Нуса-Пениде",
+        "nav": "Скутер на Пениде",
+        "tagline": "Аренда прямо на острове",
+        "card": "Берёте скутер на самом острове, везти байк с Бали не надо. Келингкинг, Broken Beach и другие места объезжаете в своём темпе.",
+        "points": [
+          "Аренда на острове",
+          "Маршрут выбираете сами",
+          "Дату согласуем в чате"
+        ]
+      },
+      {
         "id": "bike",
         "active": true,
         "soon": true,
@@ -634,6 +670,42 @@
             "q": "Do I get a licence after the course?",
             "a": "No, lessons and the licence are separate. The SIM C is issued by the police, and we can arrange that too."
           }
+        ]
+      },
+      {
+        "id": "manta",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "sea",
+        "summary": "",
+        "card_image": "/assets/photos/manta-800.webp",
+        "title": "Snorkelling with manta rays",
+        "nav": "Manta snorkelling",
+        "tagline": "Boat trips from Nusa Penida itself",
+        "card": "For people staying on Nusa Penida or making their own way over. Skip the Bali day-tour bundle and just book the mantas. Tell us your date and group size.",
+        "points": [
+          "Starts on Nusa Penida",
+          "No Bali day tour needed",
+          "Pick a date in chat"
+        ]
+      },
+      {
+        "id": "penida-scooter",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "scooter",
+        "summary": "",
+        "card_image": "/helicopter/images/penida-pool-s.webp",
+        "title": "Scooter rental on Nusa Penida",
+        "nav": "Penida scooter",
+        "tagline": "Pick up a scooter on the island",
+        "card": "Came over on the fast boat? Rent a scooter once you land and see Kelingking and Broken Beach on your own schedule.",
+        "points": [
+          "Rent on the island",
+          "No driver, no fixed route",
+          "Pick a date in chat"
         ]
       },
       {
@@ -973,6 +1045,42 @@
         ]
       },
       {
+        "id": "manta",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "sea",
+        "summary": "",
+        "card_image": "/assets/photos/manta-800.webp",
+        "title": "Снорклінг із мантами",
+        "nav": "Манти",
+        "tagline": "Виходимо в море з Нуса-Пеніди",
+        "card": "Для тих, хто живе на Нуса-Пеніді або добирається туди самостійно. Поїдемо плавати туди, де тримаються манти. Скажіть, коли будете на острові та скільки вас.",
+        "points": [
+          "Старт на Нуса-Пеніді",
+          "Тур із Балі не потрібен",
+          "День узгодимо в чаті"
+        ]
+      },
+      {
+        "id": "penida-scooter",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "scooter",
+        "summary": "",
+        "card_image": "/helicopter/images/penida-pool-s.webp",
+        "title": "Скутер на Нуса-Пеніді",
+        "nav": "Скутер на Пеніді",
+        "tagline": "Оренда на самому острові",
+        "card": "Припливли на Пеніду без транспорту? Орендуйте скутер на місці й самі вирішуйте, скільки стояти над Келінгкінгом і куди їхати далі.",
+        "points": [
+          "Оренда на острові",
+          "Їдете без гіда",
+          "День узгодимо в чаті"
+        ]
+      },
+      {
         "id": "bike",
         "active": true,
         "soon": true,
@@ -1309,6 +1417,42 @@
         ]
       },
       {
+        "id": "manta",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "sea",
+        "summary": "",
+        "card_image": "/assets/photos/manta-800.webp",
+        "title": "Snorkeling bareng pari manta",
+        "nav": "Snorkeling manta",
+        "tagline": "Berangkat dari Nusa Penida",
+        "card": "Sudah menginap di Nusa Penida atau menyeberang sendiri? Ikut snorkeling ke tempat pari manta tanpa paket tur dari Bali. Kabari tanggal dan jumlah orangnya.",
+        "points": [
+          "Mulai di Nusa Penida",
+          "Tanpa paket tur dari Bali",
+          "Tanggal diatur lewat chat"
+        ]
+      },
+      {
+        "id": "penida-scooter",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "scooter",
+        "summary": "",
+        "card_image": "/helicopter/images/penida-pool-s.webp",
+        "title": "Sewa motor di Nusa Penida",
+        "nav": "Motor di Penida",
+        "tagline": "Sewa langsung di pulau",
+        "card": "Tidak perlu membawa motor dari Bali. Sewa di pulau, lalu atur sendiri rute ke Kelingking, Broken Beach dan pantai lainnya.",
+        "points": [
+          "Sewa di pulau",
+          "Rute bebas",
+          "Tanggal diatur lewat chat"
+        ]
+      },
+      {
         "id": "bike",
         "active": true,
         "soon": true,
@@ -1642,6 +1786,42 @@
             "q": "上完课会发驾照吗？",
             "a": "不会，学车和驾照是两件事。SIM C 由警方签发，我们可以另外帮你办理。"
           }
+        ]
+      },
+      {
+        "id": "manta",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "sea",
+        "summary": "",
+        "card_image": "/assets/photos/manta-800.webp",
+        "title": "蝠鲼浮潜",
+        "nav": "蝠鲼浮潜",
+        "tagline": "从佩尼达岛出海",
+        "card": "适合已经住在佩尼达岛，或打算自己坐船上岛的人。不用报巴厘岛一日游，只订浮潜看蝠鲼。告诉我们日期和人数即可。",
+        "points": [
+          "佩尼达岛出发",
+          "不用跟一日游",
+          "日期在聊天中确认"
+        ]
+      },
+      {
+        "id": "penida-scooter",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "scooter",
+        "summary": "",
+        "card_image": "/helicopter/images/penida-pool-s.webp",
+        "title": "佩尼达岛租摩托车",
+        "nav": "佩尼达岛租车",
+        "tagline": "上岛后直接租车",
+        "card": "下了船再租车，不必从巴厘岛带车过去。精灵坠崖、破碎海滩，想先去哪里、待多久都由你定。",
+        "points": [
+          "岛上租车",
+          "路线自己定",
+          "日期在聊天中确认"
         ]
       },
       {
