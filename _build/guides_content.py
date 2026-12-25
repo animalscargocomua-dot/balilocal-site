@@ -339,6 +339,8 @@ G += [
 ]
 exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'howto_content.py')).read())
 G = HOWTO + G
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'renew_content.py')).read())
+G = G + RENEW
 GROUP = {
  "prava-bali-turistu": "tourist", "bali-driving-licence-tourist": "tourist", "prava-bali-turystu": "tourist", "sim-bali-visa-turis": "tourist",
  "shtrafy-bez-prav-bali": "fines", "bali-riding-without-licence": "fines", "shtrafy-bez-prav-na-bali": "fines", "denda-tanpa-sim-bali": "fines",
@@ -349,6 +351,7 @@ GROUP = {
  "learn-to-ride-scooter-bali": "learn",
  "kak-nauchitsya-ezdit-na-bayke-na-bali": "rulearn",
  "how-to-get-driving-licence-bali": "howto", "kak-poluchit-prava-na-bali": "howto", "yak-otrymaty-prava-na-bali": "howto", "cara-buat-sim-wna-bali": "howto",
+ "renew-indonesian-licence-bali": "renew", "kak-prodlit-indoneziyskie-prava": "renew", "perpanjang-sim-wna-bali": "renew", "zh-renew": "renew",
 }
 for g in G: g["group"] = GROUP[g["slug"]]
 
