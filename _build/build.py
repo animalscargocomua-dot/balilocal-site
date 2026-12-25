@@ -38,7 +38,7 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID', 'zh': '中文'}
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id', 'zh': '/zh'}
 SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/', 'lessons': '/scooter-lessons/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
-GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence', 'cnlic': 'chinese-licence-in-bali', 'learn': 'learn-to-ride-scooter', 'rulearn': 'learn-to-ride-scooter-bali'}
+GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence', 'cnlic': 'chinese-licence-in-bali', 'learn': 'learn-to-ride-scooter', 'rulearn': 'learn-to-ride-scooter-bali', 'renew': 'renew-indonesian-licence'}
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
 NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita', 'zh': '资讯'}
 MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'}
@@ -679,7 +679,9 @@ ANTARA_RENT = ("Antara Bali (12 Mar 2023): Gubernur Koster larang wisman gunakan
 COCO_RENT = ("Coconuts Bali: officials to enforce international licence requirement for tourists renting motorbikes", "https://coconuts.co/bali/news/renting-a-motorbike-in-bali-officials-set-to-enforce-international-driving-license-requirement-for-foreign-tourists/")
 SBS_RENT = ("SBS (Mar 2025): action against motorbike rental for foreign tourists in Bali", "https://www.sbs.com.au/language/indonesian/en/podcast-episode/action-against-motorbike-rental-for-foreign-tourists-in-bali/ebdsmhy33")
 DETIK_AGE = ("detikJateng: jenis SIM dan syarat usia (Perpol 5/2021 Pasal 7)", "https://www.detik.com/jateng/bisnis/d-7929364/12-jenis-sim-di-indonesia-berdasarkan-golongan-pengendara-dan-cara-membuatnya")
-SRC = {"rulearn": [KDMID, DETIK_AGE, DETIK], "learn": [DETIK_AGE, DETIK, HUKUM], "rental": [ANTARA_RENT, COCO_RENT, SBS_RENT, DETIK, NRMA], "howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
+CNN_RENEW = ("CNN Indonesia: biaya perpanjangan SIM Desember 2026", "https://cnnindonesia.com/otomotif/20261204135842-579-1434995/biaya-perpanjangan-sim-desember-2026")
+DETIK_DEAD = ("detikOto: SIM mati telat sehari harus bikin baru (Perpol 5/2021)", "https://oto.detik.com/berita/d-8554640/sim-mati-telat-sehari-harus-bikin-baru-ini-aturannya")
+SRC = {"renew": [PP76, CNN_RENEW, DETIK_DEAD, HUKUM], "rulearn": [KDMID, DETIK_AGE, DETIK], "learn": [DETIK_AGE, DETIK, HUKUM], "rental": [ANTARA_RENT, COCO_RENT, SBS_RENT, DETIK, NRMA], "howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
 def block(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
