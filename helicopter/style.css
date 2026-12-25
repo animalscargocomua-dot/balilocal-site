@@ -63,7 +63,7 @@ h1 b,h2 b{font-weight:600}
 .hdr.over{position:fixed;left:0;right:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
 .hdr.over.scrolled{background:rgba(12,19,27,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--night-line)}
 .logo{font:600 19px/1 var(--display);letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;gap:9px;margin-right:auto}
-.logo i{width:11px;height:11px;border-radius:50%;background:var(--red);display:inline-block}
+.logo i{width:34px;height:34px;flex:none;background:url(/assets/favicon.svg) center/contain no-repeat;display:inline-block}
 .logo span{font:500 11px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;padding:5px 7px;border:1px solid currentColor;border-radius:6px;opacity:.75;margin-left:2px}
 .nav{display:none}
 .nav a{text-decoration:none}
