@@ -1,0 +1,63 @@
+:root{--bg:#f6f0e6;--paper:#fffaf2;--line:#ddd1bf;--ink:#17130f;--muted:#625a50;--red:#c3121f;--tint:#f7dcd6;--wa:#128c4a;--tg:#1f8fd6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Onest,system-ui,sans-serif}
+.top,main{max-width:1080px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding-top:16px;padding-bottom:12px}
+h1{font:600 24px/1.2 Unbounded,system-ui,sans-serif;margin:0;margin-right:auto}
+h2{font-size:17px;line-height:1.3;font-weight:600;margin:0 0 8px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+.plain{border:0;background:none;padding:6px 0;text-decoration:underline}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:600;padding:13px 24px}
+#login{max-width:46ch}
+#msg{background:var(--tint);border-radius:10px;padding:12px 14px}
+.periods{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.periods button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;min-height:42px}
+.periods [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 12px}
+.tiles div,.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tiles dt{color:var(--muted);font-size:15px}
+.tiles dd{margin:0;font-size:30px;line-height:1.2;font-weight:600}
+.card{margin-bottom:12px;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+.legend{display:flex;gap:16px;margin:0 0 4px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+i.wa{background:var(--wa)}i.tg{background:var(--tg)}
+#charts{align-items:stretch}
+#charts .card{display:flex;flex-direction:column}
+.chart{margin-top:auto}
+.chart svg{display:block;width:100%;height:170px;overflow:visible}
+.chart text{font:400 12px Onest,system-ui,sans-serif;fill:var(--muted)}
+.chart .axis{stroke:var(--line)}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart g.day:hover .hit,.chart g.day.on .hit{fill:rgba(23,19,15,.07)}
+.chart g.day:focus{outline:none}
+.chart g.day:focus-visible .hit{stroke:var(--red);stroke-width:2}
+.b-people{fill:var(--red)}.b-wa{fill:var(--wa)}.b-tg{fill:var(--tg)}
+.hint{color:var(--muted);font-size:14px;margin:0 0 8px}
+.scroll{max-height:400px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--paper);color:var(--muted);font-weight:500;font-size:14px}
+tbody th{font-weight:400}
+tbody th button{border:0;background:none;padding:4px 0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:rgba(23,19,15,.04)}
+tbody tr.on{background:var(--tint)}
+.scope{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin-top:4px}
+.scope h2{margin-bottom:8px}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{padding:6px 0}
+.bars .row{display:flex;justify-content:space-between;gap:12px}
+.bars .name{min-width:0;overflow-wrap:anywhere}
+.bars .sub{display:block;font-size:13px;color:var(--muted)}
+.bars .val{white-space:nowrap;text-align:right}
+.bars b{font-weight:600;font-variant-numeric:tabular-nums}
+.bars svg{display:block;width:100%;height:6px;margin-top:4px}
+.bars rect{fill:var(--red)}
+.busy{opacity:.45;transition:opacity .15s}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:8px 10px;font-size:14px;white-space:pre-line}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr;gap:8px}.tiles dd{font-size:26px}th,td{padding:8px 4px}thead th{font-size:13px}}

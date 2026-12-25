@@ -17,3 +17,9 @@
 Со старых адресов (`/prava/`, `/voprosy/`, `/en/...`, `/guides/*.html` и т.д.) стоят страницы-переадресации, их создаёт `build.py` (словарь `OLD`).
 
 Тексты страниц пишутся в `_build/build.py` как `tr("по-русски", "in English")`; украинский, индонезийский и китайский берутся из `_build/i18n.json` по русскому тексту. У каждого языка свой текст, не перевод.
+
+## Своя статистика
+
+- `assets/count.js` на каждой странице отправляет просмотры и нажатия WhatsApp / Telegram на `api.gobalilocal.com`.
+- `_stats/worker.js`: Cloudflare Worker `balilocal-stats`, база D1 `balilocal-stats` (привязка `DB`, таблица в `_stats/schema.sql`). Сам не обновляется: после правки вставить код в Cloudflare, Workers, `balilocal-stats`, Edit code, Deploy.
+- `/admin/stats/`: страница для владельца. Пускает по входу в админку: Worker спрашивает у GitHub, может ли человек менять этот репозиторий.

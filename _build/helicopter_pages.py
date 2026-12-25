@@ -76,6 +76,7 @@ def page(lang, slug, title, desc, body, og_img="cabin-uluwatu", route=None, ld=N
 <footer id="ftr" class="ftr"></footer>
 <script src="/helicopter/data.js?v={V}"></script>
 <script src="/helicopter/main.js?v={V}"></script>
+<script src="/assets/count.js" defer></script>
 </body>
 </html>
 """
