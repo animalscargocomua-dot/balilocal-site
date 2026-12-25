@@ -189,7 +189,7 @@ if os.path.exists('assets/photos/sizes.json'): PH_H = json.load(open('assets/pho
 def h1_txt(x):
     """Heading text; in Chinese adds break points so a line never splits a word (CSS uses keep-all)."""
     return re.sub('(巴厘岛|办理)', r'\1<wbr>', esc(x))
-LANG_JS = '''<script>(function(){try{var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|google|bing|yandex|lighthouse|headless|preview/i.test(u))return;var S=["ru","uk","en","id","zh"],cur=document.documentElement.lang,ls=localStorage;var want=ls.getItem("lang");if(!want){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(c=="ua")c="uk";if(S.indexOf(c)>-1){want=c;break}}}if(!want||want==cur)return;var a=document.querySelector('link[rel=alternate][hreflang="'+want+'"]');if(a)location.replace(new URL(a.href).pathname+location.hash)}catch(e){}})()</script>'''
+LANG_JS = '''<script>(function(){try{var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|google|bing|yandex|lighthouse|headless|preview/i.test(u))return;var S=["ru","uk","en","id","zh"],cur=document.documentElement.lang,ls=localStorage;var want=ls.getItem("lang");if(!want){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(c=="ua")c="uk";if(S.indexOf(c)>-1){want=c;break}}}if(!want||want==cur)return;var a=document.querySelector('link[rel=alternate][hreflang="'+want+'"]');if(a){try{if(document.referrer)sessionStorage.setItem("blRef",document.referrer)}catch(e){}location.replace(new URL(a.href).pathname+location.search+location.hash)}}catch(e){}})()</script>'''
 def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_img='/assets/photos/traffic-1200.jpg'):
     t = T[lang]
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
@@ -256,7 +256,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <div class="legal"><span>© BaliLocal · <a href="{url("privacy", lang)}">{PRIVACY[lang][0]}</a></span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
 </div></footer>
 <div class="mbar" aria-hidden="true">{chat_buttons(lang, sm=True).replace("<a ", "<a tabindex=\"-1\" ")}</div>
-<script src="/assets/site.js?v={VERSION}" defer></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5d90ee9739fc4fbc882c1102fb6f2122"}}'></script>
+<script src="/assets/site.js?v={VERSION}" defer></script><script src="/assets/count.js" defer></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5d90ee9739fc4fbc882c1102fb6f2122"}}'></script>
 </body>
 </html>
 '''

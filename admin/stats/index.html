@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://api.gobalilocal.com; base-uri 'none'; form-action 'none'">
+<title>Статистика BaliLocal</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="stats.css">
+</head>
+<body>
+<!-- No figures and no keys live in this file: the figures come from our own Worker (_stats/worker.js) and only for the signed-in editor of the site. -->
+<header class="top">
+  <h1>Статистика</h1>
+  <a href="/admin/">Услуги и настройки</a>
+</header>
+<main>
+  <section id="login" hidden>
+    <p>Статистику видит только владелец сайта. Войдите в админку и нажмите там «Статистика».</p>
+    <a class="btn" href="/admin/">Войти в админку</a>
+  </section>
+  <p id="msg" role="status" hidden></p>
+  <div id="board" hidden>
+    <div class="periods" role="group" aria-label="Период">
+      <button type="button" data-days="1">Сегодня</button>
+      <button type="button" data-days="7">7 дней</button>
+      <button type="button" data-days="30">30 дней</button>
+      <button type="button" data-days="90">90 дней</button>
+    </div>
+    <dl class="tiles" id="tiles"></dl>
+    <div class="grid2" id="charts">
+      <section class="card"><h2>Сколько людей зашло</h2><div class="chart" id="c-people"></div></section>
+      <section class="card"><h2>Нажатия на кнопки</h2>
+        <p class="legend"><span><i class="wa"></i>WhatsApp</span><span><i class="tg"></i>Telegram</span></p>
+        <div class="chart" id="c-clicks"></div></section>
+    </div>
+    <section class="card">
+      <h2>По дням</h2>
+      <p class="hint">Нажмите на день, и ниже будут источники и страницы только за него.</p>
+      <div class="scroll"><table id="days"><thead><tr><th scope="col">День</th><th scope="col">Люди</th><th scope="col">Визиты</th><th scope="col">WhatsApp</th><th scope="col">Telegram</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <div class="scope"><h2 id="scope"></h2><button type="button" id="all" class="plain" hidden>Показать весь период</button></div>
+    <div class="grid2" id="details">
+      <section class="card"><h2>Откуда пришли</h2><p class="hint">Сколько людей, и сколько из них нажали WhatsApp или Telegram.</p><ol class="bars" id="sources"></ol></section>
+      <section class="card"><h2>Какие страницы смотрели</h2><p class="hint">Сколько людей, и сколько нажали кнопку на этой странице.</p><ol class="bars" id="pages"></ol></section>
+    </div>
+    <p class="hint"><span id="since"></span>Время Бали. Ваши заходы из браузера, где вы вошли в админку, не считаются. Не видно тех, кто написал сразу из Instagram или Threads, не заходя на сайт.</p>
+  </div>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="stats.js"></script>
+</body>
+</html>
