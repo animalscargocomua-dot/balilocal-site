@@ -3,6 +3,7 @@ backend:
   name: github
   repo: animalscargocomua-dot/balilocal-site
   branch: main
+  auth_methods: [token]   # no OAuth server here: the GitHub button would open Netlify's "Not Found"
   commit_messages:
     update: "Админка: обновлено {{path}}"
 
