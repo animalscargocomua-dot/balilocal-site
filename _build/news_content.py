@@ -304,8 +304,8 @@ N = [
     ("p","Kami mengurus SIM C untuk WNA dengan visa apa pun dalam satu kunjungan ke Polresta Denpasar. Pemilik rental dan vila bisa langsung mengarahkan tamunya ke kami."),
    ])),
 
- dict(slug="pecatu-tourist-staged-crash-ticketed", date="2026-12-04", guide="fines",
-  sources=[("Kabardewata, 04.12.2026", "https://kabardewata.com/2026/12/wna-sengaja-jatuhkan-motor-pecatu-konten/")],
+ dict(slug="pecatu-tourist-staged-crash-ticketed", date="2026-12-04", updated="2026-12-25", guide="fines",
+  sources=[("Kabardewata, 04.12.2026", "https://kabardewata.com/2026/12/wna-sengaja-jatuhkan-motor-pecatu-konten/"), ("ANTARA, 04.12.2026", "https://en.antaranews.com/amp/news/447395/austrian-national-fined-in-bali-for-staging-motorcycle-accident")],
   ru=dict(
    title="Турист в Пекату уронил байк ради видео и получил штраф",
    desc="1 декабря 2026 22-летний австриец намеренно уронил арендованный байк в Пекату ради ролика «плохой день на Бали». Полиция нашла его по номеру и выписала штрафы.",
@@ -319,6 +319,7 @@ N = [
     ("ul",["Ехал без шлема — ст. 291 ч. 1 закона № 22/2009.",
            "Статья 288 ч. 1 и 2 — это документы: техпаспорт на байк и права, которые нужно показать по требованию."]),
     ("p","Сумму штрафа издание не называет. По закону верхние границы такие: до 250 000 рупий за шлем и права не с собой, до 500 000 за отсутствие STNK."),
+    ("p","Агентство ANTARA со ссылкой на ту же пресс-службу называет другую статью: 283 вместе со 106 ч. 1, то есть опасная езда, которая мешает другим на дороге. По ней закон допускает штраф до 750 000 рупий или до 3 месяцев ареста. Какие статьи вошли в итоговый протокол, полиция отдельно не уточняла."),
     ("h2","Вывод"),
     ("p","Номер байка ведёт к прокату, а прокат к вам. Если вы ездите по Бали, пусть хотя бы документы будут в порядке. Права SIM C мы оформляем иностранцам с любой визой за 1–1,5 часа в полиции, без предоплаты."),
    ]),
@@ -334,6 +335,7 @@ N = [
     ("h2","What he was ticketed for"),
     ("ul",["Riding without a helmet (Law 22/2009, article 291(1)).","Article 288(1) and (2): the vehicle registration (STNK) and producing a driving licence when asked."]),
     ("p","The report does not give the amount. The legal maximums are IDR 250,000 for the helmet, IDR 500,000 for the STNK and IDR 250,000 for not showing a licence."),
+    ("p","ANTARA, quoting the same police spokesman, names a different basis: article 283 with 106(1), riding in a way that endangers others. That one carries up to IDR 750,000 or three months. Police have not said which articles ended up on the final ticket."),
     ("p","The takeaway is plain: rental plates are traceable. If you ride in Bali, carry a licence that covers it. We get Indonesian SIMs for foreigners on any visa, same day, pay after you receive it."),
    ]),
   uk=dict(
@@ -346,7 +348,7 @@ N = [
     ("p","Поліція Денпасара знайшла байк за номером, вийшла на власника, а через нього на орендаря. Турист визнав, що зробив це спеціально."),
     ("h2","Які статті"),
     ("table",[["Про що стаття","Стаття закону № 22/2009","Максимум, рупій"],["Шолом","291 ч. 1","250 000"],["Техпаспорт STNK","288 ч. 1","500 000"],["Показати права на вимогу","288 ч. 2","250 000"]]),
-    ("p","Скільки саме він заплатив, у новині не сказано. У таблиці верхні межі за законом."),
+    ("p","Скільки саме він заплатив, у новині не сказано. У таблиці верхні межі за законом. ANTARA з посиланням на ту саму пресслужбу називає ще статтю 283 разом зі 106 ч. 1 — небезпечна їзда, до 750 000 рупій або до 3 місяців арешту. Які статті потрапили в остаточний протокол, поліція не уточнювала."),
     ("p","Якщо ви живете на Балі довше кількох тижнів, простіше один раз зробити місцеві права. Ми оформлюємо їх іноземцям з будь-якою візою, оплата тільки після отримання."),
    ]),
   zh=dict(
@@ -360,7 +362,7 @@ N = [
     ("p","登巴萨警方查车牌，先找到印尼车主，再通过车主找到租车人。他承认是故意摆拍，案件随后转交交警处理。"),
     ("h2","罚的是哪几条"),
     ("ul",["第 291 条第 1 款：没戴头盔。","第 288 条第 1、2 款：涉及行驶证（STNK）和随身携带驾照。"]),
-    ("p","报道没有公布具体金额。对应的法定上限分别是 25 万、50 万和 25 万印尼盾。"),
+    ("p","报道没有公布具体金额。对应的法定上限分别是 25 万、50 万和 25 万印尼盾。另据安塔拉通讯社引述同一位警方发言人，适用的是第 283 条结合第 106 条第 1 款，即危险驾驶，最高可罚 75 万印尼盾或拘留 3 个月。最终罚单写了哪几条，警方没有进一步说明。"),
     ("p","租来的车同样能追到人。拍照拍视频请停在路边，骑车时头盔、行驶证和驾照都别落下。还没有当地驾照，可以找我们办 SIM C，任何签证都行。"),
    ]),
   id=dict(
@@ -373,7 +375,7 @@ N = [
     ("h2","Dilacak lewat pelat nomor"),
     ("p","Satreskrim Polresta Denpasar menelusuri pelat nomor motor, menemukan pemiliknya yang menyewakan motor kepada AW, lalu memeriksa AW. Ia mengaku sengaja. Kasusnya diserahkan ke Satlantas Polresta Denpasar."),
     ("h2","Pasal yang dikenakan"),
-    ("p","Tilang Pasal 291 ayat 1 (tanpa helm) serta Pasal 288 ayat 1 dan 2 UU Lalu Lintas tentang STNK dan SIM."),
+    ("p","Tilang Pasal 291 ayat 1 (tanpa helm) serta Pasal 288 ayat 1 dan 2 UU Lalu Lintas tentang STNK dan SIM, menurut Kabardewata. ANTARA, mengutip Kasi Humas yang sama, menyebut Pasal 283 jo Pasal 106 ayat 1 tentang mengemudi secara membahayakan, dengan ancaman denda paling banyak Rp750.000 atau kurungan 3 bulan."),
     ("h2","Pelajaran untuk penyewa motor"),
     ("p","Motor yang disewakan selalu bisa dilacak sampai ke pemiliknya. Pastikan tamu memakai helm dan punya SIM sesuai golongan. Kami membantu tamu WNA membuat SIM C atau SIM A dengan visa apa pun, cukup satu kunjungan ke Polresta Denpasar."),
    ])),
