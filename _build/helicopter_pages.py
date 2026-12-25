@@ -11,7 +11,7 @@ import html, json, os
 DOMAIN = "https://gobalilocal.com"
 BASE = {"ru": "/ru/helicopter/", "en": "/helicopter/", "uk": "/uk/helicopter/", "id": "/id/helicopter/", "zh": "/zh/helicopter/"}
 LOCALE = {"ru": "ru_RU", "en": "en_US", "uk": "uk_UA", "id": "id_ID", "zh": "zh_CN"}
-V = "8"
+V = "9"
 
 # Скрипт «открыть на языке телефона» берём из основного сайта, чтобы логика была одна
 import re as _re

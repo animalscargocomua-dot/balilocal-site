@@ -57,7 +57,7 @@ a:hover>.arrow::after,.arrow:hover::after{transform:translateX(4px)}
 .hdr.scrolled{border-bottom-color:var(--line)}
 .hdr .wrap{display:flex;align-items:center;gap:28px;height:76px}
 .logo{font:600 20px/1 var(--display);letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
-.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
+.logo i{width:34px;height:34px;flex:none;background:url(/assets/favicon.svg) center/contain no-repeat;display:inline-block}
 .nav{display:flex;gap:clamp(14px,1.6vw,26px);margin-left:auto}
 .nav a{font-size:16px;font-weight:500;text-decoration:none;color:var(--ink-2);padding:8px 0;position:relative;white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
