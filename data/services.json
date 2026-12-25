@@ -46,8 +46,8 @@
             "text": "Больше ничего не нужно, остальное заполним сами."
           },
           {
-            "title": "Выбираем утро",
-            "text": "Договариваемся о дне, который удобен вам. Приезжать лучше к открытию, так быстрее."
+            "title": "Выбираем день",
+            "text": "В полицию едем в будни к 10:00 и в субботу к 9:00."
           },
           {
             "title": "Едем в полицию вместе",
@@ -420,8 +420,8 @@
             "text": "Your passport photo page and your visa. We prepare the application from those."
           },
           {
-            "title": "Choose a weekday",
-            "text": "Mornings are quietest at the station, so we usually book you in right at opening."
+            "title": "Choose a day",
+            "text": "We go to the station on weekdays at 10:00 and on Saturdays at 9:00."
           },
           {
             "title": "Meet us at Polresta Denpasar",
@@ -794,8 +794,8 @@
             "text": "Сторінку паспорта з фото і візу. Анкету за вас заповнимо ми."
           },
           {
-            "title": "Оберіть будній день",
-            "text": "Найменше людей у поліції зранку, тож зазвичай записуємо вас на відкриття."
+            "title": "Оберіть день",
+            "text": "До поліції їдемо в будні на 10:00 і в суботу на 9:00."
           },
           {
             "title": "Зустрічаємося в Polresta Denpasar",
@@ -1169,7 +1169,7 @@
           },
           {
             "title": "Tentukan hari",
-            "text": "Polresta paling sepi di pagi hari kerja, jadi biasanya kami jadwalkan saat loket baru buka."
+            "text": "Kami ke Polresta pada hari kerja pukul 10.00 dan Sabtu pukul 09.00."
           },
           {
             "title": "Bertemu di Polresta Denpasar",
@@ -1542,8 +1542,8 @@
             "text": "护照资料页和签证。印尼语表格由我们来填。"
           },
           {
-            "title": "定一个工作日上午",
-            "text": "刚开门时人最少，我们一般约在这个时段。"
+            "title": "定一个日子",
+            "text": "我们工作日10:00、周六9:00去警局。"
           },
           {
             "title": "在登巴萨警局碰面",
