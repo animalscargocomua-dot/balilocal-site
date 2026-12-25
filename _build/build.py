@@ -650,7 +650,7 @@ def contact(lang):
 <section class="sec tight" id="chat"><div class="wrap split">
 <div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang)}</div>{f'<p style="margin:-24px 0 32px">Email: <a href="mailto:{esc(S["ru"]["email"])}">{esc(S["ru"]["email"])}</a></p>' if S["ru"].get("email") else ""}
 <ul class="checks"><li><b>{tr("Где оформляем", "Where")}</b> — Polresta Denpasar, Jl. Gunung Sanghyang, Denpasar</li>
-<li><b>{tr("Когда", "When")}</b> — {tr("полиция принимает по будням утром, день выбираем вместе", "the police take applicants on weekday mornings, we pick the day together")}</li>
+<li><b>{tr("Когда", "When")}</b> — {tr("в полицию едем в будни к 10:00 и в субботу к 9:00, день выбираем вместе", "we go to the station on weekdays at 10:00 and on Saturdays at 9:00, you pick the day")}</li>
 <li><b>{tr("Как добраться", "Getting there")}</b> — {tr("если неудобно ехать самому, вызовем такси на мопеде или на машине", "if it's hard to get there, we'll call you a bike or car taxi")}</li>
 <li><b>{tr("Языки", "Languages")}</b> — {tr("русский, английский", "Russian, English")}</li></ul></div>
 <div data-reveal>{picture("beach" if have("beach") else "temple", lang, "photo")}</div>
