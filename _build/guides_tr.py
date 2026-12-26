@@ -61,7 +61,7 @@ G = [
    ("table",[["Soru","Cevap"],
      ["Nerede?","Satpas Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung"],
      ["Hangi sınıf?","Scooter ve motosiklet için SIM C, araba için SIM A"],
-     ["Bizimle ücret","Türk vatandaşları için sınıf başına §P1§ rupi (yaklaşık §P1D§). İkisi birden için sohbette sorun"],
+     ["Bizimle ücret","Türk vatandaşları için sınıf başına §P1§ rupi (yaklaşık §P1D§). İkisi birden §P2§ rupi"],
      ["Bunun içindeki resmî harç","SIM C 100.000 rupi, SIM A 120.000 rupi (PP 76/2020)"],
      ["Ne zaman?","Hafta içi 10:00, cumartesi 9:00. Bir gün önceden yazmanız iyi olur"],
      ["Ne kadar sürer?","Emniyette 1–1,5 saat, kart genelde bir saat içinde basılır"],
