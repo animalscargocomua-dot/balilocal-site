@@ -114,8 +114,8 @@
   "tr": "Gelmek zor olursa size motosiklet taksi ya da araba çağırırız."
  },
  "Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.": {
-  "uk": "Місцеве посвідчення SIM C на байк або SIM A на авто з будь-якою візою. Ми записуємо в поліцію Денпасара, заповнюємо анкету й перекладаємо біля кожного віконця.",
-  "id": "Kami mengurus SIM C untuk motor dan SIM A untuk mobil bagi warga asing, dengan visa apa pun. Pendaftaran, formulir dan pendampingan di Polresta Denpasar kami tangani."
+  "uk": "Місцеве посвідчення SIM C на байк або SIM A на авто з будь-якою візою. Ми записуємо в поліцію Бадунга (Менгві), заповнюємо анкету й перекладаємо біля кожного віконця.",
+  "id": "Kami mengurus SIM C untuk motor dan SIM A untuk mobil bagi warga asing, dengan visa apa pun. Pendaftaran, formulir dan pendampingan di Polres Badung kami tangani."
  },
  "рупий": {
   "uk": "рупій",
@@ -137,11 +137,11 @@
   "uk": "наперед: платите після отримання",
   "id": "di muka: bayar setelah SIM terbit"
  },
- "в полиции Денпасара": {
-  "uk": "у поліції Денпасара",
-  "id": "di Polresta Denpasar",
-  "zh": "在登巴萨警局",
-  "tr": "Denpasar emniyetinde"
+ "в полиции Бадунга (Менгви)": {
+  "uk": "у поліції Бадунга (Менгві)",
+  "id": "di Polres Badung",
+  "zh": "在巴东警局（Mengwi）",
+  "tr": "Badung emniyetinde (Mengwi)"
  },
  "срок действия прав": {
   "uk": "термін дії прав",
@@ -265,7 +265,7 @@
  },
  "Индонезийские права на Бали за один визит в полицию, обычно за утро: SIM C на байк и SIM A на машину, туристам тоже. От §P1§ рупий, оплата после получения.": {
   "uk": "Як отримати права на Балі іноземцю: SIM C на байк і SIM A на авто з будь-якою візою. §P1S§ рупій, оплата після видачі.",
-  "id": "Jasa pembuatan SIM untuk WNA di Polresta Denpasar: SIM C dan SIM A, semua jenis visa. Rp §P1S§, bayar setelah SIM terbit."
+  "id": "Jasa pembuatan SIM untuk WNA di Polres Badung: SIM C dan SIM A, semua jenis visa. Rp §P1S§, bayar setelah SIM terbit."
  },
  "Индонезийские права SIM, образец с размытыми данными": {
   "uk": "Індонезійські права SIM, зразок із розмитими даними",
@@ -327,15 +327,15 @@
  },
  "Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal": {
   "uk": "Як отримати права на Балі: SIM C на байк, SIM A на авто | BaliLocal",
-  "id": "Syarat & Biaya SIM WNA di Polresta Denpasar 2026 | BaliLocal",
+  "id": "Syarat & Biaya SIM WNA di Polres Badung 2026 | BaliLocal",
   "zh": "巴厘岛驾照办理：中国游客也能考领印尼摩托车驾照 SIM C | BaliLocal",
   "tr": "Bali’de Ehliyet Almak: Türkler İçin SIM C ve SIM A | BaliLocal"
  },
- "Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Денпасара. §P1§ рупий, оплата после получения.": {
-  "uk": "Українські права на Балі без IDP не діють. Оформимо індонезійські SIM C чи SIM A за один візит до поліції Денпасара. §P1§ рупій, оплата після.",
-  "id": "Syarat, biaya dan alur pembuatan SIM C/SIM A untuk WNA di Polresta Denpasar. Semua visa, Rp §P1§, bayar setelah SIM terbit.",
-  "zh": "中国大陆驾照换不了国际驾照，在巴厘岛骑摩托车怎么办？到登巴萨警局办一张印尼驾照：摩托车 SIM C、汽车 SIM A，每类 §P1§ 印尼盾，当天出证，拿证后付款。",
-  "tr": "B sınıfı ehliyetle Bali’de scooter kullanılmaz. Denpasar emniyetinde tek ziyarette Endonezya ehliyeti: motosiklet için SIM C, araba için SIM A. §P1§ rupi, ödeme ehliyeti alınca."
+ "Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Бадунга (Менгви). §P1§ рупий, оплата после получения.": {
+  "uk": "Українські права на Балі без IDP не діють. Оформимо індонезійські SIM C чи SIM A за один візит до поліції Бадунга (Менгві). §P1§ рупій, оплата після.",
+  "id": "Syarat, biaya dan alur pembuatan SIM C/SIM A untuk WNA di Polres Badung. Semua visa, Rp §P1§, bayar setelah SIM terbit.",
+  "zh": "中国大陆驾照换不了国际驾照，在巴厘岛骑摩托车怎么办？到巴东警局（Mengwi）办一张印尼驾照：摩托车 SIM C、汽车 SIM A，每类 §P1§ 印尼盾，当天出证，拿证后付款。",
+  "tr": "B sınıfı ehliyetle Bali’de scooter kullanılmaz. Badung emniyetinde (Mengwi) tek ziyarette Endonezya ehliyeti: motosiklet için SIM C, araba için SIM A. §P1§ rupi, ödeme ehliyeti alınca."
  },
  "Услуги BaliLocal": {
   "uk": "Послуги BaliLocal",
@@ -389,7 +389,7 @@
   "zh": "把巴厘岛的麻烦事，<em class=r>变简单</em>",
   "tr": "Bali’deki evrak işini <em class=r>biz hallederiz</em>"
  },
- "Мы записываем вас в полицию Денпасара, готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.": {
+ "Мы записываем вас в полицию Бадунга (Менгви), готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.": {
   "uk": "Права видає поліція. Наша частина — усе довкола: запис, анкета, правильні віконця в правильному порядку й переклад. Так замість тижня виходить один ранок.",
   "id": "SIM diterbitkan oleh Polri. Bagian kami adalah semua prosesnya: pendaftaran, formulir, urutan loket yang benar dan penerjemahan, sehingga cukup satu pagi.",
   "zh": "驾照由印尼警方签发，我们负责其余的一切：预约、填表、带你按顺序走完每个窗口，并在现场用英语翻译。自己摸索可能要好几天，和我们一起，一个上午就够。",
@@ -521,11 +521,11 @@
   "zh": "联系 BaliLocal：WhatsApp、Telegram、邮箱",
   "tr": "İletişim: WhatsApp ve Telegram | BaliLocal"
  },
- "Напишите BaliLocal в WhatsApp или Telegram. Оформление прав в полиции Денпасара.": {
-  "uk": "Напишіть, щоб записатися на оформлення прав. Усе відбувається в Polresta Denpasar, Jl. Gunung Sanghyang.",
-  "id": "Hubungi kami untuk jadwal pembuatan SIM WNA di Polresta Denpasar, Jl. Gunung Sanghyang.",
-  "zh": "发消息预约办理巴厘岛驾照，地点在登巴萨警局（Polresta Denpasar），Jl. Gunung Sanghyang。",
-  "tr": "Bali ehliyeti için gün ayarlamak üzere yazın. İşlem yeri: Polresta Denpasar, Jl. Gunung Sanghyang."
+ "Напишите BaliLocal в WhatsApp или Telegram. Оформление прав в полиции Бадунга (Менгви).": {
+  "uk": "Напишіть, щоб записатися на оформлення прав. Усе відбувається в Polres Badung, Jl. Raya Mengwi, Mengwitani.",
+  "id": "Hubungi kami untuk jadwal pembuatan SIM WNA di Polres Badung, Jl. Raya Mengwi, Mengwitani.",
+  "zh": "发消息预约办理巴厘岛驾照，地点在巴东警局（Polres Badung，Mengwi），Jl. Raya Mengwi, Mengwitani。",
+  "tr": "Bali ehliyeti için gün ayarlamak üzere yazın. İşlem yeri: Polres Badung, Jl. Raya Mengwi, Mengwitani."
  },
  "Права за один визит в полицию": {
   "uk": "Права за один візит до поліції",
@@ -571,7 +571,7 @@
   "uk": "Ми робимо <em class=r>лише права</em>",
   "id": "Fokus kami <em class=r>hanya SIM</em>"
  },
- "BaliLocal вырос из водительских прав для иностранцев. Оформляем их уже 6 лет и знаем в полиции Денпасара каждое окно.": {
+ "BaliLocal вырос из водительских прав для иностранцев. Оформляем их уже 6 лет и знаем в полиции Бадунга (Менгви) каждое окно.": {
   "uk": "Ми почали з того, з чим стикається кожен новоприбулий: як легально їздити. Уже 6 років це наша головна справа.",
   "id": "Kami memulai dari masalah yang dialami hampir setiap WNA: cara berkendara secara legal. Sudah 6 tahun ini menjadi pekerjaan utama kami.",
   "zh": "每个想在巴厘岛骑车的外国人，都会先卡在驾照这一关。我们就是从解决这件事开始的，一做就是 6 年。",

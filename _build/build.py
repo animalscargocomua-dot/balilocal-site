@@ -353,7 +353,7 @@ def cta_html(lang, general=False):
             f'<h2>{tr("Напишите, какие права нужны. <em class=r>Остальное</em> сделаем мы.", "Scooter, car or both? <em class=r>Tell us</em> and we’ll book you in.")}</h2>'
             f'<p class="muted">{tr("Сообщение уже будет набрано, останется нажать «Отправить». Отвечаем по-русски и по-английски.", "Your message is pre-typed, just hit send. We reply in English and Russian.")}</p></div>'
             f'<div><div class="btns" style="margin-bottom:28px">{chat_buttons(lang)}</div>'
-            f'<div class="where"><b>{tr("Где оформляем", "Where it happens")}</b><span>Polresta Denpasar, Jl. Gunung Sanghyang, Denpasar</span>'
+            f'<div class="where"><b>{tr("Где оформляем", "Where it happens")}</b><span>Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</span>'
             f'<span class="muted">{tr("Если ехать неудобно, вызовем такси на мопеде или на машине.", "If it is hard to get there, we call you a bike or car taxi.")}</span></div></div></div></div></section>')
 
 def lic_img(): return '<img class="card-lic" src="/assets/img/sim-real.webp" width="1012" height="638" alt="" loading="lazy">'
@@ -482,8 +482,8 @@ def org_ld(lang, desc):
     biz = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/",
            "description": desc, "logo": DOMAIN + "/assets/brand/avatar-red.png", "image": DOMAIN + "/assets/photos/traffic-1200.jpg",
            "telephone": "+" + wa, "email": s.get("email") or None, "priceRange": f"IDR {P1:,}–{P2:,}",
-           "areaServed": [{"@type": "City", "name": "Denpasar"}, {"@type": "AdministrativeArea", "name": "Bali"}],
-           "address": {"@type": "PostalAddress", "addressLocality": "Denpasar", "addressRegion": "Bali", "addressCountry": "ID"},
+           "areaServed": [{"@type": "AdministrativeArea", "name": "Badung"}, {"@type": "AdministrativeArea", "name": "Bali"}],
+           "address": {"@type": "PostalAddress", "addressLocality": "Mengwi", "addressRegion": "Bali", "addressCountry": "ID"},
            "knowsLanguage": ["ru", "en"],
            "parentOrganization": {"@type": "Organization", "name": "Canggu Scooter Lessons", "sameAs": "https://www.google.com/maps?cid=9529025021105414956"},
            "sameAs": ["https://wa.me/" + wa, "https://t.me/" + tg],
@@ -539,7 +539,7 @@ def prava(lang):
 </div></section>
 {cta_html(lang)}'''
     title = (tr('Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal', 'How to Get a Driving License in Bali as a Foreigner (SIM C/A) | BaliLocal'))
-    desc = (tr('Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Денпасара. §P1§ рупий, оплата после получения.', 'Riding a scooter on an IDP without a motorcycle class? Get an Indonesian SIM C or SIM A at Polresta Denpasar in one visit. IDR §P1§, pay after issue.'))
+    desc = (tr('Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Бадунга (Менгви). §P1§ рупий, оплата после получения.', 'Riding a scooter on an IDP without a motorcycle class? Get an Indonesian SIM C or SIM A at Polres Badung in one visit. IDR §P1§, pay after issue.'))
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
               "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
     write(url('prava', lang), page(lang, 'prava', url('prava', lang), title, desc, body, ld=[svc_ld, faq_ld(s['faq'])], crumbs=crumbs))
@@ -628,8 +628,8 @@ def about(lang):
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Мы делаем Бали <em class=r>проще</em> для тех, кто приехал жить", "Bali paperwork, <em class=r>handled</em>")}</h1></div></section>
 <section class="sec tight"><div class="wrap split">
 <div class="prose" data-reveal>
-<p class="lead">{tr("BaliLocal вырос из водительских прав для иностранцев. Оформляем их уже 6 лет и знаем в полиции Денпасара каждое окно.", "We started with one problem every newcomer hits: how to ride legally. Six years on, it’s still our core job.")}</p>
-<p>{tr("Мы записываем вас в полицию Денпасара, готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.", "The police issue the licence. Our part is everything around it: the booking, the forms, the right windows in the right order, and translation, so a process that can eat a week fits into one morning.")}</p>
+<p class="lead">{tr("BaliLocal вырос из водительских прав для иностранцев. Оформляем их уже 6 лет и знаем в полиции Бадунга (Менгви) каждое окно.", "We started with one problem every newcomer hits: how to ride legally. Six years on, it’s still our core job.")}</p>
+<p>{tr("Мы записываем вас в полицию Бадунга (Менгви), готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.", "The police issue the licence. Our part is everything around it: the booking, the forms, the right windows in the right order, and translation, so a process that can eat a week fits into one morning.")}</p>
 <p>{tr('За BaliLocal стоит школа вождения Canggu Scooter Lessons. Мы учим иностранцев ездить на скутере и делаем им индонезийские права, одной командой.', 'Behind BaliLocal is Canggu Scooter Lessons, a riding school in Canggu. One team teaches foreigners to ride and gets them their Indonesian licence.')} <a href="https://www.google.com/maps?cid=9529025021105414956" data-out="school_reviews" target="_blank" rel="noopener">{tr('Отзывы школы в Google', 'See the school’s Google reviews')}</a>.</p>
 <h2>{tr("Как мы работаем", "How we work")}</h2>
 <ul><li>{tr("Платите только после того, как права у вас в руках.", "You pay only once the licence is in your hands.")}</li><li>{tr("Называем цену сразу и без доплат на месте.", "We name the price upfront, no extras on the day.")}</li><li>{tr("Пишем и говорим по-русски и по-английски.", "We write and speak Russian and English.")}</li><li>{tr("Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.", "We don't promise what we can't do, and we say so when something depends on the police.")}</li></ul>
@@ -662,14 +662,14 @@ def contact(lang):
 <p class="lead" data-enter="2">{tr("Удобнее всего написать в WhatsApp или Telegram. Сообщение уже будет набрано.", "Quickest via WhatsApp or Telegram. Your first message is pre-written.")}</p></div></section>
 <section class="sec tight" id="chat"><div class="wrap split">
 <div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang)}</div>{f'<p style="margin:-24px 0 32px">Email: <a href="mailto:{esc(S["ru"]["email"])}">{esc(S["ru"]["email"])}</a></p>' if S["ru"].get("email") else ""}
-<ul class="checks"><li><b>{tr("Где оформляем", "Where")}</b> — Polresta Denpasar, Jl. Gunung Sanghyang, Denpasar</li>
+<ul class="checks"><li><b>{tr("Где оформляем", "Where")}</b> — Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</li>
 <li><b>{tr("Когда", "When")}</b> — {tr("в полицию едем в будни к 10:00 и в субботу к 9:00, день выбираем вместе", "we go to the station on weekdays at 10:00 and on Saturdays at 9:00, you pick the day")}</li>
 <li><b>{tr("Как добраться", "Getting there")}</b> — {tr("если неудобно ехать самому, вызовем такси на мопеде или на машине", "if it's hard to get there, we'll call you a bike or car taxi")}</li>
 <li><b>{tr("Языки", "Languages")}</b> — {tr("русский, английский", "Russian, English")}</li></ul></div>
 <div data-reveal>{picture("beach" if have("beach") else "temple", lang, "photo")}</div>
 </div></section>'''
     write(url('contact', lang), page(lang, 'contact', url('contact', lang), tr('Контакты — BaliLocal', 'Contact BaliLocal: WhatsApp & Telegram'),
-          tr('Напишите BaliLocal в WhatsApp или Telegram. Оформление прав в полиции Денпасара.', 'Message us to book your Bali licence. Applications are handled at Polresta Denpasar, Jl. Gunung Sanghyang.'), body, crumbs=crumbs))
+          tr('Напишите BaliLocal в WhatsApp или Telegram. Оформление прав в полиции Бадунга (Менгви).', 'Message us to book your Bali licence. Applications are handled at Polres Badung, Jl. Raya Mengwi, Mengwitani.'), body, crumbs=crumbs))
 
 BALICOM = ("bali.com: International driving license for Bali", "https://bali.com/bali/travel-guide/transportation-guide/international-driving-license-for-bali/")
 TEMPO = ("Tempo: Indonesian Driver's License Can Be Used in 8 Countries Starting June 2025", "https://en.tempo.co/read/1874805/indonesian-drivers-license-can-be-used-in-8-countries-starting-june-2025")
@@ -694,7 +694,7 @@ SBS_RENT = ("SBS (Mar 2025): action against motorbike rental for foreign tourist
 DETIK_AGE = ("detikJateng: jenis SIM dan syarat usia (Perpol 5/2021 Pasal 7)", "https://www.detik.com/jateng/bisnis/d-7929364/12-jenis-sim-di-indonesia-berdasarkan-golongan-pengendara-dan-cara-membuatnya")
 CNN_RENEW = ("CNN Indonesia: biaya perpanjangan SIM Desember 2026", "https://cnnindonesia.com/otomotif/20261204135842-579-1434995/biaya-perpanjangan-sim-desember-2026")
 DETIK_DEAD = ("detikOto: SIM mati telat sehari harus bikin baru (Perpol 5/2021)", "https://oto.detik.com/berita/d-8554640/sim-mati-telat-sehari-harus-bikin-baru-ini-aturannya")
-ANTARA_PUNGLI = ("Antara Bali (14.07.2026): Polresta Denpasar periksa anggota soal dugaan pungli SIM", "https://bali.antaranews.com/berita/409621/polresta-denpasar-periksa-anggota-soal-dugaan-pungli-sim")
+ANTARA_PUNGLI = ("Antara Bali (14.07.2026): Polres Badung periksa anggota soal dugaan pungli SIM", "https://bali.antaranews.com/berita/409621/polresta-denpasar-periksa-anggota-soal-dugaan-pungli-sim")
 ASEAN85 = ("Соглашение АСЕАН 1985 г. о признании национальных водительских удостоверений (текст, NUS CIL)", "https://cil.nus.edu.sg/wp-content/uploads/2019/02/1985-Recognition-of-ASEAN-Domestic-Driving-Licenses-1.pdf")
 ASEAN85_ST = ("NUS CIL: статус участников соглашения АСЕАН 1985 г.", "https://cil.nus.edu.sg/databasecil/1985-agreement-on-the-recognition-of-domestic-driving-licenses-issued-by-asean-countries")
 SRC = {"rufast": [ANTARA_PUNGLI, ASEAN85, ASEAN85_ST, HUKUM], "renew": [PP76, CNN_RENEW, DETIK_DEAD, HUKUM], "rulearn": [KDMID, DETIK_AGE, DETIK], "learn": [DETIK_AGE, DETIK, HUKUM], "rental": [ANTARA_RENT, COCO_RENT, SBS_RENT, DETIK, NRMA], "howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
