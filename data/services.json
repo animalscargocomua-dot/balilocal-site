@@ -89,6 +89,10 @@
             "a": "Да, экзамен есть, и это нормально: так права настоящие. Теорию и вождение сдают прямо в полиции, на это уходит немного времени. Перед ними медосмотр и психотест, а мы стоим рядом и переводим каждое слово."
           },
           {
+            "q": "А если я не сдам экзамен?",
+            "a": "Платите вы только тогда, когда права у вас на руках. Ушли без карточки, значит ничего нам не должны."
+          },
+          {
             "q": "Можно ездить с этими правами в Таиланде или Вьетнаме?",
             "a": "Да, индонезийские права признают девять стран АСЕАН, включая Таиланд и Вьетнам. Это не всемирные права: в Японии, Китае, Корее или Европе они не действуют, там нужен IDP. В Сингапуре права действуют до 12 месяцев с въезда, в Малайзии могут попросить ещё и IDP."
           },
@@ -495,6 +499,10 @@
             "a": "Yes, and that's what makes it a real licence. The theory and riding test happen right there at the station and go quickly. A health check and psych test come first. We're next to you the whole time, translating the Indonesian."
           },
           {
+            "q": "What if I don't pass the test?",
+            "a": "You pay only once the licence is in your hands. If you leave without a card, you owe us nothing."
+          },
+          {
             "q": "How much does it cost in total?",
             "a": "IDR §P1§ per category: SIM C (scooter) or SIM A (car). Both together are IDR §P2§. Government fees, the medical check, the psych test and our escort are all included."
           },
@@ -885,6 +893,10 @@
             "a": "Так. Як і вдома, без іспиту справжніх прав не буває: теорію та водіння складаєте в поліції Бадунга (Менгві), на місці й швидко. Спершу медогляд і психотест. Ми поруч і перекладаємо з індонезійської."
           },
           {
+            "q": "А якщо я не складу іспит?",
+            "a": "Платите лише тоді, коли права вже у вас. Немає картки, отже ви нам нічого не винні."
+          },
+          {
             "q": "Скільки коштує і що входить у ціну?",
             "a": "§P1§ рупій за категорію: SIM C на байк або SIM A на машину. Обидві — §P2§. У ціні держмито, медогляд, психотест і наш супровід."
           },
@@ -1273,6 +1285,10 @@
           {
             "q": "Apakah harus ikut ujian?",
             "a": "Ya, WNA tetap ikut ujian teori dan praktik di Polres Badung, langsung di tempat dan tidak lama. Sebelumnya ada tes kesehatan dan psikologi. Pendamping kami menerjemahkan semua instruksi petugas, jadi tamu atau karyawan asing Anda tidak bingung."
+          },
+          {
+            "q": "Bagaimana kalau tidak lulus ujian?",
+            "a": "Pembayaran hanya setelah SIM ada di tangan. Kalau pulang tanpa SIM, Anda tidak membayar apa pun ke kami."
           },
           {
             "q": "Kapan dibayar?",
@@ -1674,6 +1690,10 @@
             "a": "Var. Teori ve sürüş sınavı emniyette, hemen orada yapılıyor ve kısa sürüyor. Öncesinde sağlık kontrolü ve psikolojik test var. Her adımda yanınızdayız ve çeviriyoruz."
           },
           {
+            "q": "Sınavı geçemezsem ne olur?",
+            "a": "Ödemeyi yalnızca ehliyet elinize geçince yaparsınız. Kartsız dönerseniz bize hiçbir borcunuz olmaz."
+          },
+          {
             "q": "Toplam ne kadar öderim?",
             "a": "Türk vatandaşları için sınıf başına §P1§ rupi (yaklaşık §P1D§). SIM A ve SIM C birlikte §P2§ rupi. Resmî harç, sağlık kontrolü, psikolojik test ve eşlik dahil."
           },
@@ -2062,6 +2082,10 @@
           {
             "q": "要考试吗？我不懂印尼语",
             "a": "要考。理论和路考就在警局现场进行，时间不长。考之前先体检、做心理测试。考官说印尼语，我们全程在旁边翻成英语，不懂印尼语也没关系。"
+          },
+          {
+            "q": "考试没通过怎么办？",
+            "a": "驾照拿到手才付款。没拿到卡，就不用付我们任何费用。"
           },
           {
             "q": "总共多少钱？",

@@ -506,7 +506,7 @@ def org_ld(lang, desc):
            "description": desc, "logo": DOMAIN + "/assets/brand/avatar-red.png", "image": DOMAIN + "/assets/photos/traffic-1200.jpg",
            "telephone": "+" + wa, "email": s.get("email") or None, "priceRange": f"IDR {p1:,}–{p2:,}" if p2 else f"IDR {p1:,}",
            "areaServed": [{"@type": "AdministrativeArea", "name": "Badung"}, {"@type": "AdministrativeArea", "name": "Bali"}],
-           "address": {"@type": "PostalAddress", "addressLocality": "Canggu", "addressRegion": "Bali", "addressCountry": "ID"},
+           "address": {"@type": "PostalAddress", "streetAddress": "Jl. Canggu Padang Linjong No.47d", "addressLocality": "Canggu, Kuta Utara", "addressRegion": "Bali", "postalCode": "80351", "addressCountry": "ID"},
            "knowsLanguage": ["ru", "en"],
            "parentOrganization": {"@type": "Organization", "name": "Canggu Scooter Lessons", "sameAs": "https://www.google.com/maps?cid=9529025021105414956"},
            "sameAs": ["https://wa.me/" + wa, "https://t.me/" + tg, "https://www.instagram.com/gobalilocal/", "https://www.threads.com/@gobalilocal"],
@@ -687,7 +687,8 @@ def contact(lang):
 <p class="lead" data-enter="2">{tr("Удобнее всего написать в WhatsApp или Telegram. Сообщение уже будет набрано.", "Quickest via WhatsApp or Telegram. Your first message is pre-written.")}</p></div></section>
 <section class="sec tight" id="chat"><div class="wrap split">
 <div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang)}</div>{f'<p style="margin:-24px 0 32px">Email: <a href="mailto:{esc(S["ru"]["email"])}">{esc(S["ru"]["email"])}</a></p>' if S["ru"].get("email") else ""}
-<ul class="checks"><li><b>{tr("Где оформляем", "Where")}</b> — Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</li>
+<ul class="checks"><li><b>{tr("Наш офис", "Our office")}</b> — <a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Canggu+Padang+Linjong+No.47d,+Canggu,+Badung,+Bali" target="_blank" rel="noopener">Jl. Canggu Padang Linjong No.47d, Canggu, Kuta Utara, Badung, Bali 80351</a>. {tr("Напишите заранее, и скажем, когда вас ждать.", "Message us first and we’ll tell you when to come by.")}</li>
+<li><b>{tr("Где выдают права", "Where the licence is issued")}</b> — {tr("в полиции, не у нас в офисе:", "at the police, not at our office:")} Satpas Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</li>
 <li><b>{tr("Когда", "When")}</b> — {tr("в полицию едем в будни к 10:00 и в субботу к 9:00, день выбираем вместе", "we go to the station on weekdays at 10:00 and on Saturdays at 9:00, you pick the day")}</li>
 <li><b>{tr("Как добраться", "Getting there")}</b> — {tr("если неудобно ехать самому, вызовем такси на мопеде или на машине", "if it's hard to get there, we'll call you a bike or car taxi")}</li>
 <li><b>{tr("Языки", "Languages")}</b> — {tr("русский, английский, украинский, индонезийский, турецкий, китайский", "Russian, English, Ukrainian, Indonesian, Turkish, Chinese")}</li></ul></div>
@@ -719,7 +720,7 @@ SBS_RENT = ("SBS (Mar 2025): action against motorbike rental for foreign tourist
 DETIK_AGE = ("detikJateng: jenis SIM dan syarat usia (Perpol 5/2021 Pasal 7)", "https://www.detik.com/jateng/bisnis/d-7929364/12-jenis-sim-di-indonesia-berdasarkan-golongan-pengendara-dan-cara-membuatnya")
 CNN_RENEW = ("CNN Indonesia: biaya perpanjangan SIM Desember 2026", "https://cnnindonesia.com/otomotif/20261204135842-579-1434995/biaya-perpanjangan-sim-desember-2026")
 DETIK_DEAD = ("detikOto: SIM mati telat sehari harus bikin baru (Perpol 5/2021)", "https://oto.detik.com/berita/d-8554640/sim-mati-telat-sehari-harus-bikin-baru-ini-aturannya")
-ANTARA_PUNGLI = ("Antara Bali (14.07.2026): Polres Badung periksa anggota soal dugaan pungli SIM", "https://bali.antaranews.com/berita/409621/polresta-denpasar-periksa-anggota-soal-dugaan-pungli-sim")
+ANTARA_PUNGLI = ("Antara Bali (14.07.2026): Polresta Denpasar periksa anggota soal dugaan pungli SIM", "https://bali.antaranews.com/berita/409621/polresta-denpasar-periksa-anggota-soal-dugaan-pungli-sim")
 ASEAN85 = ("Соглашение АСЕАН 1985 г. о признании национальных водительских удостоверений (текст, NUS CIL)", "https://cil.nus.edu.sg/wp-content/uploads/2019/02/1985-Recognition-of-ASEAN-Domestic-Driving-Licenses-1.pdf")
 ASEAN85_ST = ("NUS CIL: статус участников соглашения АСЕАН 1985 г.", "https://cil.nus.edu.sg/databasecil/1985-agreement-on-the-recognition-of-domestic-driving-licenses-issued-by-asean-countries")
 SRC = {"rufast": [ANTARA_PUNGLI, ASEAN85, ASEAN85_ST, HUKUM], "renew": [PP76, CNN_RENEW, DETIK_DEAD, HUKUM], "rulearn": [KDMID, DETIK_AGE, DETIK], "learn": [DETIK_AGE, DETIK, HUKUM], "rental": [ANTARA_RENT, COCO_RENT, SBS_RENT, DETIK, NRMA], "howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
