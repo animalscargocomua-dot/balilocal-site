@@ -16,11 +16,14 @@ V = json.load(open('data/services.json'))
 # ---- licence price: ONE place = data/site.json licence_price / licence_price_both (/admin -> Настройки) ----
 P1 = int(S['ru'].get('licence_price') or 1500000)
 P2 = int(S['ru'].get('licence_price_both') or 2 * P1)
+# Citizens of Türkiye have their own price, shown on /tr/. Both classes: 0 = no fixed sum yet, the page says "ask in chat".
+PRICES = {'tr': (int(S['ru'].get('licence_price_tr') or P1), int(S['ru'].get('licence_price_both_tr') or 0) or None)}
+def lic_price(lang): return PRICES.get(lang, (P1, P2))
 for _l in V:
     for _x in V[_l].get('services', []):
         if _x.get('id') == 'sim':
-            _x['price_from'] = P1
-            for _i, _pl in enumerate(_x.get('plans', [])): _pl['price'] = P2 if (_i == 2 or '+' in _pl.get('name', '')) else P1
+            _p1, _p2 = lic_price(_l); _x['price_from'] = _p1
+            for _i, _pl in enumerate(_x.get('plans', [])): _pl['price'] = _p2 if (_i == 2 or '+' in _pl.get('name', '')) else _p1
 esc = lambda s: html.escape(str(s or ''), quote=True)
 GC.G += guides_zh.G + guides_tr.G
 LANGS = ('en', 'ru', 'uk', 'id', 'tr', 'zh')
@@ -292,7 +295,9 @@ SHORT = {'ru': lambda n: f"{n / 1e6:g} млн".replace('.', ','), 'uk': lambda n
 def fill_prices(text, lang):
     r = int(S['ru'].get('usd_rate') or 0) or 18400
     lp = [p['price'] for p in (svc_by_id(lang, 'lessons') or {}).get('plans', [])]
-    for k, n in [('P1', P1), ('P2', P2)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)]:
+    p1, p2 = lic_price(lang)
+    if p2 is None and '§P2' in text: raise ValueError(f'{lang}: a text uses §P2§ but licence_price_both_{lang} is not set')
+    for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)]:
         text = (text.replace(f'§{k}§', money(n, lang)).replace(f'§{k}D§', f'${round(n / r)}')
                     .replace(f'§{k}S§', SHORT[lang](n)))
     return text
@@ -315,8 +320,9 @@ def plans_html(lang, partner_note=False):
     rows = ''
     for p in s['plans']:
         code = re.sub(r'[^a-z]', '', p['name'].lower().replace('sim', '')) or 'x'
+        amt = f'{money(p["price"], lang)}<small>IDR</small><span class="usd">{usd(p["price"])}</span>' if p['price'] else f'<small style="margin:0">{tr("Цена по запросу в чате", "Ask for the price in chat")}</small>'
         rows += (f'<div class="plan" data-reveal><div><h3>{esc(p["name"])}{f"<span class=tag>{T[lang]["best"]}</span>" if p.get("highlight") else ""}</h3></div>'
-                 f'<div class="note">{esc(p["note"])}</div><div class="amt">{money(p["price"], lang)}<small>IDR</small><span class="usd">{usd(p["price"])}</span></div>'
+                 f'<div class="note">{esc(p["note"])}</div><div class="amt">{amt}</div>'
                  f'<div class="btns">{chat_buttons(lang, p["name"], code, sm=True)}</div></div>')
     incl = (tr('В цену входят госпошлина, медосмотр, психотест, сопровождение в полиции и перевод. Платите только после того, как права у вас в руках.', 'The price includes the government fee, medical check, psych test, escort at the police office and translation. You pay only once the licence is in your hands.'))
     fee = tr('Сама государственная пошлина за новые права — 100 000 IDR за SIM C и 120 000 IDR за SIM A. Остальное — медосмотр, психотест и наша работа: запись, документы, сопровождение и перевод. Пошлина по', 'The government fee itself is IDR 100,000 for a new SIM C and IDR 120,000 for a new SIM A. The rest covers the medical check, psych test and our work: booking, paperwork, escort and translation. Fee source:')
@@ -494,17 +500,18 @@ def home(lang):
     write(url('home', lang), page(lang, 'home', url('home', lang), title, desc, body, ld=org_ld(lang, desc)))
 
 def org_ld(lang, desc):
+    p1, p2 = lic_price(lang)
     s = S['ru']; wa = re.sub(r'\D', '', s['whatsapp']); tg = s['telegram'].lstrip('@')
     biz = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/",
            "description": desc, "logo": DOMAIN + "/assets/brand/avatar-red.png", "image": DOMAIN + "/assets/photos/traffic-1200.jpg",
-           "telephone": "+" + wa, "email": s.get("email") or None, "priceRange": f"IDR {P1:,}–{P2:,}",
+           "telephone": "+" + wa, "email": s.get("email") or None, "priceRange": f"IDR {p1:,}–{p2:,}" if p2 else f"IDR {p1:,}",
            "areaServed": [{"@type": "AdministrativeArea", "name": "Badung"}, {"@type": "AdministrativeArea", "name": "Bali"}],
            "address": {"@type": "PostalAddress", "addressLocality": "Canggu", "addressRegion": "Bali", "addressCountry": "ID"},
            "knowsLanguage": ["ru", "en"],
            "parentOrganization": {"@type": "Organization", "name": "Canggu Scooter Lessons", "sameAs": "https://www.google.com/maps?cid=9529025021105414956"},
            "sameAs": ["https://wa.me/" + wa, "https://t.me/" + tg, "https://www.instagram.com/gobalilocal/", "https://www.threads.com/@gobalilocal"],
            "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + wa, "availableLanguage": ["Russian", "English", "Ukrainian", "Indonesian", "Turkish", "Chinese"]}],
-           "makesOffer": [{"@type": "Offer", "price": str(P1), "priceCurrency": "IDR", "itemOffered": {"@type": "Service", "name": n}} for n in ("SIM C (motorcycle licence)", "SIM A (car licence)")]}
+           "makesOffer": [{"@type": "Offer", "price": str(p1), "priceCurrency": "IDR", "itemOffered": {"@type": "Service", "name": n}} for n in ("SIM C (motorcycle licence)", "SIM A (car licence)")]}
     biz = {k: v for k, v in biz.items() if v is not None}
     site = {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/#website", "name": "BaliLocal", "alternateName": ["Bali Local", "gobalilocal.com"], "url": DOMAIN + "/", "inLanguage": list(LANGS), "publisher": {"@id": DOMAIN + "/#org"}}
     return [biz, site]
@@ -558,7 +565,7 @@ def prava(lang):
     title = (tr('Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal', 'Bali Driving License for Foreigners (SIM C/A) | BaliLocal'))
     desc = (tr('Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Бадунга (Менгви). §P1§ рупий, оплата после получения.', 'Riding a scooter on an IDP without a motorcycle class? Get an Indonesian SIM C or SIM A at Polres Badung in one visit. IDR §P1§, pay after issue.'))
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": fill_prices(desc, lang), "url": DOMAIN + url('prava', lang), "serviceType": "Indonesian driving licence (SIM) for foreigners", "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
-              "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
+              "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"] if p["price"]]}
     write(url('prava', lang), page(lang, 'prava', url('prava', lang), title, desc, body, ld=[svc_ld, faq_ld(s['faq'])], crumbs=crumbs))
 
 def lessons(lang):
@@ -575,7 +582,7 @@ def lessons(lang):
                  f'<div class="note">{esc(p["note"])}{each}</div><div class="amt">{money(p["price"], lang)}<small>IDR</small><span class="usd">{usd(p["price"])}</span></div>'
                  f'<div class="btns">{btns(p["name"], f"lessons{i}", True)}</div></div>')
     # lessons + SIM C = plain sum: licence price from data/site.json plus the biggest lesson pack
-    last = s['plans'][-1]; both = last['price'] + P1; cname = f'{last["name"]} + SIM C'
+    last = s['plans'][-1]; both = last['price'] + lic_price(lang)[0]; cname = f'{last["name"]} + SIM C'
     combo = (f'<div class="plan" data-reveal><div><h3>{esc(cname)}</h3></div><div class="note">{esc(c["combo"])}</div>'
              f'<div class="amt">{money(both, lang)}<small>IDR</small><span class="usd">{usd(both)}</span></div><div class="btns">{btns(cname, "lessons_sim", True)}</div></div>')
     li = lambda xs: ''.join(f'<li>{esc(x)}</li>' for x in xs)
@@ -750,7 +757,7 @@ def guide(g):
 {"".join(block(k, v) for k, v in g["body"])}
 {('<h2>' + tr("Частые вопросы", "FAQ") + '</h2>' + faq_html(lang, [{"q": q, "a": a} for q, a in g["faq"]])) if g.get("faq") else ""}
 {f'<p class="sources">{t["sources"]}: ' + "; ".join(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(n)}</a>' for n, u in src) + '</p>' if src else ""}
-<div class="side-cta"><h2>{tr("Права за один визит в полицию", "Your licence in one police visit")}</h2><p>{"SIM C / SIM A — " + money(P1, lang) + " IDR (" + usd(P1) + "), " + tr("оплата после получения.", "pay after you get it.")}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
+<div class="side-cta"><h2>{tr("Права за один визит в полицию", "Your licence in one police visit")}</h2><p>{"SIM C / SIM A — " + money(lic_price(lang)[0], lang) + " IDR (" + usd(lic_price(lang)[0]) + "), " + tr("оплата после получения.", "pay after you get it.")}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
 </article>
 <aside data-reveal style="position:sticky;top:110px">{picture("rice" if lang in ("ru", "uk") else "temple", lang, "photo")}
 <h3 style="margin:32px 0 8px">{tr("Ещё по теме", "More guides")}</h3><div class="art-list">{"".join(f'<a href="{gpath(o)}"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{tr("Цены и шаги", "Prices and steps")}</span></a></div></aside>
@@ -797,7 +804,7 @@ def news_item(n, lang):
 <article class="prose"><p class="byline"><time datetime="{n["date"]}">{hdate(n["date"], lang)}</time> · BaliLocal</p>
 {"".join(block(k, v) for k, v in x["body"])}
 <p class="sources">{t["sources"]}: {src}</p>
-<div class="side-cta"><h2>{nt["cta"]}</h2><p>SIM C / SIM A — {money(P1, lang)} IDR ({usd(P1)}), {nt["pay"]}</p><div class="btns">{chat_buttons(lang, sm=True, payload="news_" + lang)}</div><p style="margin-top:12px"><a class="link arrow" href="{url("prava", lang)}">{esc(svc_of(lang)["title"])}</a></p></div>
+<div class="side-cta"><h2>{nt["cta"]}</h2><p>SIM C / SIM A — {money(lic_price(lang)[0], lang)} IDR ({usd(lic_price(lang)[0])}), {nt["pay"]}</p><div class="btns">{chat_buttons(lang, sm=True, payload="news_" + lang)}</div><p style="margin-top:12px"><a class="link arrow" href="{url("prava", lang)}">{esc(svc_of(lang)["title"])}</a></p></div>
 </article>
 <aside data-reveal style="position:sticky;top:110px">
 {f'<h3 style="margin:0 0 8px">{nt["guide"]}</h3><div class="art-list">' + "".join(f'<a href="{gpath(g)}"><h3>{esc(g["h1"])}</h3></a>' for g in rel) + '</div>' if rel else ''}
@@ -849,7 +856,7 @@ if __name__ == '__main__':
     old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G if g['lang'] not in ('tr', 'zh')}  # these languages never had old addresses
     for old, new in list({o: url(k, l) for o, (k, l) in OLD.items()}.items()) + list(old_guides.items()):
         redirect(old, new)
-    open('llms.txt', 'w').write(fill_prices(open('_build/llms.template.txt').read(), 'en'))
+    open('llms.txt', 'w').write(fill_prices(open('_build/llms.template.txt').read().replace('§T1§', money(lic_price('tr')[0], 'en')), 'en'))
     open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{DOMAIN}{p}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>\n' for p in SITEMAP) + '</urlset>\n')
     print('built', len(SITEMAP), 'pages')
