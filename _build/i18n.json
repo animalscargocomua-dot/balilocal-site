@@ -95,11 +95,11 @@
   "zh": "骑车、开车，还是都要？<em class=r>说一声</em>，我们来约时间。",
   "tr": "Scooter mı, araba mı, ikisi de mi? <em class=r>Yazın,</em> gününüzü ayarlayalım."
  },
- "Сообщение уже будет набрано, останется нажать «Отправить». Отвечаем по-русски и по-английски.": {
-  "uk": "Текст уже набраний, залишиться натиснути «Надіслати». Відповідаємо російською та англійською.",
-  "id": "Pesan sudah terisi, tinggal kirim. Kami membalas dalam bahasa Inggris dan Rusia.",
-  "zh": "消息已经替你写好，点发送就行。我们用英语和俄语回复。",
-  "tr": "Mesajınız hazır gelir, göndermeniz yeterli. İngilizce ve Rusça yanıt veriyoruz."
+ "Сообщение уже будет набрано, останется нажать «Отправить». Отвечаем на вашем языке.": {
+  "uk": "Текст уже набраний, залишиться натиснути «Надіслати». Відповідаємо вашою мовою.",
+  "id": "Pesan sudah terisi, tinggal kirim. Kami membalas dalam bahasa Anda.",
+  "zh": "消息已经替你写好，点发送就行。我们用您的语言回复。",
+  "tr": "Mesajınız hazır gelir, göndermeniz yeterli. Sizin dilinizde yanıt veriyoruz."
  },
  "Где оформляем": {
   "uk": "Де оформлюємо",
@@ -413,11 +413,11 @@
   "zh": "价格事先讲清，当天不加价。",
   "tr": "Fiyatı baştan söyleriz, o gün üstüne bir şey eklenmez."
  },
- "Пишем и говорим по-русски и по-английски.": {
-  "uk": "Пишемо й говоримо російською та англійською.",
-  "id": "Kami menulis dan berbicara dalam bahasa Rusia dan Inggris.",
-  "zh": "沟通语言为英语和俄语。",
-  "tr": "İngilizce ve Rusça yazışıyor, konuşuyoruz."
+ "Переписываемся на вашем языке, на месте говорим по-русски и по-английски.": {
+  "uk": "Листуємося вашою мовою, на місці говоримо англійською та російською.",
+  "id": "Kami chat dalam bahasa Anda; di lokasi kami berbicara bahasa Inggris dan Rusia.",
+  "zh": "用您的语言沟通，现场说英语和俄语。",
+  "tr": "Sizin dilinizde yazışıyoruz; yerinde İngilizce ve Rusça konuşuyoruz."
  },
  "Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.": {
   "uk": "Не обіцяємо того, чого не можемо зробити, і чесно кажемо, коли щось залежить від поліції.",
@@ -510,10 +510,10 @@
   "tr": "Diller"
  },
  "русский, английский": {
-  "uk": "російська, англійська",
-  "id": "Rusia, Inggris",
-  "zh": "英语、俄语",
-  "tr": "İngilizce, Rusça"
+  "uk": "російська, англійська, українська, індонезійська, турецька, китайська",
+  "id": "Rusia, Inggris, Ukraina, Indonesia, Turki, Mandarin",
+  "zh": "英语、俄语、乌克兰语、印尼语、土耳其语、中文",
+  "tr": "İngilizce, Rusça, Ukraynaca, Endonezce, Türkçe, Çince"
  },
  "Контакты — BaliLocal": {
   "uk": "Контакти BaliLocal: WhatsApp і Telegram",
@@ -743,9 +743,9 @@
   "zh": "一个聊天窗口就够",
   "tr": "Her şey tek sohbette"
  },
- "Права, полёт или вопрос про жильё: пишете в один WhatsApp или Telegram, отвечаем по-русски и по-английски.": {
-  "uk": "Права, політ чи питання про житло: пишете в один WhatsApp або Telegram, відповідаємо російською та англійською.",
-  "id": "SIM, penerbangan atau soal tempat tinggal: semuanya lewat satu WhatsApp atau Telegram, kami membalas dalam bahasa Inggris dan Rusia."
+ "Права, полёт или вопрос про жильё: пишете в один WhatsApp или Telegram, отвечаем на вашем языке.": {
+  "uk": "Права, політ чи питання про житло: пишете в один WhatsApp або Telegram, відповідаємо вашою мовою.",
+  "id": "SIM, penerbangan atau soal tempat tinggal: semuanya lewat satu WhatsApp atau Telegram, kami membalas dalam bahasa Anda."
  },
  "BaliLocal: услуги на Бали — права, полёты на вертолёте": {
   "uk": "BaliLocal: послуги на Балі — права, польоти на гелікоптері",
@@ -1013,11 +1013,11 @@
   "zh": "一个上午办好印尼驾照，从零学会骑踏板摩托，或者坐直升机从海面上看悬崖和神庙。发一条消息，后面的事我们来跑。",
   "tr": "Bir sabahta Endonezya ehliyeti, sıfırdan scooter dersi, okyanusun üstünde helikopter turu. Yakında scooter kiralama, ev ve sigorta da geliyor. Tek mesaj atın, kalanını biz yürütelim."
  },
- "Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем по-русски и по-английски.": {
-  "uk": "Права, урок на скутері, політ на гелікоптері чи питання, якого немає у списку. Відповідаємо російською та англійською.",
-  "id": "SIM, les motor, penerbangan helikopter, atau hal lain yang tidak ada di daftar. Kami membalas dalam bahasa Inggris dan Rusia.",
-  "zh": "驾照、摩托车课、直升机，或者清单上没有的事，都可以问。我们用英语和俄语回复。",
-  "tr": "Ehliyet, scooter dersi, helikopter ya da listede olmayan bir şey, sorun. İngilizce ve Rusça yanıt veriyoruz."
+ "Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем на вашем языке.": {
+  "uk": "Права, урок на скутері, політ на гелікоптері чи питання, якого немає у списку. Відповідаємо вашою мовою.",
+  "id": "SIM, les motor, penerbangan helikopter, atau hal lain yang tidak ada di daftar. Kami membalas dalam bahasa Anda.",
+  "zh": "驾照、摩托车课、直升机，或者清单上没有的事，都可以问。我们用您的语言回复。",
+  "tr": "Ehliyet, scooter dersi, helikopter ya da listede olmayan bir şey, sorun. Sizin dilinizde yanıt veriyoruz."
  },
  "Ещё не умеете ездить? Есть": {
   "uk": "Ще не їздили на скутері? Проводимо",

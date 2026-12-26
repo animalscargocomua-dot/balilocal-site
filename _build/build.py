@@ -356,11 +356,11 @@ def cta_html(lang, general=False):
     if general:
         return (f'<section class="sec" id="chat"><div class="wrap"><div class="cta-block" data-reveal><div><p class="eyebrow">{tr("Связаться", "Get in touch")}</p>'
                 f'<h2>{tr("Напишите, что нужно. <em class=r>Остальное</em> сделаем мы.", "Tell us what you need. <em class=r>We’ll</em> handle the rest.")}</h2>'
-                f'<p class="muted">{tr("Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем по-русски и по-английски.", "A licence, a scooter lesson, a helicopter flight or something not on the list. We reply in English and Russian.")}</p></div>'
+                f'<p class="muted">{tr("Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем на вашем языке.", "A licence, a scooter lesson, a helicopter flight or something not on the list. We reply in your language.")}</p></div>'
                 f'<div><div class="btns">{chat_buttons(lang, svc="*", payload=f"home_x_{lang}")}</div></div></div></div></section>')
     return (f'<section class="sec" id="chat"><div class="wrap"><div class="cta-block" data-reveal><div><p class="eyebrow">{tr("Связаться", "Get in touch")}</p>'
             f'<h2>{tr("Напишите, какие права нужны. <em class=r>Остальное</em> сделаем мы.", "Scooter, car or both? <em class=r>Tell us</em> and we’ll book you in.")}</h2>'
-            f'<p class="muted">{tr("Сообщение уже будет набрано, останется нажать «Отправить». Отвечаем по-русски и по-английски.", "Your message is pre-typed, just hit send. We reply in English and Russian.")}</p></div>'
+            f'<p class="muted">{tr("Сообщение уже будет набрано, останется нажать «Отправить». Отвечаем на вашем языке.", "Your message is pre-typed, just hit send. We reply in your language.")}</p></div>'
             f'<div><div class="btns" style="margin-bottom:28px">{chat_buttons(lang)}</div>'
             f'<div class="where"><b>{tr("Где оформляем", "Where it happens")}</b><span>Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</span>'
             f'<span class="muted">{tr("Если ехать неудобно, вызовем такси на мопеде или на машине.", "If it is hard to get there, we call you a bike or car taxi.")}</span></div></div></div></div></section>')
@@ -477,7 +477,7 @@ def home(lang):
   <div class="cta" data-reveal>
     <img src="/helicopter/images/penida-islets-s.webp" srcset="/helicopter/images/penida-islets-s.webp 800w, /helicopter/images/penida-islets-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
     <h2>{tr("Напишите, что нужно, <b>остальное на нас</b>", "Tell us what you need, <b>we’ll handle the rest</b>")}</h2>
-    <p>{tr("Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем по-русски и по-английски.", "A licence, a scooter lesson, a helicopter flight or something not on the list. We reply in English and Russian.")}</p>
+    <p>{tr("Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем на вашем языке.", "A licence, a scooter lesson, a helicopter flight or something not on the list. We reply in your language.")}</p>
     <div class="btns">{chat_buttons(lang, svc="*", payload=f"home_x_{lang}")}</div>
   </div>
 </div></section>'''
@@ -496,7 +496,7 @@ def org_ld(lang, desc):
            "knowsLanguage": ["ru", "en"],
            "parentOrganization": {"@type": "Organization", "name": "Canggu Scooter Lessons", "sameAs": "https://www.google.com/maps?cid=9529025021105414956"},
            "sameAs": ["https://wa.me/" + wa, "https://t.me/" + tg],
-           "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + wa, "availableLanguage": ["Russian", "English"]}],
+           "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + wa, "availableLanguage": ["Russian", "English", "Ukrainian", "Indonesian", "Turkish", "Chinese"]}],
            "makesOffer": [{"@type": "Offer", "price": str(P1), "priceCurrency": "IDR", "itemOffered": {"@type": "Service", "name": n}} for n in ("SIM C (motorcycle licence)", "SIM A (car licence)")]}
     biz = {k: v for k, v in biz.items() if v is not None}
     site = {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/#website", "name": "BaliLocal", "alternateName": ["Bali Local", "gobalilocal.com"], "url": DOMAIN + "/", "inLanguage": list(LANGS), "publisher": {"@id": DOMAIN + "/#org"}}
@@ -641,7 +641,7 @@ def about(lang):
 <p>{tr("Мы записываем вас в полицию Бадунга (Менгви), готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.", "The police issue the licence. Our part is everything around it: the booking, the forms, the right windows in the right order, and translation, so a process that can eat a week fits into one morning.")}</p>
 <p>{tr('За BaliLocal стоит школа вождения Canggu Scooter Lessons. Мы учим иностранцев ездить на скутере и делаем им индонезийские права, одной командой.', 'Behind BaliLocal is Canggu Scooter Lessons, a riding school in Canggu. One team teaches foreigners to ride and gets them their Indonesian licence.')} <a href="https://www.google.com/maps?cid=9529025021105414956" data-out="school_reviews" target="_blank" rel="noopener">{tr('Отзывы школы в Google', 'See the school’s Google reviews')}</a>.</p>
 <h2>{tr("Как мы работаем", "How we work")}</h2>
-<ul><li>{tr("Платите только после того, как права у вас в руках.", "You pay only once the licence is in your hands.")}</li><li>{tr("Называем цену сразу и без доплат на месте.", "We name the price upfront, no extras on the day.")}</li><li>{tr("Пишем и говорим по-русски и по-английски.", "We write and speak Russian and English.")}</li><li>{tr("Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.", "We don't promise what we can't do, and we say so when something depends on the police.")}</li></ul>
+<ul><li>{tr("Платите только после того, как права у вас в руках.", "You pay only once the licence is in your hands.")}</li><li>{tr("Называем цену сразу и без доплат на месте.", "We name the price upfront, no extras on the day.")}</li><li>{tr("Переписываемся на вашем языке, на месте говорим по-русски и по-английски.", "We chat in your language; on the day we speak English and Russian.")}</li><li>{tr("Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.", "We don't promise what we can't do, and we say so when something depends on the police.")}</li></ul>
 <h2>{tr("Что дальше", "What’s next")}</h2>
 <p>{tr("Готовим аренду байков, помощь с жильём и медицинскую страховку. Пока они не запущены, на сайте они помечены как «скоро».", "Scooter rental, help finding a place and health insurance. Each one is marked “coming soon” until it really works.")}</p>
 </div>
@@ -674,7 +674,7 @@ def contact(lang):
 <ul class="checks"><li><b>{tr("Где оформляем", "Where")}</b> — Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</li>
 <li><b>{tr("Когда", "When")}</b> — {tr("в полицию едем в будни к 10:00 и в субботу к 9:00, день выбираем вместе", "we go to the station on weekdays at 10:00 and on Saturdays at 9:00, you pick the day")}</li>
 <li><b>{tr("Как добраться", "Getting there")}</b> — {tr("если неудобно ехать самому, вызовем такси на мопеде или на машине", "if it's hard to get there, we'll call you a bike or car taxi")}</li>
-<li><b>{tr("Языки", "Languages")}</b> — {tr("русский, английский", "Russian, English")}</li></ul></div>
+<li><b>{tr("Языки", "Languages")}</b> — {tr("русский, английский, украинский, индонезийский, турецкий, китайский", "Russian, English, Ukrainian, Indonesian, Turkish, Chinese")}</li></ul></div>
 <div data-reveal>{picture("beach" if have("beach") else "temple", lang, "photo")}</div>
 </div></section>'''
     write(url('contact', lang), page(lang, 'contact', url('contact', lang), tr('Контакты — BaliLocal', 'Contact BaliLocal: WhatsApp & Telegram'),
