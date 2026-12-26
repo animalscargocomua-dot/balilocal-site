@@ -86,7 +86,7 @@
           },
           {
             "q": "Экзамен сдавать придётся?",
-            "a": "Права оформляем всем: неважно, есть ли у вас права из дома, какой они категории и с какой визой вы на Бали. В полиции проходите медосмотр и короткий тест, мы всё время рядом и переводим."
+            "a": "Да. Теорию и вождение сдаёте на месте, в полиции, это быстро. Перед этим медосмотр и психотест. Мы рядом на каждом шаге и переводим."
           },
           {
             "q": "Можно ездить с этими правами в Таиланде или Вьетнаме?",
@@ -468,7 +468,7 @@
           },
           {
             "q": "Do I need to sit a riding or written test?",
-            "a": "Anyone can get one: it doesn't matter whether you hold a licence back home, what class it is, or which visa you're on. At the station you do a health check and a short test, and we're beside you translating the whole time."
+            "a": "Yes. You take the theory and riding test at the station, on the spot, and it's quick. Before that there's a health check and a psych test. We're beside you at every step, translating."
           },
           {
             "q": "How much does it cost in total?",
@@ -842,7 +842,7 @@
           },
           {
             "q": "Чи треба складати іспит?",
-            "a": "Права отримує кожен: не важливо, чи є у вас права вдома, якої вони категорії і з якою візою ви на Балі. У поліції — медогляд і короткий тест, ми поруч і перекладаємо."
+            "a": "Так. Теорію і водіння складаєте на місці, у поліції, це швидко. Перед цим медогляд і психотест. Ми поруч на кожному кроці й перекладаємо."
           },
           {
             "q": "Скільки коштує і що входить у ціну?",
@@ -1215,8 +1215,8 @@
             "a": "Ya. SIM diterbitkan oleh Polri dan tercatat di sistemnya, sama seperti SIM warga lokal. Kartu inilah yang ditunjukkan saat razia."
           },
           {
-            "q": "Apakah harus ikut ujian praktik?",
-            "a": "Semua WNA bisa mengurus SIM, punya SIM dari negara asal atau tidak, golongan apa pun, dan visa apa pun. Di Polresta ada cek kesehatan dan tes singkat, kami dampingi dan terjemahkan dari awal sampai selesai."
+            "q": "Apakah harus ikut ujian?",
+            "a": "Ya. Ujian teori dan praktik dilakukan di tempat, di Polresta, dan cepat. Sebelumnya ada tes kesehatan dan tes psikologi. Kami dampingi dan terjemahkan di setiap langkah."
           },
           {
             "q": "Kapan dibayar?",
@@ -1594,7 +1594,7 @@
           },
           {
             "q": "要考试吗？我不懂印尼语",
-            "a": "到场要做体检和一个简短的测试，我们全程在旁边用英语翻译。国内有没有驾照、是什么车型，都不影响办理。"
+            "a": "要。理论和路考在警局当场考，很快。之前先做体检和心理测试。每一步我们都在旁边帮您、用英语翻译。"
           },
           {
             "q": "总共多少钱？",
