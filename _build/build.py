@@ -547,7 +547,7 @@ def prava(lang):
 {faq_html(lang, s["faq"])}
 </div></section>
 {cta_html(lang)}'''
-    title = (tr('Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal', 'How to Get a Driving License in Bali as a Foreigner (SIM C/A) | BaliLocal'))
+    title = (tr('Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal', 'Bali Driving License for Foreigners (SIM C/A) | BaliLocal'))
     desc = (tr('Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Бадунга (Менгви). §P1§ рупий, оплата после получения.', 'Riding a scooter on an IDP without a motorcycle class? Get an Indonesian SIM C or SIM A at Polres Badung in one visit. IDR §P1§, pay after issue.'))
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": fill_prices(desc, lang), "url": DOMAIN + url('prava', lang), "serviceType": "Indonesian driving licence (SIM) for foreigners", "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
               "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
