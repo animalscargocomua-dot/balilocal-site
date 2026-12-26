@@ -97,6 +97,10 @@
             "a": "Да, с туристической визой права оформляем. Пришлите фото паспорта и визы, и подберём день."
           },
           {
+            "q": "В правилах полиции указаны KITAS и KITAP. Почему делают с туристической визой?",
+            "a": "Перечень документов в Perpol 5/2021 (с поправками Perpol 2/2023) составлен под тех, кто живёт в Индонезии. На деле наши клиенты с туристической визой и VOA получают права в Satpas Polres Badung: ту же пластиковую карту из базы полиции, что носят местные. Верить нам на слово заранее не нужно: предоплаты нет, а если права не выдадут, вы ничего не платите."
+          },
+          {
             "q": "Как платить?",
             "a": "Только после того, как права у вас в руках. Никакой предоплаты. Рупии, перевод на карту или USDT."
           },
@@ -473,6 +477,10 @@
           {
             "q": "Can I get one on a tourist visa or visa on arrival?",
             "a": "Yes. We do licences for tourist visas, VOA, KITAS, KITAP and any other visa type."
+          },
+          {
+            "q": "The police rules list KITAS and KITAP. Why can tourists get one?",
+            "a": "The document list in Police Regulation 5/2021 (amended by Perpol 2/2023) is written around residents' paperwork. In practice, our clients on tourist visas and VOA get their SIM at Satpas Polres Badung: the same plastic card in the national police system that locals carry. You don't have to take our word for it upfront: there is no prepayment, and if the licence isn't issued, you owe nothing."
           },
           {
             "q": "Do I need to sit a riding or written test?",
@@ -857,6 +865,10 @@
             "a": "Так. Оформлюємо з туристичною візою, VOA, KITAS, KITAP і будь-якою іншою візою."
           },
           {
+            "q": "У поліцейському регламенті згадано KITAS і KITAP. Як тоді з туристичною візою?",
+            "a": "Цей перелік у Perpol 5/2021 (зі змінами Perpol 2/2023) писали насамперед для тих, хто живе в Індонезії. Наші клієнти з туристичною візою та VOA отримують права в Satpas Polres Badung, і це звичайна поліцейська картка, внесена в базу. Ризику для вас немає: передоплати не беремо, а якщо права не видадуть, ви нічого не винні."
+          },
+          {
             "q": "Чи треба складати іспит?",
             "a": "Так. Як і вдома, без іспиту справжніх прав не буває: теорію та водіння складаєте в поліції Бадунга (Менгві), на місці й швидко. Спершу медогляд і психотест. Ми поруч і перекладаємо з індонезійської."
           },
@@ -1193,7 +1205,7 @@
           },
           {
             "title": "Tentukan hari",
-            "text": "Kami ke Polresta pada hari kerja pukul 10.00 dan Sabtu pukul 09.00."
+            "text": "Kami ke Polres Badung pada hari kerja pukul 10.00 dan Sabtu pukul 09.00."
           },
           {
             "title": "Bertemu di Polres Badung",
@@ -1231,6 +1243,10 @@
             "a": "Paspor dan visa yang masih berlaku. Bisa visa turis, VOA, KITAS, KITAP atau jenis visa lain. Data lain untuk formulir kami isi sendiri."
           },
           {
+            "q": "Perpol hanya menyebut KITAS dan KITAP. Kenapa pemegang visa turis bisa?",
+            "a": "Daftar dokumen di Perpol 5/2021 (diubah Perpol 2/2023) disusun untuk WNA yang tinggal di Indonesia. Dalam praktiknya, klien kami dengan visa turis dan VOA menerima SIM di Satpas Polres Badung: kartu resmi yang tercatat di sistem Polri, sama seperti milik WNI. Tidak ada uang muka; kalau SIM tidak terbit, klien tidak membayar apa pun."
+          },
+          {
             "q": "Berapa biaya SIM WNA di Bali?",
             "a": "Rp §P1§ per golongan: SIM C untuk motor atau SIM A untuk mobil. Keduanya Rp §P2§. Sudah termasuk biaya resmi, tes kesehatan, tes psikologi dan pendampingan."
           },
@@ -1240,7 +1256,7 @@
           },
           {
             "q": "Apakah harus ikut ujian?",
-            "a": "Ya, WNA tetap ikut ujian teori dan praktik di Polresta, langsung di tempat dan tidak lama. Sebelumnya ada tes kesehatan dan psikologi. Pendamping kami menerjemahkan semua instruksi petugas, jadi tamu atau karyawan asing Anda tidak bingung."
+            "a": "Ya, WNA tetap ikut ujian teori dan praktik di Polres Badung, langsung di tempat dan tidak lama. Sebelumnya ada tes kesehatan dan psikologi. Pendamping kami menerjemahkan semua instruksi petugas, jadi tamu atau karyawan asing Anda tidak bingung."
           },
           {
             "q": "Kapan dibayar?",
@@ -1259,12 +1275,12 @@
             "a": "5 tahun. Menjelang habis, hubungi kami untuk perpanjangan."
           },
           {
-            "q": "Bagaimana jika WNA belum bisa naik motor sendiri ke Polresta?",
+            "q": "Bagaimana jika WNA belum bisa naik motor sendiri ke Polres Badung?",
             "a": "Kami pesankan ojek atau mobil dari alamat penjemputan."
           },
           {
             "q": "Berapa hari sebelumnya harus daftar?",
-            "a": "Idealnya H-1, supaya formulir tamu Anda sempat kami siapkan. Jadwal kami ke Polresta: hari kerja pukul 10.00, Sabtu pukul 09.00."
+            "a": "Idealnya H-1, supaya formulir tamu Anda sempat kami siapkan. Jadwal kami ke Polres Badung: hari kerja pukul 10.00, Sabtu pukul 09.00."
           },
           {
             "q": "Bagaimana kalau terlambat atau batal datang?",
@@ -1338,12 +1354,12 @@
         "abroad_text": "Berdasarkan perjanjian ASEAN 1985, SIM Indonesia diakui di negara-negara tetangga. Aturan di lapangan bisa berbeda, jadi sebaiknya cek ketentuan negara tujuan dan selalu bawa paspor.",
         "page": "prava/",
         "soon": false,
-        "card": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polresta. Visa apa pun, bayar setelah SIM jadi.",
+        "card": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polres Badung. Visa apa pun, bayar setelah SIM jadi.",
         "card_image": "/assets/photos/scooter-800.webp",
         "nav": "SIM",
         "price_note": "",
         "points": [
-          "1–1,5 jam di Polresta",
+          "1–1,5 jam di Polres Badung",
           "Cukup paspor dan visa",
           "Bayar setelah SIM jadi"
         ]
@@ -1628,6 +1644,10 @@
           {
             "q": "Vizesiz girdim, başvurabilir miyim?",
             "a": "Turist vizesi, kapıda vize, KITAS ve KITAP ile yapıyoruz. Vizesiz 30 gün girişle geldiyseniz önce bize giriş damganızın fotoğrafını gönderin, teyit edip gün verelim."
+          },
+          {
+            "q": "Polis yönetmeliğinde KITAS ve KITAP yazıyor. Turist vizesiyle nasıl oluyor?",
+            "a": "Perpol 5/2021'deki (Perpol 2/2023 ile değişen) belge listesi Endonezya'da oturanlar düşünülerek yazılmış. Uygulamada turist vizesi ve kapıda vizeyle gelen müşterilerimiz ehliyetlerini Satpas Polres Badung'da alıyor: yerlilerin taşıdığı, polis sistemine kayıtlı kartın aynısı. Önceden bize güvenmeniz gerekmiyor: ön ödeme yok, ehliyet çıkmazsa hiçbir şey ödemezsiniz."
           },
           {
             "q": "Sınav var mı?",
@@ -2012,8 +2032,8 @@
             "a": "可以。旅游签、落地签、KITAS、KITAP 和其他签证我们都办。"
           },
           {
-            "q": "使馆指南里说要 KITAS，你们为什么能给游客办？",
-            "a": "指南里列的是居留人士的申请材料。我们实际一直在为持旅游签和落地签的客人办理。你不用先付钱来赌：驾照没拿到手，就不需要付款。"
+            "q": "警方规定和使馆指南里写的是 KITAS、KITAP，你们为什么能给游客办？",
+            "a": "警方规定（Perpol 5/2021，经 Perpol 2/2023 修订）列出的材料，主要是按在印尼居住的外国人来写的。实际上，我们持旅游签和落地签的客人都在 Mengwi 的 Satpas Polres Badung 拿到驾照，就是本地人用的那种、录入警方系统的正式卡。你不用先付钱来赌：驾照没拿到手，就不需要付款。"
           },
           {
             "q": "要考试吗？我不懂印尼语",

@@ -147,7 +147,7 @@ HOWTO = [
    ("h2","Langkahnya"),
    ("ol",["Hubungi kami lewat WhatsApp atau Telegram dan sebutkan golongan SIM.",
           "Kirim foto paspor dan visa.",
-          "Pilih hari: kami ke Polresta pada hari kerja pukul 10.00 dan Sabtu pukul 09.00.",
+          "Pilih hari: kami ke Polres Badung pada hari kerja pukul 10.00 dan Sabtu pukul 09.00.",
           "Di Satpas: tes kesehatan, tes psikologi, ujian teori dan praktik di tempat (cepat), lalu foto, sidik jari, dan tanda tangan. Kami bantu di setiap langkah.",
           "SIM dicetak hari itu juga. Bayar setelah SIM di tangan."]),
    ("h2","Ciri layanan yang jujur"),

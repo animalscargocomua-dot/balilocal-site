@@ -7,7 +7,7 @@
  },
  "В цену входят госпошлина, медосмотр, психотест, сопровождение в полиции и перевод. Платите только после того, как права у вас в руках.": {
   "uk": "У ціну входять держмито, медогляд, психотест, супровід у поліції та переклад. Платите тільки після того, як права у вас у руках.",
-  "id": "Harga sudah termasuk biaya resmi, tes kesehatan, tes psikologi, pendampingan di Polresta dan terjemahan. Bayar hanya setelah SIM ada di tangan Anda.",
+  "id": "Harga sudah termasuk biaya resmi, tes kesehatan, tes psikologi, pendampingan di Polres Badung dan terjemahan. Bayar hanya setelah SIM ada di tangan Anda.",
   "zh": "价格已含政府规费、体检、心理测试、警局全程陪同和现场翻译（英语）。驾照拿到手之后再付款。",
   "tr": "Fiyata resmî harç, sağlık kontrolü, psikolojik test, emniyette eşlik ve yerinde İngilizce çeviri dahil. Ödemeyi ehliyet elinize geçtikten sonra yaparsınız."
  },
@@ -49,7 +49,7 @@
  },
  "В полиции": {
   "uk": "У поліції",
-  "id": "Di Polresta",
+  "id": "Di Polres Badung",
   "zh": "警局停留",
   "tr": "Emniyette"
  },
@@ -225,7 +225,7 @@
  },
  "Объясняем всё на понятном языке и переводим в полиции.": {
   "uk": "Пояснюємо все зрозуміло й перекладаємо в поліції.",
-  "id": "Kami jelaskan semuanya dengan bahasa sederhana dan menerjemahkan di Polresta."
+  "id": "Kami jelaskan semuanya dengan bahasa sederhana dan menerjemahkan di Polres Badung."
  },
  "Кому подходит": {
   "uk": "Яка віза підходить",
@@ -291,7 +291,7 @@
  },
  "Пять шагов, большая часть которых занимает пару минут вашего времени.": {
   "uk": "У поліції ви проведете 1–1,5 години. Решта — кілька повідомлень.",
-  "id": "Di Polresta 1–1,5 jam. Selebihnya cukup lewat pesan.",
+  "id": "Di Polres Badung 1–1,5 jam. Selebihnya cukup lewat pesan.",
   "zh": "真正要你到场的只有一个上午，其余都在手机上完成。",
   "tr": "Yola çıkıp geleceğiniz tek yer emniyet. Gerisi birkaç mesaj."
  },
@@ -529,7 +529,7 @@
  },
  "Права за один визит в полицию": {
   "uk": "Права за один візит до поліції",
-  "id": "SIM dalam satu kunjungan ke Polresta",
+  "id": "SIM dalam satu kunjungan ke Polres Badung",
   "zh": "跑一趟警局，把驾照办好",
   "tr": "Emniyete tek ziyaret, ehliyet cebinizde"
  },
@@ -599,7 +599,7 @@
  },
  "Индонезийские права SIM C на байк и SIM A на машину за один визит в полицию. С любой визой, оплата после получения.": {
   "uk": "Індонезійські права SIM C на байк і SIM A на авто за один візит до поліції. З будь-якою візою, оплата після отримання.",
-  "id": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polresta. Visa apa pun, bayar setelah SIM jadi."
+  "id": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polres Badung. Visa apa pun, bayar setelah SIM jadi."
  },
  "Храм Танах-Лот с вертолёта": {
   "uk": "Храм Танах-Лот з гелікоптера",
@@ -699,7 +699,7 @@
  },
  "Как проходит день в полиции и что взять": {
   "uk": "Як проходить день у поліції і що взяти",
-  "id": "Alur di Polresta dan apa yang perlu dibawa",
+  "id": "Alur di Polres Badung dan apa yang perlu dibawa",
   "zh": "当天流程和需要带的东西",
   "tr": "Emniyette gün nasıl geçer, yanınıza ne alırsınız"
  },
@@ -877,7 +877,7 @@
  },
  "Запись в полицию, бронь вертолёта, время и адрес присылаем в чат.": {
   "uk": "Запис у поліцію, бронювання вертольота, час і адреса приходять вам у чат.",
-  "id": "Jadwal di Polresta, booking helikopter, jam dan alamat kami kirim lewat chat.",
+  "id": "Jadwal di Polres Badung, booking helikopter, jam dan alamat kami kirim lewat chat.",
   "zh": "警局预约、直升机座位、时间和地址，都发到聊天里。",
   "tr": "Emniyet günü, helikopter yeri, saat ve adres sohbete gelir."
  },
@@ -1039,7 +1039,7 @@
  },
  "в полицию едем в будни к 10:00 и в субботу к 9:00, день выбираем вместе": {
   "uk": "до поліції їдемо в будні на 10:00 і в суботу на 9:00, день обираємо разом",
-  "id": "kami ke Polresta hari kerja pukul 10.00 dan Sabtu pukul 09.00, hari dipilih bersama",
+  "id": "kami ke Polres Badung hari kerja pukul 10.00 dan Sabtu pukul 09.00, hari dipilih bersama",
   "zh": "我们工作日10:00、周六9:00去警局，日子一起定",
   "tr": "emniyete hafta içi 10:00’da, cumartesi 9:00’da gidiyoruz, günü birlikte seçiyoruz"
  },
