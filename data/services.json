@@ -1587,7 +1587,7 @@
           },
           {
             "title": "İki fotoğraf gönderin",
-            "text": "Pasaportun kimlik sayfası ve vizeniz. Formları bunlarla dolduruyoruz."
+            "text": "Pasaportun kimlik sayfası ve vizeniz. Vizesiz girdiyseniz giriş damgası. Formları bunlarla dolduruyoruz."
           },
           {
             "title": "Günü seçin",
@@ -1604,7 +1604,7 @@
         ],
         "documents": [
           "Pasaport",
-          "Vize"
+          "Vize ya da giriş damgası"
         ],
         "eligibility": [
           {
@@ -1623,9 +1623,9 @@
             "text": "onlar da oluyor."
           },
           {
-            "level": "q",
+            "level": "ok",
             "title": "Vizesiz giriş (30 gün)",
-            "text": "önce giriş damganızın fotoğrafını gönderin, günü teyit ettikten sonra gidelim."
+            "text": "oluyor. Vize yerine pasaporttaki giriş damgasının fotoğrafını gönderin."
           }
         ],
         "faq": [
@@ -1643,7 +1643,7 @@
           },
           {
             "q": "Vizesiz girdim, başvurabilir miyim?",
-            "a": "Turist vizesi, kapıda vize, KITAS ve KITAP ile yapıyoruz. Vizesiz 30 gün girişle geldiyseniz önce bize giriş damganızın fotoğrafını gönderin, teyit edip gün verelim."
+            "a": "Evet. 30 günlük vizesiz girişle gelen Türk vatandaşlarına da ehliyet aldırıyoruz. Vize yerine pasaportunuzdaki giriş damgasının fotoğrafını gönderin."
           },
           {
             "q": "Polis yönetmeliğinde KITAS ve KITAP yazıyor. Turist vizesiyle nasıl oluyor?",
@@ -1655,7 +1655,7 @@
           },
           {
             "q": "Toplam ne kadar öderim?",
-            "a": "Sınıf başına §P1§ rupi, SIM A ve SIM C birlikte §P2§ rupi. Resmî harç, sağlık kontrolü, psikolojik test ve eşlik dahil."
+            "a": "Türk vatandaşları için sınıf başına §P1§ rupi (yaklaşık §P1D§). İki sınıfı birlikte alacaksanız toplam fiyatı sohbette sorun. Resmî harç, sağlık kontrolü, psikolojik test ve eşlik dahil."
           },
           {
             "q": "Ne zaman ödüyorum?",

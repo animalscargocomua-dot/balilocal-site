@@ -157,6 +157,8 @@ collections:
           - { name: hero_image, label: Фото для главной (когда услуг несколько), widget: image, required: false }
           - { name: licence_price, label: "ЦЕНА ПРАВ за одну категорию, IDR (меняется сразу на всём сайте: цены, статьи, вопросы, Google-разметка). В текстах вместо суммы пишите §P1§", widget: number, value_type: int, i18n: duplicate }
           - { name: licence_price_both, label: "ЦЕНА ПРАВ за обе категории A + C, IDR (в текстах §P2§)", widget: number, value_type: int, i18n: duplicate }
+          - { name: licence_price_tr, label: "ЦЕНА ПРАВ для граждан Турции за одну категорию, IDR (только турецкая версия сайта)", widget: number, value_type: int, required: false, i18n: duplicate }
+          - { name: licence_price_both_tr, label: "ЦЕНА ПРАВ для граждан Турции за обе категории A + C, IDR (0 = на сайте «спросите в чате»)", widget: number, value_type: int, required: false, i18n: duplicate }
           - { name: usd_rate, label: "Курс рупии к доллару (обновляется автоматически каждый день)", widget: number, value_type: int, i18n: duplicate }
           - { name: years, label: Сколько лет работаем, widget: number, value_type: int, i18n: duplicate }
           - { name: reply_note, label: Подпись у формы (например «Отвечаем в течение часа»), widget: string, required: false }
