@@ -492,10 +492,10 @@ def org_ld(lang, desc):
            "description": desc, "logo": DOMAIN + "/assets/brand/avatar-red.png", "image": DOMAIN + "/assets/photos/traffic-1200.jpg",
            "telephone": "+" + wa, "email": s.get("email") or None, "priceRange": f"IDR {P1:,}–{P2:,}",
            "areaServed": [{"@type": "AdministrativeArea", "name": "Badung"}, {"@type": "AdministrativeArea", "name": "Bali"}],
-           "address": {"@type": "PostalAddress", "addressLocality": "Mengwi", "addressRegion": "Bali", "addressCountry": "ID"},
+           "address": {"@type": "PostalAddress", "addressLocality": "Canggu", "addressRegion": "Bali", "addressCountry": "ID"},
            "knowsLanguage": ["ru", "en"],
            "parentOrganization": {"@type": "Organization", "name": "Canggu Scooter Lessons", "sameAs": "https://www.google.com/maps?cid=9529025021105414956"},
-           "sameAs": ["https://wa.me/" + wa, "https://t.me/" + tg],
+           "sameAs": ["https://wa.me/" + wa, "https://t.me/" + tg, "https://www.instagram.com/gobalilocal/", "https://www.threads.com/@gobalilocal"],
            "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + wa, "availableLanguage": ["Russian", "English", "Ukrainian", "Indonesian", "Turkish", "Chinese"]}],
            "makesOffer": [{"@type": "Offer", "price": str(P1), "priceCurrency": "IDR", "itemOffered": {"@type": "Service", "name": n}} for n in ("SIM C (motorcycle licence)", "SIM A (car licence)")]}
     biz = {k: v for k, v in biz.items() if v is not None}
@@ -549,7 +549,7 @@ def prava(lang):
 {cta_html(lang)}'''
     title = (tr('Водительские права на Бали (SIM A и SIM C) за один визит — BaliLocal', 'How to Get a Driving License in Bali as a Foreigner (SIM C/A) | BaliLocal'))
     desc = (tr('Оформляем индонезийские права иностранцам 6 лет: SIM C на байк и SIM A на машину. Запись, документы, сопровождение и перевод в полиции Бадунга (Менгви). §P1§ рупий, оплата после получения.', 'Riding a scooter on an IDP without a motorcycle class? Get an Indonesian SIM C or SIM A at Polres Badung in one visit. IDR §P1§, pay after issue.'))
-    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": fill_prices(desc, lang), "url": DOMAIN + url('prava', lang), "serviceType": "Indonesian driving licence (SIM) for foreigners", "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
               "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
     write(url('prava', lang), page(lang, 'prava', url('prava', lang), title, desc, body, ld=[svc_ld, faq_ld(s['faq'])], crumbs=crumbs))
 
