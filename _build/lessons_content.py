@@ -19,7 +19,7 @@ L = {
   lic_h="Lessons teach you to ride. A licence makes it legal.",
   lic_p="To ride on public roads in Indonesia you need a licence that covers motorbikes. We also arrange the local SIM C: IDR §P1§, paid once the card is in your hands.", lic_a="About the SIM C licence",
   faq_h="Before <b>you book</b>",
-  cta_h="Pick a day, <b>we'll bring the scooter</b>", cta_p="Tell us where you're staying and whether you've ever ridden. We reply in English and Russian."),
+  cta_h="Pick a day, <b>we'll bring the scooter</b>", cta_p="Tell us where you're staying and whether you've ever ridden. We reply in your language."),
 'ru': dict(
   title="Уроки вождения скутера на Бали с нуля — BaliLocal",
   desc="Научим ездить на скутере на Бали: 2 часа один на один с инструктором, скутер и защита включены. От §L1§ рупий, бесплатно заберём из Чангу, Переренана и Умаласа.",
@@ -38,7 +38,7 @@ L = {
   lic_h="Умеете ездить? Остались права",
   lic_p="На дорогах Индонезии для скутера нужны права с мотоциклетной категорией. Местные SIM C оформляем тоже мы: §P1§ рупий, оплата после получения.", lic_a="Подробнее о правах",
   faq_h="Что спрашивают <b>перед уроком</b>",
-  cta_h="Напишите, <b>когда вам удобно</b>", cta_p="Расскажите, где живёте и ездили ли раньше. Подберём время. Отвечаем по-русски и по-английски."),
+  cta_h="Напишите, <b>когда вам удобно</b>", cta_p="Расскажите, где живёте и ездили ли раньше. Подберём время. Отвечаем на вашем языке."),
 'uk': dict(
   title="Навчання їзді на скутері на Балі для новачків | BaliLocal",
   desc="Приватні уроки їзди на скутері на Балі: інструктор, скутер, шолом і захист у ціні. Урок 2 години, §L1§ рупій. Безкоштовно заберемо з Чангу, Переренана й Умаласу.",
@@ -57,7 +57,7 @@ L = {
   lic_h="А що з правами?",
   lic_p="Щоб їздити дорогами Індонезії, потрібні права з категорією на мотоцикл. Можемо оформити місцеві SIM C: §P1§ рупій, платите після отримання.", lic_a="Як оформити SIM C",
   faq_h="Питання <b>новачків</b>",
-  cta_h="Готові <b>спробувати?</b>", cta_p="Напишіть район, зручний день і чи маєте досвід. Відповідаємо російською та англійською."),
+  cta_h="Готові <b>спробувати?</b>", cta_p="Напишіть район, зручний день і чи маєте досвід. Відповідаємо вашою мовою."),
 'id': dict(
   title="Les Motor Matic di Bali untuk WNA Pemula | BaliLocal",
   desc="Les privat motor matic untuk WNA di Bali: 2 jam, satu instruktur satu murid, motor dan pelindung tersedia. Mulai Rp§L1§, jemput gratis di Canggu, Pererenan dan Umalas.",
@@ -76,7 +76,7 @@ L = {
   lic_h="Sudah bisa naik motor? Lanjut urus SIM",
   lic_p="Berkendara di jalan umum wajib memiliki SIM yang sesuai. Kami juga mengurus SIM C untuk WNA: Rp§P1§, dibayar setelah SIM terbit.", lic_a="Syarat dan biaya SIM C",
   faq_h="Yang sering <b>ditanyakan</b>",
-  cta_h="Atur jadwal <b>les pertama</b>", cta_p="Kirim lokasi, hari yang diinginkan dan pengalaman murid. Kami membalas dalam bahasa Inggris dan Rusia."),
+  cta_h="Atur jadwal <b>les pertama</b>", cta_p="Kirim lokasi, hari yang diinginkan dan pengalaman murid. Kami membalas dalam bahasa Anda."),
 'tr': dict(
   title="Bali’de Scooter Dersi: Sıfırdan, Birebir | BaliLocal",
   desc="Hiç motor kullanmadıysanız Bali’de scooter öğrenin. 2 saatlik birebir ders, scooter, kask ve dizlik dahil. §L1§ rupi, Canggu, Pererenan ve Umalas’tan ücretsiz alıyoruz.",
@@ -95,7 +95,7 @@ L = {
   lic_h="Sürmeyi öğrendiniz, bir de ehliyet kaldı",
   lic_p="Endonezya’da yola çıkmak için motosiklet sınıfı ehliyet gerekir, B sınıfı bunu karşılamaz. Yerel SIM C’yi de biz çıkarıyoruz: §P1§ rupi, ödeme kart elinize geçince.", lic_a="SIM C ehliyeti hakkında",
   faq_h="Dersten <b>önce sorulanlar</b>",
-  cta_h="Gün seçin, <b>scooter’ı biz getirelim</b>", cta_p="Nerede kaldığınızı ve daha önce kullanıp kullanmadığınızı yazın. İngilizce ve Rusça yanıt veriyoruz."),
+  cta_h="Gün seçin, <b>scooter’ı biz getirelim</b>", cta_p="Nerede kaldığınızı ve daha önce kullanıp kullanmadığınızı yazın. Sizin dilinizde yanıt veriyoruz."),
 'zh': dict(
   title="巴厘岛学骑摩托车：零基础一对一踏板车课 | BaliLocal",
   desc="没骑过摩托车也能学。一对一教练课每节 2 小时，含踏板车、头盔和护具，§L1§ 印尼盾起，仓古、佩雷雷南、乌玛拉斯免费接。",
@@ -114,5 +114,5 @@ L = {
   lic_h="会骑了，还差一张驾照",
   lic_p="在印尼的公共道路上骑踏板车，需要摩托车类别的驾照。当地的 SIM C 我们也能办：§P1§ 印尼盾，拿到驾照后付款。", lic_a="了解 SIM C 驾照",
   faq_h="上课前<b>常问的</b>",
-  cta_h="挑个日子，<b>车我们带来</b>", cta_p="告诉我们你住在哪里、以前骑过没有。我们用英语和俄语回复。"),
+  cta_h="挑个日子，<b>车我们带来</b>", cta_p="告诉我们你住在哪里、以前骑过没有。我们用您的语言回复。"),
 }
