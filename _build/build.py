@@ -410,7 +410,7 @@ def portal_html(lang):
         page_url = svc_href(lang, x); h = page_url or svc_chat(lang, x)
         pf = x.get('price_from') or 0
         own = f' data-own="{esc(x["id"])}"' if x.get('whatsapp') and not page_url else ''  # site.js: phone bar shows only this WhatsApp
-        price = (f'{tr("от", "from")} {money(pf, lang)} IDR' + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '')) if pf else tr("Цена по запросу в чате", "Ask for the price in chat")
+        price = (f'{tr("от", "from")} {money(pf, lang)} IDR' + (f' {usd(pf)}' if usd(pf) else '') + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '')) if pf else tr("Цена по запросу в чате", "Ask for the price in chat")
         pts = ''.join(f'<li>{esc(pt)}</li>' for pt in (x.get('points') or []))
         out += (f'<a class="choice" href="{esc(h)}"{" rel=noopener" if h.startswith("http") else ""}{own} data-reveal>{card_img(x)}<div class="in"><span class="chip ok">{tr("Работает", "Open now")}</span>'
                 f'<h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("summary") or x.get("tagline") or "")}</p>{f"<ul>{pts}</ul>" if pts else ""}'
@@ -424,7 +424,7 @@ def home(lang):
     stats = [(f'{n_live} ' + tr('услуги' if n_live < 5 else 'услуг', 'services'), tr('работают', 'open now') + (f', {tr("ещё", "")} {len(soon)} {tr("готовим", "on the way")}' if soon else '')),
              (money(s['price_from'], lang), tr('рупий за права', 'rupiah for a licence') + f' ({usd(s["price_from"])})')]
     if hs and not hs.get('soon') and hs.get('price_from'):
-        stats.append((tr('от', 'from') + ' ' + money(hs['price_from'], lang), tr('рупий за место в вертолёте', 'rupiah for a helicopter seat')))
+        stats.append((tr('от', 'from') + ' ' + money(hs['price_from'], lang), tr('рупий за место в вертолёте', 'rupiah for a helicopter seat') + f' ({usd(hs["price_from"])})'))
     stats.append((tr('6 языков', '6 languages'), tr('пишите на своём, ответим на нём же', 'write in yours, we reply in it')))
     why = [(tr("Права выдаёт полиция", "Licences come from the police"), tr("Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы.", "The SIM card is printed by the Indonesian police (POLRI). It's an official document from their database.")),
            (tr("Платите после получения", "Pay after you get it"), tr("За права никакой предоплаты. Не выдали, значит вы ничего не платите.", "No deposit for a licence. If it isn't issued, you pay nothing.")),
