@@ -114,8 +114,8 @@
   "tr": "Gelmek zor olursa size motosiklet taksi ya da araba çağırırız."
  },
  "Оформляем индонезийские права SIM C на байк и SIM A на машину для иностранцев, в том числе с туристической визой. Записываем, готовим бумаги, едем с вами в полицию и переводим.": {
-  "uk": "Місцеве посвідчення SIM C на байк або SIM A на авто з будь-якою візою. Ми записуємо в поліцію Бадунга (Менгві), заповнюємо анкету й перекладаємо біля кожного віконця.",
-  "id": "Kami mengurus SIM C untuk motor dan SIM A untuk mobil bagi warga asing, dengan visa apa pun. Pendaftaran, formulir dan pendampingan di Polres Badung kami tangani."
+  "uk": "Місцеве посвідчення SIM C на байк або SIM A на авто, зокрема з туристичною візою. Ми записуємо в поліцію Бадунга (Менгві), заповнюємо анкету й перекладаємо біля кожного віконця.",
+  "id": "Kami mengurus SIM C untuk motor dan SIM A untuk mobil bagi warga asing, termasuk pemegang visa turis dan VOA. Pendaftaran, formulir dan pendampingan di Polres Badung kami tangani."
  },
  "рупий": {
   "uk": "рупій",
@@ -264,7 +264,7 @@
   "id": "Pembuatan SIM WNA di Bali: SIM C & SIM A | BaliLocal"
  },
  "Индонезийские права на Бали за один визит в полицию, обычно за утро: SIM C на байк и SIM A на машину, туристам тоже. От §P1§ рупий, оплата после получения.": {
-  "uk": "Як отримати права на Балі іноземцю: SIM C на байк і SIM A на авто з будь-якою візою. §P1S§ рупій, оплата після видачі.",
+  "uk": "Як отримати права на Балі іноземцю: SIM C на байк і SIM A на авто, зокрема з туристичною візою. §P1S§ рупій, оплата після видачі.",
   "id": "Jasa pembuatan SIM untuk WNA di Polres Badung: SIM C dan SIM A, semua jenis visa. Rp §P1S§, bayar setelah SIM terbit."
  },
  "Индонезийские права SIM, образец с размытыми данными": {
@@ -597,9 +597,9 @@
   "uk": "Маршрути і ціни",
   "id": "Rute dan harga"
  },
- "Индонезийские права SIM C на байк и SIM A на машину за один визит в полицию. С любой визой, оплата после получения.": {
-  "uk": "Індонезійські права SIM C на байк і SIM A на авто за один візит до поліції. З будь-якою візою, оплата після отримання.",
-  "id": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polres Badung. Visa apa pun, bayar setelah SIM jadi."
+ "Индонезийские права SIM C на байк и SIM A на машину за один визит в полицию. В том числе с туристической визой, оплата после получения.": {
+  "uk": "Індонезійські права SIM C на байк і SIM A на авто за один візит до поліції. І з туристичною візою, оплата після отримання.",
+  "id": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polres Badung. Termasuk visa turis, bayar setelah SIM jadi."
  },
  "Храм Танах-Лот с вертолёта": {
   "uk": "Храм Танах-Лот з гелікоптера",
@@ -1060,5 +1060,17 @@
   "id": "BaliLocal dikelola sekolah mengemudi Canggu Scooter Lessons. Tim yang sama mengajar WNA naik motor dan mendampingi pembuatan SIM Indonesia.",
   "zh": "BaliLocal 背后是长谷的驾驶学校 Canggu Scooter Lessons，同一个团队教外国人骑车，也帮他们办印尼驾照。",
   "tr": "BaliLocal'ın arkasında Canggu'daki sürüş okulu Canggu Scooter Lessons var. Aynı ekip yabancılara scooter sürmeyi öğretiyor ve Endonezya ehliyetlerini çıkarıyor."
+ },
+ "6 языков": {
+  "uk": "6 мов",
+  "id": "6 bahasa",
+  "zh": "6 种语言",
+  "tr": "6 dil"
+ },
+ "пишите на своём, ответим на нём же": {
+  "uk": "пишіть своєю, відповімо нею ж",
+  "id": "chat dalam bahasa Anda, kami balas dengan bahasa yang sama",
+  "zh": "用你的语言留言，我们用同一种语言回复",
+  "tr": "kendi dilinizde yazın, aynı dilde yanıtlayalım"
  }
 }

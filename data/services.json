@@ -196,7 +196,7 @@
         "abroad_text": "Индонезийский SIM признают страны АСЕАН по соглашению 1985 года. Летите дальше в Таиланд или Вьетнам — берите права с собой. Правила на месте у каждой страны свои, поэтому перед поездкой проверьте условия и возьмите паспорт.",
         "page": "prava/",
         "soon": false,
-        "card": "Индонезийские права SIM C на байк и SIM A на машину за один визит в полицию. С любой визой, оплата после получения.",
+        "card": "Индонезийские права SIM C на байк и SIM A на машину за один визит в полицию. В том числе с туристической визой, оплата после получения.",
         "card_image": "/assets/photos/scooter-800.webp",
         "nav": "Права",
         "price_note": "",
@@ -461,8 +461,8 @@
           },
           {
             "level": "ok",
-            "title": "Any other visa",
-            "text": "we can do it too. We do it for everyone."
+            "title": "Not sure about your visa?",
+            "text": "send us a photo of it before your trip and we'll tell you."
           }
         ],
         "faq": [
@@ -476,7 +476,7 @@
           },
           {
             "q": "Can I get one on a tourist visa or visa on arrival?",
-            "a": "Yes. We do licences for tourist visas, VOA, KITAS, KITAP and any other visa type."
+            "a": "Yes. We do licences for tourist visas, VOA, KITAS and KITAP. You pay only once the card is issued, and you can check your case with us before you fly."
           },
           {
             "q": "The police rules list KITAS and KITAP. Why can tourists get one?",
@@ -582,7 +582,7 @@
         "abroad_text": "An Indonesian SIM is recognised across ASEAN under a 1985 agreement, so the same card works for a Thailand or Vietnam trip. Local rules still vary, so check the country you're heading to and keep your passport with the licence.",
         "page": "prava/",
         "soon": false,
-        "card": "A real Indonesian SIM C (scooter) or SIM A (car) in one visit to the police, on any visa. You pay once it is in your hands.",
+        "card": "A real Indonesian SIM C (scooter) or SIM A (car) in one visit to the police, on a tourist visa, VOA or KITAS. You pay once it is in your hands.",
         "card_image": "/assets/photos/scooter-800.webp",
         "nav": "Licence",
         "price_note": "",
@@ -968,7 +968,7 @@
         "abroad_text": "Індонезійський SIM визнають країни АСЕАН за угодою 1985 року, тож у подорож до Таїланду чи В’єтнаму можна взяти ту саму картку. Правила в кожній країні свої, тому перед поїздкою перевірте умови й тримайте паспорт поруч із правами.",
         "page": "prava/",
         "soon": false,
-        "card": "Індонезійські права SIM C на байк і SIM A на авто за один візит до поліції. З будь-якою візою, оплата після отримання.",
+        "card": "Індонезійські права SIM C на байк і SIM A на авто за один візит до поліції. І з туристичною візою, оплата після отримання.",
         "card_image": "/assets/photos/scooter-800.webp",
         "nav": "Права",
         "price_note": "",
@@ -1240,7 +1240,7 @@
         "faq": [
           {
             "q": "Apa syarat membuat SIM untuk WNA di Bali?",
-            "a": "Paspor dan visa yang masih berlaku. Bisa visa turis, VOA, KITAS, KITAP atau jenis visa lain. Data lain untuk formulir kami isi sendiri."
+            "a": "Paspor dan visa yang masih berlaku. Bisa visa turis, VOA, KITAS atau KITAP. Data lain untuk formulir kami isi sendiri."
           },
           {
             "q": "Perpol hanya menyebut KITAS dan KITAP. Kenapa pemegang visa turis bisa?",
@@ -1354,7 +1354,7 @@
         "abroad_text": "Berdasarkan perjanjian ASEAN 1985, SIM Indonesia diakui di negara-negara tetangga. Aturan di lapangan bisa berbeda, jadi sebaiknya cek ketentuan negara tujuan dan selalu bawa paspor.",
         "page": "prava/",
         "soon": false,
-        "card": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polres Badung. Visa apa pun, bayar setelah SIM jadi.",
+        "card": "SIM C untuk motor atau SIM A untuk mobil, selesai dalam satu kali datang ke Polres Badung. Termasuk visa turis, bayar setelah SIM jadi.",
         "card_image": "/assets/photos/scooter-800.webp",
         "nav": "SIM",
         "price_note": "",
@@ -2014,8 +2014,8 @@
           },
           {
             "level": "ok",
-            "title": "其他签证",
-            "text": "同样可以办。国内有没有驾照、是什么准驾车型，都不影响。"
+            "title": "不确定自己的签证？",
+            "text": "出发前把签证照片发给我们确认。国内有没有驾照、是什么准驾车型，都不影响。"
           }
         ],
         "faq": [
@@ -2029,7 +2029,7 @@
           },
           {
             "q": "拿旅游签或落地签可以办吗？",
-            "a": "可以。旅游签、落地签、KITAS、KITAP 和其他签证我们都办。"
+            "a": "可以。旅游签、落地签、KITAS、KITAP 我们都办。拿到驾照才付款，出发前也可以先发签证照片问我们。"
           },
           {
             "q": "警方规定和使馆指南里写的是 KITAS、KITAP，你们为什么能给游客办？",
@@ -2131,7 +2131,7 @@
         "abroad_text": "根据 1985 年东盟驾照互认协定，印尼驾照在东盟其他九国同样被承认。下一站去泰国或越南，还是这张卡。各国执行细节会变，出发前请再确认，并随身带好护照。",
         "page": "prava/",
         "soon": false,
-        "card": "印尼警方签发的正式驾照：摩托车 SIM C 或汽车 SIM A。任何签证都能办，拿到手再付款。",
+        "card": "印尼警方签发的正式驾照：摩托车 SIM C 或汽车 SIM A。旅游签、落地签也能办，拿到手再付款。",
         "card_image": "/assets/photos/scooter-800.webp",
         "nav": "驾照",
         "price_note": "",

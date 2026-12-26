@@ -24,7 +24,7 @@ N = [
     ("ul",["Шлем — самая частая причина остановки. Штраф до 250 000 рупий, а SNI-шлем стоит дешевле.",
            "Права и STNK держите при себе: на рейде их могут забрать до оплаты штрафа или проверки.",
            "Если прав с категорией A нет, это отдельный штраф до 1 000 000 рупий."]),
-    ("p","Права на байк мы оформляем иностранцам с любой визой за 1–1,5 часа в полиции Бадунга (Менгви), карточка в тот же день, оплата после получения."),
+    ("p","Права на байк мы оформляем иностранцам, в том числе с туристической визой, за 1–1,5 часа в полиции Бадунга (Менгви), карточка в тот же день, оплата после получения."),
    ]),
   en=dict(
    title="Sunset Road raid, Bali: 46 riders ticketed, Australian fined for no helmet",
@@ -38,7 +38,7 @@ N = [
     ("p","Officers also held 18 motorbikes, 22 STNK registration papers and 6 driving licences. It was a Sunday-night operation aimed at illegal street racing, detikBali reports; the police spokesman framed it as cutting night-time crashes and urged riders to wear SNI-standard helmets."),
     ("h2","Our take"),
     ("p","Helmets were the headline, but every stop is also a document check. A helmet fine tops out at IDR 250,000; riding without a licence for the class is up to IDR 1,000,000, and an IDP without a motorcycle class doesn't count."),
-    ("p","Staying in Bali for more than a few weeks? We get foreigners on any visa an Indonesian SIM C in one visit to Polres Badung, same day, pay after you have it."),
+    ("p","Staying in Bali for more than a few weeks? We get foreigners on tourist visas, VOA or KITAS an Indonesian SIM C in one visit to Polres Badung, same day, pay after you have it."),
    ]),
   uk=dict(
    title="Рейд на Sunset Road на Балі: 46 штрафів, австралієць без шолома",
@@ -50,7 +50,7 @@ N = [
     ("p","Більшість порушень стосувалися шоломів: 37 місцевих водіїв і той самий австралієць. Ще по чотири випадки — номерні знаки та нестандартні вихлопи. Поліція затримала 18 байків, 22 техпаспорти STNK і 6 посвідчень водія."),
     ("h2","Як не потрапити під такий рейд"),
     ("ol",["Шолом SNI на водієві й пасажирі.","Техпаспорт STNK у байку.","Права з категорією A. Українські права без цієї категорії на байку не рахуються."]),
-    ("p","Індонезійські права ми оформлюємо іноземцям з будь-якою візою, за один візит до поліції Бадунга (Менгві). Оплата після отримання."),
+    ("p","Індонезійські права ми оформлюємо іноземцям, зокрема з туристичною візою, за один візит до поліції Бадунга (Менгві). Оплата після отримання."),
    ]),
   tr=dict(
    title="Sunset Road’da Gece Denetimi: 46 Sürücüye Ceza | Bali",
@@ -89,7 +89,7 @@ N = [
     ("table",[["Pelanggaran","Jumlah"],["Tanpa helm","37 WNI + 1 WNA"],["TNKB tidak sesuai","4"],["Knalpot tidak sesuai spesifikasi","4"]]),
     ("p","Barang bukti yang diamankan: 6 SIM, 22 STNK dan 18 sepeda motor. Menurut Kasi Humas Polresta Denpasar, penertiban yang digelar Minggu malam ini menyasar potensi balap liar dan bertujuan menekan kecelakaan pada malam hari."),
     ("h2","Untuk pemilik rental"),
-    ("p","Sediakan helm SNI untuk setiap tamu, pastikan STNK ada di motor dan knalpot standar. Tamu asing yang belum punya SIM C bisa kami bantu urus dengan visa apa pun, cukup satu kunjungan ke Polres Badung."),
+    ("p","Sediakan helm SNI untuk setiap tamu, pastikan STNK ada di motor dan knalpot standar. Tamu asing yang belum punya SIM C bisa kami bantu urus, termasuk pemegang visa turis dan VOA, cukup satu kunjungan ke Polres Badung."),
    ])),
 
  dict(slug="operasi-lilin-agung-2026-new-year", date="2026-12-18", guide="fines",
@@ -110,7 +110,7 @@ N = [
     ("p","В новогоднюю ночь ещё 124 человека встанут в местах скопления людей в Денпасаре и Бадунге: площадь Пупутан, монумент Баджра Сандхи, парк Луминтанг и пляж Кута. На учениях отдельно отрабатывали регулирование движения и патрули на дорогах к туристическим зонам."),
     ("h2","Что это значит для вас"),
     ("p","Полиция говорит о профилактике и мягком подходе, отдельно о штрафах для иностранцев не сообщалось. Но патрулей и постов на дорогах к пляжам и центрам будет больше, а значит и шанс, что вас остановят. Возьмите с собой права нужной категории и STNK байка."),
-    ("p","Если прав на байк нет, их можно сделать до праздников. Мы оформляем SIM C иностранцам с любой визой: 1–1,5 часа в полиции Бадунга (Менгви), карточка в тот же день. Полиция принимает по будням, так что лучше успеть до 24 декабря."),
+    ("p","Если прав на байк нет, их можно сделать до праздников. Мы оформляем SIM C иностранцам, в том числе с туристической визой: 1–1,5 часа в полиции Бадунга (Менгви), карточка в тот же день. Мы едем в полицию в будни в 10:00 и в субботу в 9:00, а в праздники окно закрыто, так что лучше успеть до 24 декабря."),
    ]),
   en=dict(
    title="Bali Christmas & New Year 2026/27: police operation Lilin Agung, 23 Dec – 3 Jan",
@@ -124,7 +124,7 @@ N = [
     ("p","On New Year's Eve the extra officers cover crowd spots including Puputan Badung square, Bajra Sandhi monument, Lumintang city park and Kuta Beach. The drill also rehearsed traffic management and patrols on roads leading to tourist areas."),
     ("h2","For riders"),
     ("p","Police describe the approach as preventive and humane, and said nothing specific about fines for foreigners. Still, more patrols on beach and nightlife roads mean more chances of being stopped. Carry a licence with the motorbike class and the bike's STNK."),
-    ("p","No motorbike licence yet? We get Indonesian SIM C done for foreigners on any visa, same day. Police licensing runs on weekdays, so aim for before 24 December."),
+    ("p","No motorbike licence yet? We get Indonesian SIM C done for foreigners on tourist visas, VOA or KITAS, same day. We go to the station on weekdays at 10:00 and Saturdays at 9:00, and the office closes for the holidays, so aim for before 24 December."),
    ]),
   uk=dict(
    title="Новий рік на Балі: операція Lilin Agung з 23 грудня по 3 січня",
@@ -137,7 +137,7 @@ N = [
     ("h2","Що взяти з собою"),
     ("ol",["Права з категорією A, якщо їдете на байку.","Техпаспорт байка STNK.","Шолом, і для пасажира теж."]),
     ("p","Поліція обіцяє профілактичний підхід, про штрафи для іноземців окремо не говорили. Але постів на дорогах до пляжів більше."),
-    ("p","Ми оформлюємо індонезійські права іноземцям з будь-якою візою, за 1–1,5 години в поліції Бадунга (Менгві). До свят ще можна встигнути: поліція приймає в будні."),
+    ("p","Ми оформлюємо індонезійські права іноземцям, зокрема з туристичною візою, за 1–1,5 години в поліції Бадунга (Менгві). До свят ще можна встигнути: їдемо в поліцію в будні о 10:00 і в суботу о 9:00."),
    ]),
   tr=dict(
    title="Bali’de Yılbaşı Denetimi: Lilin Agung 23 Aralık – 3 Ocak",
@@ -162,7 +162,7 @@ N = [
     ("ul",["全岛设 31 个岗点：安保 16 个，服务 10 个，综合 5 个。","重点关注 109 处旅游景点。","跨年夜在登巴萨和巴东县另加派 124 人，包括库塔海滩和 Puputan Badung 广场。"]),
     ("h2","跨年夜怎么出行"),
     ("p","通往海滩和景区的路上会有疏导和巡逻。去看烟花尽量早出发，喝了酒就叫车。自己骑车的话，驾照、头盔、STNK 三样都带上。警方强调行动以预防和劝导为主，没有提到专门针对外国人的处罚。"),
-    ("p","驾照窗口只在工作日上午开放，节前要办 SIM C，请尽早联系我们约时间。"),
+    ("p","我们工作日上午 10:00、周六上午 9:00 去警局办证，节假日窗口不开，节前要办 SIM C，请尽早联系我们约时间。"),
    ]),
   id=dict(
    title="Operasi Lilin Agung 2026 Bali: 23 Desember–3 Januari, 3.763 personel",
@@ -175,7 +175,7 @@ N = [
     ("h2","Malam tahun baru"),
     ("p","124 personel tambahan disiagakan di titik keramaian Denpasar dan Badung, antara lain Lapangan Puputan Badung, Monumen Bajra Sandhi, Taman Kota Lumintang dan Pantai Kuta. Pengaturan arus lalu lintas dan patroli menuju kawasan wisata juga disiapkan."),
     ("h2","Untuk pemilik rental dan vila"),
-    ("p","Ingatkan tamu asing untuk membawa SIM sesuai golongan, STNK dan helm. Tamu yang belum punya SIM bisa kami bantu urus SIM C atau SIM A dengan visa apa pun, satu kunjungan ke Polres Badung, sebaiknya sebelum 24 Desember."),
+    ("p","Ingatkan tamu asing untuk membawa SIM sesuai golongan, STNK dan helm. Tamu yang belum punya SIM bisa kami bantu urus SIM C atau SIM A, termasuk pemegang visa turis dan VOA, satu kunjungan ke Polres Badung, sebaiknya sebelum 24 Desember."),
    ])),
  dict(slug="zebra-agung-2026-foreigners", date="2026-11-16", guide="fines",
   sources=[("ANTARA News, 16.11.2026", "https://en.antaranews.com/news/442883/bali-police-chief-urges-foreigners-to-obey-traffic-laws"),
@@ -195,7 +195,7 @@ N = [
            "Штрафов с камер ETLE стало примерно на 38% больше."]),
     ("h2","Что это значит, если вы ездите на байке"),
     ("p","Операция закончилась, но камеры и обычные посты никуда не делись. Без прав нужной категории штраф по закону до 1 000 000 рупий, без шлема ещё до 250 000. Подробно все суммы мы разобрали в статье про штрафы."),
-    ("p","Мы оформляем индонезийские права иностранцам, с любой визой. Нужны фото паспорта и визы, в полиции Бадунга (Менгви) вы проводите 1–1,5 часа и уезжаете с карточкой в тот же день."),
+    ("p","Мы оформляем индонезийские права иностранцам, в том числе с туристической визой. Нужны фото паспорта и визы, в полиции Бадунга (Менгви) вы проводите 1–1,5 часа и уезжаете с карточкой в тот же день."),
    ]),
   en=dict(
    title="Zebra Agung 2026: Bali police check foreign riders the same as locals",
@@ -210,7 +210,7 @@ N = [
     ("table",[["Bali, Jan–Oct 2026","Figure"],["Traffic accidents","8,151 (+20% year on year)"],["Deaths","449"],["Injured","10,878"],["ETLE camera enforcement","about +38%"]]),
     ("h2","The IDP question"),
     ("p","Police did not say whether officers would look at International Driving Permits specifically. What the law checks is simple: do you hold a licence for the class you are riding? Many IDPs have no motorcycle class, and many travel insurers look at the same thing after a crash."),
-    ("p","If you are staying a while, an Indonesian SIM C settles it. We get it done for foreigners on any visa: you send photos of your passport and visa, spend 1–1.5 hours at Polres Badung and leave with the card the same day."),
+    ("p","If you are staying a while, an Indonesian SIM C settles it. We get it done for foreigners on tourist visas, VOA or KITAS: you send photos of your passport and visa, spend 1–1.5 hours at Polres Badung and leave with the card the same day."),
    ]),
   uk=dict(
    title="Zebra Agung 2026: поліція Балі перевіряла іноземців так само, як місцевих",
@@ -225,7 +225,7 @@ N = [
     ("p","За січень–жовтень 2026 на острові сталося 8 151 ДТП, на 20% більше, ніж торік. Загинули 449 людей, постраждали 10 878. Штрафів з камер ETLE стало приблизно на 38% більше."),
     ("h2","Що з українськими правами"),
     ("p","Поліція окремо про посвідчення іноземців не говорила. Але для штрафу важить одне: чи є у вас права саме тієї категорії, на якій ви їдете. Якщо в українських правах або міжнародному посвідченні немає категорії A, на байку це порушення."),
-    ("p","Ми оформлюємо індонезійські права іноземцям з будь-якою візою. Від вас фото паспорта і візи, в поліції Бадунга (Менгві) 1–1,5 години, картка в той самий день."),
+    ("p","Ми оформлюємо індонезійські права іноземцям, зокрема з туристичною візою. Від вас фото паспорта і візи, в поліції Бадунга (Менгві) 1–1,5 години, картка в той самий день."),
    ]),
   tr=dict(
    title="Zebra Agung 2026: Bali Polisi Yabancılara Ayrıcalık Yok Dedi",
@@ -267,7 +267,7 @@ N = [
     ("ul",["8.151 kecelakaan, naik 20% dibanding periode yang sama 2025.","449 orang meninggal, 10.878 luka-luka.","Penindakan lewat ETLE naik sekitar 38%."]),
     ("h2","Untuk pemilik rental dan vila"),
     ("p","Tamu asing yang kena tilang atau kecelakaan tanpa SIM yang sesuai sering ikut menyusahkan pemilik motor. Untuk tamu jangka panjang, SIM Indonesia adalah jalan paling aman."),
-    ("p","Kami mengurus SIM C dan SIM A untuk WNA dengan visa apa pun. Cukup foto paspor dan visa, 1–1,5 jam di Polres Badung, SIM jadi di hari yang sama."),
+    ("p","Kami mengurus SIM C dan SIM A untuk WNA, termasuk pemegang visa turis dan VOA. Cukup foto paspor dan visa, 1–1,5 jam di Polres Badung, SIM jadi di hari yang sama."),
    ])),
 
  dict(slug="loud-exhaust-raid-badung-foreigners", date="2026-12-04", guide="fines",
@@ -285,7 +285,7 @@ N = [
     ("ul",["Байк берёте вы, значит и останавливают вас. За нестандартный выхлоп по закону № 22/2009 (ст. 285) штраф до 250 000 рупий.",
            "На посту обычно проверяют всё сразу: выхлоп, шлем, техпаспорт STNK и права. Каждое нарушение считается отдельно.",
            "Перед арендой послушайте байк. Если он ревёт, просите другой."]),
-    ("p","Из всего списка права решаются быстрее всего. Мы оформляем SIM C иностранцам с любой визой, за один визит в полицию Бадунга (Менгви), оплата после получения."),
+    ("p","Из всего списка права решаются быстрее всего. Мы оформляем SIM C иностранцам, в том числе с туристической визой, за один визит в полицию Бадунга (Менгви), оплата после получения."),
    ]),
   en=dict(
    title="Bali loud exhaust raid: 61 bikes seized, 25 riders were foreigners",
@@ -300,7 +300,7 @@ N = [
     ("ul",["Start the bike and listen. A modified exhaust can be fined up to IDR 250,000 under Law 22/2009, article 285.",
            "Check the STNK (registration paper) is with the bike.",
            "At a checkpoint the officer looks at everything at once: exhaust, helmet, STNK and your licence class. Each one is a separate fine."]),
-    ("p","The licence part is the easiest to fix for good. We sort out an Indonesian SIM C for foreigners on any visa in one visit to Polres Badung, and you pay only after you have it."),
+    ("p","The licence part is the easiest to fix for good. We sort out an Indonesian SIM C for foreigners on tourist visas, VOA or KITAS in one visit to Polres Badung, and you pay only after you have it."),
    ]),
   uk=dict(
    title="Рейд на гучні вихлопи на Балі: 25 іноземців серед 61 водія",
@@ -314,7 +314,7 @@ N = [
     ("ol",["Заведіть його і послухайте. Штраф за нестандартний вихліп до 250 000 рупій (закон № 22/2009, ст. 285).",
            "Перевірте, що з байком є техпаспорт STNK.",
            "Майте права з категорією A. Без неї окремий штраф до 1 000 000 рупій, а страховка після аварії може не заплатити."]),
-    ("p","Індонезійські права ми оформлюємо іноземцям з будь-якою візою, за один візит до поліції Бадунга (Менгві). Оплата після отримання."),
+    ("p","Індонезійські права ми оформлюємо іноземцям, зокрема з туристичною візою, за один візит до поліції Бадунга (Менгві). Оплата після отримання."),
    ]),
   tr=dict(
    title="Bali’de Gürültülü Egzoz Operasyonu: 61 Motora El Konuldu",
@@ -353,7 +353,7 @@ N = [
     ("ul",["Pastikan knalpot standar dan STNK selalu ada di motor.",
            "Tanyakan SIM tamu. Tamu tanpa SIM golongan C berisiko ditilang (Pasal 281 UU 22/2009) dan motornya ikut tertahan.",
            "Arahkan tamu jangka panjang untuk membuat SIM Indonesia."]),
-    ("p","Kami mengurus SIM C untuk WNA dengan visa apa pun dalam satu kunjungan ke Polres Badung. Pemilik rental dan vila bisa langsung mengarahkan tamunya ke kami."),
+    ("p","Kami mengurus SIM C untuk WNA, termasuk pemegang visa turis dan VOA, dalam satu kunjungan ke Polres Badung. Pemilik rental dan vila bisa langsung mengarahkan tamunya ke kami."),
    ])),
 
  dict(slug="pecatu-tourist-staged-crash-ticketed", date="2026-12-04", updated="2026-12-25", guide="fines",
@@ -373,7 +373,7 @@ N = [
     ("p","Сумму штрафа издание не называет. По закону верхние границы такие: до 250 000 рупий за шлем и права не с собой, до 500 000 за отсутствие STNK."),
     ("p","Агентство ANTARA со ссылкой на ту же пресс-службу называет другую статью: 283 вместе со 106 ч. 1, то есть опасная езда, которая мешает другим на дороге. По ней закон допускает штраф до 750 000 рупий или до 3 месяцев ареста. Какие статьи вошли в итоговый протокол, полиция отдельно не уточняла."),
     ("h2","Вывод"),
-    ("p","Номер байка ведёт к прокату, а прокат к вам. Если вы ездите по Бали, пусть хотя бы документы будут в порядке. Права SIM C мы оформляем иностранцам с любой визой за 1–1,5 часа в полиции, без предоплаты."),
+    ("p","Номер байка ведёт к прокату, а прокат к вам. Если вы ездите по Бали, пусть хотя бы документы будут в порядке. Права SIM C мы оформляем иностранцам, в том числе с туристической визой, за 1–1,5 часа в полиции, без предоплаты."),
    ]),
   en=dict(
    title="Tourist ticketed after staging a scooter crash for a 'bad day in Bali' video",
@@ -388,7 +388,7 @@ N = [
     ("ul",["Riding without a helmet (Law 22/2009, article 291(1)).","Article 288(1) and (2): the vehicle registration (STNK) and producing a driving licence when asked."]),
     ("p","The report does not give the amount. The legal maximums are IDR 250,000 for the helmet, IDR 500,000 for the STNK and IDR 250,000 for not showing a licence."),
     ("p","ANTARA, quoting the same police spokesman, names a different basis: article 283 with 106(1), riding in a way that endangers others. That one carries up to IDR 750,000 or three months. Police have not said which articles ended up on the final ticket."),
-    ("p","The takeaway is plain: rental plates are traceable. If you ride in Bali, carry a licence that covers it. We get Indonesian SIMs for foreigners on any visa, same day, pay after you receive it."),
+    ("p","The takeaway is plain: rental plates are traceable. If you ride in Bali, carry a licence that covers it. We get Indonesian SIMs for foreigners on tourist visas, VOA or KITAS, same day, pay after you receive it."),
    ]),
   uk=dict(
    title="Турист у Пекату впустив байк заради відео і отримав штраф",
@@ -401,7 +401,7 @@ N = [
     ("h2","Які статті"),
     ("table",[["Про що стаття","Стаття закону № 22/2009","Максимум, рупій"],["Шолом","291 ч. 1","250 000"],["Техпаспорт STNK","288 ч. 1","500 000"],["Показати права на вимогу","288 ч. 2","250 000"]]),
     ("p","Скільки саме він заплатив, у новині не сказано. У таблиці верхні межі за законом. ANTARA з посиланням на ту саму пресслужбу називає ще статтю 283 разом зі 106 ч. 1 — небезпечна їзда, до 750 000 рупій або до 3 місяців арешту. Які статті потрапили в остаточний протокол, поліція не уточнювала."),
-    ("p","Якщо ви живете на Балі довше кількох тижнів, простіше один раз зробити місцеві права. Ми оформлюємо їх іноземцям з будь-якою візою, оплата тільки після отримання."),
+    ("p","Якщо ви живете на Балі довше кількох тижнів, простіше один раз зробити місцеві права. Ми оформлюємо їх іноземцям, зокрема з туристичною візою, оплата тільки після отримання."),
    ]),
   tr=dict(
    title="Bali’de Video İçin Sahte Kaza Yapan Turiste Ceza",
@@ -428,7 +428,7 @@ N = [
     ("h2","罚的是哪几条"),
     ("ul",["第 291 条第 1 款：没戴头盔。","第 288 条第 1、2 款：涉及行驶证（STNK）和随身携带驾照。"]),
     ("p","报道没有公布具体金额。对应的法定上限分别是 25 万、50 万和 25 万印尼盾。另据安塔拉通讯社引述同一位警方发言人，适用的是第 283 条结合第 106 条第 1 款，即危险驾驶，最高可罚 75 万印尼盾或拘留 3 个月。最终罚单写了哪几条，警方没有进一步说明。"),
-    ("p","租来的车同样能追到人。拍照拍视频请停在路边，骑车时头盔、行驶证和驾照都别落下。还没有当地驾照，可以找我们办 SIM C，任何签证都行。"),
+    ("p","租来的车同样能追到人。拍照拍视频请停在路边，骑车时头盔、行驶证和驾照都别落下。还没有当地驾照，可以找我们办 SIM C，旅游签、落地签也行。"),
    ]),
   id=dict(
    title="WNA sengaja jatuhkan motor sewaan di Pecatu demi konten, berujung tilang",
@@ -442,6 +442,6 @@ N = [
     ("h2","Pasal yang dikenakan"),
     ("p","Tilang Pasal 291 ayat 1 (tanpa helm) serta Pasal 288 ayat 1 dan 2 UU Lalu Lintas tentang STNK dan SIM, menurut Kabardewata. ANTARA, mengutip Kasi Humas yang sama, menyebut Pasal 283 jo Pasal 106 ayat 1 tentang mengemudi secara membahayakan, dengan ancaman denda paling banyak Rp750.000 atau kurungan 3 bulan."),
     ("h2","Pelajaran untuk penyewa motor"),
-    ("p","Motor yang disewakan selalu bisa dilacak sampai ke pemiliknya. Pastikan tamu memakai helm dan punya SIM sesuai golongan. Kami membantu tamu WNA membuat SIM C atau SIM A dengan visa apa pun, cukup satu kunjungan ke Polres Badung (Mengwi)."),
+    ("p","Motor yang disewakan selalu bisa dilacak sampai ke pemiliknya. Pastikan tamu memakai helm dan punya SIM sesuai golongan. Kami membantu tamu WNA membuat SIM C atau SIM A, termasuk pemegang visa turis dan VOA, cukup satu kunjungan ke Polres Badung (Mengwi)."),
    ])),
 ]
