@@ -94,6 +94,18 @@
   }, true);
 })();
 
+// Analytics: clicks on the riding school's Google reviews link -> GA4 "school_reviews_click", Clarity, Yandex goal
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-out="school_reviews"]');
+    if (!a) return;
+    var ev = { page_path: location.pathname, page_lang: document.documentElement.lang, transport_type: 'beacon' };
+    if (window.gtag) window.gtag('event', 'school_reviews_click', ev);
+    if (window.clarity) window.clarity('event', 'school_reviews_click');
+    if (window.ym && window.ymId) window.ym(window.ymId, 'reachGoal', 'school_reviews_click', ev);
+  }, true);
+})();
+
 // Remember a language the visitor picked by hand, so auto-language never overrides it
 (function () {
   document.querySelectorAll('.lang a[hreflang]').forEach(function (a) {
