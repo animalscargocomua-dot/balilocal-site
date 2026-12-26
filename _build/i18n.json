@@ -1043,10 +1043,22 @@
   "zh": "我们工作日10:00、周六9:00去警局，日子一起定",
   "tr": "emniyete hafta içi 10:00’da, cumartesi 9:00’da gidiyoruz, günü birlikte seçiyoruz"
  },
- "Права оформляем вместе с нашим партнёром, школой вождения на Бали: он занимается правами для иностранцев уже 6 лет. Запись на права — через наши WhatsApp и Telegram.": {
-  "uk": "Наш партнер — школа водіння на Балі, яка вже 6 років допомагає іноземцям з правами. Записуєтеся ви через нас: WhatsApp або Telegram.",
-  "id": "Pengurusan SIM kami jalankan bersama mitra, sebuah sekolah mengemudi di Bali yang sudah 6 tahun mengurus SIM untuk WNA. Pendaftaran tetap lewat WhatsApp atau Telegram kami.",
-  "zh": "我们的合作伙伴是巴厘岛的一所驾驶学校，为外国人办驾照已有6年。预约请直接通过我们的 WhatsApp 或 Telegram。",
-  "tr": "Ehliyet işlerinde, 6 yıldır yabancılara ehliyet çıkaran Bali'deki bir sürüş okuluyla ortak çalışıyoruz. Randevu için bize WhatsApp veya Telegram'dan yazmanız yeterli."
+ "BaliLocal — проект школы вождения Canggu Scooter Lessons: права оформляет та же команда, что учит ездить на скутере. У школы 5,0 в Google по 1 289 отзывам (на 26.12.2026). Их оставляют ученики школы, и они об уроках, а не о правах.": {
+  "uk": "BaliLocal належить школі водіння Canggu Scooter Lessons. Права вам оформлює та сама команда, яка вчить їздити. Школа має 5,0 у Google за 1 289 відгуками (на 26.12.2026): це відгуки учнів про уроки, не про права.",
+  "id": "BaliLocal adalah proyek sekolah mengemudi Canggu Scooter Lessons; tim yang mengajar naik motor juga yang mendampingi pengurusan SIM. Sekolah ini bernilai 5,0 di Google dari 1.289 ulasan (26.12.2026), ditulis murid tentang les, bukan tentang SIM.",
+  "zh": "BaliLocal 是驾驶学校 Canggu Scooter Lessons 旗下的项目：教您骑车的团队，也就是陪您办驾照的团队。学校在 Google 上评分 5.0，共 1,289 条评价（2026年12月26日），评价来自学员，内容是驾驶课，不是驾照服务。",
+  "tr": "BaliLocal, Canggu Scooter Lessons sürüş okulunun bir projesidir: size sürmeyi öğreten ekip, ehliyet işlemlerinizde de yanınızda. Okulun Google puanı 1.289 yorumla 5,0 (26.12.2026); yorumlar öğrencilerden geliyor ve derslerle ilgili, ehliyetle değil."
+ },
+ "Отзывы школы в Google": {
+  "uk": "Відгуки школи в Google",
+  "id": "Ulasan sekolah di Google",
+  "zh": "查看学校的 Google 评价",
+  "tr": "Okulun Google yorumları"
+ },
+ "За BaliLocal стоит школа вождения Canggu Scooter Lessons. Мы учим иностранцев ездить на скутере и делаем им индонезийские права, одной командой.": {
+  "uk": "BaliLocal — це школа водіння Canggu Scooter Lessons: одна команда і навчає іноземців їздити, і допомагає з індонезійськими правами.",
+  "id": "BaliLocal dikelola sekolah mengemudi Canggu Scooter Lessons. Tim yang sama mengajar WNA naik motor dan mendampingi pembuatan SIM Indonesia.",
+  "zh": "BaliLocal 背后是长谷的驾驶学校 Canggu Scooter Lessons，同一个团队教外国人骑车，也帮他们办印尼驾照。",
+  "tr": "BaliLocal'ın arkasında Canggu'daki sürüş okulu Canggu Scooter Lessons var. Aynı ekip yabancılara scooter sürmeyi öğretiyor ve Endonezya ehliyetlerini çıkarıyor."
  }
 }
