@@ -1072,5 +1072,29 @@
   "id": "chat dalam bahasa Anda, kami balas dengan bahasa yang sama",
   "zh": "用你的语言留言，我们用同一种语言回复",
   "tr": "kendi dilinizde yazın, aynı dilde yanıtlayalım"
+ },
+ "Наш офис": {
+  "uk": "Наш офіс",
+  "id": "Kantor kami",
+  "zh": "我们的办公室",
+  "tr": "Ofisimiz"
+ },
+ "Напишите заранее, и скажем, когда вас ждать.": {
+  "uk": "Напишіть заздалегідь, і ми скажемо, коли на вас чекати.",
+  "id": "Kabari kami dulu, nanti kami sampaikan kapan bisa mampir.",
+  "zh": "来之前先发消息，我们告诉你什么时候过来。",
+  "tr": "Gelmeden önce yazın, ne zaman uğrayabileceğinizi söyleyelim."
+ },
+ "Где выдают права": {
+  "uk": "Де видають права",
+  "id": "Tempat SIM diterbitkan",
+  "zh": "驾照在哪里签发",
+  "tr": "Ehliyet nerede veriliyor"
+ },
+ "в полиции, не у нас в офисе:": {
+  "uk": "у поліції, а не в нашому офісі:",
+  "id": "di kantor polisi, bukan di kantor kami:",
+  "zh": "在警局，而不是我们办公室：",
+  "tr": "emniyette, bizim ofiste değil:"
  }
 }
