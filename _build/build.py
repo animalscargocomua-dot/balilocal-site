@@ -199,6 +199,8 @@ if os.path.exists('assets/photos/sizes.json'): PH_H = json.load(open('assets/pho
 def h1_txt(x):
     """Heading text; in Chinese adds break points so a line never splits a word (CSS uses keep-all)."""
     return re.sub('(巴厘岛|办理)', r'\1<wbr>', esc(x))
+STATS = json.load(open('data/stats.json'))
+STATS_L = {'ru': 'Настройки статистики', 'uk': 'Налаштування статистики', 'en': 'Statistics choice', 'id': 'Pilihan statistik', 'tr': 'İstatistik tercihi', 'zh': '统计设置'}
 LANG_JS = '''<script>(function(){try{var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|google|bing|yandex|lighthouse|headless|preview/i.test(u))return;var S=["ru","uk","en","id","tr","zh"],cur=document.documentElement.lang,ls=localStorage;var want=ls.getItem("lang");if(!want){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(c=="ua")c="uk";if(S.indexOf(c)>-1){want=c;break}}}if(!want||want==cur)return;var a=document.querySelector('link[rel=alternate][hreflang="'+want+'"]');if(a){try{if(document.referrer)sessionStorage.setItem("blRef",document.referrer)}catch(e){}location.replace(new URL(a.href).pathname+location.search+location.hash)}}catch(e){}})()</script>'''
 def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_img='/assets/photos/traffic-1200.jpg'):
     t = T[lang]
@@ -219,15 +221,22 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
         crumb_html = '<nav class="crumbs" aria-label="' + (tr('Навигация', 'Breadcrumb')) + '">' + '<span>/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page" style="margin:0">{esc(n)}</span>' for i, (n, u) in enumerate(crumbs)) + '</nav>'
     body = body.replace('{{CRUMBS}}', crumb_html)
     ga = S['ru'].get('ga4_id') or ''; ym = S['ru'].get('yandex_metrika_id') or ''
-    analytics = ''
-    if re.fullmatch(r'GTM-[A-Z0-9]+', ga): analytics += f'<script async src="https://www.googletagmanager.com/gtm.js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());</script>'
-    elif re.fullmatch(r'G-[A-Z0-9]+', ga): analytics += f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}");</script>'
+    # Google, Clarity and Metrica start from one place, so that the visitor's choice (assets/choice.js) covers them all
+    tags = ''
+    if re.fullmatch(r'(GTM|G)-[A-Z0-9]+', ga):
+        tags += f'add("https://www.googletagmanager.com/{"gtm.js" if ga.startswith("GTM") else "gtag/js"}?id={ga}");w.dataLayer=w.dataLayer||[];w.gtag=function(){{dataLayer.push(arguments)}};gtag("js",new Date());' + ('' if ga.startswith('GTM') else f'gtag("config","{ga}");')
     cl = S['ru'].get('clarity_id') or ''
-    if re.fullmatch(r'[a-z0-9]{6,20}', cl): analytics += f'<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{cl}");</script>'
+    if re.fullmatch(r'[a-z0-9]{6,20}', cl): tags += f'w.clarity=w.clarity||function(){{(w.clarity.q=w.clarity.q||[]).push(arguments)}};add("https://www.clarity.ms/tag/{cl}");'
+    if re.fullmatch(r'\d+', str(ym)): tags += f'w.ym=w.ym||function(){{(w.ym.a=w.ym.a||[]).push(arguments)}};w.ym.l=1*new Date();add("https://mc.yandex.ru/metrika/tag.js");w.ymId={ym};ym({ym},"init",{{clickmap:true,trackLinks:true,accurateTrackBounce:true}});'
+    analytics = ''
     for k, name in (('yandex_verification', 'yandex-verification'), ('bing_verification', 'msvalidate.01')):
         v = S['ru'].get(k) or ''
         if re.fullmatch(r'[A-Za-z0-9_-]{8,64}', v): analytics += f'<meta name="{name}" content="{v}">'
-    if re.fullmatch(r'\d+', str(ym)): analytics += f'<script>(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");window.ymId={ym};ym({ym},"init",{{clickmap:true,trackLinks:true,accurateTrackBounce:true}});</script>'
+    if tags:
+        wait = '||(!c&&/^Europe\\//.test(z))' if STATS.get('ask_europe') else ''
+        analytics += ('<script>(function(w,d){function add(u){var s=d.createElement("script");s.async=1;s.src=u;d.head.appendChild(s)}'
+            f'w.blLoad=function(){{w.blLoad=null;{tags}}};var c="",z="",n=navigator;try{{c=localStorage.getItem("blStats")||"";z=Intl.DateTimeFormat().resolvedOptions().timeZone}}catch(e){{}}'
+            f'if(!c&&(n.globalPrivacyControl||n.doNotTrack=="1"))c="no";w.blNo=c=="no";if(!(w.blNo{wait}))w.blLoad()}})(window,document)</script>')
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -263,10 +272,10 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <div><h4>{t["learn"]}</h4><ul>{ft_links(["guides", "news", "faq"])}</ul></div>
 <div><h4 lang="en">BaliLocal</h4><ul>{ft_links(["about", "contact"])}</ul></div>
 </div>
-<div class="legal"><span>© BaliLocal · <a href="{url("privacy", lang)}">{PRIVACY[lang][0]}</a></span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
+<div class="legal"><span>© BaliLocal · <a href="{url("privacy", lang)}">{PRIVACY[lang][0]}</a> · <button type="button" class="linkbtn" data-stats-choice>{STATS_L[lang]}</button></span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
 </div></footer>
 <div class="mbar" aria-hidden="true">{chat_buttons(lang, sm=True).replace("<a ", "<a tabindex=\"-1\" ")}</div>
-<script src="/assets/site.js?v={VERSION}" defer></script><script src="/assets/count.js" defer></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5d90ee9739fc4fbc882c1102fb6f2122"}}'></script>
+<script src="/assets/site.js?v={VERSION}" defer></script><script src="/assets/choice.js?v={VERSION}"{" data-ask" if STATS.get("ask_europe") else ""} defer></script><script src="/assets/count.js?v={VERSION}" defer></script><script>if(!window.blNo){{var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{{"token": "5d90ee9739fc4fbc882c1102fb6f2122"}}');document.body.appendChild(b)}}</script>
 </body>
 </html>
 '''
@@ -817,7 +826,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261226v2'
+VERSION = '20261226v3'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

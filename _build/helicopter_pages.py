@@ -11,7 +11,8 @@ import html, json, os
 DOMAIN = "https://gobalilocal.com"
 BASE = {"ru": "/ru/helicopter/", "en": "/helicopter/", "uk": "/uk/helicopter/", "id": "/id/helicopter/", "tr": "/tr/helicopter/", "zh": "/zh/helicopter/"}
 LOCALE = {"ru": "ru_RU", "en": "en_US", "uk": "uk_UA", "id": "id_ID", "tr": "tr_TR", "zh": "zh_CN"}
-V = "10"
+V = "11"
+ASK = " data-ask" if json.load(open("data/stats.json")).get("ask_europe") else ""
 
 # Скрипт «открыть на языке телефона» берём из основного сайта, чтобы логика была одна
 import re as _re
@@ -76,7 +77,8 @@ def page(lang, slug, title, desc, body, og_img="cabin-uluwatu", route=None, ld=N
 <footer id="ftr" class="ftr"></footer>
 <script src="/helicopter/data.js?v={V}"></script>
 <script src="/helicopter/main.js?v={V}"></script>
-<script src="/assets/count.js" defer></script>
+<script src="/assets/choice.js?v={V}"{ASK} defer></script>
+<script src="/assets/count.js?v={V}" defer></script>
 </body>
 </html>
 """
