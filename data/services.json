@@ -115,6 +115,14 @@
           {
             "q": "Как добраться до полиции?",
             "a": "Если неудобно ехать самому, вызовем вам такси: на мопеде или на машине, как хотите. Просто скажите, откуда вас забрать."
+          },
+          {
+            "q": "За сколько нужно записаться?",
+            "a": "Лучше за день: напишите нам накануне, и мы договоримся о времени. В полицию едем в будни к 10:00 и в субботу к 9:00."
+          },
+          {
+            "q": "Что, если я опоздаю или не смогу прийти?",
+            "a": "Ничего страшного: перенесём на другой день бесплатно. Предоплаты нет, поэтому вы ничего не теряете."
           }
         ],
         "why_title": "Почему с нами проще",
@@ -489,6 +497,14 @@
           {
             "q": "I don't ride yet. How do I get to the station?",
             "a": "We'll book you a scooter taxi or a car from wherever you're staying. Just send us the pickup point."
+          },
+          {
+            "q": "How far ahead should I book?",
+            "a": "A day ahead is best: message us the day before and we'll agree on a time. We go to the station on weekdays at 10:00 and on Saturdays at 9:00."
+          },
+          {
+            "q": "What if I'm late or can't make it?",
+            "a": "No problem: we move you to another day for free. There's no prepayment, so you lose nothing."
           }
         ],
         "why_title": "The real cost of riding without one",
@@ -863,6 +879,14 @@
           {
             "q": "Я ще не їжджу сам. Як дістатися до поліції?",
             "a": "Замовимо вам таксі на мопеді або машину від вашого житла. Просто надішліть точку, звідки забрати."
+          },
+          {
+            "q": "За скільки треба записатися?",
+            "a": "Краще за день: напишіть нам напередодні, і ми домовимося про час. До поліції їдемо в будні на 10:00 і в суботу на 9:00."
+          },
+          {
+            "q": "Що, якщо я запізнюся або не зможу прийти?",
+            "a": "Нічого страшного: перенесемо на інший день безкоштовно. Передоплати немає, тож ви нічого не втрачаєте."
           }
         ],
         "why_title": "Скільки коштує їзда без прав",
@@ -1237,6 +1261,14 @@
           {
             "q": "Bagaimana jika WNA belum bisa naik motor sendiri ke Polresta?",
             "a": "Kami pesankan ojek atau mobil dari alamat penjemputan."
+          },
+          {
+            "q": "Berapa hari sebelumnya harus daftar?",
+            "a": "Sebaiknya sehari sebelumnya: hubungi kami sehari sebelum, kita sepakati jamnya. Kami ke Polresta hari kerja pukul 10.00 dan Sabtu pukul 09.00."
+          },
+          {
+            "q": "Bagaimana kalau terlambat atau batal datang?",
+            "a": "Tidak masalah: kami jadwalkan ulang ke hari lain tanpa biaya. Tidak ada uang muka, jadi Anda tidak rugi apa pun."
           }
         ],
         "why_title": "Risiko berkendara tanpa SIM",
@@ -1611,6 +1643,14 @@
           {
             "q": "你们会说中文吗？",
             "a": "目前用英语和俄语沟通。用翻译软件写几句简单英语就够了，要准备的东西也只有护照和签证。"
+          },
+          {
+            "q": "需要提前多久预约？",
+            "a": "最好提前一天：前一天联系我们，约好时间。我们工作日10:00、周六9:00去警局。"
+          },
+          {
+            "q": "迟到或来不了怎么办？",
+            "a": "没关系，免费改到别的日子。我们不收预付款，您不会有任何损失。"
           }
         ],
         "why_title": "没有驾照，代价在哪里",
