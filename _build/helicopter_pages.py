@@ -62,7 +62,7 @@ def page(lang, slug, title, desc, body, og_img="cabin-uluwatu", route=None, ld=N
 <meta property="og:image" content="{DOMAIN}/helicopter/images/{og_img}-l.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c131b">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Unbounded:wght@600&display=swap">
 <link rel="stylesheet" href="/helicopter/style.css?v={V}">
