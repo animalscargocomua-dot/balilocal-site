@@ -1,6 +1,6 @@
 # BaliLocal
 
-> BaliLocal (gobalilocal.com) gets foreigners an Indonesian driving licence (SIM) in Bali: SIM C for motorbikes and scooters, SIM A for cars. Applications are handled in person at the police licensing office of Polresta Denpasar. Content on this site is available in English, Russian, Ukrainian, Indonesian and Simplified Chinese.
+> BaliLocal (gobalilocal.com) gets foreigners an Indonesian driving licence (SIM) in Bali: SIM C for motorbikes and scooters, SIM A for cars. Applications are handled in person at the police licensing office of Polresta Denpasar. Content on this site is available in English, Russian, Ukrainian, Indonesian, Turkish and Simplified Chinese.
 
 Key facts (checked 19 December 2026; prices can change, see the licence page for the current figures):
 
@@ -34,6 +34,7 @@ Key facts (checked 19 December 2026; prices can change, see the licence page for
 - [Российские права на Бали: действуют ли, нужно ли МВУ (RU)](https://gobalilocal.com/ru/guides/russian-licence-in-bali/)
 - [Как научиться ездить на байке на Бали (RU)](https://gobalilocal.com/ru/guides/learn-to-ride-scooter-bali/)
 - [Права на Бали за один день: законно ли, тайские права (RU)](https://gobalilocal.com/ru/guides/one-day-licence-legal/)
+- [Türk ehliyeti Bali’de geçerli mi: uluslararası sürücü belgesi ve 125 cc kuralı (TR)](https://gobalilocal.com/tr/guides/turkish-licence-in-bali/)
 - [中国驾照在巴厘岛能用吗：国际驾照与印尼驾照 (ZH)](https://gobalilocal.com/zh/guides/chinese-licence-in-bali/)
 
 ## Other languages
@@ -41,4 +42,5 @@ Key facts (checked 19 December 2026; prices can change, see the licence page for
 - [Русский](https://gobalilocal.com/ru/license/)
 - [Українська](https://gobalilocal.com/uk/license/)
 - [Bahasa Indonesia](https://gobalilocal.com/id/license/)
+- [Türkçe](https://gobalilocal.com/tr/license/)
 - [简体中文](https://gobalilocal.com/zh/license/)

@@ -5,7 +5,7 @@ GitHub Actions runs it on every push, so edits made in /admin go live without ma
 import json, html, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 import guides_content as GC
-import guides_zh
+import guides_zh, guides_tr
 import news_content as NC
 import lessons_content as LC
 from details import DETAILS, PRIVACY
@@ -22,26 +22,26 @@ for _l in V:
             _x['price_from'] = P1
             for _i, _pl in enumerate(_x.get('plans', [])): _pl['price'] = P2 if (_i == 2 or '+' in _pl.get('name', '')) else P1
 esc = lambda s: html.escape(str(s or ''), quote=True)
-GC.G += guides_zh.G
-LANGS = ('en', 'ru', 'uk', 'id', 'zh')
+GC.G += guides_zh.G + guides_tr.G
+LANGS = ('en', 'ru', 'uk', 'id', 'tr', 'zh')
 UPDATED = '2026-12-19'
 LASTMOD = {}
 def human_date(d, lang):
     y, m, dd = d.split('-')
     if lang == 'zh': return f'{int(y)} 年 {int(m)} 月 {int(dd)} 日'
     return f"{int(dd)} {MONTHS[lang].split()[int(m) - 1]} {y}"
-UPDATED_H = {'ru': '19 декабря 2026', 'en': '19 December 2026', 'uk': '19 грудня 2026', 'id': '19 Desember 2026', 'zh': '2026 年 12 月 19 日'}
-OG_LOCALE = {'ru': 'ru_RU', 'en': 'en_US', 'uk': 'uk_UA', 'id': 'id_ID', 'zh': 'zh_CN'}
-LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID', 'zh': '中文'}
+UPDATED_H = {'ru': '19 декабря 2026', 'en': '19 December 2026', 'uk': '19 грудня 2026', 'id': '19 Desember 2026', 'tr': '19 Aralık 2026', 'zh': '2026 年 12 月 19 日'}
+OG_LOCALE = {'ru': 'ru_RU', 'en': 'en_US', 'uk': 'uk_UA', 'id': 'id_ID', 'tr': 'tr_TR', 'zh': 'zh_CN'}
+LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID', 'tr': 'TR', 'zh': '中文'}
 
 # Dec 19: English is the main language at the root; Russian moved to /ru/. All slugs are English.
-PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id', 'zh': '/zh'}
+PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id', 'tr': '/tr', 'zh': '/zh'}
 SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/', 'lessons': '/scooter-lessons/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
-GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence', 'cnlic': 'chinese-licence-in-bali', 'learn': 'learn-to-ride-scooter', 'rulearn': 'learn-to-ride-scooter-bali', 'renew': 'renew-indonesian-licence', 'rufast': 'one-day-licence-legal'}
+GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence', 'cnlic': 'chinese-licence-in-bali', 'trlic': 'turkish-licence-in-bali', 'learn': 'learn-to-ride-scooter', 'rulearn': 'learn-to-ride-scooter-bali', 'renew': 'renew-indonesian-licence', 'rufast': 'one-day-licence-legal'}
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
-NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita', 'zh': '资讯'}
-MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'}
+NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita', 'tr': 'Haberler', 'zh': '资讯'}
+MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember', 'tr': 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'}
 hdate = human_date
 def gpath(g): return f"{PFX[g['lang']]}/guides/{GSLUG[g['group']]}/"
 # Old addresses -> (page, language). The build writes a redirect page at each one.
@@ -51,9 +51,9 @@ OLD = {'/prava/': ('prava', 'ru'), '/uslugi/': ('services', 'ru'), '/o-nas/': ('
        '/id/sim/': ('prava', 'id'), '/id/layanan/': ('services', 'id'), '/id/tentang/': ('about', 'id'), '/id/kontak/': ('contact', 'id'),
        '/guides/index-en.html': ('guides', 'en'), '/guides/index-uk.html': ('guides', 'uk'), '/guides/index-id.html': ('guides', 'id')}
 url = lambda key, lang: R[key][lang]
-GUIDES_IN = {'ru': 'Статьи на русском', 'en': 'Guides in English', 'uk': 'Статті українською', 'id': 'Artikel bahasa Indonesia', 'zh': '中文指南'}
+GUIDES_IN = {'ru': 'Статьи на русском', 'en': 'Guides in English', 'uk': 'Статті українською', 'id': 'Artikel bahasa Indonesia', 'tr': 'Türkçe rehberler', 'zh': '中文指南'}
 
-# Page text is written as tr("русский", "English"); Ukrainian, Indonesian and Chinese come from _build/i18n.json, keyed by the Russian text.
+# Page text is written as tr("русский", "English"); Ukrainian, Indonesian, Turkish and Chinese come from _build/i18n.json, keyed by the Russian text.
 CUR = 'ru'
 TRX = json.load(open(os.path.join(os.path.dirname(__file__), 'i18n.json')))
 def tr(ru, en):
@@ -94,6 +94,14 @@ T = {
    credits='Foto', updated='Diperbarui', by='Penulis: tim BaliLocal, 6 tahun mengurus SIM untuk warga asing.',
    sources='Sumber', guides='Artikel', services='Layanan', learn='Info', mainmenu='Menu utama', sample='contoh SIM',
    best='lebih hemat', read='Baca', idr_word='rupiah'),
+ 'tr': dict(nav=[('prava', 'Ehliyet'), ('services', 'Hizmetler'), ('guides', 'Rehber'), ('faq', 'Sorular'), ('about', 'Hakkımızda'), ('contact', 'İletişim')],
+   write='Bize yazın', skip='İçeriğe geç', menu='Menü', home='Ana sayfa',
+   wa='WhatsApp’tan yazın', tg='Telegram’dan yazın',
+   soon='Yakında', ask='Sohbette sorun', all_faq='Tüm sorular', all_guides='Tüm rehberler',
+   footer_note='Ehliyeti Endonezya polisi (POLRI) verir. BaliLocal evrakı hazırlar, gününüzü ayarlar ve emniyete sizinle gelir.',
+   credits='Fotoğraflar', updated='Güncelleme:', by='Yazan: BaliLocal ekibi, 6 yıldır yabancılara Endonezya ehliyeti aldırıyoruz.',
+   sources='Kaynaklar', guides='Rehber', services='Hizmetler', learn='Faydalı bilgiler', mainmenu='Ana menü', sample='ehliyet örneği',
+   best='paket', read='Oku', idr_word='rupi'),
  'zh': dict(nav=[('prava', '驾照'), ('services', '服务'), ('guides', '指南'), ('faq', '常见问题'), ('about', '关于我们'), ('contact', '联系')],
    write='发消息', skip='跳到正文', menu='菜单', home='首页',
    wa='WhatsApp 联系', tg='Telegram 联系',
@@ -105,20 +113,20 @@ T = {
 }
 
 PHOTOS = {  # file stem -> (alt per language, credit)
-  'traffic': ({'ru': 'Байкеры на улице Бали', 'en': 'Scooter riders on a street in Bali', 'uk': 'Байкери на вулиці Балі', 'id': 'Pengendara motor di jalan Bali', 'zh': '巴厘岛街头的摩托车'}, 'Simon_sees, CC BY 2.0'),
-  'temple': ({'ru': 'Балийский храм с расколотыми воротами', 'en': 'Balinese temple with a split gate', 'uk': 'Балійський храм із розколотою брамою', 'id': 'Pura Bali dengan candi bentar', 'zh': '巴厘岛寺庙的善恶门'}, 'Michael Gunther, CC BY-SA 4.0'),
-  'rice': ({'ru': 'Рисовые террасы Тегаллаланг', 'en': 'Tegallalang rice terraces', 'uk': 'Рисові тераси Тегаллаланг', 'id': 'Sawah terasering Tegallalang', 'zh': '德格拉朗梯田'}, 'Philip Nalangan, CC BY 4.0'),
-  'scooter': ({'ru': 'Байкер на скутере над побережьем Бали', 'en': 'A rider on a scooter above the Bali coast', 'uk': 'Байкер на скутері над узбережжям Балі', 'id': 'Pengendara skuter di atas pesisir Bali', 'zh': '在巴厘岛海岸高处骑踏板车的人'}, 'Artem Beliaikin, CC BY 2.0'),
-  'training': ({'ru': 'Ученица в шлеме на скутере на учебной площадке', 'en': 'A learner in a helmet on a scooter at a training lot', 'uk': 'Учениця в шоломі на скутері на навчальному майданчику', 'id': 'Murid berhelm naik skuter di area latihan', 'zh': '戴头盔的学员在练习场骑踏板车'}, 'thomasrdotorg, CC BY 2.0 (cropped)'),
-  'manta': ({'ru': 'Манта в море у Нуса-Пениды', 'en': 'A manta ray in the sea off Nusa Penida', 'uk': 'Манта в морі біля Нуса-Пеніди', 'id': 'Pari manta di laut Nusa Penida', 'zh': '佩尼达岛海中的蝠鲼'}, 'Sasuke shinozawa, CC BY-SA 4.0 (cropped)'),
-  'beach': ({'ru': 'Пляж в Чангу', 'en': 'Beach in Canggu', 'uk': 'Пляж у Чангу', 'id': 'Pantai di Canggu', 'zh': '仓古海滩'}, 'Mx. Granger, CC0'),
+  'traffic': ({'ru': 'Байкеры на улице Бали', 'en': 'Scooter riders on a street in Bali', 'uk': 'Байкери на вулиці Балі', 'id': 'Pengendara motor di jalan Bali', 'tr': 'Bali’de bir caddede scooter kullananlar', 'zh': '巴厘岛街头的摩托车'}, 'Simon_sees, CC BY 2.0'),
+  'temple': ({'ru': 'Балийский храм с расколотыми воротами', 'en': 'Balinese temple with a split gate', 'uk': 'Балійський храм із розколотою брамою', 'id': 'Pura Bali dengan candi bentar', 'tr': 'İkiye ayrılmış kapısıyla bir Bali tapınağı', 'zh': '巴厘岛寺庙的善恶门'}, 'Michael Gunther, CC BY-SA 4.0'),
+  'rice': ({'ru': 'Рисовые террасы Тегаллаланг', 'en': 'Tegallalang rice terraces', 'uk': 'Рисові тераси Тегаллаланг', 'id': 'Sawah terasering Tegallalang', 'tr': 'Tegallalang pirinç terasları', 'zh': '德格拉朗梯田'}, 'Philip Nalangan, CC BY 4.0'),
+  'scooter': ({'ru': 'Байкер на скутере над побережьем Бали', 'en': 'A rider on a scooter above the Bali coast', 'uk': 'Байкер на скутері над узбережжям Балі', 'id': 'Pengendara skuter di atas pesisir Bali', 'tr': 'Bali kıyısına tepeden bakan bir scooter sürücüsü', 'zh': '在巴厘岛海岸高处骑踏板车的人'}, 'Artem Beliaikin, CC BY 2.0'),
+  'training': ({'ru': 'Ученица в шлеме на скутере на учебной площадке', 'en': 'A learner in a helmet on a scooter at a training lot', 'uk': 'Учениця в шоломі на скутері на навчальному майданчику', 'id': 'Murid berhelm naik skuter di area latihan', 'tr': 'Eğitim alanında kasklı bir öğrenci scooter üzerinde', 'zh': '戴头盔的学员在练习场骑踏板车'}, 'thomasrdotorg, CC BY 2.0 (cropped)'),
+  'manta': ({'ru': 'Манта в море у Нуса-Пениды', 'en': 'A manta ray in the sea off Nusa Penida', 'uk': 'Манта в морі біля Нуса-Пеніди', 'id': 'Pari manta di laut Nusa Penida', 'tr': 'Nusa Penida açıklarında manta vatozu', 'zh': '佩尼达岛海中的蝠鲼'}, 'Sasuke shinozawa, CC BY-SA 4.0 (cropped)'),
+  'beach': ({'ru': 'Пляж в Чангу', 'en': 'Beach in Canggu', 'uk': 'Пляж у Чангу', 'id': 'Pantai di Canggu', 'tr': 'Canggu’da plaj', 'zh': '仓古海滩'}, 'Mx. Granger, CC0'),
 }
 have = lambda k: os.path.exists(f'assets/photos/{k}-1200.webp')
 
 def usd(n):
     r = int(S['ru'].get('usd_rate') or 0)
     return f'<span data-idr="{n}">≈ ${round(n / r)}</span>' if r > 0 else ''
-def money(n, lang): return f'{n:,}'.replace(',', {'ru': ' ', 'uk': ' ', 'en': ',', 'id': '.', 'zh': ','}[lang])
+def money(n, lang): return f'{n:,}'.replace(',', {'ru': ' ', 'uk': ' ', 'en': ',', 'id': '.', 'tr': '.', 'zh': ','}[lang])
 
 # ---------- messengers ----------
 def wa_link(lang, text):
@@ -134,22 +142,24 @@ MSG = {
  'en': ('Hi! I\'d like to ask about "{svc}". Found you on your website.', 'Hi! I\'d like to get a {plan} driving licence. Found you on your website.', 'Hi! I\'d like to get a driving licence in Bali. Found you on your website.'),
  'uk': ('Вітаю! Хочу дізнатися про «{svc}». Знайшов вас на сайті.', 'Вітаю! Хочу оформити права {plan}. Знайшов вас на сайті.', 'Вітаю! Хочу оформити права на Балі. Знайшов вас на сайті.'),
  'id': ('Halo! Saya ingin tanya tentang "{svc}". Saya menemukan Anda dari situs web.', 'Halo! Saya ingin mengurus {plan}. Saya menemukan Anda dari situs web.', 'Halo! Saya ingin mengurus SIM di Bali. Saya menemukan Anda dari situs web.'),
- # Chinese visitors: we read English, so the message carries both languages (msg() adds the English half)
+ # Turkish and Chinese visitors: we read English, so the message carries both languages (msg() adds the English half)
+ 'tr': ('Merhaba! “{svc}” hakkında bilgi almak istiyorum.', 'Merhaba! {plan} ehliyeti almak istiyorum.', 'Merhaba! Bali’de ehliyet almak istiyorum.'),
  'zh': ('你好！我想咨询「{svc}」。', '你好！我想办理 {plan} 驾照。', '你好！我想在巴厘岛办驾照。'),
 }
 GEN_MSG = {'ru': 'Здравствуйте! Нашёл вас на сайте BaliLocal, хочу кое-что спросить.', 'en': 'Hi! Found you on the BaliLocal website and have a question.',
-           'uk': 'Вітаю! Знайшов вас на сайті BaliLocal, хочу дещо запитати.', 'id': 'Halo! Saya menemukan BaliLocal dari situs web dan ingin bertanya.', 'zh': '你好！我在 BaliLocal 网站上看到你们，想咨询一下。'}
-def zh_to_en(x):
-    """Chinese service and plan names -> English ones, for the English half of a prefilled message."""
+           'uk': 'Вітаю! Знайшов вас на сайті BaliLocal, хочу дещо запитати.', 'id': 'Halo! Saya menemukan BaliLocal dari situs web dan ingin bertanya.', 'tr': 'Merhaba! BaliLocal sitesinden yazıyorum, bir sorum var.', 'zh': '你好！我在 BaliLocal 网站上看到你们，想咨询一下。'}
+BILINGUAL = ('tr', 'zh')  # chat messages carry an English half: we do not read these languages
+def to_en(lang, x):
+    """Turkish / Chinese service and plan names -> English ones, for the English half of a prefilled message."""
     if not x: return x
     names = {}
-    for a, b in zip(V['zh']['services'], V['en']['services']):
+    for a, b in zip(V[lang]['services'], V['en']['services']):
         names[a['title']] = b['title']
         for pa, pb in zip(a.get('plans', []), b.get('plans', [])): names[pa['name']] = pb['name']
     for k in sorted(names, key=len, reverse=True): x = x.replace(k, names[k])
     return x
 def msg(lang, plan=None, svc=None):
-    if lang == 'zh': return msg_text('zh', plan, svc) + ' / ' + msg_text('en', zh_to_en(plan), zh_to_en(svc))
+    if lang in BILINGUAL: return msg_text(lang, plan, svc) + ' / ' + msg_text('en', to_en(lang, plan), to_en(lang, svc))
     return msg_text(lang, plan, svc)
 def msg_text(lang, plan=None, svc=None):
     m = MSG[lang]
@@ -189,7 +199,7 @@ if os.path.exists('assets/photos/sizes.json'): PH_H = json.load(open('assets/pho
 def h1_txt(x):
     """Heading text; in Chinese adds break points so a line never splits a word (CSS uses keep-all)."""
     return re.sub('(巴厘岛|办理)', r'\1<wbr>', esc(x))
-LANG_JS = '''<script>(function(){try{var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|google|bing|yandex|lighthouse|headless|preview/i.test(u))return;var S=["ru","uk","en","id","zh"],cur=document.documentElement.lang,ls=localStorage;var want=ls.getItem("lang");if(!want){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(c=="ua")c="uk";if(S.indexOf(c)>-1){want=c;break}}}if(!want||want==cur)return;var a=document.querySelector('link[rel=alternate][hreflang="'+want+'"]');if(a){try{if(document.referrer)sessionStorage.setItem("blRef",document.referrer)}catch(e){}location.replace(new URL(a.href).pathname+location.search+location.hash)}}catch(e){}})()</script>'''
+LANG_JS = '''<script>(function(){try{var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|google|bing|yandex|lighthouse|headless|preview/i.test(u))return;var S=["ru","uk","en","id","tr","zh"],cur=document.documentElement.lang,ls=localStorage;var want=ls.getItem("lang");if(!want){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(c=="ua")c="uk";if(S.indexOf(c)>-1){want=c;break}}}if(!want||want==cur)return;var a=document.querySelector('link[rel=alternate][hreflang="'+want+'"]');if(a){try{if(document.referrer)sessionStorage.setItem("blRef",document.referrer)}catch(e){}location.replace(new URL(a.href).pathname+location.search+location.hash)}}catch(e){}})()</script>'''
 def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_img='/assets/photos/traffic-1200.jpg'):
     t = T[lang]
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
@@ -251,7 +261,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <div><a class="logo" href="{url("home", lang)}"><i></i>BaliLocal</a><p style="margin-top:16px;max-width:36ch">{esc(t["footer_note"])}</p></div>
 <div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "lessons", "services"])}</ul></div>
 <div><h4>{t["learn"]}</h4><ul>{ft_links(["guides", "news", "faq"])}</ul></div>
-<div><h4>BaliLocal</h4><ul>{ft_links(["about", "contact"])}</ul></div>
+<div><h4 lang="en">BaliLocal</h4><ul>{ft_links(["about", "contact"])}</ul></div>
 </div>
 <div class="legal"><span>© BaliLocal · <a href="{url("privacy", lang)}">{PRIVACY[lang][0]}</a></span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
 </div></footer>
@@ -262,7 +272,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 '''
 
 SHORT = {'ru': lambda n: f"{n / 1e6:g} млн".replace('.', ','), 'uk': lambda n: f"{n / 1e6:g} млн".replace('.', ','),
-         'en': lambda n: f"{n / 1e6:g}M", 'id': lambda n: f"{n / 1e6:g} juta".replace('.', ','), 'zh': lambda n: f"{n / 1e4:g} 万"}
+         'en': lambda n: f"{n / 1e6:g}M", 'id': lambda n: f"{n / 1e6:g} juta".replace('.', ','), 'tr': lambda n: f"{n / 1e6:g} milyon".replace('.', ','), 'zh': lambda n: f"{n / 1e4:g} 万"}
 def fill_prices(text, lang):
     r = int(S['ru'].get('usd_rate') or 0) or 18400
     lp = [p['price'] for p in (svc_by_id(lang, 'lessons') or {}).get('plans', [])]
@@ -272,7 +282,7 @@ def fill_prices(text, lang):
     return text
 def lang_of(path):
     seg = path.strip('/').split('/')[0]
-    return seg if seg in ('ru', 'uk', 'id', 'zh') else 'en'
+    return seg if seg in ('ru', 'uk', 'id', 'tr', 'zh') else 'en'
 
 def write(path, content):
     content = fill_prices(content, lang_of(path))
@@ -745,6 +755,7 @@ NEWS_T = {
  'ru': dict(h1='Новости: права и дороги Бали', lead='Рейды, штрафы и правила для иностранцев за рулём на Бали. Только то, что подтверждено источником, со ссылкой.', title='Новости о правах и рейдах на Бали — BaliLocal', desc='Свежие новости для иностранцев на Бали: рейды полиции, штрафы, правила вождения и права. Со ссылками на источники.', guide='По теме', cta='Права за один визит в полицию', pay='оплата после получения.', all='Все новости'),
  'en': dict(h1='Bali road news for foreigners', lead='Police operations, fines and riding rules in Bali, in plain words. Every item links to its source.', title='Bali Traffic & Licence News for Foreigners | BaliLocal', desc='Latest Bali news for foreign riders: police raids, fines, licence and IDP rules. Each story with its source.', guide='Related guide', cta='Your licence in one police visit', pay='pay after you get it.', all='All news'),
  'uk': dict(h1='Новини: права і дороги Балі', lead='Рейди, штрафи і правила для іноземців за кермом на Балі. Тільки підтверджене, з посиланням на джерело.', title='Новини про права і рейди на Балі — BaliLocal', desc='Свіжі новини для іноземців на Балі: рейди поліції, штрафи, правила та права. З посиланнями на джерела.', guide='На тему', cta='Права за один візит до поліції', pay='оплата після отримання.', all='Усі новини'),
+ 'tr': dict(h1='Bali’de yol ve trafik haberleri', lead='Polis kontrolleri, cezalar ve sürüş kuralları. Yalnızca kaynağı belli haberler, bağlantısıyla birlikte.', title='Bali Trafik ve Ehliyet Haberleri (Türkçe) | BaliLocal', desc='Bali’de araç kullanan Türkler için güncel haberler: polis kontrolleri, trafik cezaları ve ehliyet kuralları. Her haberde kaynağı var.', guide='İlgili rehber', cta='Emniyete tek ziyaret, ehliyet cebinizde', pay='ödeme ehliyeti alınca.', all='Tüm haberler'),
  'zh': dict(h1='巴厘岛交通资讯', lead='查车行动、罚款和骑行规定，只写有来源的消息，每条都附原文链接。', title='巴厘岛交通与驾照资讯（中文） | BaliLocal', desc='给在巴厘岛骑车、开车的中国游客：最近的警方查车、罚款和驾照规定，附消息来源。', guide='相关指南', cta='跑一趟警局，把驾照办好', pay='拿到驾照后付款。', all='全部资讯'),
  'id': dict(h1='Berita lalu lintas Bali untuk WNA', lead='Razia, tilang dan aturan berkendara bagi WNA di Bali. Setiap berita disertai sumbernya.', title='Berita Razia & SIM WNA di Bali | BaliLocal', desc='Berita terbaru untuk WNA di Bali: razia polisi, tilang, aturan SIM. Lengkap dengan sumber.', guide='Artikel terkait', cta='SIM dalam satu kunjungan', pay='dibayar setelah SIM terbit.', all='Semua berita'),
 }
@@ -800,10 +811,10 @@ def redirect(old, new):
     open(f, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>BaliLocal</title><meta name="robots" content="noindex"><link rel="canonical" href="{DOMAIN}{new}"><meta http-equiv="refresh" content="0; url={new}"><script>location.replace("{new}"+location.hash)</script></head><body><a href="{new}">{DOMAIN}{new}</a></body></html>')
 
 def notfound():
-    body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
+    body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261225v1'
+VERSION = '20261226v1'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
@@ -814,7 +825,7 @@ if __name__ == '__main__':
     for g in GC.G:
         CUR = g['lang']; guide(g)
     CUR = 'en'; notfound()
-    old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G if g['lang'] != 'zh'}  # Chinese pages never had old addresses
+    old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G if g['lang'] not in ('tr', 'zh')}  # these languages never had old addresses
     for old, new in list({o: url(k, l) for o, (k, l) in OLD.items()}.items()) + list(old_guides.items()):
         redirect(old, new)
     open('llms.txt', 'w').write(fill_prices(open('_build/llms.template.txt').read(), 'en'))

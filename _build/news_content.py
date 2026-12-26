@@ -1,7 +1,7 @@
 """News about riding and licences in Bali.
 Each item: slug (English, same for all languages), date (ISO), guide (related guide group or None),
 sources [(name, url)], and a text per language: title, desc, h1, lead, body (same blocks as guides).
-Languages: ru, en, uk, id, zh (Simplified Chinese). A missing language is simply not published for that item.
+Languages: ru, en, uk, id, tr, zh (Simplified Chinese). A missing language is simply not published for that item.
 Rules: only facts from the listed sources, every language written on its own (not a translation),
 every item ends with a natural link to the licence page (the build adds the CTA box).
 Newest first is not required: the build sorts by date."""
@@ -51,6 +51,19 @@ N = [
     ("h2","Як не потрапити під такий рейд"),
     ("ol",["Шолом SNI на водієві й пасажирі.","Техпаспорт STNK у байку.","Права з категорією A. Українські права без цієї категорії на байку не рахуються."]),
     ("p","Індонезійські права ми оформлюємо іноземцям з будь-якою візою, за один візит до поліції Денпасара. Оплата після отримання."),
+   ]),
+  tr=dict(
+   title="Sunset Road’da Gece Denetimi: 46 Sürücüye Ceza | Bali",
+   desc="Denpasar trafik polisi 20 Aralık 2026 gecesi Sunset Road’da 46 sürücüye ceza yazdı, 18 motoru alıkoydu. Aralarında kasksız bir Avustralyalı da vardı.",
+   h1="Sunset Road’da gece denetimi: 46 ceza, 18 motor alıkonuldu",
+   lead="Kuta ile Denpasar arasında gidip gelenlerin en çok kullandığı yol pazar gecesi baştan sona kontrol edildi.",
+   body=[
+    ("p","Polresta Denpasar ekipleri 20 Aralık 2026 Pazar gecesi Kuta’dan Imam Bonjol Caddesi’ne kadar Sunset Road’da denetim yaptı. Ceza yazılan 46 sürücünün 45’i Endonezyalı, biri Avustralyalıydı. Avustralyalı sürücünün kaskı yoktu."),
+    ("table",[["Denetimden rakamlar", "Sayı"], ["Kasksız sürücü", "38"], ["Plaka sorunu", "4"], ["Standart dışı egzoz", "4"], ["Alıkonulan motosiklet", "18"], ["Alıkonulan ruhsat (STNK)", "22"], ["Alıkonulan ehliyet", "6"]]),
+    ("p","detikBali’ye göre denetimin hedefi yasa dışı sokak yarışlarıydı. Polis sözcüsü ise gece kazalarını azaltmak istediklerini söyledi ve SNI onaylı kask çağrısı yaptı."),
+    ("h2","Bali’de scooter kullananlar için"),
+    ("p","Kask cezasının üst sınırı 250.000 rupi. Aracın sınıfına uygun ehliyet yoksa sınır 1.000.000 rupiye çıkıyor. Kaskınız tam olsa da durdurulduğunuzda ehliyet ve STNK sorulabilir."),
+    ("p","B sınıfı ehliyet scooter’ı kapsamaz. Motosiklet sınıfınız yoksa Denpasar emniyetinde SIM C için birlikte gidebiliriz."),
    ]),
   zh=dict(
    title="日落大道夜间查车：46 人被罚，一名澳大利亚游客没戴头盔",
@@ -125,6 +138,19 @@ N = [
     ("ol",["Права з категорією A, якщо їдете на байку.","Техпаспорт байка STNK.","Шолом, і для пасажира теж."]),
     ("p","Поліція обіцяє профілактичний підхід, про штрафи для іноземців окремо не говорили. Але постів на дорогах до пляжів більше."),
     ("p","Ми оформлюємо індонезійські права іноземцям з будь-якою візою, за 1–1,5 години в поліції Денпасара. До свят ще можна встигнути: поліція приймає в будні."),
+   ]),
+  tr=dict(
+   title="Bali’de Yılbaşı Denetimi: Lilin Agung 23 Aralık – 3 Ocak",
+   desc="Bali polisi Noel ve yılbaşında 3.763 görevli ve 31 noktayla yollarda. Lilin Agung 2026 operasyonunun tarihleri ve scooter kullananların bilmesi gerekenler.",
+   h1="Yılbaşında Bali yollarında 3.763 görevli olacak",
+   lead="Yılbaşı gecesini Kuta’da ya da Seminyak’ta geçirecekseniz yolda her zamankinden çok polis göreceksiniz.",
+   body=[
+    ("p","Bali polisi Lilin Agung 2026 operasyonunun tatbikatını 18 Aralık’ta yaptı. Operasyon 23 Aralık 2026’dan 3 Ocak 2027’ye kadar 12 gün sürüyor."),
+    ("ul",["3.763 görevli: 1.964’ü polis, 1.799’u diğer kurumlardan.", "31 nokta: 16 güvenlik, 10 hizmet, 5 ortak nokta.", "Gözetim altında 109 turistik yer.", "Yılbaşı gecesi Denpasar ve Badung’a 124 ek görevli."]),
+    ("p","Kalabalık beklenen yerler arasında Kuta plajı, Puputan Badung meydanı, Bajra Sandhi anıtı ve Lumintang parkı var. Turistik bölgelere giden yollarda devriye de planın parçası."),
+    ("h2","Bu sizin için ne demek"),
+    ("p","Polis yaklaşımının önleyici olacağını söylüyor, yabancılara özel bir ceza açıklamadı. Yine de devriye çoksa durdurulma ihtimali de artar. Ehliyet ve STNK yanınızda olsun, kutlamadan dönerken motoru bırakıp araba çağırın."),
+    ("p","Endonezya ehliyeti için emniyete hafta içi 10:00’da, cumartesi 9:00’da gidiyoruz. Tatil haftasında günü önceden bizimle netleştirin."),
    ]),
   zh=dict(
    title="巴厘岛跨年安保 Lilin Agung：12 月 23 日至 1 月 3 日，路上警察会更多",
@@ -201,6 +227,20 @@ N = [
     ("p","Поліція окремо про посвідчення іноземців не говорила. Але для штрафу важить одне: чи є у вас права саме тієї категорії, на якій ви їдете. Якщо в українських правах або міжнародному посвідченні немає категорії A, на байку це порушення."),
     ("p","Ми оформлюємо індонезійські права іноземцям з будь-якою візою. Від вас фото паспорта і візи, в поліції Денпасара 1–1,5 години, картка в той самий день."),
    ]),
+  tr=dict(
+   title="Zebra Agung 2026: Bali Polisi Yabancılara Ayrıcalık Yok Dedi",
+   desc="16–29 Kasım 2026’daki Zebra Agung trafik operasyonunda Bali polis şefi yerli ve yabancı sürücülere aynı kuralın uygulanacağını söyledi. Kazalara dair rakamlar.",
+   h1="Bali polis şefi: Yerliye de yabancıya da aynı kural",
+   lead="İki haftalık Zebra Agung operasyonu turistlere açık bir mesajla başladı.",
+   body=[
+    ("p","Operasyon 16–29 Kasım 2026 arasında 1.067 görevliyle bütün adada yapıldı. Denpasar’daki açılışta Bali Polis Şefi Pasma Royce yabancı ziyaretçilerden trafik kurallarına uymalarını istedi, uygulamada ayrım yapıldığı izleniminin doğmaması gerektiğini söyledi."),
+    ("p","Görevlilere önce uyarıp bilgilendirmeleri, ihlallerde ise kararlı davranmaları talimatı verildi."),
+    ("h2","Neden bu kadar sıkı"),
+    ("table",[["Bali, Ocak–Ekim 2026", ""], ["Trafik kazası", "8.151 (geçen yıla göre %20 fazla)"], ["Can kaybı", "449"], ["Yaralı", "10.878"], ["Kamerayla kesilen cezalar (ETLE)", "yaklaşık %38 arttı"]]),
+    ("h2","Türk sürücüler için"),
+    ("p","Açıklamada uluslararası sürücü belgesinden söz edilmedi. Yasanın baktığı şey, sürdüğünüz aracın sınıfında ehliyetinizin olup olmadığı. Scooter için bu, motosiklet sınıfı demek. B sınıfı yetmiyor."),
+    ("p","Yerel ehliyet almak isterseniz pasaport ve vizeniz yeterli. Emniyette 1–1,5 saat geçiriyorsunuz, kart aynı gün çıkıyor."),
+   ]),
   zh=dict(
    title="Zebra Agung 2026：巴厘岛警方称外国人与本地人同等执法",
    desc="2026 年 11 月 16 日至 29 日，巴厘岛开展为期两周的交通整治。警察局长明确表示不会对外国人区别对待。前十个月事故数据一并整理。",
@@ -276,6 +316,18 @@ N = [
            "Майте права з категорією A. Без неї окремий штраф до 1 000 000 рупій, а страховка після аварії може не заплатити."]),
     ("p","Індонезійські права ми оформлюємо іноземцям з будь-якою візою, за один візит до поліції Денпасара. Оплата після отримання."),
    ]),
+  tr=dict(
+   title="Bali’de Gürültülü Egzoz Operasyonu: 61 Motora El Konuldu",
+   desc="Badung polisi Kasım 2026’da standart dışı egzozlu 61 motosiklete el koydu, sürücülerin 25’i yabancıydı. Kiralama sahipleri de ifadeye çağrılıyor.",
+   h1="Badung’da egzoz operasyonu: 61 motorun 25’inde yabancı sürücü vardı",
+   lead="Kiraladığınız scooter yarış motoru gibi ses çıkarıyorsa cezası dükkâna değil size yazılır.",
+   body=[
+    ("p","Canggu, Seminyak, Kuta ve Uluwatu’nun bağlı olduğu Badung’da polis kasım ayı boyunca standart dışı egzozlu motorları topladı. 4 Aralık tarihli detikBali haberine göre 61 motora el konuldu. Sürücülerin 25’i yabancı, çoğu da Rusya vatandaşıydı."),
+    ("p","Polis kiralama işletmelerinin sahiplerini de çağırıp ruhsatlarını ve egzozların nerede değiştirildiğini soracağını açıkladı."),
+    ("h2","Motoru teslim almadan"),
+    ("ol",["Çalıştırıp dinleyin. Standart dışı egzozun cezası 250.000 rupiye kadar (22/2009 sayılı yasa, madde 285).", "Ses yüksekse başka motor isteyin, “burada herkes böyle kullanıyor” cevabını kabul etmeyin.", "STNK’nın motorda olduğuna bakın."]),
+    ("p","Egzoz için durdurulan sürücüye ehliyeti de sorulur ve ehliyetsizlik ayrı bir cezadır. Motosiklet sınıfı eksikse SIM C’yi Denpasar emniyetinde tek ziyarette alabilirsiniz."),
+   ]),
   zh=dict(
    title="巴厘岛查扣 61 辆改装排气摩托车，25 名骑手是外国人",
    desc="2026 年 11 月，巴东县警方查扣 61 辆改装排气管的摩托车，其中 25 名骑手为外国人。租车时怎么避开这种车。",
@@ -350,6 +402,19 @@ N = [
     ("table",[["Про що стаття","Стаття закону № 22/2009","Максимум, рупій"],["Шолом","291 ч. 1","250 000"],["Техпаспорт STNK","288 ч. 1","500 000"],["Показати права на вимогу","288 ч. 2","250 000"]]),
     ("p","Скільки саме він заплатив, у новині не сказано. У таблиці верхні межі за законом. ANTARA з посиланням на ту саму пресслужбу називає ще статтю 283 разом зі 106 ч. 1 — небезпечна їзда, до 750 000 рупій або до 3 місяців арешту. Які статті потрапили в остаточний протокол, поліція не уточнювала."),
     ("p","Якщо ви живете на Балі довше кількох тижнів, простіше один раз зробити місцеві права. Ми оформлюємо їх іноземцям з будь-якою візою, оплата тільки після отримання."),
+   ]),
+  tr=dict(
+   title="Bali’de Video İçin Sahte Kaza Yapan Turiste Ceza",
+   desc="22 yaşındaki Avusturyalı turist 1 Aralık 2026’da Pecatu’da kiralık scooter’ı video için bilerek devirdi. Polis plakadan buldu, ceza yazdı.",
+   h1="Video için scooter’ı bilerek devirdi, polis plakadan buldu",
+   lead="Uluwatu yolunda çekilen görüntü kısa sürede yayıldı. Sürücüyü ele veren, kiralık motorun plakası oldu.",
+   body=[
+    ("p","Olay 1 Aralık 2026 akşamı Pecatu’daki Labuan Sait Caddesi’nde yaşandı. 22 yaşındaki Avusturyalı turist kaldırıma çıktı ve kiraladığı scooter’ı bilerek yere bıraktı. “Bali’de kötü bir gün” başlıklı bir içerik çekiyordu."),
+    ("p","Polis önce plakadan motorun Endonezyalı sahibine, oradan da kiralayan turiste ulaştı. Turist bunu bilerek yaptığını kabul etti, dosya trafik birimine geçti."),
+    ("h2","Ceza hangi maddeden?"),
+    ("p","Kaynaklar burada ayrılıyor. Kabardewata kasksız sürüşü (madde 291) ve ruhsat ile ehliyet gösterme yükümlülüğünü (madde 288) yazıyor. ANTARA ise başkalarını tehlikeye atan sürüşü, yani 750.000 rupiye kadar cezası olan 283. maddeyi anıyor. Tutar açıklanmadı."),
+    ("h2","Kiralık motorla gezenlere"),
+    ("p","Plaka sizi kiralama sözleşmesine, sözleşme de size götürür. “Kimse bulamaz” diye bir şey yok. Kask, STNK ve motosiklet sınıfı ehliyet yanınızdaysa zaten saklanacak bir şey de kalmaz."),
    ]),
   zh=dict(
    title="为拍视频故意摔车，奥地利游客在乌鲁瓦图附近被罚",
