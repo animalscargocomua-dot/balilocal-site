@@ -131,12 +131,6 @@
       fmt(r.price) + ' <small>IDR</small></span><span class="per">' + per + (usd(r.price) ? " · " + usd(r.price) : "") + "</span>";
   }
   function bookText(r) {
-    /* Turkish and Chinese visitors: we read English, so the English text goes along with theirs */
-    return L === "zh" || L === "tr" ? bookIn(r, t, L) + " / " + bookIn(r, T.en, "en") : bookIn(r, t, L);
-  }
-  function bookIn(r, t, l) {
-    var tx = function (o) { return !o ? "" : (o[l] || o.en || ""); };
-    var typeName = function (r) { return r.type === "private" ? t.private : r.type === "transfer" ? t.transfer : t.shared; };
     if (!r) return t.helloGeneric;
     if (r.type === "transfer") return t.hello + tx(r.title);
     var parts = [typeName(r)];

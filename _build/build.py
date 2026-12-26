@@ -151,15 +151,14 @@ MSG = {
  'en': ('Hi! I\'d like to ask about "{svc}". Found you on your website.', 'Hi! I\'d like to get a {plan} driving licence. Found you on your website.', 'Hi! I\'d like to get a driving licence in Bali. Found you on your website.'),
  'uk': ('Вітаю! Хочу дізнатися про «{svc}». Знайшов вас на сайті.', 'Вітаю! Хочу оформити права {plan}. Знайшов вас на сайті.', 'Вітаю! Хочу оформити права на Балі. Знайшов вас на сайті.'),
  'id': ('Halo! Saya ingin tanya tentang "{svc}". Saya menemukan Anda dari situs web.', 'Halo! Saya ingin mengurus {plan}. Saya menemukan Anda dari situs web.', 'Halo! Saya ingin mengurus SIM di Bali. Saya menemukan Anda dari situs web.'),
- # Turkish and Chinese visitors: we read English, so the message carries both languages (msg() adds the English half)
- 'tr': ('Merhaba! “{svc}” hakkında bilgi almak istiyorum.', 'Merhaba! {plan} ehliyeti almak istiyorum.', 'Merhaba! Bali’de ehliyet almak istiyorum.'),
- 'zh': ('你好！我想咨询「{svc}」。', '你好！我想办理 {plan} 驾照。', '你好！我想在巴厘岛办驾照。'),
+ 'tr': ('Merhaba! “{svc}” hakkında bilgi almak istiyorum. BaliLocal sitesinden yazıyorum.', 'Merhaba! {plan} ehliyeti almak istiyorum. BaliLocal sitesinden yazıyorum.', 'Merhaba! Bali’de ehliyet almak istiyorum. BaliLocal sitesinden yazıyorum.'),
+ 'zh': ('你好！我在 BaliLocal 网站上看到你们，想咨询「{svc}」。', '你好！我在 BaliLocal 网站上看到你们，想办理 {plan} 驾照。', '你好！我在 BaliLocal 网站上看到你们，想在巴厘岛办驾照。'),
 }
 GEN_MSG = {'ru': 'Здравствуйте! Нашёл вас на сайте BaliLocal, хочу кое-что спросить.', 'en': 'Hi! Found you on the BaliLocal website and have a question.',
            'uk': 'Вітаю! Знайшов вас на сайті BaliLocal, хочу дещо запитати.', 'id': 'Halo! Saya menemukan BaliLocal dari situs web dan ingin bertanya.', 'tr': 'Merhaba! BaliLocal sitesinden yazıyorum, bir sorum var.', 'zh': '你好！我在 BaliLocal 网站上看到你们，想咨询一下。'}
-BILINGUAL = ('tr', 'zh')  # chat messages carry an English half: we do not read these languages
+BILINGUAL = ('tr', 'zh')  # messages to a partner's own number carry an English half; our own chats answer in every site language
 def to_en(lang, x):
-    """Turkish / Chinese service and plan names -> English ones, for the English half of a prefilled message."""
+    """Turkish / Chinese service and plan names -> English ones, for the English half of a message to a partner."""
     if not x: return x
     names = {}
     for a, b in zip(V[lang]['services'], V['en']['services']):
@@ -168,9 +167,6 @@ def to_en(lang, x):
     for k in sorted(names, key=len, reverse=True): x = x.replace(k, names[k])
     return x
 def msg(lang, plan=None, svc=None):
-    if lang in BILINGUAL: return msg_text(lang, plan, svc) + ' / ' + msg_text('en', to_en(lang, plan), to_en(lang, svc))
-    return msg_text(lang, plan, svc)
-def msg_text(lang, plan=None, svc=None):
     m = MSG[lang]
     if svc == '*': return GEN_MSG[lang]
     if svc: return m[0].format(svc=svc)
@@ -398,6 +394,7 @@ def svc_chat(lang, x):
     text = msg(lang, svc=x['title'])
     own = re.sub(r'\D', '', x.get('whatsapp') or '')  # a service run by a partner can have its own WhatsApp
     if own:
+        if lang in BILINGUAL: text += ' / ' + msg('en', svc=to_en(lang, x['title']))
         a, b = SITE_WORD.get(lang, SITE_WORD['en'])
         return f'https://wa.me/{own}?text={urllib.parse.quote(text.replace(a, b))}'
     return wa_link(lang, text) or url('contact', lang) + '#chat'
