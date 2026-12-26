@@ -1527,6 +1527,397 @@
       }
     ]
   },
+  "tr": {
+    "services": [
+      {
+        "id": "sim",
+        "active": true,
+        "icon": "document",
+        "title": "Bali’de Endonezya ehliyeti",
+        "tagline": "Motosiklet için SIM C, araba için SIM A, emniyete tek ziyaret",
+        "summary": "B sınıfı ehliyetle Bali’de scooter kullanılamıyor, Türkiye’deki 125 cc hakkı da burada geçmiyor. Denpasar emniyetinde Endonezya ehliyeti almanız için günü ayarlıyor, formları dolduruyor ve bütün işlem boyunca yanınızda duruyoruz. Sizden pasaport ve 1–1,5 saat.",
+        "price_from": 1500000,
+        "promo": "",
+        "plans": [
+          {
+            "name": "SIM C",
+            "note": "scooter, motosiklet",
+            "price": 1500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "SIM A",
+            "note": "araba",
+            "price": 1500000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "SIM A + C",
+            "note": "ikisi, aynı gün",
+            "price": 3000000,
+            "old_price": 0,
+            "highlight": true,
+            "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Bize yazın",
+            "text": "WhatsApp ya da Telegram’dan. Scooter mı, araba mı, ikisi de mi, söyleyin."
+          },
+          {
+            "title": "İki fotoğraf gönderin",
+            "text": "Pasaportun kimlik sayfası ve vizeniz. Formları bunlarla dolduruyoruz."
+          },
+          {
+            "title": "Günü seçin",
+            "text": "Hafta içi 10:00, cumartesi 9:00."
+          },
+          {
+            "title": "Polresta Denpasar’da buluşalım",
+            "text": "Jl. Gunung Sanghyang. Gelmek zor olursa araç çağırırız. Sağlık kontrolü, testler, fotoğraf, parmak izi ve imza toplam 1–1,5 saat sürer, her gişede çeviri yapıyoruz."
+          },
+          {
+            "title": "Kartı alıp çıkın",
+            "text": "Ehliyet aynı gün, genelde bir saat içinde basılır ve 5 yıl geçerlidir. Ödemeyi o zaman yaparsınız."
+          }
+        ],
+        "documents": [
+          "Pasaport",
+          "Vize"
+        ],
+        "eligibility": [
+          {
+            "level": "ok",
+            "title": "Turist vizesi ve kapıda vize",
+            "text": "oluyor."
+          },
+          {
+            "level": "ok",
+            "title": "KITAS ve KITAP",
+            "text": "oluyor."
+          },
+          {
+            "level": "ok",
+            "title": "Diğer vizeler",
+            "text": "onlar da oluyor."
+          },
+          {
+            "level": "q",
+            "title": "Vizesiz giriş (30 gün)",
+            "text": "önce giriş damganızın fotoğrafını gönderin, günü teyit ettikten sonra gidelim."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Türk ehliyetim Bali’de geçmez mi?",
+            "a": "Büyükelçilik, turistlerin Türk ehliyetini ilk 30 gün kullanabileceğini yazıyor. Endonezya polis yönetmeliği ise uluslararası sürücü belgesinden söz ediyor. Scooter için ikisinden önce sınıfa bakılır: ehliyetinizde motosiklet yoksa kullanamazsınız."
+          },
+          {
+            "q": "B ehliyetiyle 125 cc hakkım var, scooter kullanabilir miyim?",
+            "a": "Bali’de hayır. O hak yönetmelikte Türkiye sınırlarıyla kısıtlı. Burada scooter için motosiklet sınıfı gerekir, bu da SIM C demek."
+          },
+          {
+            "q": "Bu gerçek bir ehliyet mi?",
+            "a": "Evet. Endonezya polisinin (POLRI) bastığı ve kendi sistemine kaydettiği normal SIM kartı. Endonezyalıların cebindekiyle aynı."
+          },
+          {
+            "q": "Vizesiz girdim, başvurabilir miyim?",
+            "a": "Turist vizesi, kapıda vize, KITAS ve KITAP ile yapıyoruz. Vizesiz 30 gün girişle geldiyseniz önce bize giriş damganızın fotoğrafını gönderin, teyit edip gün verelim."
+          },
+          {
+            "q": "Sınav var mı?",
+            "a": "Var. Teori ve sürüş sınavı emniyette, hemen orada yapılıyor ve kısa sürüyor. Öncesinde sağlık kontrolü ve psikolojik test var. Her adımda yanınızdayız ve çeviriyoruz."
+          },
+          {
+            "q": "Toplam ne kadar öderim?",
+            "a": "Sınıf başına §P1§ rupi, SIM A ve SIM C birlikte §P2§ rupi. Resmî harç, sağlık kontrolü, psikolojik test ve eşlik dahil."
+          },
+          {
+            "q": "Ne zaman ödüyorum?",
+            "a": "Ehliyet elinize geçtikten sonra. Kapora yok, kart çıkmazsa borcunuz da yok. Rupi, kart transferi ya da USDT olur."
+          },
+          {
+            "q": "Tayland ve Vietnam’da kullanabilir miyim?",
+            "a": "Evet, Endonezya ehliyeti dokuz ASEAN ülkesinde tanınıyor. Singapur’da girişten itibaren 12 aya kadar geçerli, Malezya ek olarak uluslararası belge isteyebilir. Avrupa, Japonya, Çin, Kore ve ABD için yeterli değil."
+          },
+          {
+            "q": "Kaç yıl geçerli, yenileniyor mu?",
+            "a": "5 yıl. Süresi dolmadan yazın, yenilemeyi birlikte yapalım."
+          },
+          {
+            "q": "Ne kadar önceden yazmalıyım?",
+            "a": "Bir gün önce yazmanız en iyisi. Hafta içi 10:00’da, cumartesi 9:00’da gidiyoruz."
+          },
+          {
+            "q": "Geç kalırsam ya da gelemezsem?",
+            "a": "Günü ücretsiz değiştiririz. Önden ödeme olmadığı için bir şey kaybetmezsiniz."
+          },
+          {
+            "q": "Türkçe konuşuyor musunuz?",
+            "a": "Hayır, İngilizce ve Rusça yazışıyoruz. İlk mesajınız hem Türkçe hem İngilizce hazır geliyor. Devamında telefonun çeviri özelliği işinizi görür."
+          }
+        ],
+        "why_title": "Ehliyetsiz sürmek neye mal olur",
+        "why": [
+          {
+            "big": "6 yıl",
+            "text": "boyunca yabancılara ehliyet aldırdık. Hangi gişe, hangi form, biliyoruz."
+          },
+          {
+            "big": "0 IDR",
+            "text": "kapora. Kart sizin olunca ödersiniz."
+          },
+          {
+            "big": "1 milyon rupi",
+            "text": "araca uygun ehliyeti olmayana yasadaki en yüksek ceza (22/2009, madde 281). Canggu, Seminyak, Uluwatu ve Ubud’da kontrol sık."
+          },
+          {
+            "big": "206 milyon rupi",
+            "text": "büyükelçiliğin duyurusunda geçen bir kol kırığı ameliyatının faturası. Bazı poliçeler ehliyetsiz sürüşü hiç karşılamıyor."
+          },
+          {
+            "big": "Yarım gün",
+            "text": "tek başınıza gidince harcanan süre: sıra, Endonezce test, birkaç gişe. Bizimle 1–1,5 saat."
+          }
+        ],
+        "why_note": "Kaynaklar: 22/2009 sayılı yasa ve T.C. Cakarta Büyükelçiliği duyurusu. Aralık 2026’da kontrol edildi.",
+        "image": "",
+        "abroad": [
+          {
+            "country": "Tayland",
+            "note": ""
+          },
+          {
+            "country": "Vietnam",
+            "note": ""
+          },
+          {
+            "country": "Malezya",
+            "note": "uluslararası belge de istenebilir"
+          },
+          {
+            "country": "Singapur",
+            "note": "girişten itibaren 12 aya kadar"
+          },
+          {
+            "country": "Filipinler",
+            "note": ""
+          },
+          {
+            "country": "Kamboçya",
+            "note": ""
+          },
+          {
+            "country": "Laos",
+            "note": ""
+          },
+          {
+            "country": "Brunei",
+            "note": ""
+          },
+          {
+            "country": "Myanmar",
+            "note": ""
+          }
+        ],
+        "abroad_title": "Bali’den sonra da işe yarar",
+        "abroad_text": "1985 tarihli bir anlaşmayla ASEAN ülkeleri Endonezya ehliyetini tanıyor. Tayland ya da Vietnam’a geçecekseniz aynı kartı kullanırsınız. Uygulama değişebilir, gideceğiniz ülkenin kuralına bakın ve pasaportu yanınızda taşıyın.",
+        "page": "prava/",
+        "soon": false,
+        "card": "Gerçek Endonezya ehliyeti: motosiklet için SIM C ya da araba için SIM A. Emniyete bir kez gidiyoruz, kart elinize geçince ödüyorsunuz.",
+        "card_image": "/assets/photos/scooter-800.webp",
+        "nav": "Ehliyet",
+        "price_note": "",
+        "points": [
+          "Emniyette 1–1,5 saat",
+          "Pasaport ve vize yeter",
+          "Önce ehliyet, sonra ödeme"
+        ]
+      },
+      {
+        "id": "helicopter",
+        "active": true,
+        "soon": false,
+        "page": "/tr/helicopter/",
+        "icon": "helicopter",
+        "title": "Helikopter turu",
+        "nav": "Helikopter",
+        "tagline": "Bali’ye havadan bakın: paylaşımlı ve özel uçuşlar, transferler",
+        "summary": "",
+        "card": "Canggu, Tanah Lot, Uluwatu ve Batur üzerinde 10 dakikadan başlayan uçuşlar. Tek koltuk alın, helikopteri kapatın ya da Penida ve Gili’ye uçun.",
+        "card_image": "/helicopter/images/tanah-lot-s.webp",
+        "price_from": 1990000,
+        "price_note": "kişi başı",
+        "points": [
+          "10–55 dakika",
+          "Canggu, Nusa Dua, Ungasan",
+          "En fazla 4 yolcu"
+        ]
+      },
+      {
+        "id": "lessons",
+        "active": true,
+        "soon": false,
+        "page": "/tr/scooter-lessons/",
+        "icon": "scooter",
+        "title": "Scooter dersi",
+        "nav": "Scooter dersi",
+        "tagline": "Yeni başlayanlara birebir ders",
+        "summary": "",
+        "card": "Hiç kullanmadınız mı? Önce kapalı alanda eğitmenle çalışın, sonra kaskınızda interkomla yola çıkın. Scooter ve koruyucular dahil.",
+        "card_image": "/assets/photos/training-800.webp",
+        "price_from": 550000,
+        "price_note": "ders",
+        "points": [
+          "2 saat, birebir",
+          "Scooter ve koruyucu dahil",
+          "Canggu’dan ücretsiz alma"
+        ],
+        "plans": [
+          {
+            "name": "1 ders",
+            "note": "2 saat",
+            "price": 550000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "2 ders",
+            "note": "2 × 2 saat",
+            "price": 990000,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          },
+          {
+            "name": "3 ders",
+            "note": "3 × 2 saat",
+            "price": 1320000,
+            "old_price": 0,
+            "highlight": true,
+            "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Yazın",
+            "text": "Nerede kaldığınızı, uygun gününüzü ve daha önce sürüp sürmediğinizi söyleyin."
+          },
+          {
+            "title": "Sizi alalım",
+            "text": "Canggu, Pererenan ve Umalas’tan ücretsiz."
+          },
+          {
+            "title": "Kapalı alanda çalışın",
+            "text": "Kumandalar, dönüşler, fren. Etrafta araba yok."
+          },
+          {
+            "title": "Yola çıkın",
+            "text": "Kendinize güvendiğinizde. Eğitmen önünüzde, sesi kulağınızda."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Kaç ders yeter?",
+            "a": "Kişiye göre değişir. Önce bir ders alın, sonra karar verin. Kimine bir ders yetiyor, kimi iki üç ders istiyor."
+          },
+          {
+            "q": "Araba kullanıyorum ama motora hiç binmedim, olur mu?",
+            "a": "Olur, dersler tam bunun için. Tek şart bisiklete binebilmek, çünkü her şeyin temeli denge."
+          },
+          {
+            "q": "İlk derste trafiğe çıkar mıyız?",
+            "a": "Yalnız siz isterseniz ve hazırsanız. Yoksa bütün ders kapalı alanda geçer."
+          },
+          {
+            "q": "Canggu dışında kalıyorum.",
+            "a": "Ücretsiz alma Canggu, Pererenan ve Umalas için. Başka yerdeyseniz konumunuzu gönderin, ne yapabileceğimizi söyleyelim."
+          },
+          {
+            "q": "Dersin sonunda ehliyet veriyor musunuz?",
+            "a": "Hayır, ikisi ayrı. SIM C’yi polis verir, onu da ayrıca ayarlayabiliriz."
+          }
+        ]
+      },
+      {
+        "id": "manta",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "sea",
+        "summary": "",
+        "card_image": "/assets/photos/manta-800.webp",
+        "title": "Mantalarla şnorkel",
+        "nav": "Manta şnorkel",
+        "tagline": "Tekne Nusa Penida’dan kalkıyor",
+        "card": "Nusa Penida’da kalanlar ve adaya kendi gelenler için. Bali’den paket tur almadan yalnız manta turuna katılın. Tarihi ve kaç kişi olduğunuzu yazın.",
+        "points": [
+          "Nusa Penida’dan başlar",
+          "Bali’den tur gerekmez",
+          "Tarihi sohbette seçin"
+        ],
+        "whatsapp": "+6285337735147"
+      },
+      {
+        "id": "penida-scooter",
+        "active": true,
+        "soon": false,
+        "page": "",
+        "icon": "scooter",
+        "summary": "",
+        "card_image": "/helicopter/images/penida-pool-s.webp",
+        "title": "Nusa Penida’da scooter kiralama",
+        "nav": "Penida scooter",
+        "tagline": "Scooter’ı adada teslim alın",
+        "card": "Hızlı tekneyle mi geldiniz? İnince scooter kiralayın, Kelingking ve Broken Beach’i kendi saatinize göre gezin.",
+        "points": [
+          "Adada teslim",
+          "Şoför yok, sabit rota yok",
+          "Tarihi sohbette seçin"
+        ],
+        "whatsapp": "+6285337735147"
+      },
+      {
+        "id": "bike",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "scooter",
+        "title": "Scooter kiralama",
+        "tagline": "Evrakı tam motor, villanızın kapısında",
+        "summary": "",
+        "card_image": "/helicopter/images/coast-green-s.webp"
+      },
+      {
+        "id": "housing",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "home",
+        "title": "Ev bulma",
+        "tagline": "Bütçenize ve bölgenize uygun villa ya da oda",
+        "summary": "",
+        "card_image": "/helicopter/images/rice-aerial-s.webp"
+      },
+      {
+        "id": "insurance",
+        "active": true,
+        "soon": true,
+        "page": "",
+        "icon": "medical",
+        "title": "Sağlık sigortası",
+        "tagline": "Scooter kazasını da gerçekten karşılayan poliçe",
+        "summary": "",
+        "card_image": "/helicopter/images/jungle-volcano-s.webp"
+      }
+    ]
+  },
   "zh": {
     "services": [
       {

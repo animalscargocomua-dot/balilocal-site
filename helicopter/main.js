@@ -5,12 +5,12 @@
   var H = window.HELI || { routes: [] };
   var doc = document.documentElement;
   var L = (doc.lang || "ru").slice(0, 2);
-  if (["ru", "en", "uk", "id", "zh"].indexOf(L) < 0) L = "ru";
+  if (["ru", "en", "uk", "id", "tr", "zh"].indexOf(L) < 0) L = "ru";
 
   /* ---------- языки и адреса ---------- */
-  var BASE = { ru: "/ru/helicopter/", en: "/helicopter/", uk: "/uk/helicopter/", id: "/id/helicopter/", zh: "/zh/helicopter/" };
-  var SITE = { ru: "/ru/", en: "/", uk: "/uk/", id: "/id/", zh: "/zh/" };
-  var LICENCE = { ru: "/ru/license/", en: "/license/", uk: "/uk/license/", id: "/id/license/", zh: "/zh/license/" };
+  var BASE = { ru: "/ru/helicopter/", en: "/helicopter/", uk: "/uk/helicopter/", id: "/id/helicopter/", tr: "/tr/helicopter/", zh: "/zh/helicopter/" };
+  var SITE = { ru: "/ru/", en: "/", uk: "/uk/", id: "/id/", tr: "/tr/", zh: "/zh/" };
+  var LICENCE = { ru: "/ru/license/", en: "/license/", uk: "/uk/license/", id: "/id/license/", tr: "/tr/license/", zh: "/zh/license/" };
 
   var T = {
     ru: {
@@ -82,6 +82,23 @@
       other: "Rute lainnya", notFound: "Rute tidak ditemukan",
       formOther: "Rute lain / belum tahu", formDate: "Tanggal", formPeople: "Jumlah tamu", formHotel: "Hotel"
   };
+  T.tr = {
+      nav: [["shared.html", "Koltuk satın al"], ["private.html", "Özel helikopter"], ["transfers.html", "Transfer"], ["special.html", "Özel günler"], ["safety.html", "Güvenlik"], ["faq.html", "Sorular"]],
+      contact: "İletişim", book: "Rezervasyon", menu: "Menü", allServices: "Tüm BaliLocal hizmetleri",
+      min: "dk", minutes: "dakika", from: "Başlangıç", perSeat: "kişi başı", perHeli: "helikopter başına", onRequest: "Fiyatı sorun",
+      shared: "Paylaşımlı uçuş", private: "Özel helikopter", transfer: "Transfer",
+      details: "Ayrıntılar", pad: "Kalkış", upTo4: "en fazla 4 yolcu",
+      hello: "Merhaba! Uçuş rezervasyonu yapmak istiyorum: ",
+      helloGeneric: "Merhaba! Bali üzerinde helikopter turu için rezervasyon yapmak istiyorum.",
+      wa: "WhatsApp’tan yazın", tg: "Telegram’dan yazın",
+      seeAll: "Tüm rotalar", see: "Neler göreceksiniz", included: "Fiyata dahil", duration: "Süre", price: "Fiyat",
+      inc: ["Lisanslı pilotla uçuş", "Kalkıştan önce güvenlik bilgilendirmesi", "İç hatlı kulaklık", "Kendi telefonunuzla fotoğraf ve video", "İsterseniz otelden alma (2 gün önceden)"],
+      bookNote: "Ödeme ve ayrıntılar sohbette konuşulur. Hava kötüyse başka saat ya da tam iade.",
+      ftAbout: "BaliLocal, Bali’ye gelenlere hizmet verir. Uçuşları kendi helikopterleri ve lisanslı pilotları olan iş ortaklarımız yapar.",
+      ftFlights: "Uçuşlar", ftInfo: "Bilgi", ftLicence: "Bali’de ehliyet", ftPhotos: "Fotoğraflar: BaliLocal iş ortakları",
+      other: "Diğer rotalar", notFound: "Rota bulunamadı",
+      formOther: "Başka bir rota / henüz karar vermedim", formDate: "Tarih", formPeople: "Kişi sayısı", formHotel: "Otel"
+  };
   T.zh = {
       nav: [["shared.html", "拼座"], ["private.html", "包机"], ["transfers.html", "接送"], ["special.html", "特别飞行"], ["safety.html", "安全须知"], ["faq.html", "常见问题"]],
       contact: "联系", book: "预订", menu: "菜单", allServices: "BaliLocal 全部服务",
@@ -103,7 +120,7 @@
   function tx(o) { return !o ? "" : (o[L] || o.ru || o.en || ""); }
 
   /* ---------- форматирование ---------- */
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L === "id" ? "." : (L === "en" || L === "zh" ? "," : " ")); }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L === "id" || L === "tr" ? "." : (L === "en" || L === "zh" ? "," : " ")); }
   function usd(n) { return H.usdRate && L !== "id" ? "≈ $" + fmt(Math.round(n / H.usdRate)) : ""; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function typeName(r) { return r.type === "private" ? t.private : r.type === "transfer" ? t.transfer : t.shared; }
@@ -114,8 +131,8 @@
       fmt(r.price) + ' <small>IDR</small></span><span class="per">' + per + (usd(r.price) ? " · " + usd(r.price) : "") + "</span>";
   }
   function bookText(r) {
-    /* Chinese visitors: we read English, so the English text goes along with the Chinese one */
-    return L === "zh" ? bookIn(r, t, "zh") + " / " + bookIn(r, T.en, "en") : bookIn(r, t, L);
+    /* Turkish and Chinese visitors: we read English, so the English text goes along with theirs */
+    return L === "zh" || L === "tr" ? bookIn(r, t, L) + " / " + bookIn(r, T.en, "en") : bookIn(r, t, L);
   }
   function bookIn(r, t, l) {
     var tx = function (o) { return !o ? "" : (o[l] || o.en || ""); };
@@ -146,11 +163,11 @@
 
   /* ---------- шапка ---------- */
   var here = location.pathname.split("/").pop() || "index.html";
-  var langs = [["en", "EN"], ["ru", "RU"], ["uk", "UA"], ["id", "ID"], ["zh", "中文"]].map(function (l) {
+  var langs = [["en", "EN"], ["ru", "RU"], ["uk", "UA"], ["id", "ID"], ["tr", "TR"], ["zh", "中文"]].map(function (l) {
     return '<a href="' + BASE[l[0]] + (here === "index.html" ? "" : here) + '" hreflang="' + l[0] + '" lang="' + l[0] + '"' + (l[0] === L ? ' aria-current="true"' : "") + ">" + l[1] + "</a>";
   }).join("");
   /* same menu as the rest of gobalilocal.com (services first; licence and helicopter live inside Services) */
-  var SITE_NAV = {"ru": {"nav": [["/ru/services/", "Услуги"], ["/ru/guides/", "Статьи"], ["/ru/faq/", "Вопросы"], ["/ru/about/", "О нас"], ["/ru/contact/", "Контакты"]], "write": "Написать"}, "en": {"nav": [["/services/", "Services"], ["/guides/", "Guides"], ["/faq/", "FAQ"], ["/about/", "About"], ["/contact/", "Contact"]], "write": "Message us"}, "uk": {"nav": [["/uk/services/", "Послуги"], ["/uk/guides/", "Статті"], ["/uk/faq/", "Питання"], ["/uk/about/", "Про нас"], ["/uk/contact/", "Контакти"]], "write": "Написати"}, "id": {"nav": [["/id/services/", "Layanan"], ["/id/guides/", "Artikel"], ["/id/faq/", "FAQ"], ["/id/about/", "Tentang"], ["/id/contact/", "Kontak"]], "write": "Hubungi kami"}, "zh": {"nav": [["/zh/services/", "服务"], ["/zh/guides/", "指南"], ["/zh/faq/", "常见问题"], ["/zh/about/", "关于我们"], ["/zh/contact/", "联系"]], "write": "发消息"}}[L];
+  var SITE_NAV = {"ru": {"nav": [["/ru/services/", "Услуги"], ["/ru/guides/", "Статьи"], ["/ru/faq/", "Вопросы"], ["/ru/about/", "О нас"], ["/ru/contact/", "Контакты"]], "write": "Написать"}, "en": {"nav": [["/services/", "Services"], ["/guides/", "Guides"], ["/faq/", "FAQ"], ["/about/", "About"], ["/contact/", "Contact"]], "write": "Message us"}, "uk": {"nav": [["/uk/services/", "Послуги"], ["/uk/guides/", "Статті"], ["/uk/faq/", "Питання"], ["/uk/about/", "Про нас"], ["/uk/contact/", "Контакти"]], "write": "Написати"}, "id": {"nav": [["/id/services/", "Layanan"], ["/id/guides/", "Artikel"], ["/id/faq/", "FAQ"], ["/id/about/", "Tentang"], ["/id/contact/", "Kontak"]], "write": "Hubungi kami"}, "tr": {"nav": [["/tr/services/", "Hizmetler"], ["/tr/guides/", "Rehber"], ["/tr/faq/", "Sorular"], ["/tr/about/", "Hakkımızda"], ["/tr/contact/", "İletişim"]], "write": "Bize yazın"}, "zh": {"nav": [["/zh/services/", "服务"], ["/zh/guides/", "指南"], ["/zh/faq/", "常见问题"], ["/zh/about/", "关于我们"], ["/zh/contact/", "联系"]], "write": "发消息"}}[L];
   var navLinks = SITE_NAV.nav.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + "</a>"; }).join("");
   var hdr = document.getElementById("hdr");
   if (hdr) {
@@ -187,7 +204,7 @@
       "<div><h4>" + t.ftFlights + "</h4><ul>" + t.nav.slice(0, 4).map(function (n) { return '<li><a href="' + BASE[L] + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>" + t.ftInfo + "</h4><ul>" + t.nav.slice(4).map(function (n) { return '<li><a href="' + BASE[L] + n[0] + '">' + n[1] + "</a></li>"; }).join("") +
       '<li><a href="' + BASE[L] + 'contact.html">' + t.contact + "</a></li></ul></div>" +
-      "<div><h4>BaliLocal</h4><ul><li><a href=\"" + SITE[L] + '">' + t.allServices + '</a></li><li><a href="' + LICENCE[L] + '">' + t.ftLicence + "</a></li></ul></div>" +
+      "<div><h4 lang=\"en\">BaliLocal</h4><ul><li><a href=\"" + SITE[L] + '">' + t.allServices + '</a></li><li><a href="' + LICENCE[L] + '">' + t.ftLicence + "</a></li></ul></div>" +
       '</div><div class="legal"><span>© BaliLocal</span><span>' + t.ftPhotos + "</span></div></div>";
   }
 
