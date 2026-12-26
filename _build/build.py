@@ -418,7 +418,7 @@ def home(lang):
              (money(s['price_from'], lang), tr('рупий за права', 'rupiah for a licence') + f' ({usd(s["price_from"])})')]
     if hs and not hs.get('soon') and hs.get('price_from'):
         stats.append((tr('от', 'from') + ' ' + money(hs['price_from'], lang), tr('рупий за место в вертолёте', 'rupiah for a helicopter seat')))
-    stats.append((tr('RU · EN', 'EN · RU'), tr('отвечает человек, а не бот', 'a real person replies, not a bot')))
+    stats.append((tr('6 языков', '6 languages'), tr('пишите на своём, ответим на нём же', 'write in yours, we reply in it')))
     why = [(tr("Права выдаёт полиция", "Licences come from the police"), tr("Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы.", "The SIM card is printed by the Indonesian police (POLRI). It's an official document from their database.")),
            (tr("Платите после получения", "Pay after you get it"), tr("За права никакой предоплаты. Не выдали, значит вы ничего не платите.", "No deposit for a licence. If it isn't issued, you pay nothing.")),
            (tr("6 лет оформляем права", "6 years doing licences"), tr("Знаем, какие бумаги нужны, в какое окно идти и что меняется в правилах.", "We know the paperwork, the right desk and what changes in the rules.")),
