@@ -294,7 +294,7 @@ def write(path, content):
 
 # ---------- blocks ----------
 def svc_of(lang): return V[lang]['services'][0]
-def plans_html(lang):
+def plans_html(lang, partner_note=False):
     s = svc_of(lang); t = T[lang]
     rows = ''
     for p in s['plans']:
@@ -305,7 +305,8 @@ def plans_html(lang):
     incl = (tr('В цену входят госпошлина, медосмотр, психотест, сопровождение в полиции и перевод. Платите только после того, как права у вас в руках.', 'The price includes the government fee, medical check, psych test, escort at the police office and translation. You pay only once the licence is in your hands.'))
     fee = tr('Сама государственная пошлина за новые права — 100 000 IDR за SIM C и 120 000 IDR за SIM A. Остальное — медосмотр, психотест и наша работа: запись, документы, сопровождение и перевод. Пошлина по', 'The government fee itself is IDR 100,000 for a new SIM C and IDR 120,000 for a new SIM A. The rest covers the medical check, psych test and our work: booking, paperwork, escort and translation. Fee source:')
     fee += ' <a href="https://www.peraturan.go.id/files/pp76-2020bt.pdf" target="_blank" rel="noopener">PP 76/2020</a> (' + tr('проверено 20.12.2026', 'checked 20 Dec 2026') + ').'
-    return f'<div class="plans">{rows}</div><p class="incl">{incl}</p><p class="incl">{fee}</p>'
+    partner = tr('Права оформляем вместе с нашим партнёром, школой вождения на Бали: он занимается правами для иностранцев уже 6 лет. Запись на права — через наши WhatsApp и Telegram.', 'We work with a partner, a riding school in Bali that has been getting foreigners their licences for 6 years. You book with us, on WhatsApp or Telegram.')
+    return f'<div class="plans">{rows}</div><p class="incl">{incl}</p><p class="incl">{fee}</p>' + (f'<p class="incl">{partner}</p>' if partner_note else '')
 
 def steps_html(lang, s=None):
     return '<ol class="steps">' + ''.join(f'<li data-reveal><h3>{esc(st["title"])}</h3><p>{esc(st["text"])}</p></li>' for st in (s or svc_of(lang))['steps']) + '</ol>'
@@ -508,7 +509,7 @@ def prava(lang):
 
 <section class="sec tight" id="price"><div class="wrap">
 <div class="shead" data-reveal><h2>{tr("Сколько стоит", "Price")}</h2><p>{tr("Для сравнения: в агентствах на Бали те же права обычно стоят от 1,8 до 2,6 млн рупий.", "Most Bali agencies charge IDR 1.8–2.6 million for the same card.")}</p></div>
-{plans_html(lang)}
+{plans_html(lang, partner_note=True)}
 {lessons_note(lang)}
 </div></section>
 
