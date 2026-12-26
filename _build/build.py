@@ -382,7 +382,7 @@ def svc_href(lang, x):
 def svc_chat(lang, x):
     own = re.sub(r'\D', '', x.get('whatsapp') or '')  # a service run by a partner can have its own WhatsApp
     if own:  # the partner gets every message in English, whatever the page language
-        text = msg('en', svc=svc_by_id('en', x['id'])['title']).replace('on your website.', 'on the BaliLocal website.')
+        text = msg('en', svc=next((e['title'] for e in V['en']['services'] if e['id'] == x['id']), x['title'])).replace('on your website.', 'on the BaliLocal website.')
         return f'https://wa.me/{own}?text={urllib.parse.quote(text)}'
     return wa_link(lang, msg(lang, svc=x['title'])) or url('contact', lang) + '#chat'
 
