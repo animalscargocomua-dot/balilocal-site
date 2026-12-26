@@ -65,8 +65,8 @@
         "eligibility": [
           {
             "level": "ok",
-            "title": "Туристическая виза",
-            "text": "оформляем."
+            "title": "Туристическая виза или VOA",
+            "text": "оформляем. Говорим честно: в Perpol 5/2021 среди документов иностранца названы KITAS и KITAP. С туристической визой вы подаёте паспорт и визу, а платите, только когда права уже у вас."
           },
           {
             "level": "ok",
@@ -75,8 +75,8 @@
           },
           {
             "level": "ok",
-            "title": "Любая другая виза",
-            "text": "тоже оформляем. Делаем всем."
+            "title": "Не уверены в своей визе?",
+            "text": "пришлите её фото до поездки, и мы ответим."
           }
         ],
         "faq": [
@@ -455,13 +455,13 @@
         "eligibility": [
           {
             "level": "ok",
-            "title": "Tourist visa",
-            "text": "we can do it."
+            "title": "Tourist visa or VOA",
+            "text": "we do it. Police Regulation 5/2021 names KITAS and KITAP among the documents for foreigners, so we say it openly: with a tourist visa you apply with your passport and visa, and you pay only once the card is issued."
           },
           {
             "level": "ok",
             "title": "KITAS or KITAP",
-            "text": "we can do it."
+            "text": "we do it."
           },
           {
             "level": "ok",
@@ -845,8 +845,8 @@
         "eligibility": [
           {
             "level": "ok",
-            "title": "Туристична віза",
-            "text": "оформлюємо."
+            "title": "Туристична віза чи VOA",
+            "text": "оформлюємо. Чесно кажемо: у Perpol 5/2021 серед документів іноземця названо KITAS і KITAP. З туристичною візою ви подаєте паспорт і візу, а платите лише тоді, коли права вже у вас."
           },
           {
             "level": "ok",
@@ -855,8 +855,8 @@
           },
           {
             "level": "ok",
-            "title": "Будь-яка інша віза",
-            "text": "теж оформлюємо. Робимо всім."
+            "title": "Не впевнені щодо візи?",
+            "text": "надішліть її фото до поїздки, і ми відповімо."
           }
         ],
         "faq": [
@@ -1235,8 +1235,8 @@
         "eligibility": [
           {
             "level": "ok",
-            "title": "Visa turis",
-            "text": "bisa."
+            "title": "Visa turis atau VOA",
+            "text": "bisa. Terus terang: Perpol 5/2021 menyebut KITAS dan KITAP dalam dokumen WNA. Pemegang visa turis mendaftar dengan paspor dan visa, dan baru membayar setelah SIM ada di tangan."
           },
           {
             "level": "ok",
@@ -1245,8 +1245,8 @@
           },
           {
             "level": "ok",
-            "title": "Visa lainnya",
-            "text": "juga bisa. Kami layani semua."
+            "title": "Ragu dengan jenis visa?",
+            "text": "kirim fotonya sebelum berangkat, kami jawab."
           }
         ],
         "faq": [
@@ -1626,7 +1626,7 @@
           {
             "level": "ok",
             "title": "Turist vizesi ve kapıda vize",
-            "text": "oluyor."
+            "text": "oluyor. Açık söyleyelim: Perpol 5/2021, yabancının belgeleri arasında KITAS ve KITAP sayıyor. Turist vizesiyle pasaport ve vizeyle başvurursunuz, ödemeyi ehliyet elinize geçince yaparsınız."
           },
           {
             "level": "ok",
@@ -1635,8 +1635,8 @@
           },
           {
             "level": "ok",
-            "title": "Diğer vizeler",
-            "text": "onlar da oluyor."
+            "title": "Vizenizden emin değil misiniz?",
+            "text": "yola çıkmadan fotoğrafını gönderin, söyleyelim."
           },
           {
             "level": "ok",
@@ -2025,7 +2025,7 @@
           {
             "level": "ok",
             "title": "落地签、电子签、旅游签",
-            "text": "可以办。"
+            "text": "可以办。实话实说：Perpol 5/2021 列出的外国人材料里写的是 KITAS、KITAP。持旅游签的客人用护照和签证申请，驾照拿到手才付款。"
           },
           {
             "level": "ok",
