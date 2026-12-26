@@ -101,6 +101,10 @@
             "a": "Перечень документов в Perpol 5/2021 (с поправками Perpol 2/2023) составлен под тех, кто живёт в Индонезии. На деле наши клиенты с туристической визой и VOA получают права в Satpas Polres Badung: ту же пластиковую карту из базы полиции, что носят местные. Верить нам на слово заранее не нужно: предоплаты нет, а если права не выдадут, вы ничего не платите."
           },
           {
+            "q": "Какие документы нужны при моём типе визы?",
+            "a": "С туристической визой или VOA: паспорт и сама виза (e-VOA или страница с визой). С KITAS или KITAP: паспорт и карта KITAS/KITAP. Больше ничего: ни справок, ни писем, ни распечатанных фото. Индонезийские анкеты заполняем мы по фото, которые вы пришлёте."
+          },
+          {
             "q": "Как платить?",
             "a": "Только после того, как права у вас в руках. Никакой предоплаты. Рупии, перевод на карту или USDT."
           },
@@ -477,6 +481,10 @@
           {
             "q": "Can I get one on a tourist visa or visa on arrival?",
             "a": "Yes. We do licences for tourist visas, VOA, KITAS and KITAP. You pay only once the card is issued, and you can check your case with us before you fly."
+          },
+          {
+            "q": "Which documents do I need for my visa type?",
+            "a": "Tourist visa or VOA: your passport and the visa (the e-VOA or the visa page). KITAS or KITAP: your passport and the permit. That's all: no letters, no certificates, no photos to print. We fill in the Indonesian forms from the photos you send."
           },
           {
             "q": "The police rules list KITAS and KITAP. Why can tourists get one?",
@@ -865,6 +873,10 @@
             "a": "Так. Оформлюємо з туристичною візою, VOA, KITAS, KITAP і будь-якою іншою візою."
           },
           {
+            "q": "Які документи потрібні з моєю візою?",
+            "a": "Туристична віза чи VOA: паспорт і віза (e-VOA або сторінка з візою). KITAS чи KITAP: паспорт і сам дозвіл. І все: жодних довідок, листів чи фото для друку. Анкети індонезійською ми заповнюємо самі за фото, які ви надішлете."
+          },
+          {
             "q": "У поліцейському регламенті згадано KITAS і KITAP. Як тоді з туристичною візою?",
             "a": "Цей перелік у Perpol 5/2021 (зі змінами Perpol 2/2023) писали насамперед для тих, хто живе в Індонезії. Наші клієнти з туристичною візою та VOA отримують права в Satpas Polres Badung, і це звичайна поліцейська картка, внесена в базу. Ризику для вас немає: передоплати не беремо, а якщо права не видадуть, ви нічого не винні."
           },
@@ -1241,6 +1253,10 @@
           {
             "q": "Apa syarat membuat SIM untuk WNA di Bali?",
             "a": "Paspor dan visa yang masih berlaku. Bisa visa turis, VOA, KITAS atau KITAP. Data lain untuk formulir kami isi sendiri."
+          },
+          {
+            "q": "Dokumen apa yang perlu dibawa sesuai jenis visa?",
+            "a": "Visa turis atau VOA: paspor dan visanya (e-VOA atau halaman visa). KITAS atau KITAP: paspor dan kartu izin tinggal. Hanya itu, tanpa surat keterangan atau pas foto. Formulir kami isi dari foto dokumen yang Anda kirim."
           },
           {
             "q": "Perpol hanya menyebut KITAS dan KITAP. Kenapa pemegang visa turis bisa?",
@@ -1650,6 +1666,10 @@
             "a": "Perpol 5/2021'deki (Perpol 2/2023 ile değişen) belge listesi Endonezya'da oturanlar düşünülerek yazılmış. Uygulamada turist vizesi ve kapıda vizeyle gelen müşterilerimiz ehliyetlerini Satpas Polres Badung'da alıyor: yerlilerin taşıdığı, polis sistemine kayıtlı kartın aynısı. Önceden bize güvenmeniz gerekmiyor: ön ödeme yok, ehliyet çıkmazsa hiçbir şey ödemezsiniz."
           },
           {
+            "q": "Vize türüme göre hangi belgeler gerekiyor?",
+            "a": "Turist vizesi ya da kapıda vize: pasaport ve vize (e-VOA veya vize sayfası). KITAS ya da KITAP: pasaport ve oturma kartı. Başka belge yok: dilekçe, rapor ya da vesikalık istemiyoruz. Endonezce formları gönderdiğiniz fotoğraflardan biz dolduruyoruz."
+          },
+          {
             "q": "Sınav var mı?",
             "a": "Var. Teori ve sürüş sınavı emniyette, hemen orada yapılıyor ve kısa sürüyor. Öncesinde sağlık kontrolü ve psikolojik test var. Her adımda yanınızdayız ve çeviriyoruz."
           },
@@ -2030,6 +2050,10 @@
           {
             "q": "拿旅游签或落地签可以办吗？",
             "a": "可以。旅游签、落地签、KITAS、KITAP 我们都办。拿到驾照才付款，出发前也可以先发签证照片问我们。"
+          },
+          {
+            "q": "不同签证要带哪些材料？",
+            "a": "旅游签或落地签：护照和签证（e-VOA 或签证页）。KITAS、KITAP：护照和居留卡。就这些，不需要证明信、体检单，也不用自带证件照。印尼语表格我们根据你发来的照片填写。"
           },
           {
             "q": "警方规定和使馆指南里写的是 KITAS、KITAP，你们为什么能给游客办？",
