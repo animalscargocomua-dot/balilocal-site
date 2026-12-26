@@ -156,16 +156,6 @@ MSG = {
 }
 GEN_MSG = {'ru': 'Здравствуйте! Нашёл вас на сайте BaliLocal, хочу кое-что спросить.', 'en': 'Hi! Found you on the BaliLocal website and have a question.',
            'uk': 'Вітаю! Знайшов вас на сайті BaliLocal, хочу дещо запитати.', 'id': 'Halo! Saya menemukan BaliLocal dari situs web dan ingin bertanya.', 'tr': 'Merhaba! BaliLocal sitesinden yazıyorum, bir sorum var.', 'zh': '你好！我在 BaliLocal 网站上看到你们，想咨询一下。'}
-BILINGUAL = ('tr', 'zh')  # messages to a partner's own number carry an English half; our own chats answer in every site language
-def to_en(lang, x):
-    """Turkish / Chinese service and plan names -> English ones, for the English half of a message to a partner."""
-    if not x: return x
-    names = {}
-    for a, b in zip(V[lang]['services'], V['en']['services']):
-        names[a['title']] = b['title']
-        for pa, pb in zip(a.get('plans', []), b.get('plans', [])): names[pa['name']] = pb['name']
-    for k in sorted(names, key=len, reverse=True): x = x.replace(k, names[k])
-    return x
 def msg(lang, plan=None, svc=None):
     m = MSG[lang]
     if svc == '*': return GEN_MSG[lang]
@@ -389,15 +379,12 @@ def svc_href(lang, x):
     p = (x.get('page') or '').strip()
     if not p: return ''
     return p if p.startswith('http') else '/' + p.lstrip('/')
-SITE_WORD = {'ru': ('на сайте.', 'на сайте BaliLocal.'), 'en': ('on your website.', 'on the BaliLocal website.'), 'uk': ('на сайті.', 'на сайті BaliLocal.'), 'id': ('dari situs web.', 'dari situs web BaliLocal.')}
 def svc_chat(lang, x):
-    text = msg(lang, svc=x['title'])
     own = re.sub(r'\D', '', x.get('whatsapp') or '')  # a service run by a partner can have its own WhatsApp
-    if own:
-        if lang in BILINGUAL: text += ' / ' + msg('en', svc=to_en(lang, x['title']))
-        a, b = SITE_WORD.get(lang, SITE_WORD['en'])
-        return f'https://wa.me/{own}?text={urllib.parse.quote(text.replace(a, b))}'
-    return wa_link(lang, text) or url('contact', lang) + '#chat'
+    if own:  # the partner gets every message in English, whatever the page language
+        text = msg('en', svc=svc_by_id('en', x['id'])['title']).replace('on your website.', 'on the BaliLocal website.')
+        return f'https://wa.me/{own}?text={urllib.parse.quote(text)}'
+    return wa_link(lang, msg(lang, svc=x['title'])) or url('contact', lang) + '#chat'
 
 GO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>'
 def card_img(x, eager=False):
