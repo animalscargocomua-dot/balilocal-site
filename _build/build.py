@@ -856,7 +856,7 @@ if __name__ == '__main__':
     old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G if g['lang'] not in ('tr', 'zh')}  # these languages never had old addresses
     for old, new in list({o: url(k, l) for o, (k, l) in OLD.items()}.items()) + list(old_guides.items()):
         redirect(old, new)
-    open('llms.txt', 'w').write(fill_prices(open('_build/llms.template.txt').read().replace('§T1§', money(lic_price('tr')[0], 'en')), 'en'))
+    open('llms.txt', 'w').write(fill_prices(open('_build/llms.template.txt').read().replace('§T1§', money(lic_price('tr')[0], 'en')).replace('§T2§', money(lic_price('tr')[1] or 2 * lic_price('tr')[0], 'en')), 'en'))
     open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{DOMAIN}{p}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>\n' for p in SITEMAP) + '</urlset>\n')
     print('built', len(SITEMAP), 'pages')
