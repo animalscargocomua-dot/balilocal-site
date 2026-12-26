@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /.from_bot_chat/
 Sitemap: https://gobalilocal.com/sitemap.xml
