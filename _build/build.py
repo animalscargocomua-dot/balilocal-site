@@ -116,8 +116,14 @@ PHOTOS = {  # file stem -> (alt per language, credit)
   'traffic': ({'ru': 'Байкеры на улице Бали', 'en': 'Scooter riders on a street in Bali', 'uk': 'Байкери на вулиці Балі', 'id': 'Pengendara motor di jalan Bali', 'tr': 'Bali’de bir caddede scooter kullananlar', 'zh': '巴厘岛街头的摩托车'}, 'Simon_sees, CC BY 2.0'),
   'temple': ({'ru': 'Балийский храм с расколотыми воротами', 'en': 'Balinese temple with a split gate', 'uk': 'Балійський храм із розколотою брамою', 'id': 'Pura Bali dengan candi bentar', 'tr': 'İkiye ayrılmış kapısıyla bir Bali tapınağı', 'zh': '巴厘岛寺庙的善恶门'}, 'Michael Gunther, CC BY-SA 4.0'),
   'rice': ({'ru': 'Рисовые террасы Тегаллаланг', 'en': 'Tegallalang rice terraces', 'uk': 'Рисові тераси Тегаллаланг', 'id': 'Sawah terasering Tegallalang', 'tr': 'Tegallalang pirinç terasları', 'zh': '德格拉朗梯田'}, 'Philip Nalangan, CC BY 4.0'),
-  'scooter': ({'ru': 'Байкер на скутере над побережьем Бали', 'en': 'A rider on a scooter above the Bali coast', 'uk': 'Байкер на скутері над узбережжям Балі', 'id': 'Pengendara skuter di atas pesisir Bali', 'tr': 'Bali kıyısına tepeden bakan bir scooter sürücüsü', 'zh': '在巴厘岛海岸高处骑踏板车的人'}, 'Artem Beliaikin, CC BY 2.0'),
-  'training': ({'ru': 'Ученица в шлеме на скутере на учебной площадке', 'en': 'A learner in a helmet on a scooter at a training lot', 'uk': 'Учениця в шоломі на скутері на навчальному майданчику', 'id': 'Murid berhelm naik skuter di area latihan', 'tr': 'Eğitim alanında kasklı bir öğrenci scooter üzerinde', 'zh': '戴头盔的学员在练习场骑踏板车'}, 'thomasrdotorg, CC BY 2.0 (cropped)'),
+  # own photos of the riding school, no credit line needed
+  'school-lesson': ({'ru': 'Инструктор застёгивает ученице шлем у рисового поля на Бали', 'en': 'An instructor fastens a learner’s helmet beside a Bali rice field', 'uk': 'Інструктор застібає учениці шолом біля рисового поля на Балі', 'id': 'Instruktur memasangkan helm murid di tepi sawah Bali', 'tr': 'Bali’de pirinç tarlasının yanında eğitmen öğrencinin kaskını bağlıyor', 'zh': '教练在巴厘岛稻田边为学员系好头盔'}, ''),
+  'school-moto': ({'ru': 'Инструктор школы в шлеме едет на мотоцикле', 'en': 'A riding school instructor on a motorbike, helmet on', 'uk': 'Інструктор школи в шоломі їде на мотоциклі', 'id': 'Instruktur sekolah berhelm mengendarai motor', 'tr': 'Sürüş okulunun kasklı eğitmeni motosiklet üzerinde', 'zh': '驾驶学校教练戴着头盔骑摩托车'}, ''),
+  'school-team': ({'ru': 'Четыре инструктора школы Canggu Scooter Lessons у скутеров', 'en': 'Four Canggu Scooter Lessons instructors in front of their scooters', 'uk': 'Четверо інструкторів школи Canggu Scooter Lessons біля скутерів', 'id': 'Empat instruktur Canggu Scooter Lessons di depan skuter', 'tr': 'Canggu Scooter Lessons okulunun dört eğitmeni scooterların önünde', 'zh': 'Canggu Scooter Lessons 的四位教练站在踏板车前'}, ''),
+  'school-scooter': ({'ru': 'Инструктор показывает ученице управление скутером под пальмами', 'en': 'An instructor shows a learner the scooter controls under palm trees', 'uk': 'Інструктор показує учениці керування скутером під пальмами', 'id': 'Instruktur menjelaskan kendali skuter kepada murid di bawah pohon kelapa', 'tr': 'Eğitmen palmiyelerin altında öğrenciye scooter kumandalarını gösteriyor', 'zh': '教练在棕榈树下向学员讲解踏板车操作'}, ''),
+  'school-fit': ({'ru': 'Инструктор помогает ученице надеть шлем перед уроком', 'en': 'An instructor helps a learner put on a helmet before the lesson', 'uk': 'Інструктор допомагає учениці вдягнути шолом перед уроком', 'id': 'Instruktur membantu murid memakai helm sebelum les', 'tr': 'Eğitmen ders öncesi öğrencinin kaskını takmasına yardım ediyor', 'zh': '上课前教练帮学员戴头盔'}, ''),
+  'school-helmets': ({'ru': 'Два красных шлема на сиденье учебного скутера', 'en': 'Two red helmets on the seat of a lesson scooter', 'uk': 'Два червоні шоломи на сидінні навчального скутера', 'id': 'Dua helm merah di jok skuter latihan', 'tr': 'Ders scooterının selesinde iki kırmızı kask', 'zh': '教学踏板车座位上的两顶红色头盔'}, ''),
+  'school-road': ({'ru': 'Ученица и инструктор в шлемах едут по дороге среди рисовых полей', 'en': 'A learner and an instructor in helmets on a road through rice fields', 'uk': 'Учениця та інструктор у шоломах їдуть дорогою серед рисових полів', 'id': 'Murid dan instruktur berhelm di jalan di antara sawah', 'tr': 'Kasklı öğrenci ve eğitmen pirinç tarlaları arasındaki yolda', 'zh': '戴头盔的学员和教练骑行在稻田间的路上'}, ''),
   'manta': ({'ru': 'Манта в море у Нуса-Пениды', 'en': 'A manta ray in the sea off Nusa Penida', 'uk': 'Манта в морі біля Нуса-Пеніди', 'id': 'Pari manta di laut Nusa Penida', 'tr': 'Nusa Penida açıklarında manta vatozu', 'zh': '佩尼达岛海中的蝠鲼'}, 'Sasuke shinozawa, CC BY-SA 4.0 (cropped)'),
   'beach': ({'ru': 'Пляж в Чангу', 'en': 'Beach in Canggu', 'uk': 'Пляж у Чангу', 'id': 'Pantai di Canggu', 'tr': 'Canggu’da plaj', 'zh': '仓古海滩'}, 'Mx. Granger, CC0'),
 }
@@ -189,7 +195,8 @@ ICONS = {
 def picture(k, lang, cls='photo', sizes='(max-width:900px) 100vw, 50vw', eager=False, link=None):
     if not have(k): return ''
     alt = PHOTOS[k][0][lang]
-    img = (f'<picture><source type="image/webp" srcset="/assets/photos/{k}-800.webp 800w, /assets/photos/{k}-1200.webp 1200w, /assets/photos/{k}-1800.webp 1800w" sizes="{sizes}">'
+    big = f', /assets/photos/{k}-1800.webp 1800w' if os.path.exists(f'assets/photos/{k}-1800.webp') else ''
+    img = (f'<picture><source type="image/webp" srcset="/assets/photos/{k}-800.webp 800w, /assets/photos/{k}-1200.webp 1200w{big}" sizes="{sizes}">'
            f'<img src="/assets/photos/{k}-1200.jpg" alt="{esc(alt)}" width="1200" height="{PH_H.get(k, 800)}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async"></picture>')
     return f'<a class="{cls}" href="{link}">{img}</a>' if link else f'<div class="{cls}">{img}</div>'
 PH_H = {}
@@ -214,7 +221,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     if crumbs:
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": DOMAIN + u} for i, (n, u) in enumerate(crumbs)]})
     ldtxt = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
-    credits = ', '.join(f'{PHOTOS[k][1]}' for k in PHOTOS if have(k))
+    credits = ', '.join(f'{PHOTOS[k][1]}' for k in PHOTOS if have(k) and PHOTOS[k][1])
     ft_links = lambda keys: ''.join(f'<li><a href="{url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else svc_by_id(lang, "lessons")["title"] if k == "lessons" else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys if k != 'lessons' or svc_by_id(lang, 'lessons'))
     crumb_html = ''
     if crumbs and len(crumbs) > 1:
@@ -504,7 +511,8 @@ def org_ld(lang, desc):
 
 def lessons_note(lang):
     if not svc_by_id(lang, 'lessons'): return ''
-    return f'<p class="incl">{tr("Ещё не умеете ездить? Есть", "New to scooters? We also run")} <a href="{url("lessons", lang)}">{tr("уроки вождения скутера", "one-to-one scooter lessons")}</a>.</p>'
+    return (f'<div class="lnote" data-reveal>{picture("school-helmets", lang, "photo", "(max-width:700px) 100vw, 260px", link=url("lessons", lang))}'
+            f'<p>{tr("Ещё не умеете ездить? Есть", "New to scooters? We also run")} <a href="{url("lessons", lang)}">{tr("уроки вождения скутера", "one-to-one scooter lessons")}</a>.</p></div>')
 
 def prava(lang):
     ru = lang == 'ru'; s = svc_of(lang); t = T[lang]
@@ -557,7 +565,7 @@ def lessons(lang):
     """Scooter lessons. Prices, steps and FAQ: data/services.json (id lessons). Other texts: _build/lessons_content.py."""
     s = svc_by_id(lang, 'lessons')
     if not s: return
-    t = T[lang]; c = LC.L[lang]; path = url('lessons', lang); LASTMOD[path] = '2026-12-22'
+    t = T[lang]; c = LC.L[lang]; path = url('lessons', lang); LASTMOD[path] = '2026-12-26'
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang)), (s['title'], path)]
     btns = lambda plan=None, code='lessons', sm=False: chat_buttons(lang, svc=s['title'] + (f', {plan}' if plan else ''), code=code, sm=sm, payload=f'{code}_{lang}')
     rows = ''
@@ -582,6 +590,7 @@ def lessons(lang):
 <section class="sec tight"><div class="wrap">
 <div class="shead" data-reveal><h2>{c["incl_h"]}</h2></div>
 <div class="glinks incl4">{"".join(f'<div data-reveal><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in c["incl"])}</div>
+<div class="pics" data-reveal>{picture("school-scooter", lang)}{picture("school-fit", lang)}{picture("school-helmets", lang)}</div>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
@@ -601,11 +610,11 @@ def lessons(lang):
 <section class="sec tight" id="faq"><div class="wrap faq-grid"><div data-reveal><h2>{c["faq_h"]}</h2></div>{faq_html(lang, s["faq"])}</div></section>
 
 <section class="sec tight" id="chat"><div class="wrap"><div class="cta" data-reveal>
-<img src="/helicopter/images/coast-green-s.webp" srcset="/helicopter/images/coast-green-s.webp 800w, /helicopter/images/coast-green-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
+<img src="/assets/photos/school-road-800.webp" srcset="/assets/photos/school-road-800.webp 800w, /assets/photos/school-road-1800.webp 1800w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533" style="object-position:50% 20%">
 <h2>{c["cta_h"]}</h2><p>{esc(c["cta_p"])}</p><div class="btns">{btns()}</div></div></div></section>'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": fill_prices(c["desc"], lang), "url": DOMAIN + path, "areaServed": ["Canggu", "Pererenan", "Umalas"], "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
           "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"] + [{"name": cname, "price": both}]]}
-    write(path, page(lang, 'lessons', path, c['title'], c['desc'], body, ld=[ld, faq_ld(s['faq'])], crumbs=crumbs, og_img='/assets/photos/training-1200.jpg'))
+    write(path, page(lang, 'lessons', path, c['title'], c['desc'], body, ld=[ld, faq_ld(s['faq'])], crumbs=crumbs, og_img='/assets/photos/school-lesson-1200.jpg'))
 
 def services(lang):
     ru = lang == 'ru'; t = T[lang]; s = svc_of(lang)
@@ -645,7 +654,7 @@ def about(lang):
 <h2>{tr("Что дальше", "What’s next")}</h2>
 <p>{tr("Готовим аренду байков, помощь с жильём и медицинскую страховку. Пока они не запущены, на сайте они помечены как «скоро».", "Scooter rental, help finding a place and health insurance. Each one is marked “coming soon” until it really works.")}</p>
 </div>
-<div data-reveal>{picture("rice", lang, "photo")}</div>
+<div data-reveal>{picture("school-team", lang, "photo")}</div>
 </div></section>
 {team_html(lang)}
 {cta_html(lang)}'''
@@ -826,7 +835,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261226v3'
+VERSION = '20261226v4'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
