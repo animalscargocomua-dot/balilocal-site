@@ -502,10 +502,10 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 .faq-grid>div:empty{display:none}
 .faq-grid:has(>div:empty){grid-template-columns:1fr;max-width:860px}
 /* licence page: scooter photo behind the head, sample licence cards */
-.phead.ph-photo{background:linear-gradient(90deg,rgba(12,19,27,.97) 0%,rgba(12,19,27,.8) 42%,rgba(12,19,27,.25) 100%),url(/assets/photos/scooter-1200.webp) right 45%/cover var(--night)}
+.phead.ph-photo{background:linear-gradient(90deg,rgba(12,19,27,.97) 0%,rgba(12,19,27,.8) 42%,rgba(12,19,27,.25) 100%),url(/assets/photos/school-moto-1200.webp) center 40%/cover var(--night)}
 .sim-cards{width:112%;max-width:none;margin:-4% -6% -6%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
 .card-lic{border-radius:0;box-shadow:none;transform:none;background:none;overflow:visible;width:72%}
-@media (max-width:900px){.sim-cards{width:100%;margin:8px 0 -10px}.phead.ph-photo{background:linear-gradient(180deg,rgba(12,19,27,.9),rgba(12,19,27,.96)),url(/assets/photos/scooter-800.webp) center/cover var(--night)}}
+@media (max-width:900px){.sim-cards{width:100%;margin:8px 0 -10px}.phead.ph-photo{background:linear-gradient(180deg,rgba(12,19,27,.9),rgba(12,19,27,.96)),url(/assets/photos/school-moto-800.webp) center/cover var(--night)}}
 .sim-real{width:100%;transform:rotate(-3deg);filter:drop-shadow(0 34px 40px rgba(0,0,0,.55))}
 @media (max-width:900px){.sim-real{margin:10px 0 0;transform:none}}
 
@@ -524,11 +524,10 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 
 /* odd number of service cards: the last one spans the row */
 @media (min-width:860px){.choose .choice:last-child:nth-child(odd){grid-column:1/-1;min-height:clamp(320px,34vw,420px)}
-.choose .choice:last-child:nth-child(odd) img{object-position:50% 4%}
 .choose .choice:last-child:nth-child(odd)::before{background:linear-gradient(90deg,rgba(8,13,19,.85) 0%,rgba(8,13,19,.5) 45%,rgba(8,13,19,.1) 100%),linear-gradient(180deg,rgba(8,13,19,0) 50%,rgba(8,13,19,.75) 100%)}}
 /* scooter lessons page */
-.phead.ph-lesson{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.72) 45%,rgba(12,19,27,.15) 100%),url(/assets/photos/training-1200.webp) center top/cover var(--night)}
-@media (max-width:900px){.phead.ph-lesson{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/assets/photos/training-800.webp) center top/cover var(--night)}}
+.phead.ph-lesson{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.72) 45%,rgba(12,19,27,.15) 100%),url(/assets/photos/school-lesson-1800.webp) center 45%/cover var(--night)}
+@media (max-width:900px){.phead.ph-lesson{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/assets/photos/school-lesson-800.webp) center/cover var(--night)}}
 .incl4>div{background:var(--paper);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow)}
 .dark .checks li{border-color:var(--night-line)}
 
@@ -546,3 +545,10 @@ html:lang(zh) body{line-height:1.75}
 html:lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}
 
 .linkbtn{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+/* real photos of the riding school */
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.pics .photo{aspect-ratio:3/2}
+.lnote{display:flex;align-items:center;gap:20px;margin-top:18px;background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+.lnote .photo{flex:0 0 260px;aspect-ratio:3/2;border-radius:0}
+.lnote p{margin:0;padding-right:20px;font-size:18px}
+@media (max-width:700px){.pics{grid-template-columns:1fr 1fr;gap:10px}.pics .photo:first-child{grid-column:1/-1}.lnote{display:block}.lnote p{padding:14px 18px 18px}}
