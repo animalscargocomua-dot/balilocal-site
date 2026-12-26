@@ -2,15 +2,15 @@
 // the CMS keeps in this browser, and the Worker answers only people who can edit the site.
 (function () {
   'use strict';
-  var API = 'https://api.gobalilocal.com/stats', TZ = 'Asia/Makassar';
+  var API = 'https://api.gobalilocal.com', TZ = 'Asia/Makassar';
   var $ = function (id) { return document.getElementById(id); };
-  var state = { days: 7, day: null, from: '', to: '', rows: [] }, run = 0, detailRun = 0;
+  var state = { day: null, from: '', to: '', rows: [], uid: '' }, run = 0, detailRun = 0, listRun = 0;
 
   function token() { try { return (JSON.parse(localStorage.getItem('sveltia-cms.user')) || {}).token || ''; } catch (e) { return ''; } }
-  function showLogin(text) { run++; detailRun++; $('board').hidden = true; $('login').hidden = false; say(text || ''); }
+  function showLogin(text) { run++; detailRun++; listRun++; $('board').hidden = true; $('login').hidden = false; say(text || ''); }
   function say(text) { $('msg').textContent = text; $('msg').hidden = !text; }
-  function ask(from, to) {
-    return fetch(API + '?from=' + from + '&to=' + to, { headers: { Authorization: 'Bearer ' + token() } }).then(function (r) {
+  function ask(from, to, rest) {
+    return fetch(API + (rest || '/stats?') + 'from=' + from + '&to=' + to, { headers: { Authorization: 'Bearer ' + token() } }).then(function (r) {
       if (r.ok) return r.json();
       var e = new Error('HTTP ' + r.status); e.login = r.status === 401; throw e;
     });
@@ -31,23 +31,24 @@
   function svg(tag, attrs) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
 
   /* ---------- load ---------- */
+  function preset(b) { var to = shift(today(), -(b.dataset.back || 0)); return [shift(to, 1 - b.dataset.days), to]; }
   function load() {
     var mine = ++run; detailRun++;
-    state.to = today(); state.from = shift(state.to, 1 - state.days); state.day = null;
-    document.querySelectorAll('.periods button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.days === state.days)); });
+    state.day = null; state.uid = '';
+    document.querySelectorAll('.periods button').forEach(function (b) { var p = preset(b); b.setAttribute('aria-pressed', String(p[0] === state.from && p[1] === state.to)); });
+    $('from').value = state.from; $('to').value = state.to; $('from').max = $('to').max = today();
     $('login').hidden = true; $('board').hidden = false; $('board').classList.add('busy'); say('');
     ask(state.from, state.to).then(function (res) {
       if (mine !== run) return;
       localStorage.setItem('noCount', '1');           // this browser belongs to the owner: assets/count.js skips it
       var by = {};
       state.rows = [];
-      for (var d = state.from; d <= state.to; d = shift(d, 1)) state.rows.push(by[d] = { day: d, people: 0, visits: 0, wa: 0, tg: 0 });
-      res.days.forEach(function (r) { if (by[r.day]) Object.assign(by[r.day], r); });
       // days before the counter started are unknown, not zero
-      if (res.since) state.rows = state.rows.filter(function (r) { return r.day >= res.since; });
-      else state.rows = state.rows.slice(-1);
-      $('since').textContent = res.since ? 'Счётчик работает с ' + human(res.since) + '. ' : 'Счётчик запущен, первых посетителей ещё не было. ';
-      tiles([['Люди', res.total.people], ['Визиты', res.total.visits], ['Нажали WhatsApp', res.total.wa], ['Нажали Telegram', res.total.tg]]);
+      for (var d = res.since && res.since > state.from ? res.since : state.from; d <= state.to; d = shift(d, 1)) state.rows.push(by[d] = { day: d, people: 0, visits: 0, wa: 0, tg: 0 });
+      res.days.forEach(function (r) { if (by[r.day]) Object.assign(by[r.day], r); });
+      if (!res.since) state.rows = state.rows.slice(-1);
+      $('since').textContent = res.since ? 'Счётчик работает с ' + human(res.since) + (res.detail ? ', нажатия на все ссылки, страны и устройства с ' + human(res.detail) : '') + '. ' : 'Счётчик запущен, первых посетителей ещё не было. ';
+      tiles([['Люди', res.total.people], ['Визиты', res.total.visits], ['Нажали WhatsApp', res.total.wa], ['Нажали Telegram', res.total.tg], ['Отзывы школы', res.total.rev]]);
       draw(); table();
       $('board').classList.remove('busy');
       show(res);
@@ -132,21 +133,33 @@
   function pick(date) {
     state.day = state.day === date ? null : date;
     var mine = ++detailRun;
-    mark(); $('details').classList.add('busy');
+    state.uid = ''; mark(); $('details').classList.add('busy');
     ask(state.day || state.from, state.day || state.to).then(function (res) { if (mine === detailRun) show(res); })
       .catch(function (e) { if (mine === detailRun) { $('details').classList.remove('busy'); failed(e); } });
   }
   function mark() {
     document.querySelectorAll('[data-date]').forEach(function (e) { e.classList.toggle('on', e.dataset.date === state.day); });
-    $('scope').textContent = state.day ? human(state.day) : state.days === 1 ? 'Сегодня' : 'За ' + state.days + ' дней';
+    $('scope').textContent = state.day ? human(state.day) : period();
     $('all').hidden = !state.day;
   }
+  function period() {
+    if (state.from !== state.to) return human(state.from) + ' – ' + human(state.to);
+    return state.to === today() ? 'Сегодня' : human(state.to);
+  }
   function show(res) {
-    mark();
+    mark(); visits(0);
     bars($('sources'), res.sources.map(function (r) { return { name: r.name || 'Прямой заход: адрес, закладка или чат', people: r.people, wrote: r.wrote }; }));
     bars($('pages'), res.pages.map(function (r) { return { name: r.name, path: r.name, people: r.people, wrote: r.wrote }; }));
+    bars($('clicks'), res.clicks.map(function (r) { return { name: r.label ? '«' + r.label + '»' : NAMES[r.kind] || 'Кнопка', sub: goal(r), people: r.n }; }));
+    bars($('countries'), res.countries.map(function (r) { return { name: country(r.name) || 'Не записано', people: r.people, wrote: r.wrote }; }));
+    bars($('devices'), res.devices.map(function (r) { return { name: device(r.name) || 'Не записано', people: r.people, wrote: r.wrote }; }));
     $('details').classList.remove('busy');
   }
+  var NAMES = { wa: 'WhatsApp', tg: 'Telegram', rev: 'Отзывы школы в Google' };
+  var lands; try { lands = new Intl.DisplayNames('ru', { type: 'region' }); } catch (e) {}
+  function country(c) { if (c === 'T1') return 'Tor'; if (c === 'XX') return ''; try { return c && lands ? lands.of(c) : c; } catch (e) { return c; } }
+  function device(d) { return d === 'other' ? 'Другое' : d; }
+  function goal(r) { return NAMES[r.kind] ? NAMES[r.kind] + (r.target && r.kind === 'wa' ? ', +' + r.target.split('/')[1] : '') : r.target ? 'ведёт на ' + r.target : 'кнопка на странице'; }
   function bars(list, items) {
     list.replaceChildren();
     if (!items.length) return list.append(el('li', 'hint', 'Пока никого.'));
@@ -156,7 +169,7 @@
       if (it.path) {
         var a = el('a', '', it.path); a.href = location.origin + '/' + it.path.replace(/^\/+/, ''); a.target = '_blank'; a.rel = 'noopener'; name.append(a);
         title(it.path).then(function (t) { if (t) { a.textContent = t; name.append(el('span', 'sub', it.path)); } });
-      } else name.textContent = it.name;
+      } else { name.textContent = it.name; if (it.sub) name.append(el('span', 'sub', it.sub)); }
       var val = el('span', 'val'); val.append(el('b', '', num(it.people)));
       if (it.wrote) val.append(el('span', 'sub', 'нажали: ' + num(it.wrote)));
       row.append(name, val);
@@ -165,6 +178,74 @@
       li.append(row, bar); list.append(li);
     });
   }
+
+  /* ---------- single visits, step by step ---------- */
+  function time(ts, sec) { return new Intl.DateTimeFormat('ru', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: sec ? '2-digit' : undefined }).format(new Date(ts)); }
+  function dayOf(ts) { return new Date(ts + 8 * 3600e3).toISOString().slice(0, 10); }
+  function lasted(ms) { var s = Math.round(ms / 1000), m = Math.floor(s / 60); return m ? m + ' мин' + (s % 60 && m < 10 ? ' ' + s % 60 + ' с' : '') : s + ' с'; }
+  function visits(skip) {
+    var mine = ++listRun, list = $('list');
+    list.classList.add('busy'); $('more').hidden = true;
+    ask(state.day || state.from, state.day || state.to, '/visits?skip=' + skip + (state.uid ? '&uid=' + state.uid : $('wrote').checked ? '&only=wrote' : '') + '&').then(function (res) {
+      if (mine !== listRun) return;
+      if (!skip) { list.replaceChildren(); list.dataset.day = ''; }
+      $('v-title').textContent = state.uid ? 'Все визиты посетителя ' + code(state.uid) : 'Визиты по шагам';
+      $('v-back').hidden = !state.uid; $('wrote').parentNode.hidden = !!state.uid;
+      if (!skip && !res.visits.length) list.append(el('p', 'hint', 'Таких визитов нет.'));
+      var open = skip ? $('fold').dataset.open === '1' : res.visits.length <= 15 && !res.more;
+      res.visits.forEach(function (v) {
+        if (!v.steps.length) return;
+        var day = dayOf(v.steps[0].ts);
+        if (list.dataset.day !== day) { list.dataset.day = day; list.append(el('h3', '', human(day, { weekday: 'long' }))); }
+        list.append(card(v, open));
+      });
+      fold(open); $('fold').hidden = !list.querySelector('details');
+      $('more').hidden = !res.more; $('more').onclick = function () { visits(skip + res.visits.length); };
+      list.classList.remove('busy');
+    }).catch(function (e) { if (mine === listRun) { list.classList.remove('busy'); failed(e); } });
+  }
+  function code(uid) { return uid.replace(/-/g, '').slice(0, 4).toUpperCase(); }
+  function fold(open) { $('fold').dataset.open = open ? '1' : ''; $('fold').textContent = open ? 'Свернуть все' : 'Развернуть все'; }
+  function card(v, open) {
+    var box = el('details', 'visit'), head = el('summary'), first = v.steps[0], last = v.steps[v.steps.length - 1], about = v.steps.find(function (s) { return s.device; }) || first;
+    var views = v.steps.filter(function (s) { return s.kind === 'view'; }).length;
+    box.open = open;
+    var top = el('span', 'top-line'); top.append(el('b', '', time(first.ts)), el('span', '', 'из: ' + (first.src || 'прямой заход')));
+    ['wa', 'tg', 'rev'].forEach(function (k) { if (v.steps.some(function (s) { return s.kind === k; })) top.append(el('span', 'tag ' + k, NAMES[k])); });
+    var facts = [country(about.country), device(about.device), 'страниц: ' + views];
+    if (last.ts - first.ts >= 1000) facts.push('на сайте ' + lasted(last.ts - first.ts));
+    if (v.of > 1) facts.push('визит ' + v.n + ' из ' + v.of);
+    head.append(top, el('span', 'sub', facts.filter(Boolean).join(', ')));
+    var who = el('button', 'plain', 'Посетитель ' + code(v.uid)); who.type = 'button'; who.disabled = !!state.uid;
+    who.addEventListener('click', function () { state.uid = v.uid; visits(0); $('visits').scrollIntoView(); });
+    var ol = el('ol');
+    if (first.tag) ol.append(el('li', 'sub', 'Метка в ссылке: ' + first.tag));
+    v.steps.forEach(function (s, i) {
+      var next = v.steps[i + 1];
+      // a tap on an inside link and the page it opened are one step
+      if (s.kind === 'click' && next && next.kind === 'view' && next.ts - s.ts < 15e3 && s.target.split('#')[0] === next.path && s.target.split('#')[0] !== s.path) return;
+      var li = el('li', s.kind), prev = v.steps[i - 1];
+      li.append(el('time', '', time(s.ts, true)));
+      var t = el('div');
+      if (s.kind === 'view') {
+        t.append('Открыл страницу '); var a = el('a', '', s.path); a.href = location.origin + '/' + s.path.replace(/^\/+/, ''); a.target = '_blank'; a.rel = 'noopener'; t.append(a);
+        title(s.path).then(function (x) { if (x) a.textContent = x; });
+        var sub = [s.path];
+        if (prev && prev.kind === 'click' && s.ts - prev.ts < 15e3 && prev.target.split('#')[0] === s.path && prev.path !== s.path) sub.push('по ссылке «' + prev.label + '»');
+        var to = v.steps.slice(i + 1).find(function (x) { return x.kind === 'view'; }) || last;
+        if (to.ts - s.ts >= 1000) sub.push('на странице ' + (to === last && to.kind !== 'view' ? 'не меньше ' : '') + lasted(to.ts - s.ts));
+        t.append(el('span', 'sub', sub.join(', ')));
+      } else {
+        t.append('Нажал ' + (s.label ? '«' + s.label + '»' : NAMES[s.kind] || 'кнопку'));
+        var at = { menu: 'в меню', bar: 'в нижней панели', footer: 'внизу страницы' }[s.place] || (s.place ? 'в блоке «' + s.place + '»' : '');
+        t.append(el('span', 'sub', [goal(s), at].filter(Boolean).join(', ')));
+      }
+      li.append(t); ol.append(li);
+    });
+    box.append(head, who, ol);
+    return box;
+  }
+
   // Page names come from the pages themselves, so new pages need no edits here
   var titles = {};
   function title(path) {
@@ -176,8 +257,17 @@
 
   /* ---------- start ---------- */
   $('all').addEventListener('click', function () { pick(state.day); });
-  document.querySelectorAll('.periods button').forEach(function (b) { b.addEventListener('click', function () { state.days = +b.dataset.days; load(); }); });
+  document.querySelectorAll('.periods button').forEach(function (b) { b.addEventListener('click', function () { range(preset(b)); }); });
+  ['from', 'to'].forEach(function (id) { $(id).addEventListener('change', function () {
+    var a = $('from').value, b = $('to').value; if (!a || !b) return;
+    if (a > b) { if (id === 'from') b = a; else a = b; }
+    range([a, b]);
+  }); });
+  $('wrote').addEventListener('change', function () { visits(0); });
+  $('v-back').addEventListener('click', function () { state.uid = ''; visits(0); });
+  $('fold').addEventListener('click', function () { var o = !$('fold').dataset.open; $('list').querySelectorAll('details').forEach(function (d) { d.open = o; }); fold(o); });
   var timer;
   addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(function () { if (!$('board').hidden) { draw(); mark(); } }, 150); });
-  if (token()) load(); else $('login').hidden = false;
+  function range(p) { state.from = p[0]; state.to = p[1]; load(); }
+  if (token()) range(preset(document.querySelector('.periods [data-days="7"]'))); else $('login').hidden = false;
 })();

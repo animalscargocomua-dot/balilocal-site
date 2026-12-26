@@ -20,6 +20,6 @@
 
 ## Своя статистика
 
-- `assets/count.js` на каждой странице отправляет просмотры и нажатия WhatsApp / Telegram на `api.gobalilocal.com`.
+- `assets/count.js` на каждой странице отправляет просмотры и нажатия на ссылки и кнопки на `api.gobalilocal.com`.
 - `_stats/worker.js`: Cloudflare Worker `balilocal-stats`, база D1 `balilocal-stats` (привязка `DB`, таблица в `_stats/schema.sql`). Сам не обновляется: после правки вставить код в Cloudflare, Workers, `balilocal-stats`, Edit code, Deploy.
-- `/admin/stats/`: страница для владельца. Пускает по входу в админку: Worker спрашивает у GitHub, может ли человек менять этот репозиторий.
+- `/admin/stats/`: страница для владельца. Общие итоги (`/stats`) и отдельные визиты по шагам (`/visits`). IP не сохраняется, только страна и тип устройства. Пускает по входу в админку: Worker спрашивает у GitHub, может ли человек менять этот репозиторий.
