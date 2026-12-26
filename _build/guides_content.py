@@ -485,7 +485,7 @@ _REWRITE = {
    ("h2","Golongan SIM"),
    ("table",[["Golongan","Kendaraan","Biaya bersama kami"],["SIM C","sepeda motor","Rp §P1§"],["SIM A","mobil","Rp §P1§"],["SIM A + C","keduanya","Rp §P2§"]]),
    ("h2","Alur di Polresta"),
-   ("ol",["Pendaftaran dan pengisian formulir (kami siapkan dari foto paspor dan visa).","Tes kesehatan dan tes psikologi.","Foto, sidik jari dan tanda tangan.","Pencetakan kartu di hari yang sama, biasanya dalam satu jam."]),
+   ("ol",["Pendaftaran dan pengisian formulir (kami siapkan dari foto paspor dan visa).","Tes kesehatan dan tes psikologi.","Ujian teori dan praktik di tempat. Cepat, dan kami bantu di setiap langkah.","Foto, sidik jari dan tanda tangan.","Pencetakan kartu di hari yang sama, biasanya dalam satu jam."]),
    ("h2","Tips"),
    ("ul",["Jadwal kami ke Polresta: hari kerja pukul 10.00, Sabtu pukul 09.00.","Jika WNA belum bisa naik motor, pesan ojek atau mobil.","SIM berlaku 5 tahun dan diakui di sembilan negara ASEAN."]),
   ]),
