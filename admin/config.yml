@@ -166,3 +166,38 @@ collections:
           - { name: clarity_id, label: "Microsoft Clarity, ID проекта", widget: string, required: false, i18n: duplicate }
           - { name: yandex_verification, label: "Яндекс Вебмастер, код подтверждения (meta)", widget: string, required: false, i18n: duplicate }
           - { name: bing_verification, label: "Bing Webmaster, код подтверждения (msvalidate.01)", widget: string, required: false, i18n: duplicate }
+      - name: stats
+        label: Цели статистики
+        file: data/stats.json
+        format: json
+        i18n: false
+        fields:
+          - { name: ask_europe, label: "Спрашивать согласие у посетителей из Европы. До ответа Google Analytics, Метрика и Clarity у них не включаются", widget: boolean, default: true }
+          - name: goals
+            label: Цели
+            label_singular: Цель
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Название цели, widget: string }
+              - name: event
+                label: Что должен сделать посетитель
+                widget: select
+                options:
+                  - { label: Нажать WhatsApp, value: wa }
+                  - { label: Нажать Telegram, value: tg }
+                  - { label: Нажать на почту, value: mail }
+                  - { label: Отправить форму, value: form }
+                  - { label: Открыть отзывы школы в Google, value: rev }
+                  - { label: Нажать другую ссылку или кнопку, value: click }
+                  - { label: Открыть страницу, value: view }
+              - { name: match, label: "Только если в адресе страницы, ссылке или тексте кнопки есть эти слова (например /license/). Пусто — всегда", widget: string, required: false, default: "" }
+              - { name: main, label: Считать конверсией, widget: boolean, default: true }
+          - name: funnels
+            label: Страницы услуг для воронки
+            label_singular: Услугу
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Услуга, widget: string }
+              - { name: pages, label: "Адреса страниц без языка (например /license/)", widget: list, field: { name: page, label: Адрес, widget: string } }

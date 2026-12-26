@@ -205,7 +205,7 @@
       "<div><h4>" + t.ftInfo + "</h4><ul>" + t.nav.slice(4).map(function (n) { return '<li><a href="' + BASE[L] + n[0] + '">' + n[1] + "</a></li>"; }).join("") +
       '<li><a href="' + BASE[L] + 'contact.html">' + t.contact + "</a></li></ul></div>" +
       "<div><h4 lang=\"en\">BaliLocal</h4><ul><li><a href=\"" + SITE[L] + '">' + t.allServices + '</a></li><li><a href="' + LICENCE[L] + '">' + t.ftLicence + "</a></li></ul></div>" +
-      '</div><div class="legal"><span>© BaliLocal</span><span>' + t.ftPhotos + "</span></div></div>";
+      '</div><div class="legal"><span>© BaliLocal · <button type="button" class="linkbtn" data-stats-choice>' + { ru: "Настройки статистики", uk: "Налаштування статистики", en: "Statistics choice", id: "Pilihan statistik", tr: "İstatistik tercihi", zh: "统计设置" }[L] + '</button></span><span>' + t.ftPhotos + "</span></div></div>";
   }
 
   /* ---------- плавающая кнопка WhatsApp ---------- */
