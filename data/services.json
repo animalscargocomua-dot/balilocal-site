@@ -135,6 +135,18 @@
           {
             "q": "Что, если я опоздаю или не смогу прийти?",
             "a": "Бывает. Просто выберем другой день, бесплатно. Денег вперёд мы не берём, так что вы ничем не рискуете."
+          },
+          {
+            "q": "Можно сделать в субботу?",
+            "a": "Да. Кроме будней в 10:00, мы ездим в Satpas Polres Badung по субботам в 9:00. Напишите за день, чтобы мы успели подготовить анкету."
+          },
+          {
+            "q": "Госпошлина ведь платится сразу. Как тогда оплата после получения?",
+            "a": "Её платим мы. Пошлину, медосмотр и психотест мы оплачиваем в полиции во время оформления. Вы платите нам нашу цену, только когда права уже у вас."
+          },
+          {
+            "q": "В полиции говорят по-английски? Я не знаю индонезийского.",
+            "a": "Знать его не нужно. Мы рядом у каждого окна и переводим всё, от регистрации до выдачи карточки."
           }
         ],
         "why_title": "Почему с нами проще",
@@ -529,6 +541,18 @@
           {
             "q": "What if I'm late or can't make it?",
             "a": "Plans change on holiday, we get it. We'll just pick another day, free. You haven't paid anything upfront, so there's nothing to lose."
+          },
+          {
+            "q": "Can I get it on a Saturday?",
+            "a": "Yes. Besides weekdays at 10:00, we go to Satpas Polres Badung on Saturdays at 9:00. Message us a day ahead so the forms are ready."
+          },
+          {
+            "q": "The government fee is paid upfront. How can I pay you after?",
+            "a": "We pay it. The government fee and the medical and psych tests are paid at the station during your application, out of our pocket. You pay our price only once the card is in your hands."
+          },
+          {
+            "q": "Do the officers speak English? I don't speak Indonesian.",
+            "a": "You don't need to. We stay with you at every window and translate, from registration to the card."
           }
         ],
         "why_title": "The real cost of riding without one",
@@ -923,6 +947,18 @@
           {
             "q": "Що, якщо я запізнюся або не зможу прийти?",
             "a": "Не страшно. Домовимося про інший день, без жодної доплати: ви ж нічого не платили наперед."
+          },
+          {
+            "q": "Чи можна оформити в суботу?",
+            "a": "Так. Окрім буднів о 10:00, ми їздимо до Satpas Polres Badung у суботу о 9:00. Напишіть за день, щоб ми встигли підготувати анкету."
+          },
+          {
+            "q": "Мито ж сплачують одразу. Як тоді оплата після видачі?",
+            "a": "Його сплачуємо ми. Мито, медогляд і психотест ми оплачуємо в поліції під час оформлення. Ви платите нам лише тоді, коли права вже у вас."
+          },
+          {
+            "q": "У поліції говорять англійською? Я не знаю індонезійської.",
+            "a": "Знати її не треба. Ми поруч біля кожного віконця й перекладаємо все, від реєстрації до картки."
           }
         ],
         "why_title": "Скільки коштує їзда без прав",
@@ -1317,6 +1353,14 @@
           {
             "q": "Bagaimana kalau terlambat atau batal datang?",
             "a": "Tidak apa-apa, jadwal bisa digeser ke hari lain tanpa biaya. Karena tidak ada DP, tamu atau karyawan Anda tidak dirugikan."
+          },
+          {
+            "q": "Bisa urus hari Sabtu?",
+            "a": "Bisa. Selain hari kerja pukul 10.00, kami ke Satpas Polres Badung setiap Sabtu pukul 09.00. Kabari sehari sebelumnya supaya formulir siap."
+          },
+          {
+            "q": "PNBP kan dibayar di awal. Kok bisa bayar setelah SIM jadi?",
+            "a": "PNBP, tes kesehatan dan tes psikologi kami yang membayar di Satpas saat pendaftaran, sesuai prosedur resmi. Klien membayar jasa kami setelah SIM ada di tangan."
           }
         ],
         "why_title": "Risiko berkendara tanpa SIM",
@@ -1720,6 +1764,18 @@
           {
             "q": "Türkçe konuşuyor musunuz?",
             "a": "Evet, WhatsApp ve Telegram’da Türkçe yazışıyoruz. Randevu günü ekibimiz İngilizce ve Rusça konuşuyor."
+          },
+          {
+            "q": "Cumartesi yapılabilir mi?",
+            "a": "Evet. Hafta içi 10:00’un yanında cumartesi 9:00’da da Satpas Polres Badung’a gidiyoruz. Formların hazır olması için bir gün önce yazın."
+          },
+          {
+            "q": "Harç baştan ödenmiyor mu? Sonradan ödeme nasıl oluyor?",
+            "a": "Harcı biz ödüyoruz. Harç, sağlık ve psikoteknik test başvuru sırasında emniyette bizim cebimizden çıkıyor. Siz bize ehliyet elinize geçince ödüyorsunuz."
+          },
+          {
+            "q": "Emniyette İngilizce konuşuluyor mu? Endonezce bilmiyorum.",
+            "a": "Bilmenize gerek yok. Kayıttan karta kadar her gişede yanınızdayız ve tercüme ediyoruz."
           }
         ],
         "why_title": "Ehliyetsiz sürmek neye mal olur",
@@ -2110,6 +2166,18 @@
           {
             "q": "迟到或来不了怎么办？",
             "a": "旅途中计划常变，没关系。改到另一天就行，不收任何费用；我们本来就不收定金。"
+          },
+          {
+            "q": "周六能办吗？",
+            "a": "能。除了工作日上午 10:00，我们每周六上午 9:00 也去 Satpas Polres Badung。提前一天联系我们，好把表格准备好。"
+          },
+          {
+            "q": "规费不是要先交吗？怎么能拿到驾照再付款？",
+            "a": "规费、体检和心理测试的钱，由我们在警局办理时先垫付。你等驾照拿到手，再付给我们服务费。"
+          },
+          {
+            "q": "警局的人会说英语吗？我不会印尼语。",
+            "a": "不需要会。从登记到拿卡，每个窗口我们都陪着你翻译。"
           }
         ],
         "why_title": "没有驾照，代价在哪里",
