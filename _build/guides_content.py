@@ -285,7 +285,7 @@ G = [
    ("p","Apply online through the official evisa.imigrasi.go.id portal. The Ngurah Rai office page says the application opens no earlier than 14 days before your permit ends and should be in no later than 7 days before. Don't leave it to the last week: if the photo slot is missed, the permit runs out anyway."),
    ("p","Overstaying costs IDR 1,000,000 for every day, so a single late day already costs twice the extension fee."),
    ("h2","Doing it with us"),
-   ("pa",["We fill in the form, pay the fee and tell you when to go for the photo; you send your passport page, ticket and Bali address in chat. ","Tourist visa and extension prices","/tourist-visa/","."]),
+   ("pa",["We fill in the form, pay the fee and tell you when to go for the photo; you send your passport page, ticket and Bali address in chat. ","Our visa extension prices and steps","/visa-extension/","."]),
    ("pa",["Staying longer and riding a scooter? An Indonesian SIM C is issued at Polres Badung on a tourist visa, VOA or KITAS, with just your passport and visa. ","Licence in Bali","/license/","."]),
    ("p","BaliLocal is a private service; visas and extensions are granted by Indonesian immigration. Checked on 29 December 2026. Sources are linked at the end of this page."),
   ]),
