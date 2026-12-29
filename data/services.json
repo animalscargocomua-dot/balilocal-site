@@ -339,16 +339,16 @@
         "section": "visa",
         "page": "/ru/tourist-visa/",
         "icon": "passport",
-        "title": "Помощь в оформлении и продлении туристической визы",
-        "nav": "Туристическая виза",
-        "tagline": "Виза и продление без беготни",
+        "title": "Получить визу на Бали",
+        "nav": "Получить визу",
+        "tagline": "Туристическая виза без беготни",
         "summary": "",
-        "card": "Летите на Бали или срок уже заканчивается? Заполним анкету, загрузим документы и скажем, когда прийти на фото.",
+        "card": "Вы ещё дома и планируете поездку. Подберём визу под паспорт и срок, заполним анкету и подадим.",
         "card_image": "/helicopter/images/islands-agung-s.webp",
-        "price_from": 680000,
+        "price_from": 830000,
         "price_note": "с госсбором",
         "points": [
-          "30 дней + ещё 30",
+          "30 или 60 дней",
           "Госсбор в цене",
           "Документы в чате"
         ],
@@ -372,7 +372,70 @@
             "old_price": 0,
             "highlight": false,
             "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Пишете нам",
+            "text": "Гражданство, даты и сколько хотите пробыть."
           },
+          {
+            "title": "Присылаете документы",
+            "text": "Паспорт, цветное фото, билет, адрес на Бали. Для C1 ещё выписку."
+          },
+          {
+            "title": "Мы подаём заявку",
+            "text": "Заполняем анкету, проверяем каждую букву и отправляем."
+          },
+          {
+            "title": "Получаете визу",
+            "text": "Электронный документ приходит в чат. Покажете его на границе."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Что входит в §V1§ рупий?",
+            "a": "Госсбор за визу 500 000, туристический сбор Бали 150 000 и наша работа. За визу на 60 дней сбор 1 000 000, поэтому она стоит §V2§."
+          },
+          {
+            "q": "Чем C1 отличается от e-VOA?",
+            "a": "e-VOA даёт 30 дней и оформляется проще. C1 сразу даёт 60 дней, но просит выписку со счёта от $2 000."
+          },
+          {
+            "q": "Какой нужен паспорт?",
+            "a": "Срок действия не меньше 6 месяцев. Ещё нужны цветное фото и билет из Индонезии."
+          },
+          {
+            "q": "Можно получить визу уже в аэропорту?",
+            "a": "Да, визу на 30 дней продают и по прилёте. Мы оформляем её заранее, чтобы не стоять в очереди за ней."
+          },
+          {
+            "q": "А потом её можно продлить?",
+            "a": "Да. e-VOA продлевают один раз на 30 дней, C1 на 60 дней, всего до 180. Продлением тоже занимаемся."
+          }
+        ]
+      },
+      {
+        "id": "visaext",
+        "active": true,
+        "soon": false,
+        "section": "visa",
+        "page": "/ru/visa-extension/",
+        "icon": "passport",
+        "title": "Продлить визу на Бали",
+        "nav": "Продлить визу",
+        "tagline": "Ещё 30 или 60 дней на Бали",
+        "summary": "",
+        "card": "Вы уже на Бали, а срок подходит к концу. Подадим заявку вовремя и скажем, когда прийти на фото.",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "price_from": 680000,
+        "price_note": "с госсбором",
+        "points": [
+          "Ещё 30 или 60 дней",
+          "Госсбор в цене",
+          "Один визит на фото"
+        ],
+        "plans": [
           {
             "name": "Продление e-VOA",
             "note": "ещё 30 дней, один раз",
@@ -394,46 +457,42 @@
         ],
         "steps": [
           {
-            "title": "Пишете нам",
-            "text": "Гражданство, даты и сколько хотите пробыть."
+            "title": "Присылаете визу",
+            "text": "Фото паспорта и визы, чтобы мы увидели последний день."
           },
           {
-            "title": "Присылаете документы",
-            "text": "Фото паспорта, билет, адрес на Бали. Для продления ещё текущую визу."
+            "title": "Мы готовим заявку",
+            "text": "Собираем документы заранее, подаём, как только откроется окно."
           },
           {
-            "title": "Мы подаём заявку",
-            "text": "Заполняем анкету, проверяем каждую букву и отправляем."
+            "title": "Приходите на фото",
+            "text": "Один визит в иммиграцию, скажем адрес и время."
           },
           {
-            "title": "Получаете визу",
-            "text": "Электронный документ приходит в чат. При продлении до этого один раз сходите в иммиграцию на фото."
+            "title": "Живёте дальше",
+            "text": "Новое разрешение присылаем в чат."
           }
         ],
         "faq": [
           {
-            "q": "Что входит в §V1§ рупий?",
-            "a": "Визы на 30 и 60 дней отличаются сбором: 500 000 и 1 000 000 рупий. К нему добавляются туристический сбор Бали 150 000 и наша работа. Итого §V1§ за 30 дней и §V2§ за 60. Продление e-VOA стоит §V3§: туристический сбор второй раз платить не нужно. Продление C1 стоит §V4§."
+            "q": "Сколько стоит продлить визу?",
+            "a": "e-VOA §V3§ рупий: 500 000 госсбор, остальное наша работа. C1 §V4§, там госсбор 1 000 000."
           },
           {
-            "q": "Когда писать о продлении?",
-            "a": "За 2–3 недели до конца срока. Заявку можно подать не раньше чем за 14 дней до последнего дня, а до этого успеем собрать документы."
+            "q": "Когда подавать?",
+            "a": "Не раньше чем за 14 дней до последнего дня. Напишите за 2–3 недели, чтобы к открытию окна всё было готово."
           },
           {
-            "q": "Можно продлить и не ходить в иммиграцию?",
-            "a": "Нет. С 29 мая 2025 года фото и интервью нужно пройти лично, это касается всех туристов. Остальное делаем без вас."
+            "q": "Можно не ходить в иммиграцию?",
+            "a": "Нет. С 29 мая 2025 года фото и интервью проходят лично все туристы. Остальное делаем без вас."
           },
           {
-            "q": "Сколько раз можно продлить визу по прилёту?",
-            "a": "Один раз на 30 дней, всего получится до 60. Если нужно дольше, лучше заранее смотреть в сторону C1."
+            "q": "Сколько раз продлевают визу по прилёте?",
+            "a": "Один раз на 30 дней. Если хочется дольше 60 дней, в следующий раз берите C1."
           },
           {
             "q": "Я въехал без визы. Продлите?",
             "a": "Безвизовый въезд продлить нельзя. Напишите, сколько дней осталось, и обсудим, что можно сделать."
-          },
-          {
-            "q": "Какой нужен паспорт?",
-            "a": "Срок действия не меньше 6 месяцев. Для визы ещё нужны цветное фото и билет из Индонезии."
           }
         ]
       },
@@ -883,17 +942,17 @@
         "section": "visa",
         "page": "/tourist-visa/",
         "icon": "passport",
-        "title": "Help with tourist visas and extensions",
-        "nav": "Tourist visa",
-        "tagline": "Visa and extension paperwork done for you",
+        "title": "Get a Bali visa",
+        "nav": "Get a visa",
+        "tagline": "Your tourist visa, filed for you",
         "summary": "",
-        "card": "Flying in soon, or is your stay about to run out? We fill in the forms, upload your documents and tell you when to show up for the photo.",
+        "card": "Still at home and planning the trip? We match a visa to your passport and dates, then file it.",
         "card_image": "/helicopter/images/islands-agung-s.webp",
-        "price_from": 680000,
+        "price_from": 830000,
         "price_note": "government fee included",
         "points": [
-          "30 days + 30 more",
-          "Fee included",
+          "30 or 60 days",
+          "Fees included",
           "Send documents in chat"
         ],
         "plans": [
@@ -916,7 +975,70 @@
             "old_price": 0,
             "highlight": false,
             "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Message us",
+            "text": "Your nationality, dates and how long you want to stay."
           },
+          {
+            "title": "Send your documents",
+            "text": "Passport page, photo, ticket out and Bali address. Bank statements for a C1."
+          },
+          {
+            "title": "We file it",
+            "text": "We complete the application, double-check it and submit."
+          },
+          {
+            "title": "Fly with your visa",
+            "text": "It arrives as a digital document. Show it at the border."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What does the price cover?",
+            "a": "The visa fee (IDR 500,000 for 30 days, 1,000,000 for 60), the IDR 150,000 Bali tourist levy and our work. That makes IDR §V1§ or IDR §V2§."
+          },
+          {
+            "q": "e-VOA or C1?",
+            "a": "The e-VOA is simpler and covers 30 days. The C1 gives you 60 from the start but asks for bank statements showing USD 2,000 or more."
+          },
+          {
+            "q": "Can’t I just buy a visa at the airport?",
+            "a": "For 30 days, yes, many passports can. Having it before you land means one queue less."
+          },
+          {
+            "q": "What do I need?",
+            "a": "A passport valid for at least 6 months, a recent colour photo and a ticket out of Indonesia."
+          },
+          {
+            "q": "What if I want to stay longer later?",
+            "a": "An e-VOA can be extended once by 30 days, a C1 by 60 days at a time up to 180. We handle extensions too."
+          }
+        ]
+      },
+      {
+        "id": "visaext",
+        "active": true,
+        "soon": false,
+        "section": "visa",
+        "page": "/visa-extension/",
+        "icon": "passport",
+        "title": "Extend a Bali visa",
+        "nav": "Extend a visa",
+        "tagline": "30 or 60 more days in Bali",
+        "summary": "",
+        "card": "Already here and the date is getting close? We file the extension on time and tell you when to show up for the photo.",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "price_from": 680000,
+        "price_note": "government fee included",
+        "points": [
+          "30 or 60 more days",
+          "State fee included",
+          "One office visit"
+        ],
+        "plans": [
           {
             "name": "e-VOA extension",
             "note": "30 more days, once",
@@ -938,46 +1060,42 @@
         ],
         "steps": [
           {
-            "title": "Message us",
-            "text": "Your nationality, dates and how long you want to stay."
+            "title": "Show us your visa",
+            "text": "A photo of your passport and visa, so we know your last day."
           },
           {
-            "title": "Send your documents",
-            "text": "Passport page, onward ticket and Bali address, plus your current visa if you’re extending."
+            "title": "We get it ready",
+            "text": "Papers first, then we file as soon as immigration accepts it."
           },
           {
-            "title": "We file it",
-            "text": "We complete the application, double-check it and submit."
+            "title": "One office visit",
+            "text": "Photo and short interview. We give you the address and time."
           },
           {
-            "title": "Get your visa",
-            "text": "It arrives as a digital document. For an extension there is one immigration visit first."
+            "title": "Stay on",
+            "text": "Your new permit comes to the chat."
           }
         ],
         "faq": [
           {
-            "q": "What does the price cover?",
-            "a": "The visa fee (IDR 500,000 for 30 days, 1,000,000 for 60), the IDR 150,000 Bali tourist levy and our work. That makes IDR §V1§ for 30 days and IDR §V2§ for 60. An e-VOA extension is IDR §V3§, because the levy isn’t charged again. A C1 extension is IDR §V4§."
+            "q": "How much is a Bali visa extension?",
+            "a": "IDR §V3§ for an e-VOA, of which 500,000 is the state fee. IDR §V4§ for a C1, with a state fee of 1,000,000. The rest is our work."
           },
           {
-            "q": "When should I start my extension?",
-            "a": "Write to us 2–3 weeks before your last day. Immigration takes applications from 14 days before the stay ends, so we use the time before that to get your papers ready."
+            "q": "When should I start?",
+            "a": "Write to us 2–3 weeks before your last day. Immigration takes applications from 14 days before the stay ends."
           },
           {
-            "q": "Do I have to go to immigration myself?",
-            "a": "For an extension, yes, once. A photo and a short interview in person have been compulsory since 29 May 2025, whoever files the application."
+            "q": "Do I have to go in person?",
+            "a": "Yes, once. The photo and interview have been compulsory for every tourist since 29 May 2025, whoever files the application."
           },
           {
             "q": "Can I extend a visa on arrival twice?",
-            "a": "No. It’s one extension of 30 days, 60 days in total. For a longer stay ask us about the C1 visa before you travel."
+            "a": "No, it’s one extension of 30 days. If you’d like more than 60 days next time, come on a C1."
           },
           {
             "q": "I entered visa-free. Can you extend that?",
             "a": "Visa-free entry can’t be extended. Tell us how many days you have left and we’ll go through your options."
-          },
-          {
-            "q": "What do I need for a new visa?",
-            "a": "A passport valid for at least 6 months, a recent colour photo and a ticket out of Indonesia."
           }
         ]
       },
@@ -1427,16 +1545,16 @@
         "section": "visa",
         "page": "/uk/tourist-visa/",
         "icon": "passport",
-        "title": "Допомога з оформленням і продовженням туристичної візи",
-        "nav": "Туристична віза",
+        "title": "Оформити візу на Балі",
+        "nav": "Оформити візу",
         "tagline": "Віза без зайвого клопоту",
         "summary": "",
-        "card": "Збираєтеся на Балі чи віза ось-ось закінчиться? Анкета, документи й дати на нас, ви просто пишете в чат.",
+        "card": "Квитки вже є або ще обираєте дати? Підкажемо візу, заповнимо анкету й подамо до вильоту.",
         "card_image": "/helicopter/images/islands-agung-s.webp",
-        "price_from": 680000,
+        "price_from": 830000,
         "price_note": "із держзбором",
         "points": [
-          "30 днів + ще 30",
+          "30 або 60 днів",
           "Держзбір у ціні",
           "Усе через чат"
         ],
@@ -1460,7 +1578,70 @@
             "old_price": 0,
             "highlight": false,
             "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Розкажіть про поїздку",
+            "text": "Дати, громадянство, скільки плануєте бути."
           },
+          {
+            "title": "Надішліть документи",
+            "text": "Паспорт, фото, зворотний квиток, адреса. Для C1 ще виписка."
+          },
+          {
+            "title": "Ми подаємо",
+            "text": "Заповнюємо заявку та перевіряємо, чи все збігається з паспортом."
+          },
+          {
+            "title": "Віза готова",
+            "text": "Електронний документ надсилаємо в чат ще до поїздки."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Українцям потрібна віза на Балі?",
+            "a": "Так. Для громадян України доступна e-VOA на 30 днів або C1 на 60."
+          },
+          {
+            "q": "Доведеться доплачувати за збори?",
+            "a": "Ні. У суму вже входять держзбір, туристичний збір Балі 150 000 і наша робота: §V1§ рупій за 30 днів, §V2§ за 60."
+          },
+          {
+            "q": "Хочу залишитися на три місяці. Що робити?",
+            "a": "Беріть C1: перші 60 днів, далі продовження ще на 60. Краще оформити її до поїздки."
+          },
+          {
+            "q": "Які вимоги до паспорта?",
+            "a": "Він має діяти щонайменше 6 місяців. Ще потрібні кольорове фото та квиток з Індонезії."
+          },
+          {
+            "q": "А для C1?",
+            "a": "Те саме плюс виписка з рахунку за 3 місяці, де є від $2 000."
+          }
+        ]
+      },
+      {
+        "id": "visaext",
+        "active": true,
+        "soon": false,
+        "section": "visa",
+        "page": "/uk/visa-extension/",
+        "icon": "passport",
+        "title": "Продовжити візу на Балі",
+        "nav": "Продовжити візу",
+        "tagline": "Ще 30 або 60 днів на острові",
+        "summary": "",
+        "card": "Ви вже на Балі, а віза добігає кінця. Подамо заявку вчасно та пояснимо, куди прийти на фото.",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "price_from": 680000,
+        "price_note": "із держзбором",
+        "points": [
+          "Ще 30 або 60 днів",
+          "Держзбір у ціні",
+          "Один візит"
+        ],
+        "plans": [
           {
             "name": "Продовження e-VOA",
             "note": "ще 30 днів, один раз",
@@ -1482,30 +1663,26 @@
         ],
         "steps": [
           {
-            "title": "Розкажіть про поїздку",
-            "text": "Дати, громадянство, скільки плануєте бути."
+            "title": "Надішліть візу",
+            "text": "За фото паспорта й візи побачимо останній день."
           },
           {
-            "title": "Надішліть документи",
-            "text": "Паспорт, зворотний квиток, адреса. Якщо продовжуєте, то й чинна віза."
+            "title": "Готуємо папери",
+            "text": "Збираємо все наперед і подаємо, щойно це дозволено."
           },
           {
-            "title": "Ми подаємо",
-            "text": "Заповнюємо заявку та перевіряємо, чи все збігається з паспортом."
+            "title": "Візит до імміграції",
+            "text": "Фото та кілька запитань, адресу й час підкажемо."
           },
           {
-            "title": "Віза готова",
-            "text": "Надсилаємо електронний документ. Для продовження перед цим буде один візит на фото."
+            "title": "Залишаєтеся",
+            "text": "Новий дозвіл приходить у чат."
           }
         ],
         "faq": [
           {
-            "q": "Українцям потрібна віза на Балі?",
-            "a": "Так. Громадяни України можуть отримати e-VOA на 30 днів та один раз її продовжити."
-          },
-          {
-            "q": "Доведеться доплачувати за збори?",
-            "a": "Ні. У суму вже входять сама віза, туристичний збір Балі 150 000 і наша робота: §V1§ рупій за 30 днів, §V2§ за 60. Продовження e-VOA коштує §V3§, бо туристичний збір удруге не беруть. Продовження C1: §V4§."
+            "q": "Яка ціна продовження?",
+            "a": "§V3§ рупій за e-VOA, з них 500 000 держзбір. За C1 §V4§, там держзбір 1 000 000. Решта наша робота."
           },
           {
             "q": "Коли братися за продовження?",
@@ -1513,15 +1690,15 @@
           },
           {
             "q": "Чи можна не йти до імміграції?",
-            "a": "При продовженні ні: фото та співбесіда лише особисто, такі правила з 29 травня 2025 року. Але це один візит."
+            "a": "Ні, фото та співбесіда лише особисто. Але це один візит, усе інше робимо ми."
           },
           {
-            "q": "Хочу залишитися на три місяці. Що робити?",
-            "a": "e-VOA дає щонайбільше 60 днів. На довше дивимося візу C1, її краще оформити до поїздки."
+            "q": "Продовжував e-VOA один раз. Можна ще?",
+            "a": "Ні, вона продовжується лише раз. Напишіть нам до останнього дня, підкажемо, які є варіанти."
           },
           {
-            "q": "Які вимоги до паспорта?",
-            "a": "Він має діяти щонайменше 6 місяців. Ще потрібні кольорове фото та квиток з Індонезії."
+            "q": "Що буде, якщо спізнитися?",
+            "a": "Штраф 1 000 000 рупій за кожен день, тому не відкладайте."
           }
         ]
       },
@@ -1967,16 +2144,16 @@
         "section": "visa",
         "page": "/id/tourist-visa/",
         "icon": "passport",
-        "title": "Bantuan pengurusan dan perpanjangan visa turis",
-        "nav": "Visa turis",
-        "tagline": "Urusan visa tamu asing, beres lewat chat",
+        "title": "Urus visa ke Bali",
+        "nav": "Urus visa baru",
+        "tagline": "Visa tamu asing, beres lewat chat",
         "summary": "",
-        "card": "Untuk tamu asing yang baru mau datang atau masa tinggalnya hampir habis. Kami isi formulir, unggah dokumen dan kabari jadwal foto.",
+        "card": "Untuk tamu asing yang belum berangkat. Kami pilihkan visa sesuai paspor, isi formulir dan ajukan.",
         "card_image": "/helicopter/images/islands-agung-s.webp",
-        "price_from": 680000,
+        "price_from": 830000,
         "price_note": "termasuk PNBP",
         "points": [
-          "30 hari + 30 hari",
+          "30 atau 60 hari",
           "PNBP termasuk",
           "Dokumen lewat chat"
         ],
@@ -2000,7 +2177,70 @@
             "old_price": 0,
             "highlight": false,
             "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Hubungi kami",
+            "text": "Sebutkan kewarganegaraan, tanggal dan lama tinggal."
           },
+          {
+            "title": "Kirim dokumen",
+            "text": "Paspor, foto, tiket keluar Indonesia dan alamat di Bali. C1 perlu rekening koran."
+          },
+          {
+            "title": "Kami ajukan",
+            "text": "Formulir kami isi, cek ulang, lalu kirim ke imigrasi."
+          },
+          {
+            "title": "Visa terbit",
+            "text": "Dokumen elektronik dikirim ke chat, siap dibawa tamu."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Apa saja isi harganya?",
+            "a": "PNBP visa (Rp500.000 untuk 30 hari, Rp1.000.000 untuk 60 hari), pungutan wisatawan Bali Rp150.000 dan jasa kami. Totalnya Rp§V1§ atau Rp§V2§."
+          },
+          {
+            "q": "Pilih e-VOA atau C1?",
+            "a": "e-VOA cocok untuk liburan sampai 30 hari. Kalau tamu pasti tinggal lebih lama dan punya rekening koran, C1 langsung memberi 60 hari."
+          },
+          {
+            "q": "Apa syarat paspornya?",
+            "a": "Berlaku minimal 6 bulan. Siapkan juga foto berwarna terbaru dan tiket keluar Indonesia."
+          },
+          {
+            "q": "Boleh saya yang mengurus untuk tamu?",
+            "a": "Boleh. Pemilik vila, pasangan atau teman bisa mengirim dokumennya lewat chat."
+          },
+          {
+            "q": "Nanti bisa diperpanjang?",
+            "a": "Bisa. e-VOA satu kali 30 hari, C1 sampai total 180 hari."
+          }
+        ]
+      },
+      {
+        "id": "visaext",
+        "active": true,
+        "soon": false,
+        "section": "visa",
+        "page": "/id/visa-extension/",
+        "icon": "passport",
+        "title": "Perpanjang visa di Bali",
+        "nav": "Perpanjang visa",
+        "tagline": "Tambah 30 atau 60 hari",
+        "summary": "",
+        "card": "Untuk tamu yang sudah di Bali dan izinnya hampir habis. Kami ajukan tepat waktu dan kabari jadwal foto.",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "price_from": 680000,
+        "price_note": "termasuk PNBP",
+        "points": [
+          "Tambah 30 atau 60 hari",
+          "PNBP termasuk",
+          "Datang sekali"
+        ],
+        "plans": [
           {
             "name": "Perpanjangan e-VOA",
             "note": "tambah 30 hari, satu kali",
@@ -2022,26 +2262,26 @@
         ],
         "steps": [
           {
-            "title": "Hubungi kami",
-            "text": "Sebutkan kewarganegaraan, tanggal dan lama tinggal."
+            "title": "Kirim foto visa",
+            "text": "Dari situ kami tahu tanggal terakhirnya."
           },
           {
-            "title": "Kirim dokumen",
-            "text": "Paspor, tiket keluar Indonesia dan alamat di Bali. Untuk perpanjangan, sertakan visa yang sekarang."
+            "title": "Berkas disiapkan",
+            "text": "Kami ajukan begitu masa pengajuan dibuka."
           },
           {
-            "title": "Kami ajukan",
-            "text": "Formulir kami isi, cek ulang, lalu kirim ke imigrasi."
+            "title": "Foto di imigrasi",
+            "text": "WNA datang sendiri satu kali, jadwalnya kami kabari."
           },
           {
-            "title": "Visa terbit",
-            "text": "Dokumen elektronik dikirim ke chat. Untuk perpanjangan, WNA datang sekali untuk foto sebelum izin terbit."
+            "title": "Izin baru terbit",
+            "text": "Dokumennya kami kirim ke chat."
           }
         ],
         "faq": [
           {
-            "q": "Apa saja isi harganya?",
-            "a": "PNBP visa (Rp500.000 untuk 30 hari, Rp1.000.000 untuk 60 hari), pungutan wisatawan Bali Rp150.000 dan jasa kami. Totalnya Rp§V1§ untuk 30 hari dan Rp§V2§ untuk 60 hari. Perpanjangan e-VOA Rp§V3§ karena pungutan wisatawan tidak dibayar lagi. Perpanjangan C1 Rp§V4§."
+            "q": "Berapa biaya perpanjangan VOA?",
+            "a": "Rp§V3§, terdiri dari PNBP Rp500.000 dan jasa kami. Untuk C1 Rp§V4§ dengan PNBP Rp1.000.000."
           },
           {
             "q": "Kapan perpanjangan bisa diajukan?",
@@ -2058,10 +2298,6 @@
           {
             "q": "Berapa kali VOA bisa diperpanjang?",
             "a": "Satu kali, 30 hari. Total masa tinggal 60 hari."
-          },
-          {
-            "q": "Apa syarat paspornya?",
-            "a": "Berlaku minimal 6 bulan. Siapkan juga foto berwarna terbaru dan tiket keluar Indonesia."
           }
         ]
       },
@@ -2532,16 +2768,16 @@
         "section": "visa",
         "page": "/tr/tourist-visa/",
         "icon": "passport",
-        "title": "Turist vizesi alma ve uzatma desteği",
-        "nav": "Turist vizesi",
+        "title": "Bali vizesi al",
+        "nav": "Vize al",
         "tagline": "Vize evrakı bizde",
         "summary": "",
-        "card": "30 günden uzun mu kalacaksınız? Uygun vizeyi bulalım, formu dolduralım, uzatma gününü de biz takip edelim.",
+        "card": "30 günden uzun bir Bali planınız mı var? Uçmadan önce uygun vizeyi bulup başvurusunu yapalım.",
         "card_image": "/helicopter/images/islands-agung-s.webp",
-        "price_from": 680000,
+        "price_from": 830000,
         "price_note": "devlet harcı dahil",
         "points": [
-          "30 gün + 30 gün",
+          "30 ya da 60 gün",
           "Harç dahil",
           "Belgeler sohbetten"
         ],
@@ -2565,7 +2801,66 @@
             "old_price": 0,
             "highlight": false,
             "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "Planınızı yazın",
+            "text": "Vatandaşlık, tarih ve kaç gün kalacağınız."
           },
+          {
+            "title": "Belgeleri gönderin",
+            "text": "Pasaport, fotoğraf, dönüş bileti, Bali adresi. C1 için banka dökümü."
+          },
+          {
+            "title": "Başvuruyu yapalım",
+            "text": "Formu doldurur, pasaportla karşılaştırır ve göndeririz."
+          },
+          {
+            "title": "Vizeniz gelsin",
+            "text": "Dijital belge sohbete düşer, sınırda gösterirsiniz."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Türk vatandaşıyım, vizeye ihtiyacım var mı?",
+            "a": "30 güne kadar tatil için hayır, vizesiz giriyorsunuz. Daha uzun kalmak istiyorsanız vizeyi uçmadan önce ayarlamak gerekir."
+          },
+          {
+            "q": "Fiyatın içinde neler var?",
+            "a": "Vize harcı, 150.000 rupi Bali turist vergisi ve bizim ücretimiz. 30 gün için toplam §V1§, 60 gün için §V2§ rupi."
+          },
+          {
+            "q": "e-VOA mı, C1 mi?",
+            "a": "Belki uzatırım diyorsanız e-VOA yeterli. İki ay kesinse C1 baştan 60 gün verir, karşılığında banka dökümü ister."
+          },
+          {
+            "q": "Pasaportum ne kadar geçerli olmalı?",
+            "a": "En az 6 ay. Ayrıca renkli fotoğraf ve Endonezya’dan çıkış bileti istenir."
+          }
+        ]
+      },
+      {
+        "id": "visaext",
+        "active": true,
+        "soon": false,
+        "section": "visa",
+        "page": "/tr/visa-extension/",
+        "icon": "passport",
+        "title": "Bali vizesini uzat",
+        "nav": "Vize uzat",
+        "tagline": "30 ya da 60 gün daha",
+        "summary": "",
+        "card": "Bali’desiniz ve vizeniz bitiyor. Başvuruyu zamanında yapalım, fotoğraf gününü size bildirelim.",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "price_from": 680000,
+        "price_note": "devlet harcı dahil",
+        "points": [
+          "30 ya da 60 gün daha",
+          "Harç dahil",
+          "Tek ziyaret"
+        ],
+        "plans": [
           {
             "name": "e-VOA uzatma",
             "note": "30 gün daha, bir kez",
@@ -2587,46 +2882,42 @@
         ],
         "steps": [
           {
-            "title": "Planınızı yazın",
-            "text": "Vatandaşlık, tarih ve kaç gün kalacağınız."
+            "title": "Vizenizi gösterin",
+            "text": "Pasaport ve vize fotoğrafından son günü görürüz."
           },
           {
-            "title": "Belgeleri gönderin",
-            "text": "Pasaport, dönüş bileti, Bali adresi. Uzatmada mevcut vizeniz de gerekli."
+            "title": "Dosyayı hazırlayalım",
+            "text": "Başvuru açılır açılmaz göndeririz."
           },
           {
-            "title": "Başvuruyu yapalım",
-            "text": "Formu doldurur, pasaportla karşılaştırır ve göndeririz."
+            "title": "Fotoğrafa gidin",
+            "text": "Tek ziyaret. Adresi ve saati biz söyleriz."
           },
           {
-            "title": "Vizeniz gelsin",
-            "text": "Belge dijital olarak ulaşır. Uzatmada önce bir kez fotoğrafa gidersiniz."
+            "title": "Kalmaya devam",
+            "text": "Yeni izniniz sohbete gelir."
           }
         ],
         "faq": [
           {
-            "q": "Türk vatandaşıyım, vizeye ihtiyacım var mı?",
-            "a": "30 güne kadar tatil için hayır, vizesiz giriyorsunuz. Daha uzun kalmak istiyorsanız vizeyi uçmadan önce ayarlamak gerekir."
+            "q": "Uzatma kaç para?",
+            "a": "e-VOA için §V3§ rupi, bunun 500.000’i devlet harcı. C1 için §V4§ rupi, harcı 1.000.000."
           },
           {
             "q": "Vizesiz girdim, süremi uzatabilir misiniz?",
             "a": "Vizesiz giriş uzatılamıyor. Kalan gününüzü yazın, seçeneklere birlikte bakalım."
           },
           {
-            "q": "Fiyatın içinde neler var?",
-            "a": "Vize harcı, 150.000 rupi Bali turist vergisi ve bizim ücretimiz. 30 gün için toplam §V1§, 60 gün için §V2§ rupi. e-VOA uzatması §V3§ rupi, çünkü turist vergisi ikinci kez alınmıyor. C1 uzatması §V4§ rupi."
-          },
-          {
-            "q": "Uzatma için ne zaman yazmalıyım?",
+            "q": "Ne zaman yazmalıyım?",
             "a": "İzniniz bitmeden 2–3 hafta önce. Göçmenlik idaresi başvuruyu son 14 gün içinde alıyor."
           },
           {
             "q": "Ofise gitmek şart mı?",
-            "a": "Uzatmada evet, bir kez. 29 Mayıs 2025’ten beri fotoğraf ve görüşme şahsen yapılıyor."
+            "a": "Evet, bir kez. 29 Mayıs 2025’ten beri fotoğraf ve görüşme şahsen yapılıyor."
           },
           {
-            "q": "Pasaportum ne kadar geçerli olmalı?",
-            "a": "En az 6 ay. Ayrıca renkli fotoğraf ve Endonezya’dan çıkış bileti istenir."
+            "q": "e-VOA ikinci kez uzar mı?",
+            "a": "Hayır, yalnızca bir kez 30 gün uzar."
           }
         ]
       },
@@ -3072,16 +3363,16 @@
         "section": "visa",
         "page": "/zh/tourist-visa/",
         "icon": "passport",
-        "title": "旅游签证代办与延期",
-        "nav": "旅游签证",
+        "title": "办理巴厘岛签证",
+        "nav": "办签证",
         "tagline": "签证的事交给我们",
         "summary": "",
-        "card": "准备来巴厘岛，或者签证快到期了？表格我们填，材料我们传，什么时候去拍照也会通知你。",
+        "card": "还没出发？按你的护照和天数选好签证，表格我们填，材料我们传。",
         "card_image": "/helicopter/images/islands-agung-s.webp",
-        "price_from": 680000,
+        "price_from": 830000,
         "price_note": "含政府规费",
         "points": [
-          "30 天，可再加 30 天",
+          "30 天或 60 天",
           "规费已含",
           "材料发聊天即可"
         ],
@@ -3105,7 +3396,66 @@
             "old_price": 0,
             "highlight": false,
             "features": []
+          }
+        ],
+        "steps": [
+          {
+            "title": "告诉我们行程",
+            "text": "国籍、日期、打算住几天。"
           },
+          {
+            "title": "发送材料",
+            "text": "护照、照片、离境机票、巴厘岛住址；C1 还要银行流水。"
+          },
+          {
+            "title": "我们提交",
+            "text": "填好申请表，和护照逐项核对后递交。"
+          },
+          {
+            "title": "拿到签证",
+            "text": "电子文件发到聊天里，入境时出示。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "中国护照能办落地签吗？",
+            "a": "可以。提前在网上办好电子落地签，停留 30 天，之后可延期一次。"
+          },
+          {
+            "q": "总价里包含什么？",
+            "a": "包含签证费（30 天 500,000，60 天 1,000,000）、巴厘岛旅游税 150,000 和我们的服务费。30 天共 §V1§ 印尼盾，60 天共 §V2§ 印尼盾。"
+          },
+          {
+            "q": "想住两个月以上怎么办？",
+            "a": "选 C1，先给 60 天，之后可以延期，最好出发前就办。"
+          },
+          {
+            "q": "护照有什么要求？",
+            "a": "有效期至少 6 个月，另外准备近期彩色照片和离开印尼的机票。"
+          }
+        ]
+      },
+      {
+        "id": "visaext",
+        "active": true,
+        "soon": false,
+        "section": "visa",
+        "page": "/zh/visa-extension/",
+        "icon": "passport",
+        "title": "巴厘岛签证延期",
+        "nav": "签证延期",
+        "tagline": "再住 30 天或 60 天",
+        "summary": "",
+        "card": "人在巴厘岛，签证快到期了？我们按时递交，再通知你哪天去拍照。",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "price_from": 680000,
+        "price_note": "含政府规费",
+        "points": [
+          "再加 30 或 60 天",
+          "规费已含",
+          "只跑一趟"
+        ],
+        "plans": [
           {
             "name": "e-VOA 延期",
             "note": "再加 30 天，限一次",
@@ -3127,30 +3477,26 @@
         ],
         "steps": [
           {
-            "title": "告诉我们行程",
-            "text": "国籍、日期、打算住几天。"
+            "title": "发来签证",
+            "text": "看护照和签证照片，确认最后一天。"
           },
           {
-            "title": "发送材料",
-            "text": "护照、离境机票、巴厘岛住址；延期还要现有签证。"
+            "title": "准备材料",
+            "text": "提前备齐，一到受理时间就递交。"
           },
           {
-            "title": "我们提交",
-            "text": "填好申请表，和护照逐项核对后递交。"
+            "title": "去拍一次照",
+            "text": "地址和时间由我们通知。"
           },
           {
-            "title": "拿到签证",
-            "text": "电子文件发给你。延期需要先去移民局拍一次照。"
+            "title": "继续度假",
+            "text": "新的停留许可发到聊天里。"
           }
         ],
         "faq": [
           {
-            "q": "中国护照能办落地签吗？",
-            "a": "可以。提前在网上办好电子落地签，停留 30 天，之后可延期一次。"
-          },
-          {
-            "q": "总价里包含什么？",
-            "a": "包含签证费（30 天 500,000，60 天 1,000,000）、巴厘岛旅游税 150,000 和我们的服务费。30 天共 §V1§ 印尼盾，60 天共 §V2§ 印尼盾。e-VOA 延期 §V3§ 印尼盾，旅游税不用再交。C1 延期 §V4§ 印尼盾。"
+            "q": "延期要多少钱？",
+            "a": "e-VOA 延期 §V3§ 印尼盾，其中规费 500,000。C1 延期 §V4§ 印尼盾，其中规费 1,000,000。其余是服务费。"
           },
           {
             "q": "什么时候开始办延期？",
@@ -3158,15 +3504,11 @@
           },
           {
             "q": "可以不去移民局吗？",
-            "a": "延期不行。2025 年 5 月 29 日起，拍照和面谈必须本人到场，去一次就够。"
+            "a": "不行。2025 年 5 月 29 日起，拍照和面谈必须本人到场，去一次就够。"
           },
           {
-            "q": "想住两个月以上怎么办？",
-            "a": "落地签最多 60 天。更长的行程可以考虑 C1 签证，最好出发前就办。"
-          },
-          {
-            "q": "护照有什么要求？",
-            "a": "有效期至少 6 个月，另外准备近期彩色照片和离开印尼的机票。"
+            "q": "落地签可以延两次吗？",
+            "a": "不可以，只能延一次，加 30 天。下次想住更久，可以提前办 C1。"
           }
         ]
       },

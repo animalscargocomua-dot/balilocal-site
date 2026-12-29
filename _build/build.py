@@ -41,7 +41,7 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID', 'tr': 'TR', 'zh': '
 
 # Dec 19: English is the main language at the root; Russian moved to /ru/. All slugs are English.
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id', 'tr': '/tr', 'zh': '/zh'}
-SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/', 'lessons': '/scooter-lessons/', 'visa': '/tourist-visa/', 'visas': '/visas/', 'penida': '/nusa-penida/'}
+SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/', 'lessons': '/scooter-lessons/', 'visa': '/tourist-visa/', 'visaext': '/visa-extension/', 'visas': '/visas/', 'penida': '/nusa-penida/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
 GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence', 'cnlic': 'chinese-licence-in-bali', 'trlic': 'turkish-licence-in-bali', 'learn': 'learn-to-ride-scooter', 'rulearn': 'learn-to-ride-scooter-bali', 'renew': 'renew-indonesian-licence', 'rufast': 'one-day-licence-legal', 'india': 'indian-driving-licence-bali', 'nyepi': 'nyepi-2027', 'visaext': 'bali-visa-extension'}
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
@@ -205,7 +205,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{p}">' for l, p in alt.items())
     if 'en' in alt or 'ru' in alt: alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alt.get("en") or alt["ru"]}">'
-    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key in ("services", "prava", "lessons", "visa", "visas", "penida") else ""}>{esc(dict(t["nav"])["services"])}</a>'
+    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key in ("services", "prava", "lessons", "visa", "visaext", "visas", "penida") else ""}>{esc(dict(t["nav"])["services"])}</a>'
     nav += ''.join(f'<a href="{url(k, lang)}"{" aria-current=page" if k == key else ""}>{esc(n)}</a>' for k, n in t['nav'] if k not in ('services', 'prava'))
     langs = ''.join(f'<a href="{alt.get(l, url("home", l))}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in LANGS)
     lds = list(ld)
@@ -213,7 +213,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": DOMAIN + u} for i, (n, u) in enumerate(crumbs)]})
     ldtxt = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     credits = ', '.join(f'{PHOTOS[k][1]}' for k in PHOTOS if have(k) and PHOTOS[k][1])
-    ft_links = lambda keys: ''.join(f'<li><a href="{url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else svc_by_id(lang, k)["nav" if k == "visa" else "title"] if k in ("lessons", "visa") else VC.H[lang]["nav"] if k == "visas" else NP.P[lang]["nav"] if k == "penida" else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys if (sec_services(lang, 'penida') if k == 'penida' else k not in ('lessons', 'visa') or svc_by_id(lang, k)))
+    ft_links = lambda keys: ''.join(f'<li><a href="{url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else svc_by_id(lang, k)["nav" if k != "lessons" else "title"] if k in ("lessons", "visa", "visaext") else VC.H[lang]["nav"] if k == "visas" else NP.P[lang]["nav"] if k == "penida" else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys if (sec_services(lang, 'penida') if k == 'penida' else k not in ('lessons', 'visa', 'visaext') or svc_by_id(lang, k)))
     crumb_html = ''
     if crumbs and len(crumbs) > 1:
         crumb_html = '<nav class="crumbs" aria-label="' + (tr('Навигация', 'Breadcrumb')) + '">' + '<span>/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page" style="margin:0">{esc(n)}</span>' for i, (n, u) in enumerate(crumbs)) + '</nav>'
@@ -266,7 +266,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <footer class="ftr"><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="{url("home", lang)}"><i></i>BaliLocal</a><p style="margin-top:16px;max-width:36ch">{esc(t["footer_note"])}</p></div>
-<div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "lessons", "visas", "visa", "penida", "services"])}</ul></div>
+<div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "lessons", "visas", "visa", "visaext", "penida", "services"])}</ul></div>
 <div><h4>{t["learn"]}</h4><ul>{ft_links(["guides", "news", "faq"])}</ul></div>
 <div><h4 lang="en">BaliLocal</h4><ul>{ft_links(["about", "contact"])}</ul></div>
 </div>
@@ -283,10 +283,10 @@ SHORT = {'ru': lambda n: f"{n / 1e6:g} млн".replace('.', ','), 'uk': lambda n
 def fill_prices(text, lang):
     r = int(S['ru'].get('usd_rate') or 0) or 18400
     lp = [p['price'] for p in (svc_by_id(lang, 'lessons') or {}).get('plans', [])]
-    vp = [p['price'] for p in (svc_by_id(lang, 'visa') or {}).get('plans', [])]
+    visa_p = {f'V{i + k}': p['price'] for sid, k in (('visa', 1), ('visaext', 3)) for i, p in enumerate((svc_by_id(lang, sid) or {}).get('plans', [])[:2])}
     p1, p2 = lic_price(lang)
     if p2 is None and '§P2' in text: raise ValueError(f'{lang}: a text uses §P2§ but licence_price_both_{lang} is not set')
-    for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)] + [(f'V{i + 1}', p) for i, p in enumerate(vp)] + [('B1', (svc_by_id(lang, 'penida-scooter') or {}).get('price_from') or 0)]:
+    for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)] + list(visa_p.items()) + [('B1', (svc_by_id(lang, 'penida-scooter') or {}).get('price_from') or 0)]:
         text = (text.replace(f'§{k}§', money(n, lang)).replace(f'§{k}D§', f'${round(n / r)}')
                     .replace(f'§{k}S§', SHORT[lang](n)))
     return text
@@ -386,7 +386,7 @@ def svc_href(lang, x):
 # Sections: services with the same "section" share one card on the home page and one common page (visa -> /visas/, penida -> /nusa-penida/).
 # A new visa service (KITAS, long-stay...) needs only data in /admin: with prices or steps filled in it gets its own page /visas/<id>/.
 def sec_services(lang, sec): return [x for x in live_services(lang) if x.get('section') == sec]
-def sec_has_page(x): return x.get('section') == 'visa' and x['id'] != 'visa' and bool(x.get('plans') or x.get('steps'))
+def sec_has_page(x): return x.get('section') == 'visa' and x['id'] not in ('visa', 'visaext') and bool(x.get('plans') or x.get('steps'))
 def sec_path(lang, x): return f"{url('visas', lang)}{x['id']}/"
 def partner_wa(num, name):
     """The partner gets every message in English, whatever the page language."""
@@ -635,7 +635,7 @@ def lessons(lang):
 
 def visa_rows(lang, s, code):
     """Price rows: total plus what it is made of (state fee, tourist levy, our work)."""
-    c = VC.L[lang]
+    c = {**VC.L[lang], **(VC.E[lang] if code == 'visaext' else {})}
     rows = ''
     for i, p in enumerate(s.get('plans') or [], 1):
         fee = p.get('gov_fee') or 0; levy = p.get('levy') or 0
@@ -646,37 +646,42 @@ def visa_rows(lang, s, code):
                  f'<div class="amt">{money(p["price"], lang)}<small>IDR</small>{usd(p["price"]).replace("<span ", '<span class="usd" ')}</div><div class="btns">{chat_buttons(lang, svc=p["name"], code=f"{code}{i}", sm=True, payload=f"{code}{i}_{lang}")}</div></div>')
     return rows
 
-def visa(lang):
-    """Tourist visa help. Prices (total, and the state fee inside it), steps and FAQ: data/services.json (id visa). Other texts: _build/visa_content.py."""
-    s = svc_by_id(lang, 'visa')
+def visa(lang, sid='visa'):
+    """Two pages: getting a tourist visa (sid visa) and extending one (sid visaext). Prices (total, and the state fee inside it), steps and FAQ: data/services.json (ids visa, visaext). Other texts: _build/visa_content.py."""
+    s = svc_by_id(lang, sid); ext = sid == 'visaext'; other = 'visa' if ext else 'visaext'
     if not s: return
-    t = T[lang]; c = VC.L[lang]; path = url('visa', lang); LASTMOD[path] = '2026-12-29'
+    t = T[lang]; c = {**VC.L[lang], **(VC.E[lang] if ext else {})}; path = url(sid, lang); LASTMOD[path] = '2026-12-29'
     crumbs = [(t['home'], url('home', lang)), (VC.H[lang]['nav'], url('visas', lang)), (s['nav'], path)]
-    btns = lambda plan=None, code='visa', sm=False: chat_buttons(lang, svc=plan or s['title'], code=code, sm=sm, payload=f'{code}_{lang}')
-    rows = visa_rows(lang, s, 'visa')
+    btns = lambda plan=None, code=sid, sm=False: chat_buttons(lang, svc=plan or s['title'], code=code, sm=sm, payload=f'{code}_{lang}')
+    rows = visa_rows(lang, s, sid)
     li = lambda xs: ''.join(f'<li>{esc(x)}</li>' for x in xs)
     k = c['countries']; ct = VC.COUNTRIES[lang]; sep = '、' if lang == 'zh' else ', '
     line = lambda xs: esc(sep.join(xs))
     col = '：' if lang == 'zh' else ':&#32;'; dot = '。' if lang == 'zh' else '.'
     kinds = ''
-    for name, text in c['kinds']:
+    for name, text in ([] if ext else c['kinds']):
         kind = 'voa' if 'e-VOA' in name else 'c1' if name.startswith('C1') else 'free'
         who = (f'<h4>{esc(k["c1"])}</h4><p>{esc(k["c1_x"])}</p><p><b>{esc(k["g"])}{col}</b>{line(ct["guarantor"])}{dot}</p><p><b>{esc(k["a"])}{col}</b>{line(ct["approval"])}{dot}</p>' if kind == 'c1' else
                f'<h4>{esc(k[kind].format(n=len(ct[kind])))}</h4><p>{line(ct[kind])}{dot}</p>' + (f'<p>{esc(k["voa_x"])}</p>' if kind == 'voa' else ''))
         kinds += f'<div class="vkind" data-reveal><div><h3>{esc(name)}</h3><p>{esc(text)}</p><ul>{li(k["cond"][kind])}</ul></div><div>{who}</div></div>'
+    if ext:
+        kinds = ''.join(f'<div class="vkind" data-reveal><h3>{esc(n)}</h3><ul>{li(xs)}</ul></div>' for n, xs in c['kinds'])
+        mid = f'<section class="sec tight" id="which"><div class="wrap"><div class="shead" data-reveal><h2>{c["mid_h"]}</h2><p>{esc(c["mid_p"])}</p></div><div class="vkinds three">{kinds}</div><p class="incl">{esc(c["over"])}</p></div></section>'
+    else:
+        mid = f'<section class="sec tight" id="countries"><div class="wrap"><div class="shead" data-reveal><h2>{k["h"]}</h2><p>{esc(k["p"])}</p></div><div class="vkinds">{kinds}</div></div></section>'
+    o = svc_by_id(lang, other)  # getting <-> extending
+    cross = f'<p class="incl">{esc(c["over"])} <a class="link-arrow" href="{url(other, lang)}">{esc(o["title"])}</a></p>' if o and not ext else ''
+    guide = f'<p class="incl"><a class="link-arrow" href="{c["guide"][0]}">{esc(c["guide"][1])}</a></p>' if ext and c.get('guide') else ''
     src = ', '.join(f'<a href="{esc(u)}" target="_blank" rel="nofollow noopener">{esc(n)}</a>' for n, u in VC.SRC)
     body = f'''
-<section class="phead ph-visa"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{c["h1"]}</h1><p class="lead" data-enter="2">{esc(c["lead"])}</p><div class="btns" style="margin-top:26px" data-enter="3">{btns()}</div></div></section>
+<section class="phead {"ph-visaext" if ext else "ph-visa"}"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{c["h1"]}</h1><p class="lead" data-enter="2">{esc(c["lead"])}</p><div class="btns" style="margin-top:26px" data-enter="3">{btns()}</div></div></section>
 
 <section class="sec tight" id="price"><div class="wrap">
 <div class="shead" data-reveal><h2>{c["price_h"]}</h2><p>{esc(c["price_p"])}</p></div>
-<div class="plans">{rows}</div><p class="incl">{esc(c["note"])}</p>
+<div class="plans">{rows}</div><p class="incl">{esc(c["note"])}</p>{cross}
 </div></section>
 
-<section class="sec tight" id="countries"><div class="wrap">
-<div class="shead" data-reveal><h2>{c["countries"]["h"]}</h2><p>{esc(c["countries"]["p"])}</p></div>
-<div class="vkinds">{kinds}</div><p class="incl">{esc(c["over"])}</p>
-</div></section>
+{mid}
 
 <section class="sec dark"><div class="wrap">
 <div class="shead" data-reveal><h2>{c["who_h"]}</h2></div>
@@ -686,7 +691,7 @@ def visa(lang):
 
 <section class="sec"><div class="wrap">
 <div class="shead" data-reveal><h2>{c["how_h"]}</h2><p>{esc(c["how_p"])}</p></div>
-{steps_html(lang, s)}
+{steps_html(lang, s)}{guide}
 </div></section>
 
 <section class="sec tight" id="faq"><div class="wrap faq-grid"><div data-reveal><h2>{c["faq_h"]}</h2></div>{faq_html(lang, s["faq"])}</div></section>
@@ -698,9 +703,9 @@ def visa(lang):
 <img src="/helicopter/images/east-coast-s.webp" srcset="/helicopter/images/east-coast-s.webp 800w, /helicopter/images/east-coast-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
 <h2>{c["cta_h"]}</h2><p>{esc(c["cta_p"])}</p><div class="btns">{btns()}</div></div>
 <p class="small muted" style="margin-top:22px">{esc(c["private"])} {esc(c["src"])}: {src}.</p></div></section>'''
-    ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": fill_prices(c["desc"], lang), "url": DOMAIN + path, "serviceType": "Indonesian tourist visa application and extension assistance", "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
+    ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": fill_prices(c["desc"], lang), "url": DOMAIN + path, "serviceType": "Bali tourist visa extension assistance" if ext else "Indonesian tourist visa application assistance", "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
           "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
-    write(path, page(lang, 'visa', path, c['title'], c['desc'], body, ld=[ld, faq_ld(s['faq'])], crumbs=crumbs, og_img='/helicopter/images/islands-agung-l.webp'))
+    write(path, page(lang, sid, path, c['title'], c['desc'], body, ld=[ld, faq_ld(s['faq'])], crumbs=crumbs, og_img=f'/helicopter/images/{"beach-cliffs" if ext else "islands-agung"}-l.webp'))
 
 def visas(lang):
     """Visas section: common page /visas/ plus a page for every service of the section that has none of its own."""
@@ -708,8 +713,8 @@ def visas(lang):
     if not ss: return
     t = T[lang]; h = VC.H[lang]; path = url('visas', lang); LASTMOD[path] = '2026-12-29'; name = re.sub('<[^>]+>', '', h['h1'])
     tv = url('visa', lang) if svc_by_id(lang, 'visa') else ''
-    pp = (svc_by_id(lang, 'visa') or {}).get('plans', [])
-    pick = ''.join(f'<a href="{tv}#plan{n}" data-reveal><h3>{esc(a)}</h3><p>{esc(b)}</p><b class="pr">{money(pp[n - 1]["price"], lang)} IDR {usd(pp[n - 1]["price"])}</b></a>' for a, b, n in h['pick'] if n <= len(pp)) if tv else ''
+    pp = {i + k: (url(sid, lang) + f'#plan{i + 1}', p['price']) for sid, k in (('visa', 1), ('visaext', 3)) for i, p in enumerate((svc_by_id(lang, sid) or {}).get('plans', [])[:2])}
+    pick = ''.join(f'<a href="{pp[n][0]}" data-reveal><h3>{esc(a)}</h3><p>{esc(b)}</p><b class="pr">{money(pp[n][1], lang)} IDR {usd(pp[n][1])}</b></a>' for a, b, n in h['pick'] if n in pp)
     btns = chat_buttons(lang, svc=name, code='visas', payload=f'visas_{lang}')
     pick_sec = f'''<section class="sec tight"><div class="wrap">
 <div class="shead" data-reveal><h2>{h["pick_h"]}</h2><p>{esc(h["pick_p"])}</p></div>
@@ -717,11 +722,11 @@ def visas(lang):
 </div></section>''' if pick else ''
     body = f'''
 <section class="phead ph-visa"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{h["h1"]}</h1><p class="lead" data-enter="2">{esc(h["lead"])}</p><div class="btns" style="margin-top:26px" data-enter="3">{btns}</div></div></section>
-{pick_sec}
 <section class="sec tight" id="services"><div class="wrap">
 <div class="shead" data-reveal><h2>{h["all_h"]}</h2><p>{esc(h["all_p"])}</p></div>
 {portal_html(lang, 'visa')}
 </div></section>
+{pick_sec}
 <section class="sec tight" id="faq"><div class="wrap faq-grid"><div data-reveal><h2>{h["faq_h"]}</h2></div>{faq_html(lang, [dict(q=q, a=a) for q, a in h["faq"]])}</div></section>
 <section class="sec tight"><div class="wrap"><p class="small muted">{esc(VC.L[lang]["private"])}</p></div></section>'''
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": name, "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["title"], "url": DOMAIN + svc_href(lang, x)} for i, x in enumerate(x for x in ss if svc_href(lang, x))]}
@@ -1002,12 +1007,12 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261229v10'
+VERSION = '20261229v11'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
         CUR = lang
-        home(lang); prava(lang); lessons(lang); visa(lang); visas(lang); penida(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang); news_index(lang); privacy(lang)
+        home(lang); prava(lang); lessons(lang); visa(lang); visa(lang, 'visaext'); visas(lang); penida(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang); news_index(lang); privacy(lang)
         for n in NC.N:
             if lang in n: news_item(n, lang)
     for g in GC.G:
