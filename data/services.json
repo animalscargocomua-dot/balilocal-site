@@ -85,6 +85,10 @@
             "a": "Да. Права выдаёт полиция Индонезии, это официальный документ из её базы, его вы показываете при проверке на дороге. Мы оформляем их под ключ: документы, запись, сопровождение и перевод."
           },
           {
+            "q": "Как убедиться, что права настоящие, а не «левые»?",
+            "a": "Вы всё время сами в полиции, в Satpas Polres Badung в Менгви: проходите медосмотр и психотест, сдаёте теорию и вождение, вас фотографируют для карточки. Карточку печатает полиция и отдаёт там же, в руки. Решение, выдать права или нет, принимает полиция, а не мы. Платите только после того, как карточка у вас."
+          },
+          {
             "q": "Экзамен сдавать придётся?",
             "a": "Да, экзамен есть, и это нормально: так права настоящие. Теорию и вождение сдают прямо в полиции, на это уходит немного времени. Перед ними медосмотр и психотест, а мы стоим рядом и переводим каждое слово."
           },
@@ -689,6 +693,10 @@
           {
             "q": "Is a Bali SIM a real licence or a \"tourist permit\"?",
             "a": "It's a regular Indonesian SIM issued by the national police (POLRI) and recorded in their system. It's the same card locals carry, and it's what you show at a roadside check."
+          },
+          {
+            "q": "How can I be sure the licence is genuine?",
+            "a": "You are at the police station yourself the whole time, at Satpas Polres Badung in Mengwi. You do the health check and psych test, sit the theory and riding test, and the police take your photo for the card. The police print the card and hand it to you there. Whether to issue it is the police's decision, not ours, and you pay only once the card is in your hand."
           },
           {
             "q": "My IDP has no motorcycle category. Is that a problem?",
@@ -1301,8 +1309,12 @@
             "a": "Справжні. Картку видає Національна поліція Індонезії (POLRI), вона є в її базі. Саме її ви показуєте під час перевірки на дорозі."
           },
           {
+            "q": "Як переконатися, що права справжні?",
+            "a": "Ви весь час особисто в поліції, у Satpas Polres Badung у Менгві: медогляд, психотест, теорія і водіння, фото для картки. Картку друкує поліція і віддає вам там же. Видати права чи ні, вирішує поліція, а не ми. Платите тільки тоді, коли картка у вас у руках."
+          },
+          {
             "q": "Я на туристичній візі. Мені оформлять?",
-            "a": "Так. Оформлюємо з туристичною візою, VOA, KITAS, KITAP і будь-якою іншою візою."
+            "a": "Так. Оформлюємо з туристичною візою, VOA, KITAS і KITAP. Платите тільки після видачі, а якщо сумніваєтеся щодо своєї візи, надішліть фото до поїздки."
           },
           {
             "q": "Які документи потрібні з моєю візою?",
@@ -1919,6 +1931,10 @@
             "a": "Ya. SIM diterbitkan oleh Polri dan tercatat di sistemnya, sama seperti SIM warga lokal. Kartu inilah yang ditunjukkan saat razia."
           },
           {
+            "q": "Bagaimana memastikan SIM-nya asli, bukan SIM tembak?",
+            "a": "Tamu datang sendiri ke Satpas Polres Badung di Mengwi dan ikut semua tahap: tes kesehatan, tes psikologi, ujian teori dan praktik, lalu foto untuk kartu. Kartu dicetak polisi dan diserahkan langsung di sana. Keputusan terbit atau tidaknya SIM ada di polisi, bukan di kami. Pembayaran baru setelah kartu di tangan."
+          },
+          {
             "q": "Apakah harus ikut ujian?",
             "a": "Ya, WNA tetap ikut ujian teori dan praktik di Polres Badung, langsung di tempat dan tidak lama. Sebelumnya ada tes kesehatan dan psikologi. Pendamping kami menerjemahkan semua instruksi petugas, jadi tamu atau karyawan asing Anda tidak bingung."
           },
@@ -2516,6 +2532,10 @@
           {
             "q": "Bu gerçek bir ehliyet mi?",
             "a": "Evet. Endonezya polisinin (POLRI) bastığı ve kendi sistemine kaydettiği normal SIM kartı. Endonezyalıların cebindekiyle aynı."
+          },
+          {
+            "q": "Ehliyetin gerçek olduğundan nasıl emin olurum?",
+            "a": "Bütün süreç boyunca Mengwi'deki Satpas Polres Badung'da siz de oradasınız: sağlık kontrolü, psikolojik test, teori ve sürüş sınavı, kart için fotoğraf. Kartı polis basar ve orada elinize verir. Ehliyet verilip verilmeyeceğine biz değil polis karar verir. Ödemeyi kart elinize geçince yaparsınız."
           },
           {
             "q": "Vizesiz girdim, başvurabilir miyim?",
@@ -3126,6 +3146,10 @@
           {
             "q": "中国驾照在巴厘岛能直接用吗？",
             "a": "不能。短期游客要同时持有有效的国际驾照（IDP）和本国驾照原件，否则按无证驾驶处理。而中国大陆没有加入相关公约，用大陆驾照申请不了国际驾照。中国驻印尼使领馆的驾车指南里写得很清楚。"
+          },
+          {
+            "q": "怎么确认驾照是真的？",
+            "a": "整个过程你本人都在 Mengwi 的 Satpas Polres Badung：体检、心理测试、理论和路考，再由警方给你拍证件照。卡由警局打印，当场交到你手上。发不发证由警方决定，不是我们。卡拿到手之后再付款。"
           },
           {
             "q": "网上买的“国际驾照”翻译件行不行？",

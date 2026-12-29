@@ -69,7 +69,7 @@ N = [
     ("h2","Bandara dan GWK"),
     ("p","Jalur Bundaran Tahura menuju bandara memakai skema hijau, kuning dan merah. Saat merah, arah timur di Simpang Haris ditutup dan arus dialihkan lewat Jalan Kediri dan Jalan Raya Kuta. Akses GWK dari Simpang Nirmala ditutup saat padat."),
     ("h2","Wilayah Polres Badung"),
-    ("p","Canggu, Tibubeneng, Berawa, Kerobokan dan Petitenget masuk titik rawan macet. Sampaikan ke tamu: parkir di kantong resmi, pakai helm, bawa STNK dan SIM. Tamu WNA yang belum punya SIM C bisa kami bantu urus di Satlantas Polres Badung, Mengwi, dengan visa apa pun."),
+    ("p","Canggu, Tibubeneng, Berawa, Kerobokan dan Petitenget masuk titik rawan macet. Sampaikan ke tamu: parkir di kantong resmi, pakai helm, bawa STNK dan SIM. Tamu WNA yang belum punya SIM C bisa kami bantu urus di Satlantas Polres Badung, Mengwi, dengan visa turis, VOA, KITAS atau KITAP."),
    ]),
   tr=dict(
    title="Bali'de yılbaşı gecesi 2027: Kuta'da kapanan yollar ve motosiklet otoparkları",
@@ -99,7 +99,7 @@ N = [
     ("p","去机场的路按绿、黄、红三级管控。到红色时，Simpang Haris 东向封闭，车辆经 Jalan Kediri 绕行。31 日或 1 日的航班请提前出发。GWK 人多时会关闭 Simpang Nirmala 方向入口。"),
     ("h2","仓古一带"),
     ("p","巴东警方把仓古、Tibubeneng、Berawa、Kerobokan、Petitenget 列为易堵点，暂未公布具体封路。"),
-    ("p","这一晚路上警察更多。头盔、行驶证（STNK）和含摩托车类别的驾照都要带齐。中国大陆驾照办不了国际驾照，可以在 Mengwi 的 Satlantas Polres Badung 办印尼 SIM C，任何签证都行，当天拿证。"),
+    ("p","这一晚路上警察更多。头盔、行驶证（STNK）和含摩托车类别的驾照都要带齐。中国大陆驾照办不了国际驾照，可以在 Mengwi 的 Satlantas Polres Badung 办印尼 SIM C，旅游签、落地签、KITAS、KITAP 都可以，当天拿证。"),
    ])),
 
  dict(slug="sunset-road-night-raid-december-2026", date="2026-12-20", updated="2026-12-22", guide="fines",
