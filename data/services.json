@@ -541,7 +541,8 @@
           "Без тура с Бали",
           "Дату согласуем в чате"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida"
       },
       {
         "id": "penida-scooter",
@@ -560,7 +561,11 @@
           "Маршрут выбираете сами",
           "Дату согласуем в чате"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "в день",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -1139,7 +1144,8 @@
           "No Bali day tour needed",
           "Pick a date in chat"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida"
       },
       {
         "id": "penida-scooter",
@@ -1158,7 +1164,11 @@
           "No driver, no fixed route",
           "Pick a date in chat"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "per day",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -1737,7 +1747,8 @@
           "Тур із Балі не потрібен",
           "День узгодимо в чаті"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida"
       },
       {
         "id": "penida-scooter",
@@ -1756,7 +1767,11 @@
           "Їдете без гіда",
           "День узгодимо в чаті"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "за день",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -2331,7 +2346,8 @@
           "Tanpa paket tur dari Bali",
           "Tanggal diatur lewat chat"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida"
       },
       {
         "id": "penida-scooter",
@@ -2350,7 +2366,11 @@
           "Rute bebas",
           "Tanggal diatur lewat chat"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "per hari",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -2946,7 +2966,8 @@
           "Bali’den tur gerekmez",
           "Tarihi sohbette seçin"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida"
       },
       {
         "id": "penida-scooter",
@@ -2965,7 +2986,11 @@
           "Şoför yok, sabit rota yok",
           "Tarihi sohbette seçin"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "günlük",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -3532,7 +3557,8 @@
           "不用跟一日游",
           "日期在聊天中确认"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida"
       },
       {
         "id": "penida-scooter",
@@ -3551,7 +3577,11 @@
           "路线自己定",
           "日期在聊天中确认"
         ],
-        "whatsapp": "+6285337735147"
+        "whatsapp": "+6285337735147",
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "每天",
+        "price_exact": true
       },
       {
         "id": "bike",

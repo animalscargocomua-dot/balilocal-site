@@ -37,11 +37,12 @@ collections:
               - { name: active, label: Показывать на сайте, widget: boolean, default: true }
               - { name: soon, label: "Пометка «Скоро» (услуга ещё не работает)", widget: boolean, default: false }
               - name: section
-                label: "Раздел (визовые услуги собираются на странице «Визы»)"
+                label: "Раздел: услуги собираются на общей странице («Визы» или «Нуса-Пенида»)"
                 widget: select
                 required: false
                 options:
                   - { label: Визы, value: visa }
+                  - { label: Нуса-Пенида, value: penida }
               - { name: page, label: "Страница услуги на сайте (например /ru/helicopter/). Пусто — кнопка на карточке открывает чат", widget: string, required: false }
               - { name: whatsapp, label: "Свой номер WhatsApp для этой услуги (например +6285337735147). Пусто — общий номер сайта. Работает, пока у услуги нет страницы", widget: string, required: false }
               - name: icon
@@ -62,6 +63,7 @@ collections:
               - { name: card, label: "Текст карточки на главной (1–2 предложения)", widget: text, required: false }
               - { name: card_image, label: "Фото карточки на главной (лучше горизонтальное). Пусто — иконка", widget: image, required: false }
               - { name: points, label: "Короткие пункты на карточке (2–3 штуки)", widget: list, required: false, field: { name: item, label: Пункт, widget: string } }
+              - { name: price_exact, label: "Точная цена (без слова «от»)", widget: boolean, default: false, required: false }
               - { name: price_note, label: "Подпись к цене на карточке (например «за место»)", widget: string, required: false }
               - { name: tagline, label: Главный заголовок страницы услуги, widget: string }
               - { name: summary, label: Короткое описание, widget: text }
