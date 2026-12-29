@@ -531,6 +531,11 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 .incl4>div{background:var(--paper);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow)}
 .dark .checks li{border-color:var(--night-line)}
 
+/* tourist visa page */
+.ph-visa h1{hyphens:none}
+.phead.ph-visa{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.7) 45%,rgba(12,19,27,.15) 100%),url(/helicopter/images/islands-agung-l.webp) center 45%/cover var(--night)}
+@media (max-width:900px){.phead.ph-visa{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/helicopter/images/islands-agung-s.webp) center/cover var(--night)}}
+
 /* Chinese: system CJK fonts (Onest has no Chinese glyphs), no negative tracking, looser lines */
 :lang(zh){--text:"Onest","PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
 html:lang(zh) :is(h1,h2,h3,.choice h3,.stats b,.steps li::before){letter-spacing:0}

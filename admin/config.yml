@@ -72,6 +72,7 @@ collections:
                   - { name: name, label: Название тарифа, widget: string }
                   - { name: note, label: Подпись, widget: string, required: false }
                   - { name: price, label: Цена IDR, widget: number, value_type: int }
+                  - { name: gov_fee, label: "Госсбор внутри цены, IDR (для виз). Цена выше = наша работа + госсбор", widget: number, value_type: int, required: false }
                   - { name: old_price, label: "Старая цена IDR (для «Экономия»), 0 — нет", widget: number, value_type: int, default: 0, required: false }
                   - { name: highlight, label: Выделить как выгодный, widget: boolean, default: false }
                   - { name: features, label: Что входит, widget: list, field: { name: item, label: Пункт, widget: string } }
