@@ -503,7 +503,10 @@
           "Дату согласуем в чате"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "в день",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -1044,7 +1047,10 @@
           "Pick a date in chat"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "per day",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -1585,7 +1591,10 @@
           "День узгодимо в чаті"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "за день",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -2122,7 +2131,10 @@
           "Tanggal diatur lewat chat"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "per hari",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -2684,7 +2696,10 @@
           "Tarihi sohbette seçin"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "günlük",
+        "price_exact": true
       },
       {
         "id": "bike",
@@ -3221,7 +3236,10 @@
           "日期在聊天中确认"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "每天",
+        "price_exact": true
       },
       {
         "id": "bike",

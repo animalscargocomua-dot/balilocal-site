@@ -63,6 +63,7 @@ collections:
               - { name: card, label: "Текст карточки на главной (1–2 предложения)", widget: text, required: false }
               - { name: card_image, label: "Фото карточки на главной (лучше горизонтальное). Пусто — иконка", widget: image, required: false }
               - { name: points, label: "Короткие пункты на карточке (2–3 штуки)", widget: list, required: false, field: { name: item, label: Пункт, widget: string } }
+              - { name: price_exact, label: "Точная цена (без слова «от»)", widget: boolean, default: false, required: false }
               - { name: price_note, label: "Подпись к цене на карточке (например «за место»)", widget: string, required: false }
               - { name: tagline, label: Главный заголовок страницы услуги, widget: string }
               - { name: summary, label: Короткое описание, widget: text }
