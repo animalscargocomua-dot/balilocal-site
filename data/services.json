@@ -336,6 +336,7 @@
         "id": "visa",
         "active": true,
         "soon": false,
+        "section": "visa",
         "page": "/ru/tourist-visa/",
         "icon": "passport",
         "title": "Помощь в оформлении и продлении туристической визы",
@@ -435,6 +436,34 @@
             "a": "Срок действия не меньше 6 месяцев. Для визы ещё нужны цветное фото и билет из Индонезии."
           }
         ]
+      },
+      {
+        "id": "kitas",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "КИТАС",
+        "nav": "КИТАС",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "long-stay",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "Длительные визы",
+        "nav": "Длительные визы",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
       },
       {
         "id": "manta",
@@ -846,6 +875,7 @@
         "id": "visa",
         "active": true,
         "soon": false,
+        "section": "visa",
         "page": "/tourist-visa/",
         "icon": "passport",
         "title": "Help with tourist visas and extensions",
@@ -945,6 +975,34 @@
             "a": "A passport valid for at least 6 months, a recent colour photo and a ticket out of Indonesia."
           }
         ]
+      },
+      {
+        "id": "kitas",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "KITAS",
+        "nav": "KITAS",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "long-stay",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "Long-stay visas",
+        "nav": "Long-stay visas",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
       },
       {
         "id": "manta",
@@ -1356,6 +1414,7 @@
         "id": "visa",
         "active": true,
         "soon": false,
+        "section": "visa",
         "page": "/uk/tourist-visa/",
         "icon": "passport",
         "title": "Допомога з оформленням і продовженням туристичної візи",
@@ -1455,6 +1514,34 @@
             "a": "Він має діяти щонайменше 6 місяців. Ще потрібні кольорове фото та квиток з Індонезії."
           }
         ]
+      },
+      {
+        "id": "kitas",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "КІТАС",
+        "nav": "КІТАС",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "long-stay",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "Довгострокові візи",
+        "nav": "Довгострокові візи",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
       },
       {
         "id": "manta",
@@ -1862,6 +1949,7 @@
         "id": "visa",
         "active": true,
         "soon": false,
+        "section": "visa",
         "page": "/id/tourist-visa/",
         "icon": "passport",
         "title": "Bantuan pengurusan dan perpanjangan visa turis",
@@ -1961,6 +2049,34 @@
             "a": "Berlaku minimal 6 bulan. Siapkan juga foto berwarna terbaru dan tiket keluar Indonesia."
           }
         ]
+      },
+      {
+        "id": "kitas",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "KITAS",
+        "nav": "KITAS",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "long-stay",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "Visa tinggal lama",
+        "nav": "Visa tinggal lama",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
       },
       {
         "id": "manta",
@@ -2393,6 +2509,7 @@
         "id": "visa",
         "active": true,
         "soon": false,
+        "section": "visa",
         "page": "/tr/tourist-visa/",
         "icon": "passport",
         "title": "Turist vizesi alma ve uzatma desteği",
@@ -2492,6 +2609,34 @@
             "a": "En az 6 ay. Ayrıca renkli fotoğraf ve Endonezya’dan çıkış bileti istenir."
           }
         ]
+      },
+      {
+        "id": "kitas",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "KITAS",
+        "nav": "KITAS",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "long-stay",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "Uzun süreli vizeler",
+        "nav": "Uzun süreli vizeler",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
       },
       {
         "id": "manta",
@@ -2899,6 +3044,7 @@
         "id": "visa",
         "active": true,
         "soon": false,
+        "section": "visa",
         "page": "/zh/tourist-visa/",
         "icon": "passport",
         "title": "旅游签证代办与延期",
@@ -2998,6 +3144,34 @@
             "a": "有效期至少 6 个月，另外准备近期彩色照片和离开印尼的机票。"
           }
         ]
+      },
+      {
+        "id": "kitas",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "KITAS 居留许可",
+        "nav": "KITAS 居留许可",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "long-stay",
+        "active": false,
+        "soon": false,
+        "section": "visa",
+        "page": "",
+        "icon": "passport",
+        "title": "长期签证",
+        "nav": "长期签证",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "card_image": "/helicopter/images/east-coast-s.webp"
       },
       {
         "id": "manta",

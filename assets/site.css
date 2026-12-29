@@ -533,6 +533,9 @@ a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 
 /* tourist visa page */
 .ph-visa h1,.plan:has(.split-sum) h3{hyphens:none}
+.vpick a{display:flex;flex-direction:column;gap:6px;background:var(--paper);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.vpick .pr{margin-top:auto;padding-top:10px;font-weight:600}
+.plan[id],#countries{scroll-margin-top:90px}
 .vkinds{display:grid;gap:12px}
 .vkind{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px 40px;background:var(--paper);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);font-size:15px;color:var(--muted)}
 .vkind h3{color:var(--ink);margin-bottom:6px}.vkind h4{color:var(--ink);font:600 16px/1.4 var(--text);margin:0 0 6px}
