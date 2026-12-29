@@ -286,7 +286,7 @@ def fill_prices(text, lang):
     vp = [p['price'] for p in (svc_by_id(lang, 'visa') or {}).get('plans', [])]
     p1, p2 = lic_price(lang)
     if p2 is None and '§P2' in text: raise ValueError(f'{lang}: a text uses §P2§ but licence_price_both_{lang} is not set')
-    for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)] + [(f'V{i + 1}', p) for i, p in enumerate(vp)]:
+    for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)] + [(f'V{i + 1}', p) for i, p in enumerate(vp)] + [('B1', (svc_by_id(lang, 'penida-scooter') or {}).get('price_from') or 0)]:
         text = (text.replace(f'§{k}§', money(n, lang)).replace(f'§{k}D§', f'${round(n / r)}')
                     .replace(f'§{k}S§', SHORT[lang](n)))
     return text
@@ -416,7 +416,7 @@ def portal_html(lang, sec=None):
             if not any(i['id'] == 'penida' for i in items):
                 c = NP.P[lang]
                 items.append({'id': 'penida', 'title': c['nav'], 'card': c['card'], 'points': c['points'], 'page': url('penida', lang), 'card_image': '/helicopter/images/penida-islets-s.webp',
-                              'price_from': min([i['price_from'] for i in sec_services(lang, 'penida') if i.get('price_from')] or [0]), 'wa': partner_wa(sec_num(lang, 'penida'), 'Nusa Penida services')})
+                              'price_from': (svc_by_id(lang, 'penida-scooter') or {}).get('price_from') or 0, 'price_note': c['price_note'], 'price_exact': True, 'wa': partner_wa(sec_num(lang, 'penida'), 'Nusa Penida services')})
         elif sec or x.get('section') != 'visa': items.append(x)
         elif not any(i['id'] == 'visas' for i in items):  # the whole visa section is one card
             h = VC.H[lang]; first = next((s for s in sec_services(lang, 'visa') if s.get('price_from')), x)
@@ -426,7 +426,7 @@ def portal_html(lang, sec=None):
         page_url = svc_href(lang, x); h = page_url or svc_chat(lang, x)
         pf = x.get('price_from') or 0
         own = f' data-own="{esc(x["id"])}"' if x.get('whatsapp') and not page_url else f' data-own="{esc(x["id"])}" data-wa="{esc(x["wa"])}"' if x.get('wa') else ''  # site.js: phone bar shows only this WhatsApp
-        price = (f'{tr("от", "from")} {money(pf, lang)} IDR' + (f' {usd(pf)}' if usd(pf) else '') + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '')) if pf else tr("Цена по запросу в чате", "Ask for the price in chat")
+        price = (('' if x.get('price_exact') else tr("от", "from") + ' ') + f'{money(pf, lang)} IDR' + (f' {usd(pf)}' if usd(pf) else '') + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '')) if pf else tr("Цена по запросу в чате", "Ask for the price in chat")
         pts = ''.join(f'<li>{esc(pt)}</li>' for pt in (x.get('points') or []))
         out += (f'<a class="choice" href="{esc(h)}"{" rel=noopener" if h.startswith("http") else ""}{own} data-reveal>{card_img(x)}<div class="in"><span class="chip ok">{tr("Работает", "Open now")}</span>'
                 f'<h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("summary") or x.get("tagline") or "")}</p>{f"<ul>{pts}</ul>" if pts else ""}'
@@ -772,7 +772,7 @@ def penida(lang):
 <section class="sec tight" id="chat"><div class="wrap"><div class="cta" data-reveal>
 <img src="/helicopter/images/coast-green-s.webp" srcset="/helicopter/images/coast-green-s.webp 800w, /helicopter/images/coast-green-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
 <h2>{c["cta_h"]}</h2><p>{esc(c["cta_p"])}</p><div class="btns">{btn}</div></div></div></section>'''
-    ld = [{"@context": "https://schema.org", "@type": "Service", "name": x["title"], "description": x["card"], "url": DOMAIN + path, "areaServed": "Nusa Penida, Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"}} for x in ss]
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": x["title"], "description": x["card"], "url": DOMAIN + path, "areaServed": "Nusa Penida, Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"}, **({"offers": {"@type": "Offer", "price": str(x["price_from"]), "priceCurrency": "IDR"}} if x.get("price_from") else {})} for x in ss]
     write(path, page(lang, 'penida', path, c['title'], c['desc'], body, ld=ld + [faq_ld(faq)], crumbs=[(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang)), (name, path)], og_img='/helicopter/images/penida-islets-l.webp'))
 
 def services(lang):
@@ -1002,7 +1002,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261229v9'
+VERSION = '20261229v10'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
