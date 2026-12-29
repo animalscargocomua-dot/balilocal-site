@@ -10,6 +10,7 @@
   "funnels": [
     { "name": "Водительские права", "pages": ["/license/"] },
     { "name": "Уроки скутера", "pages": ["/scooter-lessons/"] },
-    { "name": "Полёты на вертолёте", "pages": ["/helicopter/"] }
+    { "name": "Полёты на вертолёте", "pages": ["/helicopter/"] },
+    { "name": "Нуса-Пенида", "pages": ["/nusa-penida/"] }
   ]
 }

@@ -188,7 +188,7 @@
     });
     tg.style.display = best ? 'none' : '';
     wa.style.gridColumn = best ? '1 / -1' : '';
-    wa.setAttribute('href', best ? best.getAttribute('href') : href);
+    wa.setAttribute('href', best ? best.getAttribute('data-wa') || best.getAttribute('href') : href);
     wa.setAttribute('data-plan', best ? best.getAttribute('data-own') : plan);
   }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(update) } }
