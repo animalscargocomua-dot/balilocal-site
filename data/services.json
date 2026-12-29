@@ -542,7 +542,10 @@
           "Дату согласуем в чате"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "с человека",
+        "price_exact": true
       },
       {
         "id": "penida-scooter",
@@ -1145,7 +1148,10 @@
           "Pick a date in chat"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "per person",
+        "price_exact": true
       },
       {
         "id": "penida-scooter",
@@ -1748,7 +1754,10 @@
           "День узгодимо в чаті"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "з людини",
+        "price_exact": true
       },
       {
         "id": "penida-scooter",
@@ -2347,7 +2356,10 @@
           "Tanggal diatur lewat chat"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "per orang",
+        "price_exact": true
       },
       {
         "id": "penida-scooter",
@@ -2967,7 +2979,10 @@
           "Tarihi sohbette seçin"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "kişi başı",
+        "price_exact": true
       },
       {
         "id": "penida-scooter",
@@ -3558,7 +3573,10 @@
           "日期在聊天中确认"
         ],
         "whatsapp": "+6285337735147",
-        "section": "penida"
+        "section": "penida",
+        "price_from": 150000,
+        "price_note": "每人",
+        "price_exact": true
       },
       {
         "id": "penida-scooter",

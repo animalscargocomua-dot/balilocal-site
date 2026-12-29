@@ -286,7 +286,7 @@ def fill_prices(text, lang):
     visa_p = {f'V{i + k}': p['price'] for sid, k in (('visa', 1), ('visaext', 3)) for i, p in enumerate((svc_by_id(lang, sid) or {}).get('plans', [])[:2])}
     p1, p2 = lic_price(lang)
     if p2 is None and '§P2' in text: raise ValueError(f'{lang}: a text uses §P2§ but licence_price_both_{lang} is not set')
-    for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)] + list(visa_p.items()) + [('B1', (svc_by_id(lang, 'penida-scooter') or {}).get('price_from') or 0)]:
+    for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)] + list(visa_p.items()) + [('B1', (svc_by_id(lang, 'penida-scooter') or {}).get('price_from') or 0), ('M1', (svc_by_id(lang, 'manta') or {}).get('price_from') or 0)]:
         text = (text.replace(f'§{k}§', money(n, lang)).replace(f'§{k}D§', f'${round(n / r)}')
                     .replace(f'§{k}S§', SHORT[lang](n)))
     return text
@@ -416,7 +416,7 @@ def portal_html(lang, sec=None):
             if not any(i['id'] == 'penida' for i in items):
                 c = NP.P[lang]
                 items.append({'id': 'penida', 'title': c['nav'], 'card': c['card'], 'points': c['points'], 'page': url('penida', lang), 'card_image': '/helicopter/images/penida-islets-s.webp',
-                              'price_from': (svc_by_id(lang, 'penida-scooter') or {}).get('price_from') or 0, 'price_note': c['price_note'], 'price_exact': True, 'wa': partner_wa(sec_num(lang, 'penida'), 'Nusa Penida services')})
+                              'price_from': min([i['price_from'] for i in sec_services(lang, 'penida') if i.get('price_from')] or [0]), 'price_note': c['price_note'], 'price_exact': True, 'wa': partner_wa(sec_num(lang, 'penida'), 'Nusa Penida services')})
         elif sec or x.get('section') != 'visa': items.append(x)
         elif not any(i['id'] == 'visas' for i in items):  # the whole visa section is one card
             h = VC.H[lang]; first = next((s for s in sec_services(lang, 'visa') if s.get('price_from')), x)
@@ -1007,7 +1007,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261229v11'
+VERSION = '20261229v12'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
