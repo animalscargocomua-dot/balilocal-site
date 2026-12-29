@@ -618,11 +618,22 @@ def visa(lang):
     btns = lambda plan=None, code='visa', sm=False: chat_buttons(lang, svc=plan or s['title'], code=code, sm=sm, payload=f'{code}_{lang}')
     rows = ''
     for i, p in enumerate(s['plans'], 1):
-        fee = p.get('gov_fee') or 0
-        split = f'<br>{money(p["price"] - fee, lang)} IDR {usd(p["price"] - fee)} {esc(c["work"])} + {money(fee, lang)} IDR {usd(fee)} {esc(c["fee"])}' if fee else ''
+        fee = p.get('gov_fee') or 0; levy = p.get('levy') or 0
+        parts = [(c['fee'], fee), (c['levy'], levy), (c['work'], p['price'] - fee - levy)] if fee else []
+        split = ''.join(f'<li><span>{esc(n)}</span><span>{money(v, lang)} IDR {usd(v)}</span></li>' for n, v in parts if v)
+        split = f'<ul class="split-sum">{split}<li><b>{esc(c["total"])}</b><b>{money(p["price"], lang)} IDR {usd(p["price"])}</b></li></ul>' if split else ''
         rows += (f'<div class="plan" data-reveal><div><h3>{esc(p["name"])}</h3></div><div class="note">{esc(p["note"])}{split}</div>'
                  f'<div class="amt">{money(p["price"], lang)}<small>IDR</small>{usd(p["price"]).replace("<span ", '<span class="usd" ')}</div><div class="btns">{btns(p["name"], f"visa{i}", True)}</div></div>')
     li = lambda xs: ''.join(f'<li>{esc(x)}</li>' for x in xs)
+    k = c['countries']; ct = VC.COUNTRIES[lang]; sep = '、' if lang == 'zh' else ', '
+    line = lambda xs: esc(sep.join(xs))
+    col = '：' if lang == 'zh' else ':&#32;'; dot = '。' if lang == 'zh' else '.'
+    kinds = ''
+    for name, text in c['kinds']:
+        kind = 'voa' if 'e-VOA' in name else 'c1' if name.startswith('C1') else 'free'
+        who = (f'<h4>{esc(k["c1"])}</h4><p>{esc(k["c1_x"])}</p><p><b>{esc(k["g"])}{col}</b>{line(ct["guarantor"])}{dot}</p><p><b>{esc(k["a"])}{col}</b>{line(ct["approval"])}{dot}</p>' if kind == 'c1' else
+               f'<h4>{esc(k[kind].format(n=len(ct[kind])))}</h4><p>{line(ct[kind])}{dot}</p>' + (f'<p>{esc(k["voa_x"])}</p>' if kind == 'voa' else ''))
+        kinds += f'<div class="vkind" data-reveal><div><h3>{esc(name)}</h3><p>{esc(text)}</p><ul>{li(k["cond"][kind])}</ul></div><div>{who}</div></div>'
     src = ', '.join(f'<a href="{esc(u)}" target="_blank" rel="nofollow noopener">{esc(n)}</a>' for n, u in VC.SRC)
     body = f'''
 <section class="phead ph-visa"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{c["h1"]}</h1><p class="lead" data-enter="2">{esc(c["lead"])}</p><div class="btns" style="margin-top:26px" data-enter="3">{btns()}</div></div></section>
@@ -632,9 +643,9 @@ def visa(lang):
 <div class="plans">{rows}</div><p class="incl">{esc(c["note"])}</p>
 </div></section>
 
-<section class="sec tight"><div class="wrap">
-<div class="shead" data-reveal><h2>{c["kinds_h"]}</h2><p>{esc(c["kinds_p"])}</p></div>
-<div class="glinks incl4">{"".join(f'<div data-reveal><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in c["kinds"])}</div><p class="incl">{esc(c["over"])}</p>
+<section class="sec tight" id="countries"><div class="wrap">
+<div class="shead" data-reveal><h2>{c["countries"]["h"]}</h2><p>{esc(c["countries"]["p"])}</p></div>
+<div class="vkinds">{kinds}</div><p class="incl">{esc(c["over"])}</p>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
@@ -884,7 +895,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261229v1'
+VERSION = '20261229v3'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
