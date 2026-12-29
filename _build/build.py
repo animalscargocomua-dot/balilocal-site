@@ -8,6 +8,7 @@ import guides_content as GC
 import guides_zh, guides_tr
 import news_content as NC
 import lessons_content as LC
+import visa_content as VC
 from details import DETAILS, PRIVACY
 
 DOMAIN = 'https://gobalilocal.com'
@@ -39,7 +40,7 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID', 'tr': 'TR', 'zh': '
 
 # Dec 19: English is the main language at the root; Russian moved to /ru/. All slugs are English.
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id', 'tr': '/tr', 'zh': '/zh'}
-SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/', 'lessons': '/scooter-lessons/'}
+SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/', 'lessons': '/scooter-lessons/', 'visa': '/tourist-visa/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
 GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence', 'cnlic': 'chinese-licence-in-bali', 'trlic': 'turkish-licence-in-bali', 'learn': 'learn-to-ride-scooter', 'rulearn': 'learn-to-ride-scooter-bali', 'renew': 'renew-indonesian-licence', 'rufast': 'one-day-licence-legal', 'india': 'indian-driving-licence-bali', 'nyepi': 'nyepi-2027'}
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
@@ -203,7 +204,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{p}">' for l, p in alt.items())
     if 'en' in alt or 'ru' in alt: alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alt.get("en") or alt["ru"]}">'
-    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key in ("services", "prava", "lessons") else ""}>{esc(dict(t["nav"])["services"])}</a>'
+    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key in ("services", "prava", "lessons", "visa") else ""}>{esc(dict(t["nav"])["services"])}</a>'
     nav += ''.join(f'<a href="{url(k, lang)}"{" aria-current=page" if k == key else ""}>{esc(n)}</a>' for k, n in t['nav'] if k not in ('services', 'prava'))
     langs = ''.join(f'<a href="{alt.get(l, url("home", l))}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in LANGS)
     lds = list(ld)
@@ -211,7 +212,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": DOMAIN + u} for i, (n, u) in enumerate(crumbs)]})
     ldtxt = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     credits = ', '.join(f'{PHOTOS[k][1]}' for k in PHOTOS if have(k) and PHOTOS[k][1])
-    ft_links = lambda keys: ''.join(f'<li><a href="{url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else svc_by_id(lang, "lessons")["title"] if k == "lessons" else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys if k != 'lessons' or svc_by_id(lang, 'lessons'))
+    ft_links = lambda keys: ''.join(f'<li><a href="{url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else svc_by_id(lang, k)["nav" if k == "visa" else "title"] if k in ("lessons", "visa") else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys if k not in ('lessons', 'visa') or svc_by_id(lang, k))
     crumb_html = ''
     if crumbs and len(crumbs) > 1:
         crumb_html = '<nav class="crumbs" aria-label="' + (tr('Навигация', 'Breadcrumb')) + '">' + '<span>/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page" style="margin:0">{esc(n)}</span>' for i, (n, u) in enumerate(crumbs)) + '</nav>'
@@ -264,7 +265,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <footer class="ftr"><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="{url("home", lang)}"><i></i>BaliLocal</a><p style="margin-top:16px;max-width:36ch">{esc(t["footer_note"])}</p></div>
-<div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "lessons", "services"])}</ul></div>
+<div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "lessons", "visa", "services"])}</ul></div>
 <div><h4>{t["learn"]}</h4><ul>{ft_links(["guides", "news", "faq"])}</ul></div>
 <div><h4 lang="en">BaliLocal</h4><ul>{ft_links(["about", "contact"])}</ul></div>
 </div>
@@ -281,9 +282,10 @@ SHORT = {'ru': lambda n: f"{n / 1e6:g} млн".replace('.', ','), 'uk': lambda n
 def fill_prices(text, lang):
     r = int(S['ru'].get('usd_rate') or 0) or 18400
     lp = [p['price'] for p in (svc_by_id(lang, 'lessons') or {}).get('plans', [])]
+    vp = [p['price'] for p in (svc_by_id(lang, 'visa') or {}).get('plans', [])]
     p1, p2 = lic_price(lang)
     if p2 is None and '§P2' in text: raise ValueError(f'{lang}: a text uses §P2§ but licence_price_both_{lang} is not set')
-    for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)]:
+    for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)] + [(f'V{i + 1}', p) for i, p in enumerate(vp)]:
         text = (text.replace(f'§{k}§', money(n, lang)).replace(f'§{k}D§', f'${round(n / r)}')
                     .replace(f'§{k}S§', SHORT[lang](n)))
     return text
@@ -355,7 +357,7 @@ def cta_html(lang, general=False):
     if general:
         return (f'<section class="sec" id="chat"><div class="wrap"><div class="cta-block" data-reveal><div><p class="eyebrow">{tr("Связаться", "Get in touch")}</p>'
                 f'<h2>{tr("Напишите, что нужно. <em class=r>Остальное</em> сделаем мы.", "Tell us what you need. <em class=r>We’ll</em> handle the rest.")}</h2>'
-                f'<p class="muted">{tr("Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем на вашем языке.", "A licence, a scooter lesson, a helicopter flight or something not on the list. We reply in your language.")}</p></div>'
+                f'<p class="muted">{tr("Права, виза, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем на вашем языке.", "A licence, a visa, a scooter lesson, a helicopter flight or something not on the list. We reply in your language.")}</p></div>'
                 f'<div><div class="btns">{chat_buttons(lang, svc="*", payload=f"home_x_{lang}")}</div></div></div></div></section>')
     return (f'<section class="sec" id="chat"><div class="wrap"><div class="cta-block" data-reveal><div><p class="eyebrow">{tr("Связаться", "Get in touch")}</p>'
             f'<h2>{tr("Напишите, какие права нужны. <em class=r>Остальное</em> сделаем мы.", "Scooter, car or both? <em class=r>Tell us</em> and we’ll book you in.")}</h2>'
@@ -474,7 +476,7 @@ def home(lang):
   <div class="cta" data-reveal>
     <img src="/helicopter/images/penida-islets-s.webp" srcset="/helicopter/images/penida-islets-s.webp 800w, /helicopter/images/penida-islets-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
     <h2>{tr("Напишите, что нужно, <b>остальное на нас</b>", "Tell us what you need, <b>we’ll handle the rest</b>")}</h2>
-    <p>{tr("Права, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем на вашем языке.", "A licence, a scooter lesson, a helicopter flight or something not on the list. We reply in your language.")}</p>
+    <p>{tr("Права, виза, урок на скутере, полёт на вертолёте или вопрос, которого нет в списке. Отвечаем на вашем языке.", "A licence, a visa, a scooter lesson, a helicopter flight or something not on the list. We reply in your language.")}</p>
     <div class="btns">{chat_buttons(lang, svc="*", payload=f"home_x_{lang}")}</div>
   </div>
 </div></section>'''
@@ -607,16 +609,68 @@ def lessons(lang):
           "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"] + [{"name": cname, "price": both}]]}
     write(path, page(lang, 'lessons', path, c['title'], c['desc'], body, ld=[ld, faq_ld(s['faq'])], crumbs=crumbs, og_img='/assets/photos/school-lesson-1200.jpg'))
 
+def visa(lang):
+    """Tourist visa help. Prices (total, and the state fee inside it), steps and FAQ: data/services.json (id visa). Other texts: _build/visa_content.py."""
+    s = svc_by_id(lang, 'visa')
+    if not s: return
+    t = T[lang]; c = VC.L[lang]; path = url('visa', lang); LASTMOD[path] = '2026-12-29'
+    crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang)), (s['nav'], path)]
+    btns = lambda plan=None, code='visa', sm=False: chat_buttons(lang, svc=plan or s['title'], code=code, sm=sm, payload=f'{code}_{lang}')
+    rows = ''
+    for i, p in enumerate(s['plans'], 1):
+        fee = p.get('gov_fee') or 0
+        split = f'<br>{money(p["price"] - fee, lang)} IDR {usd(p["price"] - fee)} {esc(c["work"])} + {money(fee, lang)} IDR {usd(fee)} {esc(c["fee"])}' if fee else ''
+        rows += (f'<div class="plan" data-reveal><div><h3>{esc(p["name"])}</h3></div><div class="note">{esc(p["note"])}{split}</div>'
+                 f'<div class="amt">{money(p["price"], lang)}<small>IDR</small>{usd(p["price"]).replace("<span ", '<span class="usd" ')}</div><div class="btns">{btns(p["name"], f"visa{i}", True)}</div></div>')
+    li = lambda xs: ''.join(f'<li>{esc(x)}</li>' for x in xs)
+    src = ', '.join(f'<a href="{esc(u)}" target="_blank" rel="nofollow noopener">{esc(n)}</a>' for n, u in VC.SRC)
+    body = f'''
+<section class="phead ph-visa"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{c["h1"]}</h1><p class="lead" data-enter="2">{esc(c["lead"])}</p><div class="btns" style="margin-top:26px" data-enter="3">{btns()}</div></div></section>
+
+<section class="sec tight" id="price"><div class="wrap">
+<div class="shead" data-reveal><h2>{c["price_h"]}</h2><p>{esc(c["price_p"])}</p></div>
+<div class="plans">{rows}</div><p class="incl">{esc(c["note"])}</p>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
+<div class="shead" data-reveal><h2>{c["kinds_h"]}</h2><p>{esc(c["kinds_p"])}</p></div>
+<div class="glinks incl4">{"".join(f'<div data-reveal><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in c["kinds"])}</div><p class="incl">{esc(c["over"])}</p>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+<div class="shead" data-reveal><h2>{c["who_h"]}</h2></div>
+<div class="split" style="align-items:start"><div data-reveal><h3>{esc(c["we_h"])}</h3><ul class="checks">{li(c["we"])}</ul></div>
+<div data-reveal><h3>{esc(c["you_h"])}</h3><ul class="checks">{li(c["you"])}</ul></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="shead" data-reveal><h2>{c["how_h"]}</h2><p>{esc(c["how_p"])}</p></div>
+{steps_html(lang, s)}
+</div></section>
+
+<section class="sec tight" id="faq"><div class="wrap faq-grid"><div data-reveal><h2>{c["faq_h"]}</h2></div>{faq_html(lang, s["faq"])}</div></section>
+
+<section class="sec tight"><div class="wrap"><div class="cta-block" data-reveal><div><h2>{esc(c["lic_h"])}</h2></div>
+<div><p class="muted">{esc(c["lic_p"])}</p><p style="margin-top:16px"><a class="link-arrow" href="{url("prava", lang)}">{esc(c["lic_a"])}</a></p></div></div></div></section>
+
+<section class="sec tight" id="chat"><div class="wrap"><div class="cta" data-reveal>
+<img src="/helicopter/images/east-coast-s.webp" srcset="/helicopter/images/east-coast-s.webp 800w, /helicopter/images/east-coast-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
+<h2>{c["cta_h"]}</h2><p>{esc(c["cta_p"])}</p><div class="btns">{btns()}</div></div>
+<p class="small muted" style="margin-top:22px">{esc(c["private"])} {esc(c["src"])}: {src}.</p></div></section>'''
+    ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": fill_prices(c["desc"], lang), "url": DOMAIN + path, "serviceType": "Indonesian tourist visa application and extension assistance", "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"},
+          "offers": [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]}
+    write(path, page(lang, 'visa', path, c['title'], c['desc'], body, ld=[ld, faq_ld(s['faq'])], crumbs=crumbs, og_img='/helicopter/images/islands-agung-l.webp'))
+
 def services(lang):
     ru = lang == 'ru'; t = T[lang]; s = svc_of(lang)
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang))]
     body = f'''
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Услуги BaliLocal", "What BaliLocal does")}</h1>
-<p class="lead" data-enter="2">{tr("Сейчас работают водительские права, уроки на скутере, полёты на вертолёте, а на Нуса-Пениде снорклинг с мантами и аренда скутера. Остальное готовим и честно помечаем, пока не заработало.", "Open now: driving licences, scooter lessons, helicopter flights, plus manta snorkelling and scooter rental on Nusa Penida. More is coming, and we label it clearly until it’s live.")}</p></div></section>
+<p class="lead" data-enter="2">{tr("Сейчас работают водительские права, уроки на скутере, туристические визы, полёты на вертолёте, а на Нуса-Пениде снорклинг с мантами и аренда скутера. Остальное готовим и честно помечаем, пока не заработало.", "Open now: driving licences, scooter lessons, tourist visas, helicopter flights, plus manta snorkelling and scooter rental on Nusa Penida. More is coming, and we label it clearly until it’s live.")}</p></div></section>
 <section class="sec tight"><div class="wrap">{portal_html(lang)}</div></section>
 {cta_html(lang, general=True)}'''
     write(url('services', lang), page(lang, 'services', url('services', lang), tr('Услуги для иностранцев на Бали — BaliLocal', 'Services for Expats and Travellers in Bali | BaliLocal'),
-          tr('Водительские права, уроки вождения скутера и полёты на вертолёте на Бали, снорклинг с мантами и аренда скутера на Нуса-Пениде.', 'Driving licences, scooter lessons and helicopter flights in Bali, plus manta ray snorkelling and scooter rental on Nusa Penida.'), body, crumbs=crumbs))
+          tr('Водительские права, туристические визы, уроки вождения скутера и полёты на вертолёте на Бали, снорклинг с мантами и аренда скутера на Нуса-Пениде.', 'Driving licences, tourist visas, scooter lessons and helicopter flights in Bali, plus manta ray snorkelling and scooter rental on Nusa Penida.'), body, crumbs=crumbs))
 
 def yt_id(u):
     m = re.search(r'(?:youtu\.be/|v=|shorts/|embed/)([\w-]{11})', u or '')
@@ -830,12 +884,12 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261226v4'
+VERSION = '20261229v1'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
         CUR = lang
-        home(lang); prava(lang); lessons(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang); news_index(lang); privacy(lang)
+        home(lang); prava(lang); lessons(lang); visa(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang); news_index(lang); privacy(lang)
         for n in NC.N:
             if lang in n: news_item(n, lang)
     for g in GC.G:
