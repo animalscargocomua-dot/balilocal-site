@@ -417,57 +417,85 @@ def card_img(x, eager=False):
     srcset = f' srcset="{esc(src)} 800w, {esc(big)} 1600w" sizes="(max-width:860px) 100vw, 50vw"' if big != src else ''
     return f'<img src="{esc(src)}"{srcset} alt="{esc(x["title"])}" width="800" height="533" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async">'
 
-def portal_html(lang, sec=None):
-    t = T[lang]; out = ''; items = []
+def portal_items(lang, sec=None):
+    """Cards of the services portal: a section (visas, Nusa Penida) is one card on the home page."""
+    items = []
     for x in (sec_services(lang, sec) if sec else live_services(lang)):
         if not sec and x.get('section') == 'penida':  # one card for the island
             if not any(i['id'] == 'penida' for i in items):
                 c = NP.P[lang]
-                items.append({'id': 'penida', 'title': c['nav'], 'card': c['card'], 'points': c['points'], 'page': url('penida', lang), 'card_image': '/helicopter/images/penida-islets-s.webp',
+                items.append({'id': 'penida', 'title': c['nav'], 'nav': c['nav'], 'card': c['card'], 'points': c['points'], 'page': url('penida', lang), 'card_image': '/helicopter/images/penida-islets-s.webp',
                               'price_from': min([i['price_from'] for i in sec_services(lang, 'penida') if i.get('price_from')] or [0]), 'price_note': c['price_note'], 'price_exact': True, 'wa': partner_wa(sec_num(lang, 'penida'), 'Nusa Penida services')})
         elif sec or x.get('section') != 'visa': items.append(x)
         elif not any(i['id'] == 'visas' for i in items):  # the whole visa section is one card
             h = VC.H[lang]; first = next((s for s in sec_services(lang, 'visa') if s.get('price_from')), x)
             prices = [s['price_from'] for s in sec_services(lang, 'visa') if s.get('price_from')]
-            items.append({**first, 'id': 'visas', 'title': re.sub('<[^>]+>', '', h['h1']), 'card': h['card'], 'points': h['points'], 'page': url('visas', lang), 'price_from': min(prices) if prices else 0})
+            items.append({**first, 'id': 'visas', 'title': re.sub('<[^>]+>', '', h['h1']), 'nav': h['nav'], 'card': h['card'], 'points': h['points'], 'page': url('visas', lang), 'price_from': min(prices) if prices else 0})
+    return items
+def price_txt(lang, x):
+    pf = x.get('price_from') or 0
+    if not pf: return tr("Цена по запросу в чате", "Ask for the price in chat")
+    return (('' if x.get('price_exact') else tr("от", "from") + ' ') + f'{money(pf, lang)} IDR' + (f' {usd(pf)}' if usd(pf) else '') + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else ''))
+
+def portal_html(lang, sec=None):
+    t = T[lang]; out = ''; items = portal_items(lang, sec)
     for x in items:
         page_url = svc_href(lang, x); h = page_url or svc_chat(lang, x)
-        pf = x.get('price_from') or 0
         own = f' data-own="{esc(x["id"])}"' if x.get('whatsapp') and not page_url else f' data-own="{esc(x["id"])}" data-wa="{esc(x["wa"])}"' if x.get('wa') else ''  # site.js: phone bar shows only this WhatsApp
-        price = (('' if x.get('price_exact') else tr("от", "from") + ' ') + f'{money(pf, lang)} IDR' + (f' {usd(pf)}' if usd(pf) else '') + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else '')) if pf else tr("Цена по запросу в чате", "Ask for the price in chat")
+        price = price_txt(lang, x)
         pts = ''.join(f'<li>{esc(pt)}</li>' for pt in (x.get('points') or []))
         out += (f'<a class="choice" href="{esc(h)}"{" rel=noopener" if h.startswith("http") else ""}{own} data-reveal>{card_img(x)}<div class="in"><span class="chip ok">{tr("Работает", "Open now")}</span>'
                 f'<h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("summary") or x.get("tagline") or "")}</p>{f"<ul>{pts}</ul>" if pts else ""}'
                 f'<div class="row"><b>{price}</b><span class="go">{GO_SVG}</span></div></div></a>')
     return f'<div class="choose">{out}</div>{soon_html(lang, sec)}'
 
+HOME_GUIDES = ['howto', 'learn', 'rulearn', 'visaext', 'ruvisaext', 'nyepi', 'rental', 'fines', 'homelic', 'rulic', 'trlic', 'cnlic', 'tourist', 'asean', 'renew']
+def home_guides(lang):
+    """Guides on different services first (licence, lessons, visa, trip), not four licence guides in a row."""
+    gs = guides_of(lang); pick = []
+    for grp in HOME_GUIDES:
+        pick += [g for g in gs if g['group'] == grp and g not in pick]
+    return (pick + [g for g in gs if g not in pick])[:4]
+def home_faq(lang):
+    s = svc_of(lang); ls = svc_by_id(lang, 'lessons')
+    out = list(s['faq'][:2])
+    if sec_services(lang, 'visa') and VC.H[lang].get('faq'): out.append(dict(zip(('q', 'a'), VC.H[lang]['faq'][0])))
+    if ls and ls.get('faq'): out.append(ls['faq'][0])
+    if sec_services(lang, 'penida') and NP.P[lang].get('faq'): out.append(dict(zip(('q', 'a'), NP.P[lang]['faq'][0])))
+    out += [f for f in s['faq'][2:] if f not in out][:max(0, 5 - len(out))]
+    return out[:5]
+
+TILE_ORDER = ['sim', 'visas', 'lessons', 'helicopter', 'penida']
 def home(lang):
     s = svc_of(lang); t = T[lang]
-    live = live_services(lang); soon = soon_services(lang); hs = svc_by_id(lang, 'helicopter')
-    n_live = len(live)
-    stats = [(f'{n_live} ' + tr('услуги' if n_live < 5 else 'услуг', 'services'), tr('работают', 'open now') + (f', {tr("ещё", "")} {len(soon)} {tr("готовим", "on the way")}' if soon else '')),
-             (money(s['price_from'], lang), tr('рупий за права', 'rupiah for a licence') + f' ({usd(s["price_from"])})')]
-    if hs and not hs.get('soon') and hs.get('price_from'):
-        stats.append((tr('от', 'from') + ' ' + money(hs['price_from'], lang), tr('рупий за место в вертолёте', 'rupiah for a helicopter seat') + f' ({usd(hs["price_from"])})'))
-    stats.append((tr('6 языков', '6 languages'), tr('пишите на своём, ответим на нём же', 'write in yours, we reply in it')))
-    why = [(tr("Права выдаёт полиция", "Licences come from the police"), tr("Карточку SIM печатает полиция Индонезии (POLRI). Это официальный документ из её базы.", "The SIM card is printed by the Indonesian police (POLRI). It's an official document from their database.")),
-           (tr("Платите после получения", "Pay after you get it"), tr("За права никакой предоплаты. Не выдали, значит вы ничего не платите.", "No deposit for a licence. If it isn't issued, you pay nothing.")),
-           (tr("6 лет оформляем права", "6 years doing licences"), tr("Знаем, какие бумаги нужны, в какое окно идти и что меняется в правилах.", "We know the paperwork, the right desk and what changes in the rules.")),
-           (tr("Вертолёты партнёров", "Partner helicopters"), tr("Летают операторы с собственными вертолётами и лицензированными пилотами.", "Flights are run by operators with their own helicopters and licensed pilots.")),
-           (tr("Один чат на всё", "One chat for everything"), tr("Права, полёт или вопрос про жильё: всё в один WhatsApp или Telegram.", "Licence, flight or a housing question: it all goes to one WhatsApp or Telegram.")),
-           (tr("Честная цена", "Honest prices"), tr("Цену знаете до начала, никаких доплат на месте.", "You know the price before you start, nothing extra on the day."))]
-    steps = [(tr("Выбираете услугу", "Pick a service"), tr("Права, полёт или что-то из списка «скоро».", "A licence, a flight, or something from the coming-soon list.")),
+    items = portal_items(lang); soon = soon_services(lang)
+    n_live = len(items)  # cards people see, not rows in services.json (visas and Penida are one card each)
+    low = min([x['price_from'] for x in items if x.get('price_from')] or [0])
+    stats = [(f'{n_live} ' + tr('услуги' if n_live < 5 else 'услуг', 'services'), tr('работают', 'open now') + (f', {tr("ещё", "")} {len(soon)} {tr("готовим", "on the way")}' if soon else ''))]
+    if low: stats.append((tr('от', 'from') + ' ' + money(low, lang), tr('рупий, цену видно до начала', 'rupiah, price shown up front') + f' ({usd(low)})'))
+    stats += [(tr('1 чат', '1 chat'), tr('на все услуги, WhatsApp или Telegram', 'for every service, WhatsApp or Telegram')),
+              (tr('6 языков', '6 languages'), tr('пишите на своём, ответим на нём же', 'write in yours, we reply in it'))]
+    tiles = ''.join(f'<a href="{esc(svc_href(lang, x) or svc_chat(lang, x))}"{" rel=noopener" if (svc_href(lang, x) or svc_chat(lang, x)).startswith("http") else ""}>{esc(x.get("nav") or x["title"])}</a>' for x in sorted(items, key=lambda x: TILE_ORDER.index(x['id']) if x['id'] in TILE_ORDER else 99))
+    plist = ''.join(f'<a class="pr" href="{esc(svc_href(lang, x) or svc_chat(lang, x))}"{" rel=noopener" if (svc_href(lang, x) or svc_chat(lang, x)).startswith("http") else ""}><span>{esc(x.get("nav") or x["title"])}</span><b>{price_txt(lang, x)}</b></a>' for x in sorted(items, key=lambda x: TILE_ORDER.index(x['id']) if x['id'] in TILE_ORDER else 99))
+    why = [(tr("Живём на Бали", "We live in Bali"), tr("Знаем, куда идти, сколько это стоит и что недавно поменялось в правилах. Права иностранцам оформляем 6 лет.", "We know where to go, what it costs and what changed in the rules lately. We've done licences for foreigners for six years.")),
+           (tr("Документы выдаёт государство", "Documents come from the state"), tr("Права печатает полиция Индонезии (POLRI), визу выдаёт иммиграция. Мы готовим бумаги и ведём вас по шагам.", "The licence is printed by the Indonesian police (POLRI), the visa comes from immigration. We prepare the papers and walk you through each step.")),
+           (tr("За права платите после получения", "Pay for a licence once you have it"), tr("Никакой предоплаты за права. Не выдали, значит вы ничего не платите.", "No deposit for a licence. If it isn't issued, you pay nothing.")),
+           (tr("Цена известна заранее", "You see the price first"), tr("Итоговая цена есть на сайте. У визы рядом расклад: наша работа и госсбор.", "The full price is on the site. For visas it is split into our fee and the state fee.")),
+           (tr("Проверенные исполнители", "People who do it properly"), tr("Уроки ведёт инструктор один на один, полёты выполняют операторы с собственными вертолётами и лицензированными пилотами.", "Lessons are one-to-one with an instructor. Flights are run by operators with their own helicopters and licensed pilots.")),
+           (tr("Один чат на всё", "One chat for everything"), tr("Права, виза, урок или полёт: всё в один WhatsApp или Telegram.", "Licence, visa, lesson or flight: it all goes to one WhatsApp or Telegram."))]
+    steps = [(tr("Выбираете услугу", "Pick a service"), tr("Права, визу, урок на скутере, полёт или день на Нуса-Пениде.", "A licence, a visa, a scooter lesson, a flight or a day on Nusa Penida.")),
              (tr("Пишете нам", "Message us"), tr("Кнопка откроет WhatsApp или Telegram с готовым сообщением.", "The button opens WhatsApp or Telegram with your message already typed.")),
-             (tr("Мы всё организуем", "We arrange it"), tr("Запись в полицию, бронь вертолёта, время и адрес присылаем в чат.", "Police appointment, helicopter booking, time and address, all sent to your chat.")),
-             (tr("Платите по факту", "Pay when it's done"), tr("За права после получения, за полёт по условиям брони.", "For a licence once it's issued, for a flight as agreed when booking."))]
-    gl = ''.join(f'<a href="{gpath(g)}" data-reveal><span class="n">0{i + 1}</span><h3>{esc(g["h1"])}</h3><p>{esc(g["lead"][:110] + ("…" if len(g["lead"]) > 110 else ""))}</p></a>' for i, g in enumerate(guides_of(lang)[:4]))
+             (tr("Мы всё организуем", "We arrange it"), tr("Запись в полицию, заявка на визу, время урока или бронь полёта. Детали присылаем в чат.", "Police appointment, visa application, lesson time or flight booking. The details come to your chat.")),
+             (tr("Платите, как договорились", "Pay as agreed"), tr("За права только после получения. Как платить за другие услуги, говорим в чате до начала.", "For a licence only once it's issued. For other services we tell you how to pay in the chat before we start."))]
+    gl = ''.join(f'<a href="{gpath(g)}" data-reveal><span class="n">0{i + 1}</span><h3>{esc(g["h1"])}</h3><p>{esc(g["lead"][:110] + ("…" if len(g["lead"]) > 110 else ""))}</p></a>' for i, g in enumerate(home_guides(lang)))
     body = f'''
 <section class="bighero">
   <div class="bg"><img src="/helicopter/images/rice-terraces-s.webp" srcset="/helicopter/images/rice-terraces-s.webp 800w, /helicopter/images/rice-terraces-l.webp 1600w" sizes="100vw" alt="{esc(tr("Рисовые террасы Бали с высоты", "Bali rice terraces from above"))}" fetchpriority="high" decoding="async" width="800" height="533"></div>
   <div class="wrap">
     <p class="eyebrow">{tr("BaliLocal · услуги на Бали", "BaliLocal · local help in Bali")}</p>
     <h1>{tr("Бали <b>без беготни</b>", "Bali, <b>sorted</b>")}</h1>
-    <p class="lead">{tr("Местные права за одно утро, уроки на скутере с нуля, полёт на вертолёте над океаном. Скоро байк, жильё и страховка. Пишете в один чат, дальше всё на нас.", "A local driving licence in one morning, scooter lessons from zero, a helicopter flight over the ocean, and soon scooters, housing and insurance. One chat, and we take it from there.")}</p>
+    <p class="lead">{tr("Права, туристическая виза и продление, уроки на скутере, полёт на вертолёте и Нуса-Пенида без экскурсии. Пишете в один чат, дальше всё на нас.", "Driving licence, tourist visa and extension, scooter lessons, a helicopter flight and Nusa Penida without a tour. One chat, and we take it from there.")}</p>
+    <nav class="htiles" aria-label="{esc(tr("Услуги", "Services"))}">{tiles}</nav>
     <div class="btns"><a class="btn red" href="#services">{tr("Выбрать услугу", "Choose a service")}</a>{chat_buttons(lang, svc="*", payload=f"home_x_{lang}", sm=True)}</div>
     <div class="stats">{"".join(f"<div><b>{esc(a)}</b><span>{b}</span></div>" for a, b in stats)}</div>
   </div>
@@ -478,10 +506,9 @@ def home(lang):
   {portal_html(lang)}
 </div></section>
 
-<section class="sec tight" id="license"><div class="wrap">
-  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Права на Бали", "Bali driving licence")}</p><h2>{tr("Цены <b>на права</b>", "Licence <b>prices</b>")}</h2></div><p>{tr("Главная услуга, с которой мы начинали. Оформляем права иностранцам 6 лет, в том числе с туристической визой. От вас только фото паспорта и визы.", "Where we started, and still the thing we do most. Six years of getting foreigners a SIM, tourist visas included. We only need photos of your passport and visa.")}</p></div>
-  {plans_html(lang)}
-  <p style="margin-top:18px"><a class="link-arrow" href="{url("prava", lang)}">{tr("Как проходит день в полиции и что взять", "How the day at the police goes and what to bring")} {GO_SVG.replace("<svg ", "<svg width=18 height=18 ")}</a></p>
+<section class="sec tight" id="prices"><div class="wrap"><span id="license"></span>
+  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Цены", "Prices")}</p><h2>{tr("Сколько стоит <b>коротко</b>", "Prices <b>at a glance</b>")}</h2></div><p>{tr("Итоговые цены. Подробности, что входит и как всё проходит, на странице каждой услуги.", "Full prices. What's included and how it works is on each service page.")}</p></div>
+  <div class="plist" data-reveal>{plist}</div>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
@@ -495,13 +522,13 @@ def home(lang):
 </div></section>
 
 <section class="sec tight"><div class="wrap">
-  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Полезно знать", "Good to know")}</p><h2>{tr("Перед тем как <b>сесть за руль</b>", "Before you <b>ride</b>")}</h2></div><a class="link-arrow" href="{url("guides", lang)}">{T[lang]["all_guides"]}</a></div>
+  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Полезно знать", "Good to know")}</p><h2>{tr("Перед поездкой <b>на Бали</b>", "Before your <b>Bali trip</b>")}</h2></div><a class="link-arrow" href="{url("guides", lang)}">{T[lang]["all_guides"]}</a></div>
   <div class="glinks">{gl}</div>
 </div></section>
 
 <section class="sec tight"><div class="wrap faq-grid">
 <div data-reveal><p class="eyebrow">{tr("Вопросы", "Questions")}</p><h2>{tr("Частые <b>вопросы</b>", "Questions <b>people ask</b>")}</h2><p style="margin-top:20px"><a class="link-arrow" href="{url("faq", lang)}">{T[lang]["all_faq"]}</a></p></div>
-{faq_html(lang, s["faq"][:5])}
+{faq_html(lang, home_faq(lang))}
 </div></section>
 
 <section class="sec tight" id="chat"><div class="wrap">
@@ -512,9 +539,9 @@ def home(lang):
     <div class="btns">{chat_buttons(lang, svc="*", payload=f"home_x_{lang}")}</div>
   </div>
 </div></section>'''
-    title = tr('BaliLocal: услуги на Бали — права, полёты на вертолёте', 'BaliLocal: Bali Services for Foreigners — Driving Licence, Helicopter Flights')
-    desc = tr('Местные услуги на Бали для туристов и экспатов: индонезийские права SIM C и SIM A за один визит (§P1§ рупий, оплата после получения), полёты на вертолёте от 1 990 000 рупий.',
-              'Local services in Bali for travellers and expats: an Indonesian SIM C or SIM A in one police visit (IDR §P1S§, pay after issue) and helicopter flights from IDR 1.99M.')
+    title = tr('BaliLocal: услуги на Бали — права, визы, уроки на скутере, вертолёт', 'BaliLocal: Bali Services — Driving Licence, Visas, Scooter Lessons, Helicopter')
+    desc = tr('Местные услуги на Бали для туристов и экспатов: права SIM C и SIM A (§P1§ рупий, оплата после получения), туристическая виза и продление, уроки вождения скутера, полёты на вертолёте, снорклинг с мантами на Нуса-Пениде.',
+              'Local services in Bali for travellers and expats: SIM C and SIM A driving licences (IDR §P1S§, pay after issue), tourist visa and extension, scooter lessons, helicopter flights and manta snorkelling on Nusa Penida.')
     write(url('home', lang), page(lang, 'home', url('home', lang), title, desc, body, ld=org_ld(lang, desc)))
 
 def org_ld(lang, desc):
@@ -1016,7 +1043,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261229v12'
+VERSION = '20261230v1'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
