@@ -21,7 +21,7 @@ N = [
     ("p","Аварий стало больше, но погибших и тяжело раненых меньше. Сколько из пострадавших иностранцы, полиция не сообщила. Пасма отдельно сказал, что даже при снижении каждая смерть остаётся потерей для чьей-то семьи."),
     ("h2","Что это значит для нас с вами"),
     ("p","25 аварий в день по острову — это реальность, в которую вы выезжаете на скутере. После ДТП страховая первым делом смотрит, были ли у вас права нужной категории, а полиция смотрит на них при любой проверке."),
-    ("p","Если прав на байк нет, их можно сделать за один визит в Satlantas Polres Badung в Менгви, с любой визой. Пишите на своём языке."),
+    ("p","Если прав на байк нет, их можно сделать за один визит в Satlantas Polres Badung в Менгви, в том числе с туристической визой. Пишите на своём языке."),
    ]),
   en=dict(
    title="Bali road accidents 2026: 9,228 crashes (+8.6%), deaths down to 515",
@@ -34,7 +34,7 @@ N = [
     ("p","That works out at roughly 25 crashes a day. Police did not break the figures down by nationality, so there is no official count of tourists involved."),
     ("h2","Why it matters if you ride"),
     ("p","Most foreigners in Bali get around by scooter. After a crash, insurers typically ask whether you held a licence for the vehicle class; at a checkpoint, police ask the same. An IDP without a motorcycle class doesn't cover a scooter."),
-    ("p","We sort out an Indonesian SIM C for foreigners on any visa in one visit to Satlantas Polres Badung in Mengwi. Message us in your own language."),
+    ("p","We sort out an Indonesian SIM C for foreigners, tourist visa included, in one visit to Satlantas Polres Badung in Mengwi. Message us in your own language."),
    ]),
   uk=dict(
    title="Підсумки 2026 року на дорогах Балі: 9 228 ДТП, загиблих менше",
@@ -45,7 +45,7 @@ N = [
     ("p","28 грудня начальник поліції Балі Пасма Ройс підбив підсумки року. За 2026 рік на острові сталося 9 228 ДТП, це на 8,6% більше, ніж у 2025-му."),
     ("p","Водночас загиблих стало менше, 515 проти 542, а тяжко поранених 59 проти 87. Скільки серед них іноземців, поліція не уточнила."),
     ("h2","Висновок"),
-    ("p","Це приблизно 25 аварій щодня. Якщо ви на Балі їздите на байку, права з категорією A потрібні не лише для поліції, а й для страховки після ДТП. Індонезійські права ми оформлюємо іноземцям з будь-якою візою в Satlantas Polres Badung у Менгві. Пишіть українською."),
+    ("p","Це приблизно 25 аварій щодня. Якщо ви на Балі їздите на байку, права з категорією A потрібні не лише для поліції, а й для страховки після ДТП. Індонезійські права ми оформлюємо іноземцям, зокрема з туристичною візою, у Satlantas Polres Badung у Менгві. Пишіть українською."),
    ]),
   id=dict(
    title="Kecelakaan lalu lintas di Bali 2026 naik 8,6 persen, korban meninggal turun",
@@ -57,7 +57,7 @@ N = [
     ("table",[["Indikator","2025","2026"],["Meninggal dunia","542","515"],["Luka berat","87","59"]]),
     ("p","Data keterlibatan WNA tidak dirinci dalam rilis tersebut."),
     ("h2","Catatan untuk rental dan vila"),
-    ("p","Dengan rata-rata sekitar 25 kecelakaan per hari, memastikan tamu asing punya SIM sesuai golongan adalah perlindungan bagi tamu dan juga bagi pemilik motor. Kami mengurus SIM C dan SIM A untuk WNA dengan visa apa pun di Satlantas Polres Badung, Mengwi."),
+    ("p","Dengan rata-rata sekitar 25 kecelakaan per hari, memastikan tamu asing punya SIM sesuai golongan adalah perlindungan bagi tamu dan juga bagi pemilik motor. Kami mengurus SIM C dan SIM A untuk WNA, termasuk pemegang visa turis, di Satlantas Polres Badung, Mengwi."),
    ]),
   tr=dict(
    title="Bali'de 2026 trafik bilançosu: 9.228 kaza, ölümler 515'e düştü",
@@ -68,7 +68,7 @@ N = [
     ("p","Bali Polis Şefi Pasma Royce, 28 Aralık'taki yıl sonu basın toplantısında 2026 trafik verilerini paylaştı: adada 9.228 kaza yaşandı, bu 2025'e göre yüzde 8,6 artış demek."),
     ("p","Buna karşın hayatını kaybedenlerin sayısı 542'den 515'e, ağır yaralıların sayısı 87'den 59'a indi. Yabancıların payı açıklanmadı."),
     ("h2","Scooter kullanıyorsanız"),
-    ("p","Günde ortalama 25 kaza demek bu. Kazadan sonra sigorta ilk olarak araç sınıfına uygun ehliyetiniz olup olmadığına bakar. Motosiklet sınıfı olmayan uluslararası ehliyet scooter için yetmez. Endonezya SIM C ehliyetini her vizeyle Mengwi'deki Satlantas Polres Badung'da tek seferde çıkarıyoruz. Türkçe yazabilirsiniz."),
+    ("p","Günde ortalama 25 kaza demek bu. Kazadan sonra sigorta ilk olarak araç sınıfına uygun ehliyetiniz olup olmadığına bakar. Motosiklet sınıfı olmayan uluslararası ehliyet scooter için yetmez. Endonezya SIM C ehliyetini turist vizesiyle de Mengwi'deki Satlantas Polres Badung'da tek seferde çıkarıyoruz. Türkçe yazabilirsiniz."),
    ]),
   zh=dict(
    title="巴厘岛 2026 年交通事故 9228 起，同比增 8.6%，死亡人数下降",
@@ -80,7 +80,7 @@ N = [
     ("ul",["死亡：515 人（2025 年为 542 人）","重伤：59 人（2025 年为 87 人）"]),
     ("p","警方没有公布其中外国人所占的比例。"),
     ("h2","对骑车的你意味着什么"),
-    ("p","平均每天约 25 起事故。出了事故，保险公司首先看你有没有对应类别的驾照；中国大陆驾照又换不了国际驾照。在 Mengwi 的 Satlantas Polres Badung 可以办印尼 SIM C，任何签证都行，一次搞定。"),
+    ("p","平均每天约 25 起事故。出了事故，保险公司首先看你有没有对应类别的驾照；中国大陆驾照又换不了国际驾照。在 Mengwi 的 Satlantas Polres Badung 可以办印尼 SIM C，持旅游签证也可以，一次搞定。"),
    ])),
 
  dict(slug="new-year-2027-bali-road-closures", date="2026-12-27", guide="fines",
@@ -101,7 +101,7 @@ N = [
     ("h2","Чангу и Берава"),
     ("p","Полиция Бадунга отдельно назвала пробочными Чангу, Тибубененг, Бераву, Керобокан и Петитенгет. Конкретных перекрытий там не объявляли."),
     ("h2","Перед выездом"),
-    ("p","Шлем, STNK байка и права нужной категории. В такую ночь на дорогах полиции больше, чем обычно. Права на байк мы оформляем иностранцам с любой визой в Satlantas Polres Badung в Менгви, карточка в тот же день. Пишите на своём языке, ответим."),
+    ("p","Шлем, STNK байка и права нужной категории. В такую ночь на дорогах полиции больше, чем обычно. Права на байк мы оформляем иностранцам, в том числе с туристической визой, в Satlantas Polres Badung в Менгви, карточка в тот же день. Пишите на своём языке, ответим."),
    ]),
   en=dict(
    title="Bali New Year's Eve 2027: Kuta road closures, scooter parking and airport traffic plan",
@@ -117,7 +117,7 @@ N = [
     ("p","The airport road runs on a green, yellow and red system. At red, when the queue backs up to the toll gate, the eastbound turn at Simpang Haris closes and airport traffic is sent round via Jalan Kediri and Jalan Raya Kuta. Leave extra time."),
     ("h2","GWK and Canggu"),
     ("p","GWK closes its Simpang Nirmala access when it gets busy. Badung police have flagged Canggu, Tibubeneng, Berawa, Kerobokan and Petitenget as congestion spots, without naming specific closures."),
-    ("p","More officers on the road means more checks. Helmet, STNK and a licence with the motorbike class. If you still need one, we sort out an Indonesian SIM C for foreigners on any visa at Satlantas Polres Badung in Mengwi, same day. Message us in your own language."),
+    ("p","More officers on the road means more checks. Helmet, STNK and a licence with the motorbike class. If you still need one, we sort out an Indonesian SIM C for foreigners, tourist visa included, at Satlantas Polres Badung in Mengwi, same day. Message us in your own language."),
    ]),
   uk=dict(
    title="Новорічна ніч 2027 на Балі: перекриття в Куті та парковки для байків",
@@ -130,7 +130,7 @@ N = [
     ("ol",["Коли біля пляжу стане тісно, вулиці Pantai Kuta, Melasti і Raya Legian звільнять від транспорту.","На дев'яти перехрестях навколо, зокрема біля Bemo Corner і Pasar Seni, рух розвертатимуть.","Байк залишаєте на одній із семи офіційних парковок (близько 1 300 місць для байків) і йдете пішки: Beachwalk, Waterboom, Mall Bali Galeria, Centro, Sentral Parkir Kuta, поле Trisakti, Setra Desa Adat Kuta."]),
     ("h2","Аеропорт, GWK, Чангу"),
     ("p","На дорозі до аеропорту діє схема зелений, жовтий і червоний рівень. На червоному частину поворотів біля Simpang Haris закривають, а рух пускають в об'їзд через Jl. Kediri. У GWK при напливі закривають в'їзд з боку Simpang Nirmala. У Бадунгу проблемними названо Чангу, Тибубененг, Бераву, Керобокан і Петитенгет."),
-    ("p","У святкову ніч поліції на дорогах більше. Візьміть шолом, STNK і права з категорією A. Індонезійські права ми оформлюємо іноземцям з будь-якою візою в Satlantas Polres Badung у Менгві. Пишіть українською, відповімо."),
+    ("p","У святкову ніч поліції на дорогах більше. Візьміть шолом, STNK і права з категорією A. Індонезійські права ми оформлюємо іноземцям, зокрема з туристичною візою, у Satlantas Polres Badung у Менгві. Пишіть українською, відповімо."),
    ]),
   id=dict(
    title="Rekayasa lalu lintas malam Tahun Baru 2027 di Kuta, GWK dan bandara",
@@ -159,7 +159,7 @@ N = [
     ("p","Havalimanı yolunda yeşil, sarı ve kırmızı seviyeli bir düzen uygulanıyor. Kırmızıda Simpang Haris'teki doğu yönü kapanıyor, trafik Jalan Kediri üzerinden dolaştırılıyor. 31'inde ya da 1'inde uçuşunuz varsa erken çıkın. GWK'ya Simpang Nirmala girişi yoğunlukta kapatılıyor."),
     ("h2","Canggu ve Berawa"),
     ("p","Badung polisi Canggu, Tibubeneng, Berawa, Kerobokan ve Petitenget'i yoğun noktalar olarak belirtti, ancak belirli bir kapatma duyurmadı."),
-    ("p","Böyle gecelerde yolda daha çok polis olur. Kask, motosikletin STNK'sı ve motosiklet sınıfı olan ehliyet yanınızda olsun. Endonezya SIM C ehliyetini her vizeyle Mengwi'deki Satlantas Polres Badung'da aynı gün çıkarıyoruz. Türkçe yazabilirsiniz."),
+    ("p","Böyle gecelerde yolda daha çok polis olur. Kask, motosikletin STNK'sı ve motosiklet sınıfı olan ehliyet yanınızda olsun. Endonezya SIM C ehliyetini turist vizesiyle de Mengwi'deki Satlantas Polres Badung'da aynı gün çıkarıyoruz. Türkçe yazabilirsiniz."),
    ]),
   zh=dict(
    title="巴厘岛 2027 跨年夜：库塔封路、摩托车停车点和去机场的路",
@@ -178,7 +178,7 @@ N = [
    ])),
 
  dict(slug="sunset-road-night-raid-december-2026", date="2026-12-20", updated="2026-12-22", guide="fines",
-  sources=[("detikBali, 21.12.2026", "https://www.detik.com/bali/berita/d-8806901/46-pelanggar-terjaring-razia-di-sunset-road-imam-bonjol-termasuk-wn-aussie"), ("Deteksipost, 21.12.2026 (со слов пресс-службы Polresta Denpasar)", "https://deteksipost.com/2026/12/21/polantas-tertibkan-pelanggaran-di-sunset-road-46-pengendara-ditilang-satu-wna-australia-terjaring/")],
+  sources=[("detikBali, 21.12.2026", "https://www.detik.com/bali/berita/d-8806901/46-pelanggar-terjaring-razia-di-sunset-road-imam-bonjol-termasuk-wn-aussie"), ("Deteksipost, 21.12.2026 (Humas Polresta Denpasar)", "https://deteksipost.com/2026/12/21/polantas-tertibkan-pelanggaran-di-sunset-road-46-pengendara-ditilang-satu-wna-australia-terjaring/")],
   ru=dict(
    title="Рейд на Sunset Road: 46 штрафов за вечер, 18 байков задержаны",
    desc="20 декабря 2026 дорожная полиция Денпасара провела рейд на Sunset Road от Куты до Имам Бонджол: 46 штрафов, среди нарушителей австралиец без шлема, задержано 18 байков.",

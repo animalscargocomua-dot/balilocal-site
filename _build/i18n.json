@@ -168,8 +168,8 @@
   "id": "Lima langkah, hanya satu yang perlu datang langsung. Sisanya lewat chat."
  },
  "Цены": {
-  "uk": "Скільки коштують права",
-  "id": "Biaya SIM WNA",
+  "uk": "Ціни",
+  "id": "Biaya",
   "zh": "价格",
   "tr": "Fiyatlar"
  },
@@ -929,12 +929,6 @@
   "zh": "驾照<b>价格</b>",
   "tr": "Ehliyet <b>fiyatları</b>"
  },
- "Живём здесь, <b>а не продаём из офиса</b>": {
-  "uk": "Ми живемо тут, <b>а не в кол-центрі</b>",
-  "id": "Kami di Bali, <b>bukan call center</b>",
-  "zh": "我们就住在岛上，<b>不是远程客服</b>",
-  "tr": "Adada yaşıyoruz, <b>uzaktan satmıyoruz</b>"
- },
  "Как это работает": {
   "uk": "Як це працює",
   "id": "Cara kerjanya",
@@ -1258,5 +1252,17 @@
   "id": "Layanan lokal di Bali untuk WNA: SIM C dan SIM A (Rp§P1§, bayar setelah jadi), visa turis dan perpanjangan, les motor matic, terbang helikopter, dan snorkeling manta di Nusa Penida.",
   "tr": "Bali’ye gelen ve Bali’de yaşayanlar için: Endonezya ehliyeti SIM C ve SIM A (§P1§ rupi, ödeme teslimden sonra), turist vizesi ve uzatma, birebir scooter dersi, helikopter turları ve Nusa Penida’da manta şnorkeli.",
   "zh": "为来巴厘岛旅行和长住的人服务：印尼驾照 SIM C / SIM A（每类 §P1§ 印尼盾，拿证后付款）、旅游签证和续签、一对一摩托车课、直升机观光，以及珀尼达岛蝠鲼浮潜。"
+ },
+ "Живём здесь, <b>а не в колл-центре</b>": {
+  "uk": "Ми живемо тут, <b>а не в кол-центрі</b>",
+  "id": "Kami di Bali, <b>bukan call center</b>",
+  "zh": "我们就住在岛上，<b>不是远程客服</b>",
+  "tr": "Adada yaşıyoruz, <b>uzaktan satmıyoruz</b>"
+ },
+ "русский, английский, украинский, индонезийский, турецкий, китайский": {
+  "uk": "українська, англійська, російська, індонезійська, турецька, китайська",
+  "id": "Indonesia, Inggris, Rusia, Ukraina, Turki, Mandarin",
+  "tr": "Türkçe, İngilizce, Rusça, Ukraynaca, Endonezce, Çince",
+  "zh": "中文、英语、俄语、乌克兰语、印尼语、土耳其语"
  }
 }

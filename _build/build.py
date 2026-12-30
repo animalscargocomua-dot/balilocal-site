@@ -71,7 +71,7 @@ T = {
    write='Написать', skip='К содержанию', menu='Меню', home='Главная',
    wa='Написать в WhatsApp', tg='Написать в Telegram',
    soon='Скоро', ask='Спросить в чате', all_faq='Все вопросы', all_guides='Все статьи',
-   footer_note='Права выдаёт полиция Индонезии (POLRI). BaliLocal готовит документы, записывает и сопровождает.',
+   footer_note='Права выдаёт полиция Индонезии (POLRI), визы — иммиграция. BaliLocal готовит документы, записывает и сопровождает.',
    credits='Фото', updated='Обновлено', by='Автор: команда BaliLocal, оформляем права иностранцам 6 лет.',
    sources='Источники', guides='Статьи', services='Услуги', learn='Полезное', mainmenu='Главное меню', sample='образец прав',
    best='выгоднее', read='Читать', idr_word='рупий'),
@@ -79,7 +79,7 @@ T = {
    write='Message us', skip='Skip to content', menu='Menu', home='Home',
    wa='Message on WhatsApp', tg='Message on Telegram',
    soon='Coming soon', ask='Ask in chat', all_faq='All questions', all_guides='All guides',
-   footer_note='Licences are issued by the Indonesian police (POLRI). BaliLocal prepares the paperwork, books you in and goes with you.',
+   footer_note='Licences are issued by the Indonesian police (POLRI), visas by immigration. BaliLocal is a private service that handles the paperwork and bookings.',
    credits='Photos', updated='Updated', by='By the BaliLocal team, 6 years of getting foreigners licences.',
    sources='Sources', guides='Guides', services='Services', learn='Learn', mainmenu='Main menu', sample='licence sample',
    best='best value', read='Read', idr_word='rupiah'),
@@ -87,7 +87,7 @@ T = {
    write='Написати', skip='До змісту', menu='Меню', home='Головна',
    wa='Написати у WhatsApp', tg='Написати в Telegram',
    soon='Незабаром', ask='Запитати в чаті', all_faq='Усі питання', all_guides='Усі статті',
-   footer_note='Права видає поліція Індонезії (POLRI). BaliLocal готує документи, записує й супроводжує.',
+   footer_note='Права видає поліція Індонезії (POLRI), візи — імміграція. BaliLocal готує документи, записує й супроводжує.',
    credits='Фото', updated='Оновлено', by='Автор: команда BaliLocal, оформлюємо права іноземцям 6 років.',
    sources='Джерела', guides='Статті', services='Послуги', learn='Корисне', mainmenu='Головне меню', sample='зразок прав',
    best='вигідніше', read='Читати', idr_word='рупій'),
@@ -95,7 +95,7 @@ T = {
    write='Hubungi kami', skip='Ke konten', menu='Menu', home='Beranda',
    wa='Chat di WhatsApp', tg='Chat di Telegram',
    soon='Segera hadir', ask='Tanya di chat', all_faq='Semua pertanyaan', all_guides='Semua artikel',
-   footer_note='SIM diterbitkan oleh Kepolisian Indonesia (POLRI). BaliLocal menyiapkan dokumen, mendaftarkan dan mendampingi Anda.',
+   footer_note='SIM diterbitkan oleh Kepolisian Indonesia (POLRI), visa oleh Imigrasi. BaliLocal menyiapkan dokumen, mendaftarkan dan mendampingi Anda.',
    credits='Foto', updated='Diperbarui', by='Penulis: tim BaliLocal, 6 tahun mengurus SIM untuk warga asing.',
    sources='Sumber', guides='Artikel', services='Layanan', learn='Info', mainmenu='Menu utama', sample='contoh SIM',
    best='lebih hemat', read='Baca', idr_word='rupiah'),
@@ -103,7 +103,7 @@ T = {
    write='Bize yazın', skip='İçeriğe geç', menu='Menü', home='Ana sayfa',
    wa='WhatsApp’tan yazın', tg='Telegram’dan yazın',
    soon='Yakında', ask='Sohbette sorun', all_faq='Tüm sorular', all_guides='Tüm rehberler',
-   footer_note='Ehliyeti Endonezya polisi (POLRI) verir. BaliLocal evrakı hazırlar, gününüzü ayarlar ve emniyete sizinle gelir.',
+   footer_note='Ehliyeti Endonezya polisi (POLRI), vizeyi göçmenlik idaresi verir. BaliLocal evrakı hazırlar, randevuyu ayarlar ve size yol gösterir.',
    credits='Fotoğraflar', updated='Güncelleme:', by='Yazan: BaliLocal ekibi, 6 yıldır yabancılara Endonezya ehliyeti aldırıyoruz.',
    sources='Kaynaklar', guides='Rehber', services='Hizmetler', learn='Faydalı bilgiler', mainmenu='Ana menü', sample='ehliyet örneği',
    best='paket', read='Oku', idr_word='rupi'),
@@ -111,7 +111,7 @@ T = {
    write='发消息', skip='跳到正文', menu='菜单', home='首页',
    wa='WhatsApp 联系', tg='Telegram 联系',
    soon='即将推出', ask='在线咨询', all_faq='全部问题', all_guides='全部指南',
-   footer_note='驾照由印尼国家警察（POLRI）签发。BaliLocal 负责准备材料、预约和全程陪同。',
+   footer_note='驾照由印尼国家警察（POLRI）签发，签证由移民局签发。BaliLocal 负责准备材料、预约和协助办理。',
    credits='图片', updated='更新于', by='作者：BaliLocal 团队，为外国人办理印尼驾照 6 年。',
    sources='资料来源', guides='指南', services='服务', learn='实用信息', mainmenu='主菜单', sample='驾照样本',
    best='一次办齐', read='阅读', idr_word='印尼盾'),
@@ -200,8 +200,16 @@ def h1_txt(x):
 STATS = json.load(open('data/stats.json'))
 STATS_L = {'ru': 'Настройки статистики', 'uk': 'Налаштування статистики', 'en': 'Statistics choice', 'id': 'Pilihan statistik', 'tr': 'İstatistik tercihi', 'zh': '统计设置'}
 LANG_JS = '''<script>(function(){try{var u=navigator.userAgent||"";if(/bot|crawl|spider|slurp|google|bing|yandex|lighthouse|headless|preview/i.test(u))return;var S=["ru","uk","en","id","tr","zh"],cur=document.documentElement.lang,ls=localStorage;var want=ls.getItem("lang");if(!want){var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(c=="ua")c="uk";if(S.indexOf(c)>-1){want=c;break}}}if(!want||want==cur)return;var a=document.querySelector('link[rel=alternate][hreflang="'+want+'"]');if(a){try{if(document.referrer)sessionStorage.setItem("blRef",document.referrer)}catch(e){}location.replace(new URL(a.href).pathname+location.search+location.hash)}}catch(e){}})()</script>'''
-def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_img='/assets/photos/traffic-1200.jpg'):
-    t = T[lang]
+def page_chat(lang, key, sm=False, svc=None, code='x'):
+    """Header menu and phone bar: the pre-typed message is about the service of this page, a licence only on licence pages."""
+    if svc is None:
+        if key in ('lessons', 'visa', 'visaext'): svc, code = svc_by_id(lang, key)['title'], key
+        elif key == 'visas': svc, code = re.sub('<[^>]+>', '', VC.H[lang]['h1']), 'visas'
+        elif key not in ('prava', 'faq', 'news', 'guide'): svc = '*'
+    return chat_buttons(lang, svc=svc, code=code, sm=sm, payload=f'{code}_{lang}' if code != 'x' else f'home_x_{lang}' if svc == '*' else None)
+def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_img='/assets/photos/traffic-1200.jpg', chat=None):
+    """chat = (service title, code) when the page is about one service but its key does not say which."""
+    t = T[lang]; svc, code = chat or (None, 'x')
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{p}">' for l, p in alt.items())
     if 'en' in alt or 'ru' in alt: alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alt.get("en") or alt["ru"]}">'
@@ -213,7 +221,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": DOMAIN + u} for i, (n, u) in enumerate(crumbs)]})
     ldtxt = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     credits = ', '.join(f'{PHOTOS[k][1]}' for k in PHOTOS if have(k) and PHOTOS[k][1])
-    ft_links = lambda keys: ''.join(f'<li><a href="{url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else svc_by_id(lang, k)["nav" if k != "lessons" else "title"] if k in ("lessons", "visa", "visaext") else VC.H[lang]["nav"] if k == "visas" else NP.P[lang]["nav"] if k == "penida" else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys if (sec_services(lang, 'penida') if k == 'penida' else k not in ('lessons', 'visa', 'visaext') or svc_by_id(lang, k)))
+    ft_links = lambda keys: ''.join(f'<li><a href="{svc_href(lang, svc_by_id(lang, k)) if k == "helicopter" else url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else svc_by_id(lang, k)["nav" if k != "lessons" else "title"] if k in ("lessons", "visa", "visaext", "helicopter") else VC.H[lang]["nav"] if k == "visas" else NP.P[lang]["nav"] if k == "penida" else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys if (sec_services(lang, 'penida') if k == 'penida' else k not in ('lessons', 'visa', 'visaext', 'helicopter') or svc_by_id(lang, k)))
     crumb_html = ''
     if crumbs and len(crumbs) > 1:
         crumb_html = '<nav class="crumbs" aria-label="' + (tr('Навигация', 'Breadcrumb')) + '">' + '<span>/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page" style="margin:0">{esc(n)}</span>' for i, (n, u) in enumerate(crumbs)) + '</nav>'
@@ -255,9 +263,9 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <a class="skip" href="#main">{t["skip"]}</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="{url("home", lang)}" aria-label="BaliLocal"><i></i>BaliLocal</a>
-<nav class="nav" id="nav" aria-label="{t["mainmenu"]}">{nav}<div class="mobile-extra"><div class="lang">{langs}</div><div class="btns">{sec_wa(lang, "penida") if key == "penida" else chat_buttons(lang)}</div></div></nav>
+<nav class="nav" id="nav" aria-label="{t["mainmenu"]}">{nav}<div class="mobile-extra"><div class="lang">{langs}</div><div class="btns">{sec_wa(lang, "penida") if key == "penida" else page_chat(lang, key, svc=svc, code=code)}</div></div></nav>
 <div class="lang" aria-label="Язык / Language">{langs}</div>
-<a class="btn red sm" href="{"" if key == "penida" else url("contact", lang)}#chat">{t["write"]}</a>
+<a class="btn red sm" href="{"" if 'id="chat"' in body else url("contact", lang)}#chat">{t["write"]}</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="{t["menu"]}"><span></span></button>
 </div></header>
 <main id="main">
@@ -266,13 +274,13 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <footer class="ftr"><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="{url("home", lang)}"><i></i>BaliLocal</a><p style="margin-top:16px;max-width:36ch">{esc(t["footer_note"])}</p></div>
-<div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "lessons", "visas", "visa", "visaext", "penida", "services"])}</ul></div>
+<div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "lessons", "visas", "visa", "visaext", "helicopter", "penida", "services"])}</ul></div>
 <div><h4>{t["learn"]}</h4><ul>{ft_links(["guides", "news", "faq"])}</ul></div>
 <div><h4 lang="en">BaliLocal</h4><ul>{ft_links(["about", "contact"])}</ul></div>
 </div>
 <div class="legal"><span>© BaliLocal · <a href="{url("privacy", lang)}">{PRIVACY[lang][0]}</a> · <button type="button" class="linkbtn" data-stats-choice>{STATS_L[lang]}</button></span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
 </div></footer>
-<div class="mbar{" one" if key == "penida" else ""}" aria-hidden="true">{(sec_wa(lang, "penida") if key == "penida" else chat_buttons(lang, sm=True)).replace("<a ", "<a tabindex=\"-1\" ")}</div>
+<div class="mbar{" one" if key == "penida" else ""}" aria-hidden="true">{(sec_wa(lang, "penida") if key == "penida" else page_chat(lang, key, sm=True, svc=svc, code=code)).replace("<a ", "<a tabindex=\"-1\" ")}</div>
 <script src="/assets/site.js?v={VERSION}" defer></script><script src="/assets/choice.js?v={VERSION}"{" data-ask" if STATS.get("ask_europe") else ""} defer></script><script src="/assets/count.js?v={VERSION}" defer></script><script>if(!window.blNo){{var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{{"token": "5d90ee9739fc4fbc882c1102fb6f2122"}}');document.body.appendChild(b)}}</script>
 </body>
 </html>
@@ -318,7 +326,7 @@ def plans_html(lang, partner_note=False):
     for p in s['plans']:
         code = re.sub(r'[^a-z]', '', p['name'].lower().replace('sim', '')) or 'x'
         amt = f'{money(p["price"], lang)}<small>IDR</small><span class="usd">{usd(p["price"])}</span>' if p['price'] else f'<small style="margin:0">{tr("Цена по запросу в чате", "Ask for the price in chat")}</small>'
-        rows += (f'<div class="plan" data-reveal><div><h3>{esc(p["name"])}{f"<span class=tag>{T[lang]["best"]}</span>" if p.get("highlight") else ""}</h3></div>'
+        rows += (f'<div class="plan" data-reveal><div><h3>{esc(p["name"])}</h3></div>'
                  f'<div class="note">{esc(p["note"])}</div><div class="amt">{amt}</div>'
                  f'<div class="btns">{chat_buttons(lang, p["name"], code, sm=True)}</div></div>')
     incl = (tr('В цену входят госпошлина, медосмотр, психотест, сопровождение в полиции и перевод. Платите только после того, как права у вас в руках.', 'The price includes the government fee, medical check, psych test, escort at the police office and translation. You pay only once the licence is in your hands.'))
@@ -512,7 +520,7 @@ def home(lang):
 </div></section>
 
 <section class="sec dark"><div class="wrap">
-  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Почему BaliLocal", "Why BaliLocal")}</p><h2>{tr("Живём здесь, <b>а не продаём из офиса</b>", "We live here, <b>not in a call centre</b>")}</h2></div><p>{tr("Мы не обещаем того, что нельзя проверить. Вот что можно.", "No promises we can’t back up. Here’s what we can.")}</p></div>
+  <div class="shead" data-reveal><div><p class="eyebrow">{tr("Почему BaliLocal", "Why BaliLocal")}</p><h2>{tr("Живём здесь, <b>а не в колл-центре</b>", "We live here, <b>not in a call centre</b>")}</h2></div><p>{tr("Мы не обещаем того, что нельзя проверить. Вот что можно.", "No promises we can’t back up. Here’s what we can.")}</p></div>
   <div class="why">{"".join(f'<div data-reveal><span class="n">0{i + 1}</span><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for i, (a, b) in enumerate(why))}</div>
 </div></section>
 
@@ -850,13 +858,15 @@ def about(lang):
 <p>{tr('За BaliLocal стоит школа вождения Canggu Scooter Lessons. Мы учим иностранцев ездить на скутере и делаем им индонезийские права, одной командой.', 'Behind BaliLocal is Canggu Scooter Lessons, a riding school in Canggu. One team teaches foreigners to ride and gets them their Indonesian licence.')} <a href="https://www.google.com/maps?cid=9529025021105414956" data-out="school_reviews" target="_blank" rel="noopener">{tr('Отзывы школы в Google', 'See the school’s Google reviews')}</a>.</p>
 <h2>{tr("Как мы работаем", "How we work")}</h2>
 <ul><li>{tr("Платите только после того, как права у вас в руках.", "You pay only once the licence is in your hands.")}</li><li>{tr("Называем цену сразу и без доплат на месте.", "We name the price upfront, no extras on the day.")}</li><li>{tr("Переписываемся на вашем языке, на месте говорим по-русски и по-английски.", "We chat in your language; on the day we speak English and Russian.")}</li><li>{tr("Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.", "We don't promise what we can't do, and we say so when something depends on the police.")}</li></ul>
+<h2>{t["services"]}</h2>
+<p>{" · ".join(f'<a href="{esc(svc_href(lang, x) or url("services", lang))}">{esc(x.get("nav") or x["title"])}</a>' for x in portal_items(lang))}</p>
 <h2>{tr("Что дальше", "What’s next")}</h2>
 <p>{tr("Готовим аренду байков, помощь с жильём и медицинскую страховку. Пока они не запущены, на сайте они помечены как «скоро».", "Scooter rental, help finding a place and health insurance. Each one is marked “coming soon” until it really works.")}</p>
 </div>
 <div data-reveal>{picture("school-team", lang, "photo")}</div>
 </div></section>
 {team_html(lang)}
-{cta_html(lang)}'''
+{cta_html(lang, general=True)}'''
     write(url('about', lang), page(lang, 'about', url('about', lang), tr('О нас — BaliLocal', 'About BaliLocal: 6 Years of Licences in Bali'),
           tr('BaliLocal 6 лет оформляет водительские права иностранцам на Бали. Как мы работаем.', 'Who we are, how we work and why you pay only after your Bali licence is issued.'), body, crumbs=crumbs))
 
@@ -878,7 +888,7 @@ def contact(lang):
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Контакты", "Contact")}</h1>
 <p class="lead" data-enter="2">{tr("Удобнее всего написать в WhatsApp или Telegram. Сообщение уже будет набрано.", "Quickest via WhatsApp or Telegram. Your first message is pre-written.")}</p></div></section>
 <section class="sec tight" id="chat"><div class="wrap split">
-<div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang)}</div>{f'<p style="margin:-24px 0 32px">Email: <a href="mailto:{esc(S["ru"]["email"])}">{esc(S["ru"]["email"])}</a></p>' if S["ru"].get("email") else ""}
+<div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang, svc="*", payload=f"home_x_{lang}")}</div>{f'<p style="margin:-24px 0 32px">Email: <a href="mailto:{esc(S["ru"]["email"])}">{esc(S["ru"]["email"])}</a></p>' if S["ru"].get("email") else ""}
 <ul class="checks"><li><b>{tr("Наш офис", "Our office")}</b> — <a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Canggu+Padang+Linjong+No.47d,+Canggu,+Badung,+Bali" target="_blank" rel="noopener">Jl. Canggu Padang Linjong No.47d, Canggu, Kuta Utara, Badung, Bali 80351</a>. {tr("Напишите заранее, и скажем, когда вас ждать.", "Message us first and we’ll tell you when to come by.")}</li>
 <li><b>Google Maps</b> — {gbp_links()}</li>
 <li><b>{tr("Где выдают права", "Where the licence is issued")}</b> — {tr("в полиции, не у нас в офисе:", "at the police, not at our office:")} Satpas Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</li>
@@ -903,7 +913,7 @@ AAAIDP = ("AAA: International Driving Permit (1949 Convention)", "https://www.aa
 CGIBALI = ("Consulate General of India, Bali: guidance for Indian tourists", "https://cgibali.gov.in/page/guidance-for-indian-tourists")
 HUKUM_EN = ("Hukumonline: can a foreigner have a driving licence in Indonesia (Perpol 5/2021)", "https://hukumonline.com/klinik/a/can-a-foreigner-have-a-driving-license-in-indonesia--lt64d48b4c71666/")
 KDMID = ("МИД России, консульский портал: общая информация об Индонезии", "https://www.kdmid.ru/docs/indonesia/information-about-the-country/")
-UNTC68 = ("Реестр договоров ООН: Конвенция о дорожном движении 1968 г., статус и оговорки", "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20XI/XI-B-19.en.xml")
+UNTC68 = ("UN Treaty Collection: 1968 Convention on Road Traffic, status and reservations", "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20XI/XI-B-19.en.xml")
 PDD_FEE = ("pddmaster.ru: госпошлина за МВУ с 1 сентября 2025 (271-ФЗ)", "https://pddmaster.ru/novoe/vu-0925.html")
 PDD_TERM = ("pddmaster.ru: срок действия МВУ (п. 33 Правил выдачи ВУ)", "https://pddmaster.ru/otvet/srok-mvu-22.html")
 PP76 = ("PP 76/2020: tarif PNBP Polri (peraturan.go.id)", "https://www.peraturan.go.id/files/pp76-2020bt.pdf")
@@ -924,7 +934,7 @@ IMI_PR25 = ("Ditjen Imigrasi press release (28 May 2025): WNA wajib ke kantor im
 PP45 = ("PP 45/2024 on immigration fees (PNBP)", "https://pemalang.imigrasi.go.id/wp-content/uploads/2026/04/PP-Nomor-45-Tahun-2024.pdf")
 LOVEBALI = ("Love Bali: Bali tourist levy", "https://lovebali.baliprov.go.id/")
 SRC = {"ruvisaext": [IMI_NGR, IMI_PR25, PP45, LOVEBALI], "visaext": [IMI_NGR, IMI_PR25, PP45, LOVEBALI], "nyepi": [KEMENKO_2027, SBS_NYEPI], "india": [CGIBALI, DELHI_IDP, UNTC68, HUKUM_EN, DETIK], "rufast": [ANTARA_PUNGLI, ASEAN85, ASEAN85_ST, HUKUM], "renew": [PP76, CNN_RENEW, DETIK_DEAD, HUKUM], "rulearn": [KDMID, DETIK_AGE, DETIK], "learn": [DETIK_AGE, DETIK, HUKUM], "rental": [ANTARA_RENT, COCO_RENT, SBS_RENT, DETIK, NRMA], "howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
-def block(kind, v):
+def block_raw(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
     if kind == 'pa': return f'<p>{esc(v[0])}<a href="{esc(v[2])}">{esc(v[1])}</a>{esc(v[3])}</p>'
@@ -933,6 +943,9 @@ def block(kind, v):
         h, *rows = v
         return '<div class="scroll"><table><thead><tr>' + ''.join(f'<th>{esc(x)}</th>' for x in h) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{esc(x)}</td>' for x in r) + '</tr>' for r in rows) + '</tbody></table></div>'
     return ''
+
+def block(kind, v):
+    return re.sub(r'(?<=\d) (?=\d{3}(?!\d))', '\u00a0', block_raw(kind, v))  # 1 000 000 never breaks across lines
 
 def accordion(blocks):
     out, cur = [], None
@@ -944,6 +957,7 @@ def accordion(blocks):
     if cur is not None: out.append(cur + '</div></details>')
     return ''.join(out)
 
+GUIDE_SVC = {'visaext': 'visaext', 'ruvisaext': 'visaext', 'learn': 'lessons', 'rulearn': 'lessons'}  # guide group -> service offered in it (others: licence)
 def guide(g):
     lang = g['lang']; ru = lang == 'ru'; t = T[lang]; path = gpath(g)
     mod = max(UPDATED, g.get('published', UPDATED)); LASTMOD[path] = mod
@@ -951,6 +965,9 @@ def guide(g):
     alt = {x['lang']: gpath(x) for x in GC.G if x['group'] == g['group']}
     src = g.get('src') or SRC.get(g['group'], [])
     others = [x for x in guides_of(lang) if x['slug'] != g['slug']]
+    sv = svc_by_id(lang, GUIDE_SVC.get(g['group'], '')); chat = (sv['title'], sv['id']) if sv else None  # a visa guide sells the visa, not a licence
+    if sv: cta = f'<div class="side-cta" id="chat"><h2>{esc(sv["title"])}</h2><p>{price_txt(lang, sv)}</p><div class="btns">{chat_buttons(lang, svc=sv["title"], code=sv["id"], sm=True, payload=f"{sv['id']}_{lang}")}</div><p style="margin-top:12px"><a class="link arrow" href="{esc(svc_href(lang, sv))}">{tr("Цены и шаги", "Prices and steps")}</a></p></div>'
+    else: cta = f'<div class="side-cta" id="chat"><h2>{tr("Права за один визит в полицию", "Your licence in one police visit")}</h2><p>{"SIM C / SIM A — " + money(lic_price(lang)[0], lang) + " IDR (" + usd(lic_price(lang)[0]) + "), " + tr("оплата после получения.", "pay after you get it.")}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>'
     body = f'''
 <section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{h1_txt(g["h1"])}</h1><p class="lead" data-enter="2">{esc(g["lead"])}</p></div></section>
 <section class="sec tight"><div class="wrap split" style="align-items:start">
@@ -958,13 +975,13 @@ def guide(g):
 {"".join(block(k, v) for k, v in g["body"])}
 {('<h2>' + tr("Частые вопросы", "FAQ") + '</h2>' + faq_html(lang, [{"q": q, "a": a} for q, a in g["faq"]])) if g.get("faq") else ""}
 {f'<p class="sources">{t["sources"]}: ' + "; ".join(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(n)}</a>' for n, u in src) + '</p>' if src else ""}
-<div class="side-cta"><h2>{tr("Права за один визит в полицию", "Your licence in one police visit")}</h2><p>{"SIM C / SIM A — " + money(lic_price(lang)[0], lang) + " IDR (" + usd(lic_price(lang)[0]) + "), " + tr("оплата после получения.", "pay after you get it.")}</p><div class="btns">{chat_buttons(lang, sm=True)}</div></div>
+{cta}
 </article>
 <aside data-reveal style="position:sticky;top:110px">{picture("rice" if lang in ("ru", "uk") else "temple", lang, "photo")}
 <h3 style="margin:32px 0 8px">{tr("Ещё по теме", "More guides")}</h3><div class="art-list">{"".join(f'<a href="{gpath(o)}"><h3>{esc(o["h1"])}</h3></a>' for o in others)}<a href="{url("prava", lang)}"><h3>{esc(svc_of(lang)["title"])}</h3><span>{tr("Цены и шаги", "Prices and steps")}</span></a></div></aside>
 </div></section>'''
     art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": lang, "author": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + "/"}, "publisher": {"@id": DOMAIN + "/#org"}, "datePublished": g.get("published", "2026-12-19"), "dateModified": mod, "mainEntityOfPage": DOMAIN + path}
-    write(path, page(lang, 'guide', path, g['title'], g['desc'], body, alt=alt, ld=[art] + ([faq_ld([{"q": q, "a": a} for q, a in g["faq"]])] if g.get("faq") else []), crumbs=crumbs))
+    write(path, page(lang, 'guide', path, g['title'], g['desc'], body, alt=alt, ld=[art] + ([faq_ld([{"q": q, "a": a} for q, a in g["faq"]])] if g.get("faq") else []), crumbs=crumbs, chat=chat))
 
 def guides_index(lang):
     ru = lang == 'ru'; t = T[lang]; path = url('guides', lang)
@@ -976,7 +993,7 @@ def guides_index(lang):
 <section class="sec tight"><div class="wrap"><div class="art-list">{"".join(f'<a href="{gpath(g)}" data-reveal><h3>{esc(g["h1"])}</h3><span>{esc(g["lead"])}</span></a>' for g in gs)}</div>
 <p class="other-langs" style="margin-top:32px;display:flex;gap:24px;flex-wrap:wrap">{"".join(f'<a class="link arrow" href="{url("guides", l)}" hreflang="{l}" lang="{l}">{GUIDES_IN[l]}</a>' for l in LANGS if l != lang)}</p></div></section>
 <section class="sec tight"><div class="wrap"><h2>{NEWS_T[lang]["h1"]}</h2>{news_list_html(lang, [n for n in news_sorted() if lang in n][:3])}<p style="margin-top:16px"><a class="link arrow" href="{url("news", lang)}">{NEWS_T[lang]["all"]}</a></p></div></section>
-{cta_html(lang)}'''
+{cta_html(lang, general=True)}'''
     write(path, page(lang, 'guides', path, tr('Статьи о правах на Бали — BaliLocal', 'Bali Driving Guides for Foreigners | BaliLocal'),
           tr('Полезное о водительских правах на Бали: туристам, штрафы, где действуют индонезийские права.', 'IDP vs local SIM, police fines in Bali and ASEAN recognition, explained by people who do this daily.'), body, crumbs=crumbs))
 
@@ -1043,7 +1060,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261230v1'
+VERSION = '20261230v2'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

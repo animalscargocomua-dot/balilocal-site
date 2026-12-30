@@ -590,3 +590,6 @@ html:lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap
 .plist .pr b small,.plist .pr [data-idr]{font-weight:400;font-size:14px;opacity:.7}
 .plist .pr:hover span{color:var(--red)}
 @media (min-width:900px){.plist{grid-template-columns:1fr 1fr;column-gap:48px}}
+
+/* wide tables scroll inside the article, not the whole page */
+.split>*{min-width:0}

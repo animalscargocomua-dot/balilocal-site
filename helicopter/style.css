@@ -359,3 +359,8 @@ html:lang(zh) :is(.eyebrow,.choice .k){letter-spacing:.06em}
 html:lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}
 
 .linkbtn{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+/* iPhone SE width: the date field must not push the form past the screen */
+.contact-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){.contact-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.bookform label,.bookform input,.bookform select{min-width:0;max-width:100%}
+.contacts .btn{max-width:100%;padding-left:14px;padding-right:14px}
