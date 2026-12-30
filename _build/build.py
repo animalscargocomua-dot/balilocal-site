@@ -562,7 +562,6 @@ def org_ld(lang, desc):
            "description": desc, "logo": DOMAIN + "/assets/brand/avatar-red.png", "image": DOMAIN + "/assets/photos/traffic-1200.jpg",
            "telephone": "+" + wa, "email": s.get("email") or None, "priceRange": f"IDR {p1:,}–{p2:,}" if p2 else f"IDR {p1:,}",
            "areaServed": [{"@type": "AdministrativeArea", "name": "Badung"}, {"@type": "AdministrativeArea", "name": "Bali"}],
-           "address": {"@type": "PostalAddress", "streetAddress": "Jl. Canggu Padang Linjong No.47d", "addressLocality": "Canggu, Kuta Utara", "addressRegion": "Bali", "postalCode": "80351", "addressCountry": "ID"},
            "knowsLanguage": ["ru", "en"],
            "parentOrganization": {"@type": "Organization", "name": "Canggu Scooter Lessons", "sameAs": "https://www.google.com/maps?cid=9529025021105414956"},
            "sameAs": [GBP_MAPS, TRUSTPILOT, "https://wa.me/" + wa, "https://t.me/" + tg, "https://www.instagram.com/gobalilocal/", "https://www.threads.com/@gobalilocal"],
@@ -912,9 +911,9 @@ def contact(lang):
 <p class="lead" data-enter="2">{tr("Удобнее всего написать в WhatsApp или Telegram. Сообщение уже будет набрано.", "Quickest via WhatsApp or Telegram. Your first message is pre-written.")}</p></div></section>
 <section class="sec tight" id="chat"><div class="wrap split">
 <div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang, svc="*", payload=f"home_x_{lang}")}</div>{f'<p style="margin:-24px 0 32px">Email: <a href="mailto:{esc(S["ru"]["email"])}">{esc(S["ru"]["email"])}</a></p>' if S["ru"].get("email") else ""}
-<ul class="checks"><li><b>{tr("Наш офис", "Our office")}</b> — <a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Canggu+Padang+Linjong+No.47d,+Canggu,+Badung,+Bali" target="_blank" rel="noopener">Jl. Canggu Padang Linjong No.47d, Canggu, Kuta Utara, Badung, Bali 80351</a>. {tr("Напишите заранее, и скажем, когда вас ждать.", "Message us first and we’ll tell you when to come by.")}</li>
+<ul class="checks"><li><b>{tr("Где работаем", "Where we work")}</b> — {tr("по всему Бали, обо всём договариваемся в чате", "all over Bali, everything is arranged in chat")}</li>
 <li><b>Google Maps</b> — {gbp_links()}</li>
-<li><b>{tr("Где выдают права", "Where the licence is issued")}</b> — {tr("в полиции, не у нас в офисе:", "at the police, not at our office:")} Satpas Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</li>
+<li><b>{tr("Где выдают права", "Where the licence is issued")}</b> — {tr("в полиции:", "at the police:")} Satpas Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</li>
 <li><b>{tr("Когда", "When")}</b> — {tr("в полицию едем в будни к 10:00 и в субботу к 9:00, день выбираем вместе", "we go to the station on weekdays at 10:00 and on Saturdays at 9:00, you pick the day")}</li>
 <li><b>{tr("Как добраться", "Getting there")}</b> — {tr("если неудобно ехать самому, вызовем такси на мопеде или на машине", "if it's hard to get there, we'll call you a bike or car taxi")}</li>
 <li><b>{tr("Языки в чате", "Languages in chat")}</b> — {tr("русский, английский, украинский, индонезийский, турецкий, китайский", "Russian, English, Ukrainian, Indonesian, Turkish, Chinese")}</li></ul></div>
