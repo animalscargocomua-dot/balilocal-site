@@ -8,6 +8,81 @@ Newest first is not required: the build sorts by date."""
 
 N = [
 
+ dict(slug="bali-road-accidents-2026-year-end", date="2026-12-28", guide="fines",
+  sources=[("ANTARA Bali, 28.12.2026", "https://bali.antaranews.com/berita/422675/kecelakaan-lalu-lintas-di-bali-melonjak-86-persen-pada-2026")],
+  ru=dict(
+   title="Итоги 2026 года на дорогах Бали: 9 228 аварий, 515 погибших",
+   desc="Полиция Бали подвела итоги 2026 года: 9 228 ДТП, на 8,6% больше, чем в 2025-м. Погибших меньше, 515 против 542. Что из этого следует для тех, кто ездит на байке.",
+   h1="2026 на дорогах Бали: аварий больше, погибших меньше",
+   lead="Годовые цифры от полиции острова и что они значат для вас.",
+   body=[
+    ("p","28 декабря глава полиции Бали Пасма Ройс на итоговой пресс-конференции назвал цифры по дорогам за 2026 год."),
+    ("table",[["Бали","2025","2026"],["ДТП","—","9 228 (+8,6%)"],["Погибли","542","515"],["Тяжело ранены","87","59"]]),
+    ("p","Аварий стало больше, но погибших и тяжело раненых меньше. Сколько из пострадавших иностранцы, полиция не сообщила. Пасма отдельно сказал, что даже при снижении каждая смерть остаётся потерей для чьей-то семьи."),
+    ("h2","Что это значит для нас с вами"),
+    ("p","25 аварий в день по острову — это реальность, в которую вы выезжаете на скутере. После ДТП страховая первым делом смотрит, были ли у вас права нужной категории, а полиция смотрит на них при любой проверке."),
+    ("p","Если прав на байк нет, их можно сделать за один визит в Satlantas Polres Badung в Менгви, с любой визой. Пишите на своём языке."),
+   ]),
+  en=dict(
+   title="Bali road accidents 2026: 9,228 crashes (+8.6%), deaths down to 515",
+   desc="Bali Police's 2026 year-end figures: 9,228 traffic accidents, up 8.6% on 2025, while deaths fell from 542 to 515 and serious injuries from 87 to 59.",
+   h1="Bali's roads in 2026: more crashes, fewer deaths",
+   lead="The island's police chief has published the full-year numbers.",
+   body=[
+    ("p","At his year-end press conference on 28 December, Bali Police Chief Inspector General Pasma Royce gave the island's 2026 traffic figures."),
+    ("ul",["9,228 traffic accidents, 8.6% more than in 2025.","515 deaths, down from 542.","59 serious injuries, down from 87."]),
+    ("p","That works out at roughly 25 crashes a day. Police did not break the figures down by nationality, so there is no official count of tourists involved."),
+    ("h2","Why it matters if you ride"),
+    ("p","Most foreigners in Bali get around by scooter. After a crash, insurers typically ask whether you held a licence for the vehicle class; at a checkpoint, police ask the same. An IDP without a motorcycle class doesn't cover a scooter."),
+    ("p","We sort out an Indonesian SIM C for foreigners on any visa in one visit to Satlantas Polres Badung in Mengwi. Message us in your own language."),
+   ]),
+  uk=dict(
+   title="Підсумки 2026 року на дорогах Балі: 9 228 ДТП, загиблих менше",
+   desc="Поліція Балі оприлюднила підсумки 2026 року: 9 228 аварій (+8,6%), загиблих 515 проти 542 роком раніше. Що це означає для тих, хто їздить на байку.",
+   h1="2026 на Балі: аварій більше, загиблих менше",
+   lead="Річні цифри від поліції острова.",
+   body=[
+    ("p","28 грудня начальник поліції Балі Пасма Ройс підбив підсумки року. За 2026 рік на острові сталося 9 228 ДТП, це на 8,6% більше, ніж у 2025-му."),
+    ("p","Водночас загиблих стало менше, 515 проти 542, а тяжко поранених 59 проти 87. Скільки серед них іноземців, поліція не уточнила."),
+    ("h2","Висновок"),
+    ("p","Це приблизно 25 аварій щодня. Якщо ви на Балі їздите на байку, права з категорією A потрібні не лише для поліції, а й для страховки після ДТП. Індонезійські права ми оформлюємо іноземцям з будь-якою візою в Satlantas Polres Badung у Менгві. Пишіть українською."),
+   ]),
+  id=dict(
+   title="Kecelakaan lalu lintas di Bali 2026 naik 8,6 persen, korban meninggal turun",
+   desc="Polda Bali mencatat 9.228 kecelakaan lalu lintas sepanjang 2026, naik 8,6 persen dari 2025. Korban meninggal turun dari 542 menjadi 515 orang.",
+   h1="Laka lantas Bali 2026: kejadian naik, korban jiwa turun",
+   lead="Data akhir tahun Polda Bali dan catatan untuk pelaku usaha wisata.",
+   body=[
+    ("p","Dalam rilis akhir tahun pada 28 Desember 2026, Kapolda Bali Irjen Pasma Royce menyampaikan ada 9.228 kecelakaan lalu lintas sepanjang 2026, naik 8,6 persen dari tahun sebelumnya."),
+    ("table",[["Indikator","2025","2026"],["Meninggal dunia","542","515"],["Luka berat","87","59"]]),
+    ("p","Data keterlibatan WNA tidak dirinci dalam rilis tersebut."),
+    ("h2","Catatan untuk rental dan vila"),
+    ("p","Dengan rata-rata sekitar 25 kecelakaan per hari, memastikan tamu asing punya SIM sesuai golongan adalah perlindungan bagi tamu dan juga bagi pemilik motor. Kami mengurus SIM C dan SIM A untuk WNA dengan visa apa pun di Satlantas Polres Badung, Mengwi."),
+   ]),
+  tr=dict(
+   title="Bali'de 2026 trafik bilançosu: 9.228 kaza, ölümler 515'e düştü",
+   desc="Bali polisi 2026 yılı verilerini açıkladı: 9.228 trafik kazası (yüzde 8,6 artış), ölü sayısı 542'den 515'e, ağır yaralı sayısı 87'den 59'a geriledi.",
+   h1="Bali yolları 2026: kaza arttı, ölüm azaldı",
+   lead="Ada polisinin yıl sonu rakamları ve scooter kullananlar için anlamı.",
+   body=[
+    ("p","Bali Polis Şefi Pasma Royce, 28 Aralık'taki yıl sonu basın toplantısında 2026 trafik verilerini paylaştı: adada 9.228 kaza yaşandı, bu 2025'e göre yüzde 8,6 artış demek."),
+    ("p","Buna karşın hayatını kaybedenlerin sayısı 542'den 515'e, ağır yaralıların sayısı 87'den 59'a indi. Yabancıların payı açıklanmadı."),
+    ("h2","Scooter kullanıyorsanız"),
+    ("p","Günde ortalama 25 kaza demek bu. Kazadan sonra sigorta ilk olarak araç sınıfına uygun ehliyetiniz olup olmadığına bakar. Motosiklet sınıfı olmayan uluslararası ehliyet scooter için yetmez. Endonezya SIM C ehliyetini her vizeyle Mengwi'deki Satlantas Polres Badung'da tek seferde çıkarıyoruz. Türkçe yazabilirsiniz."),
+   ]),
+  zh=dict(
+   title="巴厘岛 2026 年交通事故 9228 起，同比增 8.6%，死亡人数下降",
+   desc="巴厘岛警方公布 2026 年全年数据：交通事故 9228 起，同比增长 8.6%；死亡 515 人（2025 年 542 人），重伤 59 人（2025 年 87 人）。",
+   h1="巴厘岛 2026 年路况：事故多了，死亡少了",
+   lead="警方年终数据，以及对骑摩托的游客意味着什么。",
+   body=[
+    ("p","12 月 28 日，巴厘岛警察局长 Pasma Royce 在年终发布会上公布：2026 年全岛共发生交通事故 9228 起，比 2025 年多 8.6%。"),
+    ("ul",["死亡：515 人（2025 年为 542 人）","重伤：59 人（2025 年为 87 人）"]),
+    ("p","警方没有公布其中外国人所占的比例。"),
+    ("h2","对骑车的你意味着什么"),
+    ("p","平均每天约 25 起事故。出了事故，保险公司首先看你有没有对应类别的驾照；中国大陆驾照又换不了国际驾照。在 Mengwi 的 Satlantas Polres Badung 可以办印尼 SIM C，任何签证都行，一次搞定。"),
+   ])),
+
  dict(slug="new-year-2027-bali-road-closures", date="2026-12-27", guide="fines",
   sources=[("Bali Post, 26.12.2026", "https://www.balipost.com/news/2026/12/26/608408/Ribuan-Polisi-Dikerahkan,Cek-Rekayasa...html"),
            ("ANTARA Bali, 27.12.2026", "https://bali.antaranews.com/berita/422570/polda-bali-petakan-titik-rawan-macet-yang-jadi-konsentrasi-warga-pada-malam-tahun-baru"),
