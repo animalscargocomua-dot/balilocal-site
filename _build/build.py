@@ -315,11 +315,13 @@ def write(path, content):
 def svc_of(lang): return V[lang]['services'][0]
 GBP_MAPS = 'https://www.google.com/maps?cid=13628499257821980070'
 GBP_REVIEW = 'https://g.page/r/CaZlJzzeJyK9EBM/review'
+TRUSTPILOT = 'https://www.trustpilot.com/review/gobalilocal.com'
 def gbp_links():
     """Our own Google Business Profile (verified 30.12.2026): listing + review link. Reviews only from real clients."""
     return (f'<a href="{GBP_MAPS}" data-out="gbp" target="_blank" rel="noopener">{tr("BaliLocal в Google Maps", "BaliLocal on Google Maps")}</a> · '
             f'<a href="{GBP_REVIEW}" data-out="gbp_review" target="_blank" rel="noopener">{tr("Оставить отзыв в Google", "Leave a Google review")}</a> '
-            f'{tr("(если вы уже получили права с нами)", "(if you already got your licence with us)")}')
+            f'{tr("(если вы уже получили права с нами)", "(if you already got your licence with us)")} · '
+            f'<a href="{TRUSTPILOT}" data-out="trustpilot" target="_blank" rel="noopener">{tr("Отзывы на Trustpilot", "Reviews on Trustpilot")}</a>')
 
 def plans_html(lang, partner_note=False):
     s = svc_of(lang); t = T[lang]
@@ -563,7 +565,7 @@ def org_ld(lang, desc):
            "address": {"@type": "PostalAddress", "streetAddress": "Jl. Canggu Padang Linjong No.47d", "addressLocality": "Canggu, Kuta Utara", "addressRegion": "Bali", "postalCode": "80351", "addressCountry": "ID"},
            "knowsLanguage": ["ru", "en"],
            "parentOrganization": {"@type": "Organization", "name": "Canggu Scooter Lessons", "sameAs": "https://www.google.com/maps?cid=9529025021105414956"},
-           "sameAs": [GBP_MAPS, "https://wa.me/" + wa, "https://t.me/" + tg, "https://www.instagram.com/gobalilocal/", "https://www.threads.com/@gobalilocal"],
+           "sameAs": [GBP_MAPS, TRUSTPILOT, "https://wa.me/" + wa, "https://t.me/" + tg, "https://www.instagram.com/gobalilocal/", "https://www.threads.com/@gobalilocal"],
            "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + wa, "availableLanguage": ["Russian", "English", "Ukrainian", "Indonesian", "Turkish", "Chinese"]}],
            "makesOffer": [{"@type": "Offer", "price": str(p1), "priceCurrency": "IDR", "itemOffered": {"@type": "Service", "name": n}} for n in ("SIM C (motorcycle licence)", "SIM A (car licence)")]}
     biz = {k: v for k, v in biz.items() if v is not None}
