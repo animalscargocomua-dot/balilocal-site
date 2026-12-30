@@ -1114,5 +1114,149 @@
   "id": "(jika SIM Anda sudah diurus bersama kami)",
   "zh": "（如果你已经通过我们拿到驾照）",
   "tr": "(ehliyetinizi bizimle aldıysanız)"
+ },
+ "рупий, цену видно до начала": {
+  "uk": "рупій, ціну видно одразу",
+  "id": "rupiah, harga terlihat di awal",
+  "tr": "rupi, fiyatı baştan görürsünüz",
+  "zh": "印尼盾起，价格事先写明"
+ },
+ "1 чат": {
+  "uk": "1 чат",
+  "id": "1 chat",
+  "tr": "1 sohbet",
+  "zh": "1 个聊天"
+ },
+ "на все услуги, WhatsApp или Telegram": {
+  "uk": "на всі послуги, WhatsApp або Telegram",
+  "id": "untuk semua layanan, WhatsApp atau Telegram",
+  "tr": "tüm hizmetler için, WhatsApp ya da Telegram",
+  "zh": "所有服务都在 WhatsApp 或 Telegram 里聊"
+ },
+ "Живём на Бали": {
+  "uk": "Живемо на Балі",
+  "id": "Kami tinggal di Bali",
+  "tr": "Bali’de yaşıyoruz",
+  "zh": "我们就住在巴厘岛"
+ },
+ "Знаем, куда идти, сколько это стоит и что недавно поменялось в правилах. Права иностранцам оформляем 6 лет.": {
+  "uk": "Знаємо, куди йти, скільки це коштує і що нещодавно змінилося в правилах. Права іноземцям оформлюємо вже 6 років.",
+  "id": "Kami tahu harus ke mana, berapa biayanya, dan aturan apa yang baru berubah. Sudah 6 tahun kami mengurus SIM untuk WNA.",
+  "tr": "Nereye gidileceğini, neyin ne kadar tuttuğunu ve kurallarda son ne değiştiğini biliyoruz. Yabancılara 6 yıldır ehliyet çıkarıyoruz.",
+  "zh": "该去哪儿办、要花多少、规定最近改了什么，我们都清楚。给外国人办驾照已经 6 年。"
+ },
+ "Документы выдаёт государство": {
+  "uk": "Документи видає держава",
+  "id": "Dokumen diterbitkan negara",
+  "tr": "Belgeleri devlet verir",
+  "zh": "证件由政府部门签发"
+ },
+ "Права печатает полиция Индонезии (POLRI), визу выдаёт иммиграция. Мы готовим бумаги и ведём вас по шагам.": {
+  "uk": "Права друкує поліція Індонезії (POLRI), візу видає імміграція. Ми готуємо папери й проводимо вас крок за кроком.",
+  "id": "SIM dicetak Polri, visa diterbitkan Imigrasi. Kami menyiapkan berkas dan mendampingi tiap langkahnya.",
+  "tr": "Ehliyeti Endonezya polisi (POLRI) basar, vizeyi göçmenlik idaresi verir. Evrakı biz hazırlar, sizi adım adım yönlendiririz.",
+  "zh": "驾照由印尼警方（POLRI）制发，签证由移民局签发。材料我们来准备，每一步都带着您走。"
+ },
+ "За права платите после получения": {
+  "uk": "За права платите після отримання",
+  "id": "Bayar SIM setelah jadi",
+  "tr": "Ehliyet ücreti teslimden sonra",
+  "zh": "驾照拿到再付款"
+ },
+ "Никакой предоплаты за права. Не выдали, значит вы ничего не платите.": {
+  "uk": "Жодної передоплати за права. Не видали, отже ви нічого не платите.",
+  "id": "Tidak ada uang muka untuk SIM. Kalau SIM tidak terbit, Anda tidak membayar apa pun.",
+  "tr": "Ehliyet için ön ödeme yok. Ehliyet çıkmazsa hiçbir şey ödemezsiniz.",
+  "zh": "办驾照不收定金。没办下来，您一分钱都不用付。"
+ },
+ "Цена известна заранее": {
+  "uk": "Ціна відома заздалегідь",
+  "id": "Harga jelas sejak awal",
+  "tr": "Fiyat baştan belli",
+  "zh": "价格提前讲清楚"
+ },
+ "Итоговая цена есть на сайте. У визы рядом расклад: наша работа и госсбор.": {
+  "uk": "Підсумкова ціна є на сайті. Біля візи розписано окремо: наша робота і держзбір.",
+  "id": "Harga akhir tertera di situs. Untuk visa, rinciannya ada di sebelahnya: jasa kami dan PNBP.",
+  "tr": "Toplam fiyat sitede yazıyor. Vizede yanında dökümü var: bizim ücretimiz ve devlet harcı.",
+  "zh": "网站上写的就是总价。签证价格旁边还列出了明细：我们的服务费和政府规费。"
+ },
+ "Проверенные исполнители": {
+  "uk": "Перевірені виконавці",
+  "id": "Pelaksana yang tepercaya",
+  "tr": "İşini bilen ekipler",
+  "zh": "靠谱的执行团队"
+ },
+ "Уроки ведёт инструктор один на один, полёты выполняют операторы с собственными вертолётами и лицензированными пилотами.": {
+  "uk": "Уроки веде інструктор сам на сам, польоти виконують оператори з власними гелікоптерами та ліцензованими пілотами.",
+  "id": "Les motor privat satu instruktur satu murid. Penerbangan dilayani operator dengan helikopter sendiri dan pilot berlisensi.",
+  "tr": "Dersler eğitmenle birebir. Uçuşları kendi helikopteri ve lisanslı pilotları olan operatörler yapar.",
+  "zh": "摩托车课是教练一对一授课；直升机由自有机队、持证飞行员的运营方执飞。"
+ },
+ "Права, виза, урок или полёт: всё в один WhatsApp или Telegram.": {
+  "uk": "Права, віза, урок чи політ: усе в один WhatsApp або Telegram.",
+  "id": "SIM, visa, les atau terbang: semuanya lewat satu WhatsApp atau Telegram.",
+  "tr": "Ehliyet, vize, ders ya da uçuş: hepsi tek bir WhatsApp veya Telegram sohbetinde.",
+  "zh": "驾照、签证、上课还是坐直升机，都在同一个 WhatsApp 或 Telegram 里说。"
+ },
+ "Права, визу, урок на скутере, полёт или день на Нуса-Пениде.": {
+  "uk": "Права, візу, урок на скутері, політ або день на Нуса-Пеніді.",
+  "id": "SIM, visa, les motor, terbang helikopter atau sehari di Nusa Penida.",
+  "tr": "Ehliyet, vize, scooter dersi, uçuş ya da Nusa Penida’da bir gün.",
+  "zh": "驾照、签证、摩托车课、直升机，或者去珀尼达岛玩一天。"
+ },
+ "Запись в полицию, заявка на визу, время урока или бронь полёта. Детали присылаем в чат.": {
+  "uk": "Запис у поліцію, заявка на візу, час уроку чи бронь польоту. Деталі надсилаємо в чат.",
+  "id": "Jadwal di Polres, pengajuan visa, jam les atau booking penerbangan. Detailnya kami kirim lewat chat.",
+  "tr": "Emniyet randevusu, vize başvurusu, ders saati ya da uçuş rezervasyonu. Ayrıntıları sohbetten göndeririz.",
+  "zh": "警局预约、签证申请、上课时间或航班预订，细节都发到聊天里。"
+ },
+ "Платите, как договорились": {
+  "uk": "Платите, як домовилися",
+  "id": "Bayar sesuai kesepakatan",
+  "tr": "Anlaştığımız gibi ödersiniz",
+  "zh": "按约定付款"
+ },
+ "За права только после получения. Как платить за другие услуги, говорим в чате до начала.": {
+  "uk": "За права тільки після отримання. Як платити за інші послуги, кажемо в чаті до початку.",
+  "id": "SIM dibayar setelah jadi. Cara bayar layanan lain kami sampaikan di chat sebelum mulai.",
+  "tr": "Ehliyette ödeme yalnızca teslimden sonra. Diğer hizmetlerde nasıl ödeneceğini başlamadan sohbette söyleriz.",
+  "zh": "驾照拿到后才付款；其他服务怎么付，开始之前会在聊天里说清楚。"
+ },
+ "Права, туристическая виза и продление, уроки на скутере, полёт на вертолёте и Нуса-Пенида без экскурсии. Пишете в один чат, дальше всё на нас.": {
+  "uk": "Права, туристична віза та її продовження, уроки на скутері, політ на гелікоптері й Нуса-Пеніда без екскурсії. Пишете в один чат, далі все на нас.",
+  "id": "SIM, visa turis dan perpanjangannya, les motor, terbang helikopter, dan Nusa Penida tanpa ikut tur. Cukup satu chat, sisanya kami urus.",
+  "tr": "Ehliyet, turist vizesi ve uzatması, scooter dersi, helikopter uçuşu ve tura katılmadan Nusa Penida. Tek bir sohbet yeter, gerisini biz hallederiz.",
+  "zh": "驾照、旅游签证和续签、摩托车课、直升机观光，还有不跟团的珀尼达岛。发一条消息，剩下的交给我们。"
+ },
+ "Сколько стоит <b>коротко</b>": {
+  "uk": "Скільки коштує <b>коротко</b>",
+  "id": "Harga <b>singkatnya</b>",
+  "tr": "Kısaca <b>fiyatlar</b>",
+  "zh": "价格<b>一览</b>"
+ },
+ "Итоговые цены. Подробности, что входит и как всё проходит, на странице каждой услуги.": {
+  "uk": "Підсумкові ціни. Що входить і як усе відбувається, дивіться на сторінці кожної послуги.",
+  "id": "Harga akhir. Apa saja yang termasuk dan bagaimana prosesnya ada di halaman tiap layanan.",
+  "tr": "Toplam fiyatlar. Neyin dahil olduğu ve sürecin nasıl işlediği her hizmetin kendi sayfasında.",
+  "zh": "都是总价。包含什么、流程怎么走，请看各项服务的页面。"
+ },
+ "Перед поездкой <b>на Бали</b>": {
+  "uk": "Перед поїздкою <b>на Балі</b>",
+  "id": "Sebelum <b>berangkat</b>",
+  "tr": "Bali’ye <b>gitmeden önce</b>",
+  "zh": "出发去巴厘岛<b>之前</b>"
+ },
+ "BaliLocal: услуги на Бали — права, визы, уроки на скутере, вертолёт": {
+  "uk": "BaliLocal: послуги на Балі — права, візи, уроки на скутері, гелікоптер",
+  "id": "BaliLocal: Layanan di Bali — SIM WNA, Visa, Les Motor, Helikopter",
+  "tr": "BaliLocal: Bali’de Ehliyet, Vize, Scooter Dersi ve Helikopter Turu",
+  "zh": "BaliLocal 巴厘岛本地服务：驾照、签证、摩托车课、直升机"
+ },
+ "Местные услуги на Бали для туристов и экспатов: права SIM C и SIM A (§P1§ рупий, оплата после получения), туристическая виза и продление, уроки вождения скутера, полёты на вертолёте, снорклинг с мантами на Нуса-Пениде.": {
+  "uk": "Місцеві послуги на Балі для туристів і експатів: права SIM C і SIM A (§P1§ рупій, оплата після отримання), туристична віза та продовження, уроки їзди на скутері, польоти на гелікоптері, снорклінг із мантами на Нуса-Пеніді.",
+  "id": "Layanan lokal di Bali untuk WNA: SIM C dan SIM A (Rp§P1§, bayar setelah jadi), visa turis dan perpanjangan, les motor matic, terbang helikopter, dan snorkeling manta di Nusa Penida.",
+  "tr": "Bali’ye gelen ve Bali’de yaşayanlar için: Endonezya ehliyeti SIM C ve SIM A (§P1§ rupi, ödeme teslimden sonra), turist vizesi ve uzatma, birebir scooter dersi, helikopter turları ve Nusa Penida’da manta şnorkeli.",
+  "zh": "为来巴厘岛旅行和长住的人服务：印尼驾照 SIM C / SIM A（每类 §P1§ 印尼盾，拿证后付款）、旅游签证和续签、一对一摩托车课、直升机观光，以及珀尼达岛蝠鲼浮潜。"
  }
 }
