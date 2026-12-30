@@ -593,3 +593,10 @@ html:lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap
 
 /* wide tables scroll inside the article, not the whole page */
 .split>*{min-width:0}
+
+/* FAQ page: one block per service */
+.faq-page{max-width:860px}
+.faq-sec{scroll-margin-top:100px}
+.faq-sec+.faq-sec{margin-top:44px}
+.faq-sec h2{font-size:clamp(23px,2.6vw,34px);margin-bottom:16px}
+.faq-sec>p{margin:14px 0 0}
