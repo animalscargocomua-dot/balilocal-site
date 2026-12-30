@@ -10,6 +10,7 @@ import news_content as NC
 import lessons_content as LC
 import visa_content as VC
 import penida_content as NP
+import helicopter_content as HC
 from details import DETAILS, PRIVACY
 
 DOMAIN = 'https://gobalilocal.com'
@@ -205,7 +206,7 @@ def page_chat(lang, key, sm=False, svc=None, code='x'):
     if svc is None:
         if key in ('lessons', 'visa', 'visaext'): svc, code = svc_by_id(lang, key)['title'], key
         elif key == 'visas': svc, code = re.sub('<[^>]+>', '', VC.H[lang]['h1']), 'visas'
-        elif key not in ('prava', 'faq', 'news', 'guide'): svc = '*'
+        elif key not in ('prava', 'news', 'guide'): svc = '*'
     return chat_buttons(lang, svc=svc, code=code, sm=sm, payload=f'{code}_{lang}' if code != 'x' else f'home_x_{lang}' if svc == '*' else None)
 def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_img='/assets/photos/traffic-1200.jpg', chat=None):
     """chat = (service title, code) when the page is about one service but its key does not say which."""
@@ -870,16 +871,36 @@ def about(lang):
     write(url('about', lang), page(lang, 'about', url('about', lang), tr('О нас — BaliLocal', 'About BaliLocal: 6 Years of Licences in Bali'),
           tr('BaliLocal 6 лет оформляет водительские права иностранцам на Бали. Как мы работаем.', 'Who we are, how we work and why you pay only after your Bali licence is issued.'), body, crumbs=crumbs))
 
+# Which ready answers of each service go to the common FAQ page (indexes in the service's own list; the full list stays on its page)
+FAQ_PICK = {'visa': {'en': (0, 2), 'ru': (0, 3), 'uk': (0, 1), 'id': (0, 3), 'tr': (0, 1), 'zh': (0, 1)},
+            'visaext': {'tr': (0, 2, 3)}, 'helicopter': (0, 1, 2, 4, 7)}
+def faq_sections(lang):
+    """FAQ page: (card, questions) per service, licence first. Texts come from the services' own pages, nothing is written here."""
+    qa = lambda pairs: [dict(q=q, a=a) for q, a in pairs]
+    pick = lambda sid, d: [x for i, x in enumerate((svc_by_id(lang, sid) or {}).get('faq', [])) if i in FAQ_PICK[sid].get(lang, d)]
+    out = []
+    for x in sorted(portal_items(lang), key=lambda x: TILE_ORDER.index(x['id']) if x['id'] in TILE_ORDER else 99):
+        if x['id'] == 'visas': fs = qa(VC.H[lang]['faq']) + pick('visa', (0, 1)) + pick('visaext', (0, 1, 2))
+        elif x['id'] == 'penida': fs = qa(NP.P[lang]['faq'])
+        elif x['id'] == 'helicopter': fs = qa([getattr(HC, lang.upper())['faq']['qa'][i] for i in FAQ_PICK['helicopter']])
+        else: fs = list(x.get('faq') or [])
+        if fs: out.append((x, fs))
+    return out
+
 def faq(lang):
-    ru = lang == 'ru'; t = T[lang]; s = svc_of(lang)
+    t = T[lang]; secs = faq_sections(lang)
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['faq'], url('faq', lang))]
+    tiles = ''.join(f'<a href="#{esc(x["id"])}">{esc(x.get("nav") or x["title"])}</a>' for x, _ in secs)
+    parts = ''.join(f'<div class="faq-sec" id="{esc(x["id"])}"><h2>{esc(x["title"])}</h2>{faq_html(lang, fs)}'
+                    + (f'<div class="btns" style="margin-top:14px">{sec_wa(lang, "penida")}</div>' if x['id'] == 'penida' else '')  # the island has its own WhatsApp
+                    + (f'<p><a class="link arrow" href="{esc(svc_href(lang, x))}"' + '>' + f'{tr("Подробнее об услуге", "More about this service")}</a></p>' if svc_href(lang, x) else '') + '</div>' for x, fs in secs)
     body = f'''
-<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Частые вопросы о правах на Бали", "Bali driving licence FAQ for foreigners")}</h1>
-<p class="lead" data-enter="2">{tr("Если ответа нет, напишите нам. Ответим в чате.", "Not covered here? Ask us in chat.")}</p></div></section>
-<section class="sec tight"><div class="wrap faq-grid"><div></div>{faq_html(lang, s["faq"])}</div></section>
-{cta_html(lang)}'''
-    write(url('faq', lang), page(lang, 'faq', url('faq', lang), tr('Вопросы о правах на Бали — BaliLocal', 'Bali Driving Licence FAQ: IDP, Tourist Visa, Price | BaliLocal'),
-          tr('Ответы на частые вопросы: законно ли, нужен ли экзамен, как платить, сколько действуют права, где они работают.', 'Does an IDP cover scooters? Can I apply on a tourist visa? When do I pay? Straight answers.'), body, ld=[faq_ld(s['faq'])], crumbs=crumbs))
+<section class="phead"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{tr("Вопросы о правах, визах и других услугах на Бали", "Bali FAQ: driving licence, visas and more")}</h1>
+<p class="lead" data-enter="2">{tr("Если ответа нет, напишите нам. Ответим в чате.", "Not covered here? Ask us in chat.")}</p><nav class="htiles" style="margin:18px 0 0" aria-label="{esc(t["services"])}">{tiles}</nav></div></section>
+<section class="sec tight"><div class="wrap faq-page">{parts}</div></section>
+{cta_html(lang, general=True)}'''
+    write(url('faq', lang), page(lang, 'faq', url('faq', lang), tr('Вопросы о правах, визах и услугах на Бали | BaliLocal', 'Bali FAQ: Driving Licence, Visa, Scooter Lessons | BaliLocal'),
+          tr('Ответы на частые вопросы: права на Бали и экзамен, туристическая виза и продление, уроки на скутере, полёты на вертолёте, Нуса-Пенида.', 'Does an IDP cover scooters? Can I get a licence on a tourist visa? How do visa extensions, scooter lessons, helicopter flights and Nusa Penida work? Straight answers.'), body, ld=[faq_ld([q for _, fs in secs for q in fs])], crumbs=crumbs))
 
 def contact(lang):
     ru = lang == 'ru'; t = T[lang]
@@ -1060,7 +1081,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261230v2'
+VERSION = '20261230v3'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

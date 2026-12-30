@@ -449,29 +449,11 @@
   "zh": "BaliLocal 是谁、怎么工作，以及为什么我们坚持先拿证后付款。",
   "tr": "BaliLocal kimdir, nasıl çalışır ve neden parayı ancak ehliyet çıktıktan sonra alır."
  },
- "Частые вопросы о правах на Бали": {
-  "uk": "Права на Балі: відповіді на часті питання",
-  "id": "Tanya jawab SIM WNA di Bali",
-  "zh": "巴厘岛驾照：中国游客常问的问题",
-  "tr": "Bali’de ehliyet: Türklerin en çok sorduğu sorular"
- },
  "Если ответа нет, напишите нам. Ответим в чате.": {
   "uk": "Не знайшли відповідь? Напишіть у чат.",
   "id": "Tidak menemukan jawaban? Tanyakan lewat chat.",
   "zh": "没找到答案？直接发消息问我们。",
   "tr": "Aradığınız cevap yoksa bize yazın."
- },
- "Вопросы о правах на Бали — BaliLocal": {
-  "uk": "Права на Балі: питання й відповіді | BaliLocal",
-  "id": "FAQ SIM WNA Bali: Syarat, Biaya, Masa Berlaku | BaliLocal",
-  "zh": "巴厘岛驾照常见问题：中国驾照、签证、费用 | BaliLocal",
-  "tr": "Bali’de Türk Ehliyeti, Vize ve Fiyat: Sorular | BaliLocal"
- },
- "Ответы на частые вопросы: законно ли, нужен ли экзамен, как платить, сколько действуют права, где они работают.": {
-  "uk": "Чи діють українські права на Балі, чи потрібен іспит, як платити і де ще діє індонезійський SIM.",
-  "id": "Syarat SIM untuk WNA, biaya, perlu ujian atau tidak, masa berlaku dan negara yang mengakui SIM Indonesia.",
-  "zh": "中国驾照在巴厘岛有效吗？旅游签能办吗？要考试吗？什么时候付款？一次说清。",
-  "tr": "Türk ehliyeti Bali’de geçer mi, vizesiz girişle ehliyet alınır mı, sınav var mı, ne zaman ödenir? Net cevaplar."
  },
  "Контакты": {
   "uk": "Контакти",
@@ -1264,5 +1246,29 @@
   "id": "Indonesia, Inggris, Rusia, Ukraina, Turki, Mandarin",
   "tr": "Türkçe, İngilizce, Rusça, Ukraynaca, Endonezce, Çince",
   "zh": "中文、英语、俄语、乌克兰语、印尼语、土耳其语"
+ },
+ "Подробнее об услуге": {
+  "uk": "Докладніше про послугу",
+  "id": "Selengkapnya tentang layanan ini",
+  "tr": "Bu hizmetin ayrıntıları",
+  "zh": "查看这项服务"
+ },
+ "Вопросы о правах, визах и других услугах на Бали": {
+  "uk": "Права, візи та інші послуги на Балі: питання й відповіді",
+  "id": "Tanya jawab SIM WNA, visa, dan layanan lain di Bali",
+  "tr": "Bali’de ehliyet, vize ve diğer hizmetler: en çok sorulanlar",
+  "zh": "巴厘岛驾照、签证和其他服务：常见问题"
+ },
+ "Вопросы о правах, визах и услугах на Бали | BaliLocal": {
+  "uk": "Права, візи й послуги на Балі: питання й відповіді | BaliLocal",
+  "id": "FAQ Bali: SIM WNA, Visa, Les Motor | BaliLocal",
+  "tr": "Bali’de Ehliyet, Vize ve Scooter Dersi: Sorular | BaliLocal",
+  "zh": "巴厘岛常见问题：驾照、签证、摩托车课 | BaliLocal"
+ },
+ "Ответы на частые вопросы: права на Бали и экзамен, туристическая виза и продление, уроки на скутере, полёты на вертолёте, Нуса-Пенида.": {
+  "uk": "Чи діють українські права на Балі, як продовжити візу, скільки уроків на скутері треба, що з польотами в негоду і чи побачите мант на Нуса-Пеніді.",
+  "id": "Syarat SIM untuk WNA, isi biaya visa dan perpanjangannya, les motor, penerbangan helikopter saat cuaca buruk, serta snorkeling di Nusa Penida.",
+  "tr": "Türk ehliyeti Bali’de geçer mi, vizesiz giriş uzar mı, kaç scooter dersi yeter, helikopter uçuşu ve Nusa Penida nasıl işliyor? Net cevaplar.",
+  "zh": "中国驾照在巴厘岛有效吗？签证怎么延期？摩托车课要上几节？直升机遇到下雨怎么办？佩尼达岛怎么玩？一次说清。"
  }
 }
