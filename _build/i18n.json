@@ -1096,5 +1096,23 @@
   "id": "di kantor polisi, bukan di kantor kami:",
   "zh": "在警局，而不是我们办公室：",
   "tr": "emniyette, bizim ofiste değil:"
+ },
+ "BaliLocal в Google Maps": {
+  "uk": "BaliLocal у Google Maps",
+  "id": "BaliLocal di Google Maps",
+  "zh": "BaliLocal 的 Google 地图页面",
+  "tr": "Google Haritalar’da BaliLocal"
+ },
+ "Оставить отзыв в Google": {
+  "uk": "Залишити відгук у Google",
+  "id": "Tulis ulasan di Google",
+  "zh": "在 Google 上写评价",
+  "tr": "Google’da yorum bırakın"
+ },
+ "(если вы уже получили права с нами)": {
+  "uk": "(якщо ви вже отримали права з нами)",
+  "id": "(jika SIM Anda sudah diurus bersama kami)",
+  "zh": "（如果你已经通过我们拿到驾照）",
+  "tr": "(ehliyetinizi bizimle aldıysanız)"
  }
 }

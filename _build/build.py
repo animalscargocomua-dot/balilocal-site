@@ -304,6 +304,14 @@ def write(path, content):
 
 # ---------- blocks ----------
 def svc_of(lang): return V[lang]['services'][0]
+GBP_MAPS = 'https://www.google.com/maps?cid=13628499257821980070'
+GBP_REVIEW = 'https://g.page/r/CaZlJzzeJyK9EBM/review'
+def gbp_links():
+    """Our own Google Business Profile (verified 30.12.2026): listing + review link. Reviews only from real clients."""
+    return (f'<a href="{GBP_MAPS}" data-out="gbp" target="_blank" rel="noopener">{tr("BaliLocal в Google Maps", "BaliLocal on Google Maps")}</a> · '
+            f'<a href="{GBP_REVIEW}" data-out="gbp_review" target="_blank" rel="noopener">{tr("Оставить отзыв в Google", "Leave a Google review")}</a> '
+            f'{tr("(если вы уже получили права с нами)", "(if you already got your licence with us)")}')
+
 def plans_html(lang, partner_note=False):
     s = svc_of(lang); t = T[lang]
     rows = ''
@@ -317,7 +325,7 @@ def plans_html(lang, partner_note=False):
     fee = tr('Сама государственная пошлина за новые права — 100 000 IDR за SIM C и 120 000 IDR за SIM A. Остальное — медосмотр, психотест и наша работа: запись, документы, сопровождение и перевод. Пошлина по', 'The government fee itself is IDR 100,000 for a new SIM C and IDR 120,000 for a new SIM A. The rest covers the medical check, psych test and our work: booking, paperwork, escort and translation. Fee source:')
     fee += ' <a href="https://www.peraturan.go.id/files/pp76-2020bt.pdf" target="_blank" rel="noopener">PP 76/2020</a> (' + tr('проверено 20.12.2026', 'checked 20 Dec 2026') + ').'
     partner = tr('BaliLocal — проект школы вождения Canggu Scooter Lessons: права оформляет та же команда, что учит ездить на скутере. У школы 5,0 в Google по 1 289 отзывам (на 26.12.2026). Их оставляют ученики школы, и они об уроках, а не о правах.', 'BaliLocal is run by the riding school Canggu Scooter Lessons: the people who teach you to ride are the people who take you for your licence. The school holds 5.0 on Google from 1,289 reviews (26 Dec 2026). Those reviews come from its students and are about lessons, not licences.') + ' <a href="https://www.google.com/maps?cid=9529025021105414956" data-out="school_reviews" target="_blank" rel="noopener">' + tr('Отзывы школы в Google', 'See the school’s Google reviews') + '</a>.'
-    return f'<div class="plans">{rows}</div><p class="incl">{incl}</p><p class="incl">{fee}</p>' + (f'<p class="incl">{partner}</p>' if partner_note else '')
+    return f'<div class="plans">{rows}</div><p class="incl">{incl}</p><p class="incl">{fee}</p>' + (f'<p class="incl">{partner}</p><p class="incl">{gbp_links()}</p>' if partner_note else '')
 
 def steps_html(lang, s=None):
     return '<ol class="steps">' + ''.join(f'<li data-reveal><h3>{esc(st["title"])}</h3><p>{esc(st["text"])}</p></li>' for st in (s or svc_of(lang))['steps']) + '</ol>'
@@ -519,7 +527,7 @@ def org_ld(lang, desc):
            "address": {"@type": "PostalAddress", "streetAddress": "Jl. Canggu Padang Linjong No.47d", "addressLocality": "Canggu, Kuta Utara", "addressRegion": "Bali", "postalCode": "80351", "addressCountry": "ID"},
            "knowsLanguage": ["ru", "en"],
            "parentOrganization": {"@type": "Organization", "name": "Canggu Scooter Lessons", "sameAs": "https://www.google.com/maps?cid=9529025021105414956"},
-           "sameAs": ["https://wa.me/" + wa, "https://t.me/" + tg, "https://www.instagram.com/gobalilocal/", "https://www.threads.com/@gobalilocal"],
+           "sameAs": [GBP_MAPS, "https://wa.me/" + wa, "https://t.me/" + tg, "https://www.instagram.com/gobalilocal/", "https://www.threads.com/@gobalilocal"],
            "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + wa, "availableLanguage": ["Russian", "English", "Ukrainian", "Indonesian", "Turkish", "Chinese"]}],
            "makesOffer": [{"@type": "Offer", "price": str(p1), "priceCurrency": "IDR", "itemOffered": {"@type": "Service", "name": n}} for n in ("SIM C (motorcycle licence)", "SIM A (car licence)")]}
     biz = {k: v for k, v in biz.items() if v is not None}
@@ -845,6 +853,7 @@ def contact(lang):
 <section class="sec tight" id="chat"><div class="wrap split">
 <div data-reveal><div class="btns" style="margin-bottom:40px">{chat_buttons(lang)}</div>{f'<p style="margin:-24px 0 32px">Email: <a href="mailto:{esc(S["ru"]["email"])}">{esc(S["ru"]["email"])}</a></p>' if S["ru"].get("email") else ""}
 <ul class="checks"><li><b>{tr("Наш офис", "Our office")}</b> — <a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Canggu+Padang+Linjong+No.47d,+Canggu,+Badung,+Bali" target="_blank" rel="noopener">Jl. Canggu Padang Linjong No.47d, Canggu, Kuta Utara, Badung, Bali 80351</a>. {tr("Напишите заранее, и скажем, когда вас ждать.", "Message us first and we’ll tell you when to come by.")}</li>
+<li><b>Google Maps</b> — {gbp_links()}</li>
 <li><b>{tr("Где выдают права", "Where the licence is issued")}</b> — {tr("в полиции, не у нас в офисе:", "at the police, not at our office:")} Satpas Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</li>
 <li><b>{tr("Когда", "When")}</b> — {tr("в полицию едем в будни к 10:00 и в субботу к 9:00, день выбираем вместе", "we go to the station on weekdays at 10:00 and on Saturdays at 9:00, you pick the day")}</li>
 <li><b>{tr("Как добраться", "Getting there")}</b> — {tr("если неудобно ехать самому, вызовем такси на мопеде или на машине", "if it's hard to get there, we'll call you a bike or car taxi")}</li>

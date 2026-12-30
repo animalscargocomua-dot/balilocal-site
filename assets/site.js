@@ -106,6 +106,18 @@
   }, true);
 })();
 
+// Analytics: clicks on our own Google Maps listing / review link -> GA4 "gbp_click" / "gbp_review_click"
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-out="gbp"], a[data-out="gbp_review"]');
+    if (!a) return;
+    var name = a.getAttribute('data-out') === 'gbp' ? 'gbp_click' : 'gbp_review_click';
+    var ev = { page_path: location.pathname, page_lang: document.documentElement.lang, transport_type: 'beacon' };
+    if (window.gtag) window.gtag('event', name, ev);
+    if (window.clarity) window.clarity('event', name);
+  }, true);
+})();
+
 // Remember a language the visitor picked by hand, so auto-language never overrides it
 (function () {
   document.querySelectorAll('.lang a[hreflang]').forEach(function (a) {
