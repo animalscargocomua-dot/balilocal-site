@@ -645,7 +645,7 @@ def lessons(lang):
 
 <section class="sec tight" id="price"><div class="wrap">
 <div class="shead" data-reveal><h2>{c["price_h"]}</h2><p>{esc(c["price_p"])}</p></div>
-<div class="plans">{rows}{combo}</div><p class="incl">{esc(c["any"])}</p><p class="incl">{esc(c["bike"])}</p>
+<div class="plans">{rows}{combo}</div><p class="incl">{esc(c["any"])}</p><p class="incl">{esc(c["bike"])} {esc(c["lang"])}</p>
 </div></section>
 
 <section class="sec tight"><div class="wrap">
@@ -858,7 +858,7 @@ def about(lang):
 <p>{tr("Мы записываем вас в полицию Бадунга (Менгви), готовим документы, едем вместе и переводим. Права выдаёт полиция Индонезии, а мы делаем так, чтобы на это ушло одно утро, а не неделя.", "The police issue the licence. Our part is everything around it: the booking, the forms, the right windows in the right order, and translation, so a process that can eat a week fits into one morning.")}</p>
 <p>{tr('За BaliLocal стоит школа вождения Canggu Scooter Lessons. Мы учим иностранцев ездить на скутере и делаем им индонезийские права, одной командой.', 'Behind BaliLocal is Canggu Scooter Lessons, a riding school in Canggu. One team teaches foreigners to ride and gets them their Indonesian licence.')} <a href="https://www.google.com/maps?cid=9529025021105414956" data-out="school_reviews" target="_blank" rel="noopener">{tr('Отзывы школы в Google', 'See the school’s Google reviews')}</a>.</p>
 <h2>{tr("Как мы работаем", "How we work")}</h2>
-<ul><li>{tr("Платите только после того, как права у вас в руках.", "You pay only once the licence is in your hands.")}</li><li>{tr("Называем цену сразу и без доплат на месте.", "We name the price upfront, no extras on the day.")}</li><li>{tr("Переписываемся на вашем языке, на месте говорим по-русски и по-английски.", "We chat in your language; on the day we speak English and Russian.")}</li><li>{tr("Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.", "We don't promise what we can't do, and we say so when something depends on the police.")}</li></ul>
+<ul><li>{tr("Платите только после того, как права у вас в руках.", "You pay only once the licence is in your hands.")}</li><li>{tr("Называем цену сразу и без доплат на месте.", "We name the price upfront, no extras on the day.")}</li><li>{tr("Переписываемся на вашем языке. В полиции говорим с вами по-русски и по-английски, уроки вождения идут на английском.", "We chat in your language. At the police we speak English and Russian; riding lessons are in English.")}</li><li>{tr("Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.", "We don't promise what we can't do, and we say so when something depends on the police.")}</li></ul>
 <h2>{t["services"]}</h2>
 <p>{" · ".join(f'<a href="{esc(svc_href(lang, x) or url("services", lang))}">{esc(x.get("nav") or x["title"])}</a>' for x in portal_items(lang))}</p>
 <h2>{tr("Что дальше", "What’s next")}</h2>
@@ -915,7 +915,7 @@ def contact(lang):
 <li><b>{tr("Где выдают права", "Where the licence is issued")}</b> — {tr("в полиции, не у нас в офисе:", "at the police, not at our office:")} Satpas Polres Badung, Jl. Raya Mengwi, Mengwitani, Mengwi, Badung</li>
 <li><b>{tr("Когда", "When")}</b> — {tr("в полицию едем в будни к 10:00 и в субботу к 9:00, день выбираем вместе", "we go to the station on weekdays at 10:00 and on Saturdays at 9:00, you pick the day")}</li>
 <li><b>{tr("Как добраться", "Getting there")}</b> — {tr("если неудобно ехать самому, вызовем такси на мопеде или на машине", "if it's hard to get there, we'll call you a bike or car taxi")}</li>
-<li><b>{tr("Языки", "Languages")}</b> — {tr("русский, английский, украинский, индонезийский, турецкий, китайский", "Russian, English, Ukrainian, Indonesian, Turkish, Chinese")}</li></ul></div>
+<li><b>{tr("Языки в чате", "Languages in chat")}</b> — {tr("русский, английский, украинский, индонезийский, турецкий, китайский", "Russian, English, Ukrainian, Indonesian, Turkish, Chinese")}</li></ul></div>
 <div data-reveal>{picture("beach" if have("beach") else "temple", lang, "photo")}</div>
 </div></section>'''
     write(url('contact', lang), page(lang, 'contact', url('contact', lang), tr('Контакты — BaliLocal', 'Contact BaliLocal: WhatsApp & Telegram'),

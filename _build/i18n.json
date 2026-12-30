@@ -413,11 +413,11 @@
   "zh": "价格事先讲清，当天不加价。",
   "tr": "Fiyatı baştan söyleriz, o gün üstüne bir şey eklenmez."
  },
- "Переписываемся на вашем языке, на месте говорим по-русски и по-английски.": {
-  "uk": "Листуємося вашою мовою, на місці говоримо англійською та російською.",
-  "id": "Kami chat dalam bahasa Anda; di lokasi kami berbicara bahasa Inggris dan Rusia.",
-  "zh": "用您的语言沟通，现场说英语和俄语。",
-  "tr": "Sizin dilinizde yazışıyoruz; yerinde İngilizce ve Rusça konuşuyoruz."
+ "Переписываемся на вашем языке. В полиции говорим с вами по-русски и по-английски, уроки вождения идут на английском.": {
+  "uk": "Листуємося вашою мовою. У поліції говоримо з вами англійською та російською, уроки їзди проходять англійською.",
+  "id": "Kami chat dalam bahasa Anda. Di kantor polisi kami berbicara bahasa Inggris dan Rusia; les motor diberikan dalam bahasa Inggris.",
+  "zh": "用您的语言沟通。在警局我们说英语和俄语，骑车课用英语授课。",
+  "tr": "Sizin dilinizde yazışıyoruz. Emniyette İngilizce ve Rusça konuşuyoruz; sürüş dersleri İngilizce."
  },
  "Не обещаем того, чего не можем сделать, и честно говорим, когда что-то зависит от полиции.": {
   "uk": "Не обіцяємо того, чого не можемо зробити, і чесно кажемо, коли щось залежить від поліції.",
@@ -484,12 +484,6 @@
   "id": "jika sulit berangkat sendiri, kami pesankan ojek atau taksi mobil",
   "zh": "不方便自己过去，我们帮你叫摩托车或汽车",
   "tr": "gelmek zor olursa motosiklet taksi ya da araba çağırırız"
- },
- "Языки": {
-  "uk": "Мови",
-  "id": "Bahasa",
-  "zh": "沟通语言",
-  "tr": "Diller"
  },
  "русский, английский": {
   "uk": "російська, англійська, українська, індонезійська, турецька, китайська",
@@ -1270,5 +1264,11 @@
   "id": "Syarat SIM untuk WNA, isi biaya visa dan perpanjangannya, les motor, penerbangan helikopter saat cuaca buruk, serta snorkeling di Nusa Penida.",
   "tr": "Türk ehliyeti Bali’de geçer mi, vizesiz giriş uzar mı, kaç scooter dersi yeter, helikopter uçuşu ve Nusa Penida nasıl işliyor? Net cevaplar.",
   "zh": "中国驾照在巴厘岛有效吗？签证怎么延期？摩托车课要上几节？直升机遇到下雨怎么办？佩尼达岛怎么玩？一次说清。"
+ },
+ "Языки в чате": {
+  "uk": "Мови в чаті",
+  "id": "Bahasa di chat",
+  "tr": "Sohbet dilleri",
+  "zh": "聊天语言"
  }
 }

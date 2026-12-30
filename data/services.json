@@ -333,6 +333,10 @@
           {
             "q": "После уроков дают права?",
             "a": "Нет, права выдаёт полиция, это отдельная услуга. Их мы тоже оформляем."
+          },
+          {
+            "q": "На каком языке проходит урок?",
+            "a": "На английском: инструктор по-русски не говорит. В чате до урока отвечаем на вашем языке."
           }
         ]
       },
@@ -943,6 +947,10 @@
           {
             "q": "Do I get a licence after the course?",
             "a": "No, lessons and the licence are separate. The SIM C is issued by the police, and we can arrange that too."
+          },
+          {
+            "q": "What language are the lessons in?",
+            "a": "English. Your instructor speaks English, both in the lot and over the intercom. Before the lesson you can write to us in your own language."
           }
         ]
       },
@@ -1553,6 +1561,10 @@
           {
             "q": "Чи отримаю я права після курсу?",
             "a": "Ні. Права видає поліція, оформлення йде окремо. З ним теж допоможемо."
+          },
+          {
+            "q": "Якою мовою говорить інструктор?",
+            "a": "Англійською, інших мов на занятті немає. Домовитися про день і поставити запитання можна в чаті вашою мовою."
           }
         ]
       },
@@ -2159,6 +2171,10 @@
           {
             "q": "Apakah les ini termasuk SIM?",
             "a": "Tidak. SIM diterbitkan oleh kepolisian dan diurus terpisah. Kami juga melayani pengurusan SIM C untuk WNA."
+          },
+          {
+            "q": "Les diberikan dalam bahasa apa?",
+            "a": "Dalam bahasa Inggris. Untuk tanya jadwal lewat chat, Anda bisa menulis dalam bahasa Anda sendiri."
           }
         ]
       },
@@ -2790,6 +2806,10 @@
           {
             "q": "Dersin sonunda ehliyet veriyor musunuz?",
             "a": "Hayır, ikisi ayrı. SIM C’yi polis verir, onu da ayrıca ayarlayabiliriz."
+          },
+          {
+            "q": "Ders hangi dilde yapılıyor?",
+            "a": "İngilizce. Eğitmen Türkçe bilmiyor. Ders öncesi sorularınızı ise sohbette Türkçe yazabilirsiniz, sizin dilinizde yanıt veririz."
           }
         ]
       },
@@ -3392,6 +3412,10 @@
           {
             "q": "上完课会发驾照吗？",
             "a": "不会，学车和驾照是两件事。SIM C 由警方签发，我们可以另外帮你办理。"
+          },
+          {
+            "q": "教练说中文吗？",
+            "a": "不说，上课用英语。预约和课前的问题可以在聊天里用中文问，我们用中文回复。"
           }
         ]
       },
