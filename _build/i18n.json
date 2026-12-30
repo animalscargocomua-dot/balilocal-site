@@ -1270,5 +1270,11 @@
   "id": "Bahasa di chat",
   "tr": "Sohbet dilleri",
   "zh": "聊天语言"
+ },
+ "Отзывы на Trustpilot": {
+  "uk": "Відгуки на Trustpilot",
+  "id": "Ulasan di Trustpilot",
+  "zh": "Trustpilot 上的评价",
+  "tr": "Trustpilot yorumları"
  }
 }
