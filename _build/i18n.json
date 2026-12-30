@@ -1276,5 +1276,23 @@
   "id": "Ulasan di Trustpilot",
   "zh": "Trustpilot 上的评价",
   "tr": "Trustpilot yorumları"
+ },
+ "Где работаем": {
+  "uk": "Де працюємо",
+  "id": "Area layanan",
+  "zh": "服务范围",
+  "tr": "Nerede çalışıyoruz"
+ },
+ "по всему Бали, обо всём договариваемся в чате": {
+  "uk": "по всьому Балі, про все домовляємося в чаті",
+  "id": "seluruh Bali, semua diatur lewat chat",
+  "zh": "全巴厘岛，一切在聊天里约好",
+  "tr": "Bali’nin her yerinde, her şeyi sohbetten ayarlıyoruz"
+ },
+ "в полиции:": {
+  "uk": "у поліції:",
+  "id": "di kantor polisi:",
+  "zh": "在警局：",
+  "tr": "polis merkezinde:"
  }
 }
