@@ -83,8 +83,8 @@ N = [
     ("p","平均每天约 25 起事故。出了事故，保险公司首先看你有没有对应类别的驾照；中国大陆驾照又换不了国际驾照。在 Mengwi 的 Satlantas Polres Badung 可以办印尼 SIM C，持旅游签证也可以，一次搞定。"),
    ])),
 
- dict(slug="new-year-2027-bali-road-closures", date="2026-12-27", guide="fines",
-  sources=[("Bali Post, 26.12.2026", "https://www.balipost.com/news/2026/12/26/608408/Ribuan-Polisi-Dikerahkan,Cek-Rekayasa...html"),
+ dict(slug="new-year-2027-bali-road-closures", date="2026-12-27", updated="2026-12-31", guide="fines",
+  sources=[("ANTARA, 30.12.2026 (Kuta Utara)", "https://www.antaranews.com/berita/5942486/polisi-tutup-sejumlah-akses-jalan-di-kuta-utara-saat-malam-tahun-baru"), ("Bali Post, 26.12.2026", "https://www.balipost.com/news/2026/12/26/608408/Ribuan-Polisi-Dikerahkan,Cek-Rekayasa...html"),
            ("ANTARA Bali, 27.12.2026", "https://bali.antaranews.com/berita/422570/polda-bali-petakan-titik-rawan-macet-yang-jadi-konsentrasi-warga-pada-malam-tahun-baru"),
            ("Korlantas Polri, 27.12.2026", "https://korlantas.polri.go.id/2026-12-27-jelang-tahun-baru-2027-ditlantas-polda-bali-siapkan-pengamanan-di-kuta-hingga-canggu/")],
   ru=dict(
@@ -99,7 +99,7 @@ N = [
     ("h2","Аэропорт и GWK"),
     ("p","На дороге в аэропорт работает схема из трёх уровней. Если очередь дойдёт до платной дороги, часть перекрёстков у Simpang Haris и Tuban закроют и пустят машины в объезд через Jl. Kediri и Jl. Raya Kuta. Летите 31-го или 1-го, закладывайте запас по времени. У GWK при наплыве закрывают въезд со стороны Simpang Nirmala."),
     ("h2","Чангу и Берава"),
-    ("p","Полиция Бадунга отдельно назвала пробочными Чангу, Тибубененг, Бераву, Керобокан и Петитенгет. Конкретных перекрытий там не объявляли."),
+    ("p","Обновлено 31 декабря. Полиция Бадунга объявила схему для Кута Утара: с 23:00 31 декабря у Atlas и Finns перекрывают несколько перекрёстков, включая Segara Perancak, Subaksari, Warung Made и Tegalgundul, а на Jl. Sri Kayangan и шорткате Чангу вводят одностороннее движение. Выезд от Atlas и Finns только на север, к Jl. Berawa. Байк оставляют на парковках: поле Desa Tibubeneng, парковка пляжа Perancak или Parkir Atlas 2, дальше пешком. На обочине не парковаться."),
     ("h2","Перед выездом"),
     ("p","Шлем, STNK байка и права нужной категории. В такую ночь на дорогах полиции больше, чем обычно. Права на байк мы оформляем иностранцам, в том числе с туристической визой, в Satlantas Polres Badung в Менгви, карточка в тот же день. Пишите на своём языке, ответим."),
    ]),
@@ -116,7 +116,9 @@ N = [
     ("h2","Flying on the 31st or the 1st?"),
     ("p","The airport road runs on a green, yellow and red system. At red, when the queue backs up to the toll gate, the eastbound turn at Simpang Haris closes and airport traffic is sent round via Jalan Kediri and Jalan Raya Kuta. Leave extra time."),
     ("h2","GWK and Canggu"),
-    ("p","GWK closes its Simpang Nirmala access when it gets busy. Badung police have flagged Canggu, Tibubeneng, Berawa, Kerobokan and Petitenget as congestion spots, without naming specific closures."),
+    ("p","GWK closes its Simpang Nirmala access when it gets busy."),
+    ("h2","Canggu and Berawa (update, 31 Dec)"),
+    ("p","Badung police have now published their Kuta Utara plan. From 23:00 on 31 December several junctions around Atlas and Finns close, among them Segara Perancak, Subaksari, Warung Made and Tegalgundul, and Jalan Sri Kayangan and the Canggu shortcut go one-way. Traffic leaving Atlas and Finns is sent north to Jalan Berawa. Park at Lapangan Desa Tibubeneng, the Perancak beach car park or Parkir Atlas 2 and walk in; roadside parking is not allowed."),
     ("p","More officers on the road means more checks. Helmet, STNK and a licence with the motorbike class. If you still need one, we sort out an Indonesian SIM C for foreigners, tourist visa included, at Satlantas Polres Badung in Mengwi, same day. Message us in your own language."),
    ]),
   uk=dict(
@@ -129,7 +131,7 @@ N = [
     ("h2","Кута"),
     ("ol",["Коли біля пляжу стане тісно, вулиці Pantai Kuta, Melasti і Raya Legian звільнять від транспорту.","На дев'яти перехрестях навколо, зокрема біля Bemo Corner і Pasar Seni, рух розвертатимуть.","Байк залишаєте на одній із семи офіційних парковок (близько 1 300 місць для байків) і йдете пішки: Beachwalk, Waterboom, Mall Bali Galeria, Centro, Sentral Parkir Kuta, поле Trisakti, Setra Desa Adat Kuta."]),
     ("h2","Аеропорт, GWK, Чангу"),
-    ("p","На дорозі до аеропорту діє схема зелений, жовтий і червоний рівень. На червоному частину поворотів біля Simpang Haris закривають, а рух пускають в об'їзд через Jl. Kediri. У GWK при напливі закривають в'їзд з боку Simpang Nirmala. У Бадунгу проблемними названо Чангу, Тибубененг, Бераву, Керобокан і Петитенгет."),
+    ("p","На дорозі до аеропорту діє схема зелений, жовтий і червоний рівень. На червоному частину поворотів біля Simpang Haris закривають, а рух пускають в об'їзд через Jl. Kediri. У GWK при напливі закривають в'їзд з боку Simpang Nirmala. У Бадунгу з 23:00 31 грудня перекривають кілька перехресть біля Atlas і Finns (Segara Perancak, Subaksari, Warung Made, Tegalgundul), шорткат Чангу стає одностороннім, а виїзд від клубів тільки на північ, до Jl. Berawa. Байк залишайте на полі Desa Tibubeneng, парковці пляжу Perancak або Parkir Atlas 2."),
     ("p","У святкову ніч поліції на дорогах більше. Візьміть шолом, STNK і права з категорією A. Індонезійські права ми оформлюємо іноземцям, зокрема з туристичною візою, у Satlantas Polres Badung у Менгві. Пишіть українською, відповімо."),
    ]),
   id=dict(
@@ -144,7 +146,7 @@ N = [
     ("h2","Bandara dan GWK"),
     ("p","Jalur Bundaran Tahura menuju bandara memakai skema hijau, kuning dan merah. Saat merah, arah timur di Simpang Haris ditutup dan arus dialihkan lewat Jalan Kediri dan Jalan Raya Kuta. Akses GWK dari Simpang Nirmala ditutup saat padat."),
     ("h2","Wilayah Polres Badung"),
-    ("p","Canggu, Tibubeneng, Berawa, Kerobokan dan Petitenget masuk titik rawan macet. Sampaikan ke tamu: parkir di kantong resmi, pakai helm, bawa STNK dan SIM. Tamu WNA yang belum punya SIM C bisa kami bantu urus di Satlantas Polres Badung, Mengwi, dengan visa turis, VOA, KITAS atau KITAP."),
+    ("p","Mulai 31 Desember pukul 23.00 WITA, Polres Badung menerapkan 10 skema di Kuta Utara: akses di Simpang Segara Perancak ditutup, Simpang Sri Kayangan dan Shortcut Canggu satu arah, kendaraan dari Atlas dan Finns diarahkan ke utara menuju Jalan Berawa. Kantong parkir: Lapangan Desa Tibubeneng, Parkir Pantai Perancak dan Parkir Atlas 2. Sampaikan ke tamu: parkir di kantong resmi, pakai helm, bawa STNK dan SIM. Tamu WNA yang belum punya SIM C bisa kami bantu urus di Satlantas Polres Badung, Mengwi, dengan visa turis, VOA, KITAS atau KITAP."),
    ]),
   tr=dict(
    title="Bali'de yılbaşı gecesi 2027: Kuta'da kapanan yollar ve motosiklet otoparkları",
@@ -158,7 +160,7 @@ N = [
     ("h2","Havalimanı ve GWK"),
     ("p","Havalimanı yolunda yeşil, sarı ve kırmızı seviyeli bir düzen uygulanıyor. Kırmızıda Simpang Haris'teki doğu yönü kapanıyor, trafik Jalan Kediri üzerinden dolaştırılıyor. 31'inde ya da 1'inde uçuşunuz varsa erken çıkın. GWK'ya Simpang Nirmala girişi yoğunlukta kapatılıyor."),
     ("h2","Canggu ve Berawa"),
-    ("p","Badung polisi Canggu, Tibubeneng, Berawa, Kerobokan ve Petitenget'i yoğun noktalar olarak belirtti, ancak belirli bir kapatma duyurmadı."),
+    ("p","Güncelleme, 31 Aralık: Badung polisi Kuta Utara planını açıkladı. 31 Aralık saat 23.00'ten itibaren Atlas ve Finns çevresinde Segara Perancak, Subaksari, Warung Made ve Tegalgundul dahil birkaç kavşak kapanıyor, Canggu shortcut tek yön oluyor. Atlas ve Finns'ten çıkış yalnızca kuzeye, Jalan Berawa'ya. Motosikleti Desa Tibubeneng sahası, Perancak plaj otoparkı ya da Parkir Atlas 2'ye bırakıp yürüyün; yol kenarına park yok."),
     ("p","Böyle gecelerde yolda daha çok polis olur. Kask, motosikletin STNK'sı ve motosiklet sınıfı olan ehliyet yanınızda olsun. Endonezya SIM C ehliyetini turist vizesiyle de Mengwi'deki Satlantas Polres Badung'da aynı gün çıkarıyoruz. Türkçe yazabilirsiniz."),
    ]),
   zh=dict(
@@ -173,7 +175,7 @@ N = [
     ("h2","机场、GWK"),
     ("p","去机场的路按绿、黄、红三级管控。到红色时，Simpang Haris 东向封闭，车辆经 Jalan Kediri 绕行。31 日或 1 日的航班请提前出发。GWK 人多时会关闭 Simpang Nirmala 方向入口。"),
     ("h2","仓古一带"),
-    ("p","巴东警方把仓古、Tibubeneng、Berawa、Kerobokan、Petitenget 列为易堵点，暂未公布具体封路。"),
+    ("p","12 月 31 日更新：巴东警方公布了北库塔方案。31 日 23:00 起，Atlas 和 Finns 周边的 Segara Perancak、Subaksari、Warung Made、Tegalgundul 等路口封闭，仓古 Shortcut 改为单行，从 Atlas、Finns 出来只能向北开往 Jalan Berawa。摩托车请停在 Desa Tibubeneng 广场、Perancak 海滩停车场或 Parkir Atlas 2，再步行前往，不要停在路边。"),
     ("p","这一晚路上警察更多。头盔、行驶证（STNK）和含摩托车类别的驾照都要带齐。中国大陆驾照办不了国际驾照，可以在 Mengwi 的 Satlantas Polres Badung 办印尼 SIM C，旅游签、落地签、KITAS、KITAP 都可以，当天拿证。"),
    ])),
 
