@@ -377,7 +377,7 @@ def usdt(lang):
     for k, v in (('STEPS', ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in c['steps'])), ('DO', li(c['do'])), ('DONT', li(c['dont'])), ('BTNS', btns()),
                  ('FAQ', ''.join(f'<details><summary>{esc(f["q"])}</summary><div class="a">{esc(f["a"])}</div></details>' for f in faq))):
         body = body.replace('{{' + k + '}}', v)
-    ld = [{"@context": "https://schema.org", "@type": "Service", "name": c['name'], "serviceType": c['name'], "description": c['desc'].format(**n), "url": DOMAIN + path, "areaServed": {"@type": "AdministrativeArea", "name": "Bali"}, "provider": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + '/'}}, faq_ld(faq)]
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": c['name'], "serviceType": c['name'], "description": c['desc'].format(**n), "url": DOMAIN + path, "areaServed": {"@type": "AdministrativeArea", "name": "Bali"}, "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "23:59"}, "provider": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + '/'}}, faq_ld(faq)]
     h = page(lang, 'usdt', path, c['title'], c['desc'].format(**n), body, alt=USDT, ld=ld, crumbs=[(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang)), (c['name'], path)], og_img='/helicopter/images/beach-cliffs-l.webp')
     a = h.index('<div class="btns">', h.index('class="mobile-extra"')); b = h.index('</div>', a)  # menu and phone bar: the message comes from the calculator
     h = h[:a] + '<div class="btns">' + btns() + h[b:]
