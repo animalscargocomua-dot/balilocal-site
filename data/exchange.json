@@ -1,7 +1,9 @@
 {
-  "fee_self": 2,
-  "fee_courier": 3.5,
-  "market_rate": 18500,
+  "fee_self": 2.5,
+  "fee_courier": 4,
+  "rate_auto": true,
+  "market_rate": 18499,
+  "rate_date": "2026-12-31",
   "min_usdt": 1000,
   "max_courier": 2000,
   "max_meeting": 5000
