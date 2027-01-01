@@ -11,7 +11,7 @@ window.openUI = function (main, bar) {
   var plans = qa('.plan', plansBox).map(function (p) {
     return { name: q('h3', p).textContent, note: q('.note', p).textContent, amt: q('.amt', p), usd: q('.amt [data-idr]', p), btns: q('.btns', p) };
   });
-  var card = el('div', 'ou-price'), seg = el('fieldset', 'ou-seg', '<i></i>');
+  var card = el('div', 'ou-price card')  /* .card: clicks are counted as price_card, see site.js */, seg = el('fieldset', 'ou-seg', '<i></i>');
   seg.style.setProperty('--n', plans.length);
   seg.setAttribute('aria-label', q('#price h2, [data-id=price] h2').textContent);
   var sum = el('div', 'ou-sum'), note = el('p', 'ou-note'), facts = el('ul', 'ou-facts'), btns = el('div', 'btns');
@@ -24,7 +24,7 @@ window.openUI = function (main, bar) {
     seg.style.setProperty('--i', i);
     sum.innerHTML = ''; note.textContent = p.note;
     var num = el('span', 'ou-swap'); num.appendChild(document.createTextNode(p.amt.firstChild.textContent)); num.appendChild(el('small', '', 'IDR'));
-    sum.appendChild(num); if (p.usd) sum.appendChild(p.usd.cloneNode(true));
+    sum.appendChild(num); if (p.usd) sum.appendChild(p.usd);  // the node itself, so that the live rate in site.js still reaches it
     btns.innerHTML = p.btns.innerHTML;
     pick.textContent = p.name; pick.insertBefore(el('b', '', p.amt.firstChild.textContent + ' IDR'), null);
     if (bar) ['whatsapp', 'telegram'].forEach(function (c) {
@@ -89,3 +89,4 @@ window.openUI = function (main, bar) {
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   return upd;
 };
+if (document.currentScript && document.currentScript.hasAttribute('data-auto')) openUI(document.querySelector('main'), document.querySelector('.mbar'));

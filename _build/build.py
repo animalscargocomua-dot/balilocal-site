@@ -257,7 +257,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Unbounded:wght@600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v={VERSION}">
+<link rel="stylesheet" href="/assets/site.css?v={VERSION}">{f'<link rel="stylesheet" href="/assets/openui.css?v={OPENUI_V}">' if key == "prava" else ""}
 {ldtxt}{analytics}
 </head>
 <body>
@@ -282,7 +282,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <div class="legal"><span>© BaliLocal · <a href="{url("privacy", lang)}">{PRIVACY[lang][0]}</a> · <button type="button" class="linkbtn" data-stats-choice>{STATS_L[lang]}</button></span><span>{t["credits"]}: Wikimedia Commons — {esc(credits)}{"; " if credits else ""}{t["sample"]}: Kent961, CC BY-SA 4.0</span></div>
 </div></footer>
 <div class="mbar{" one" if key == "penida" else ""}" aria-hidden="true">{(sec_wa(lang, "penida") if key == "penida" else page_chat(lang, key, sm=True, svc=svc, code=code)).replace("<a ", "<a tabindex=\"-1\" ")}</div>
-<script src="/assets/site.js?v={VERSION}" defer></script><script src="/assets/choice.js?v={VERSION}"{" data-ask" if STATS.get("ask_europe") else ""} defer></script><script src="/assets/count.js?v={VERSION}" defer></script><script>if(!window.blNo){{var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{{"token": "5d90ee9739fc4fbc882c1102fb6f2122"}}');document.body.appendChild(b)}}</script>
+<script src="/assets/site.js?v={VERSION}" defer></script>{f'<script src="/assets/openui.js?v={OPENUI_V}" data-auto defer></script>' if key == "prava" else ""}<script src="/assets/choice.js?v={VERSION}"{" data-ask" if STATS.get("ask_europe") else ""} defer></script><script src="/assets/count.js?v={VERSION}" defer></script><script>if(!window.blNo){{var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{{"token": "5d90ee9739fc4fbc882c1102fb6f2122"}}');document.body.appendChild(b)}}</script>
 </body>
 </html>
 '''
@@ -1086,6 +1086,7 @@ def notfound():
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
 VERSION = '20261230v3'
+OPENUI_V = '20270101v1'  # licence page look: assets/openui.css, assets/openui.js (see _build/open-ui.md)
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

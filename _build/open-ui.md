@@ -19,6 +19,5 @@ https://github.com/21ar/open-ui (галерея: https://openui.lol/) — кат
 | Права: пошлина и вопросы | строки, которые раскрываются | 1191553532 (Joi) |
 | Права: нижняя панель | помнит выбор, прячется у кнопок | 1294438621 (Airbnb) |
 
-Код варианта: `assets/openui.css`, `assets/openui.js`. К страницам пока не подключён.
-Включить: в `_build/build.py` на странице прав добавить оба файла и вызов
-`openUI(document.querySelector('main'), document.querySelector('.mbar'))` после `site.js`.
+Код: `assets/openui.css`, `assets/openui.js`. Подключены только к странице прав (key `prava` в `_build/build.py`).
+После правки этих файлов поднять `OPENUI_V`. Чтобы вернуть прежний вид, убрать две вставки с `OPENUI_V`.
