@@ -602,3 +602,18 @@ html:lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap
 .faq-sec+.faq-sec{margin-top:44px}
 .faq-sec h2{font-size:clamp(23px,2.6vw,34px);margin-bottom:16px}
 .faq-sec>p{margin:14px 0 0}
+
+/* page not found */
+.phead.nf{margin:0;padding:clamp(28px,5vw,72px) 0;min-height:min(680px,78vh);display:grid;align-items:center;background:linear-gradient(90deg,rgba(12,19,27,.94) 0%,rgba(12,19,27,.72) 50%,rgba(12,19,27,.45) 100%),url(/helicopter/images/jungle-volcano-l.webp) center/cover var(--night)}
+.nf .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,5vw,72px);align-items:center;width:100%}
+.nf h1{font-size:clamp(64px,11vw,136px);line-height:1;margin:0 0 18px;hyphens:none;max-width:none}
+.nf .lead{max-width:30ch}
+.nf .btns + .btns{margin-top:12px}
+.nf-sign{width:100%;height:auto}
+.nf-loose{transform-origin:170px 212px;animation:nf-swing 3.6s var(--ease) infinite alternate}
+@keyframes nf-swing{from{transform:rotate(-3deg)}to{transform:rotate(7deg)}}
+@media(max-width:900px){.phead.nf{padding:20px 0 40px;background:linear-gradient(180deg,rgba(12,19,27,.7),rgba(12,19,27,.94)),url(/helicopter/images/jungle-volcano-s.webp) center/cover var(--night)}.nf .wrap{grid-template-columns:minmax(0,1fr);gap:20px}.nf-sign{width:200px;order:-1}.nf .btns .btn{flex:1 1 150px}}
+@media(prefers-reduced-motion:reduce){.nf-loose{animation:none;transform:rotate(7deg)}}
+.phead.nf .btn.ghost{color:#fff}
+.phead.nf .btn.ghost:hover{background:#fff;color:var(--ink)}
+html:lang(zh) .phead.nf h1{font-size:clamp(56px,9vw,112px)}
