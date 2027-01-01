@@ -10,6 +10,7 @@ import news_content as NC
 import lessons_content as LC
 import visa_content as VC
 import penida_content as NP
+import deals_content as DC
 import helicopter_content as HC
 import usdt_content as UC
 from details import DETAILS, PRIVACY
@@ -17,6 +18,11 @@ from details import DETAILS, PRIVACY
 DOMAIN = 'https://gobalilocal.com'
 S = json.load(open('data/site.json'))
 V = json.load(open('data/services.json'))
+DRAFTS = bool(os.environ.get('BL_DRAFTS'))  # local preview of the big-ticket services before they are switched on
+if DRAFTS:
+    for _l in V:
+        for _x in V[_l]['services']:
+            if _x['id'] in DC.D and _l in DC.D[_x['id']]: _x['active'] = True
 # ---- licence price: ONE place = data/site.json licence_price / licence_price_both (/admin -> Настройки) ----
 P1 = int(S['ru'].get('licence_price') or 1500000)
 P2 = int(S['ru'].get('licence_price_both') or 2 * P1)
@@ -215,7 +221,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{p}">' for l, p in alt.items())
     if 'en' in alt or 'ru' in alt: alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alt.get("en") or alt["ru"]}">'
-    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key in ("services", "prava", "lessons", "visa", "visaext", "visas", "penida", "usdt") else ""}>{esc(dict(t["nav"])["services"])}</a>'
+    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key in ("services", "prava", "lessons", "visa", "visaext", "visas", "penida", "usdt", "deal") else ""}>{esc(dict(t["nav"])["services"])}</a>'
     nav += ''.join(f'<a href="{url(k, lang)}"{" aria-current=page" if k == key else ""}>{esc(n)}</a>' for k, n in t['nav'] if k not in ('services', 'prava'))
     langs = ''.join(f'<a href="{alt.get(l, url("home", l))}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in LANGS)
     lds = list(ld)
@@ -859,6 +865,27 @@ def penida(lang):
     ld = [{"@context": "https://schema.org", "@type": "Service", "name": x["title"], "description": x["card"], "url": DOMAIN + path, "areaServed": "Nusa Penida, Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"}, **({"offers": {"@type": "Offer", "price": str(x["price_from"]), "priceCurrency": "IDR"}} if x.get("price_from") else {})} for x in ss]
     write(path, page(lang, 'penida', path, c['title'], c['desc'], body, ld=ld + [faq_ld(faq)], crumbs=[(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang)), (name, path)], og_img='/helicopter/images/penida-islets-l.webp'))
 
+def deal(lang, sid):
+    """Big-ticket service handed over to an executor (villa, company, wedding). Texts: _build/deals_content.py; built only when the service is active in /admin."""
+    s = svc_by_id(lang, sid); c = DC.D[sid].get(lang)
+    if not s or s.get('soon') or not c: return
+    t = T[lang]; path = PFX[lang] + DC.PATH[sid]; LASTMOD[path] = '2027-01-01'; im = f'/helicopter/images/{DC.IMG[sid]}'
+    alt = {l: PFX[l] + DC.PATH[sid] for l in LANGS if l in DC.D[sid] and svc_by_id(l, sid) and not svc_by_id(l, sid).get('soon')}
+    btns = chat_buttons(lang, svc=c['svc'], code=sid, payload=f'{sid}_{lang}'); faq = [dict(q=q, a=a) for q, a in c['faq']]
+    head = lambda h, p='': f'<div class="shead" data-reveal><h2>{h}</h2>{f"<p>{esc(p)}</p>" if p else ""}</div>'
+    body = f'''
+<section class="phead ph-{sid}"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{c["h1"]}</h1><p class="lead" data-enter="2">{esc(c["lead"])}</p><div class="btns" style="margin-top:26px" data-enter="3">{btns}</div></div></section>
+<section class="sec tight"><div class="wrap">{head(c["facts_h"], c["facts_p"])}
+<div class="glinks incl4">{"".join(f'<div data-reveal><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in c["facts"])}</div></div></section>
+<section class="sec tight"><div class="wrap">{head(c["steps_h"])}{steps_html(lang, dict(steps=[dict(title=a, text=b) for a, b in c["steps"]]))}</div></section>
+<section class="sec tight"><div class="wrap faq-grid"><div data-reveal><h2>{c["check_h"]}</h2></div><ul class="checks">{"".join(f"<li>{esc(x)}</li>" for x in c["check"])}</ul></div></section>
+<section class="sec tight" id="faq"><div class="wrap faq-grid"><div data-reveal><h2>{c["faq_h"]}</h2></div>{faq_html(lang, faq)}</div></section>
+<section class="sec tight" id="chat"><div class="wrap"><div class="cta" data-reveal>
+<img src="{im}-s.webp" srcset="{im}-s.webp 800w, {im}-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
+<h2>{c["cta_h"]}</h2><p>{esc(c["cta_p"])}</p><div class="btns">{btns}</div></div></div></section>'''
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": c["svc"], "description": c["desc"], "url": DOMAIN + path, "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"}}, faq_ld(faq)]
+    write(path, page(lang, 'deal', path, c['title'], c['desc'], body, alt=alt, ld=ld, crumbs=[(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang)), (s['title'], path)], og_img=f'{im}-l.webp', chat=(c['svc'], sid)))
+
 def services(lang):
     ru = lang == 'ru'; t = T[lang]; s = svc_of(lang)
     crumbs = [(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang))]
@@ -1149,7 +1176,9 @@ SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
         CUR = lang
-        home(lang); prava(lang); lessons(lang); visa(lang); visa(lang, 'visaext'); visas(lang); penida(lang); services(lang); about(lang); faq(lang); contact(lang); guides_index(lang); news_index(lang); privacy(lang)
+        home(lang); prava(lang); lessons(lang); visa(lang); visa(lang, 'visaext'); visas(lang); penida(lang); services(lang)
+        for sid in DC.D: deal(lang, sid)
+        about(lang); faq(lang); contact(lang); guides_index(lang); news_index(lang); privacy(lang)
         for n in NC.N:
             if lang in n: news_item(n, lang)
     for g in GC.G:
