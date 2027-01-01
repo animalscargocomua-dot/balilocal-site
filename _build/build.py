@@ -9,6 +9,7 @@ import guides_zh, guides_tr
 import news_content as NC
 import lessons_content as LC
 import visa_content as VC
+import kitas_content as KC
 import penida_content as NP
 import helicopter_content as HC
 from details import DETAILS, PRIVACY
@@ -293,6 +294,7 @@ def fill_prices(text, lang):
     r = int(S['ru'].get('usd_rate') or 0) or 18400
     lp = [p['price'] for p in (svc_by_id(lang, 'lessons') or {}).get('plans', [])]
     visa_p = {f'V{i + k}': p['price'] for sid, k in (('visa', 1), ('visaext', 3)) for i, p in enumerate((svc_by_id(lang, sid) or {}).get('plans', [])[:2])}
+    visa_p['K1'] = ((svc_by_id(lang, 'kitas') or {}).get('plans') or [{'price': 0}])[0]['price']
     p1, p2 = lic_price(lang)
     if p2 is None and '§P2' in text: raise ValueError(f'{lang}: a text uses §P2§ but licence_price_both_{lang} is not set')
     for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)] + list(visa_p.items()) + [('B1', (svc_by_id(lang, 'penida-scooter') or {}).get('price_from') or 0), ('M1', (svc_by_id(lang, 'manta') or {}).get('price_from') or 0)]:
@@ -682,13 +684,13 @@ def lessons(lang):
 
 def visa_rows(lang, s, code):
     """Price rows: total plus what it is made of (state fee, tourist levy, our work)."""
-    c = {**VC.L[lang], **(VC.E[lang] if code == 'visaext' else {})}
-    rows = ''
+    c = {**VC.L[lang], **(VC.E[lang] if code == 'visaext' else KC.K[lang] if code == 'kitas' else {})}
+    rows = ''; extra = '<li><span>%s</span><span>%s</span></li>' % tuple(map(esc, c['extra'])) if c.get('extra') else ''  # a cost outside our price
     for i, p in enumerate(s.get('plans') or [], 1):
         fee = p.get('gov_fee') or 0; levy = p.get('levy') or 0
         parts = [(c['fee'], fee), (c['levy'], levy), (c['work'], p['price'] - fee - levy)] if fee else []
         split = ''.join(f'<li><span>{esc(n)}</span><span>{money(v, lang)} IDR {usd(v)}</span></li>' for n, v in parts if v)
-        split = f'<ul class="split-sum">{split}<li><b>{esc(c["total"])}</b><b>{money(p["price"], lang)} IDR {usd(p["price"])}</b></li></ul>' if split else ''
+        split = f'<ul class="split-sum">{split}<li><b>{esc(c["total"])}</b><b>{money(p["price"], lang)} IDR {usd(p["price"])}</b></li>{extra}</ul>' if split else ''
         rows += (f'<div class="plan" id="plan{i}" data-reveal><div><h3>{esc(p["name"])}</h3></div><div class="note">{esc(p["note"])}{split}</div>'
                  f'<div class="amt">{money(p["price"], lang)}<small>IDR</small>{usd(p["price"]).replace("<span ", '<span class="usd" ')}</div><div class="btns">{chat_buttons(lang, svc=p["name"], code=f"{code}{i}", sm=True, payload=f"{code}{i}_{lang}")}</div></div>')
     return rows
@@ -782,20 +784,35 @@ def visas(lang):
         if sec_has_page(s) and not (s.get('page') or '').strip(): visa_sub(lang, s)
 
 def visa_sub(lang, s):
-    """Page of a visa service filled in /admin only: summary, prices, documents, steps, questions."""
-    t = T[lang]; c = VC.L[lang]; h = VC.H[lang]; path = sec_path(lang, s)
+    """Page of a visa service filled in /admin: summary, prices, documents, steps, questions. KITAS has more texts of its own in _build/kitas_content.py."""
+    k = KC.K[lang] if s['id'] == 'kitas' else {}
+    t = T[lang]; c = {**VC.L[lang], **k}; h = VC.H[lang]; path = sec_path(lang, s)
+    if k: LASTMOD[path] = '2027-01-01'
     alt = {l: sec_path(l, s) for l in LANGS if any(x['id'] == s['id'] and sec_has_page(x) and not (x.get('page') or '').strip() for x in sec_services(l, 'visa'))}
     code = re.sub(r'[^a-z0-9]', '', s['id']); btns = chat_buttons(lang, svc=s['title'], code=code, payload=f'{code}_{lang}')
-    sec = lambda head, inner, cls='sec tight': f'<section class="{cls}"><div class="wrap"><div class="shead" data-reveal><h2>{head}</h2></div>{inner}</div></section>'
-    lead = s.get('summary') or s.get('card') or s.get('tagline') or ''
-    body = f'<section class="phead ph-visa"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{h1_txt(s["title"])}</h1><p class="lead" data-enter="2">{esc(lead)}</p><div class="btns" style="margin-top:26px" data-enter="3">{btns}</div></div></section>'
-    if s.get('plans'): body += sec(c['price_h'], f'<div class="plans">{visa_rows(lang, s, code)}</div>')
-    if s.get('documents'): body += sec(tr("Нужно от вас", "What we need"), f'<ul class="checks">{"".join(f"<li>{esc(x)}</li>" for x in s["documents"])}</ul>')
-    if s.get('steps'): body += sec(c['how_h'], steps_html(lang, s))
-    if s.get('faq'): body += sec(c['faq_h'], faq_html(lang, s['faq']))
-    body += f'<section class="sec tight" id="chat"><div class="wrap"><div class="btns">{btns}</div><p class="small muted" style="margin-top:22px">{esc(c["private"])}</p></div></section>'
-    ld = [{"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": lead, "url": DOMAIN + path, "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"}}] + ([faq_ld(s['faq'])] if s.get('faq') else [])
-    write(path, page(lang, 'visas', path, f'{s["title"]} | BaliLocal', lead, body, alt=alt, ld=ld, crumbs=[(t['home'], url('home', lang)), (h['nav'], url('visas', lang)), (s['title'], path)], og_img='/helicopter/images/islands-agung-l.webp'))
+    sec = lambda head, inner, p='', cls='sec tight', sid='': f'<section class="{cls}"{f' id="{sid}"' if sid else ""}><div class="wrap"><div class="shead" data-reveal><h2>{head}</h2>{f"<p>{esc(p)}</p>" if p else ""}</div>{inner}</div></section>'
+    li = lambda xs: ''.join(f'<li>{esc(x)}</li>' for x in xs)
+    lead = k.get('lead') or s.get('summary') or s.get('card') or s.get('tagline') or ''
+    body = f'<section class="phead {"ph-kitas" if k else "ph-visa"}"><div class="wrap">{{{{CRUMBS}}}}<h1 data-enter>{k.get("h1") or h1_txt(s["title"])}</h1><p class="lead" data-enter="2">{esc(lead)}</p><div class="btns" style="margin-top:26px" data-enter="3">{btns}</div></div></section>'
+    if s.get('plans'): body += sec(c['price_h'], f'<div class="plans">{visa_rows(lang, s, code)}</div>' + (f'<p class="incl">{esc(k["note"])}</p>' if k else ''), k.get('price_p', ''), sid='price')
+    if k:
+        kinds = ''.join(f'<div class="vkind" data-reveal><div><h3>{esc(n)}</h3><p>{esc(who)}</p><ul>{li(cond)}</ul></div><div><h4>{esc(k["fee_h"])}</h4><p>{esc(fee)}</p><h4 style="margin-top:14px">{esc(k["doc_h"])}</h4><p>{esc(doc)}</p></div></div>' for n, who, cond, fee, doc in k['kinds'])
+        body += sec(k['kinds_h'], f'<div class="vkinds">{kinds}</div><p class="incl">{esc(k["other"])}</p>', k['kinds_p'], sid='which')
+    if s.get('documents'): body += sec(tr("Нужно от вас", "What we need"), f'<ul class="checks">{li(s["documents"])}</ul>', cls='sec dark' if k else 'sec tight')
+    if s.get('steps'): body += sec(VC.L[lang]['how_h'], steps_html(lang, s), cls='sec' if k else 'sec tight')
+    if s.get('faq'): body += f'<section class="sec tight" id="faq"><div class="wrap faq-grid"><div data-reveal><h2>{k.get("faq_h") or c["faq_h"]}</h2></div>{faq_html(lang, s["faq"])}</div></section>'
+    if k:
+        src = ', '.join(f'<a href="{esc(u)}" target="_blank" rel="nofollow noopener">{esc(n)}</a>' for n, u in KC.SRC)
+        body += f'''<section class="sec tight"><div class="wrap"><div class="cta-block" data-reveal><div><h2>{esc(k["lic_h"])}</h2></div>
+<div><p class="muted">{esc(k["lic_p"])}</p><p style="margin-top:16px"><a class="link-arrow" href="{url("prava", lang)}">{esc(c["lic_a"])}</a></p></div></div></div></section>
+<section class="sec tight" id="chat"><div class="wrap"><div class="cta" data-reveal>
+<img src="/helicopter/images/east-coast-s.webp" srcset="/helicopter/images/east-coast-s.webp 800w, /helicopter/images/east-coast-l.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" width="800" height="533">
+<h2>{k["cta_h"]}</h2><p>{esc(k["cta_p"])}</p><div class="btns">{btns}</div></div>
+<p class="small muted" style="margin-top:22px">{esc(k["private"])} {esc(k["src"])}: {src}.</p></div></section>'''
+    else: body += f'<section class="sec tight" id="chat"><div class="wrap"><div class="btns">{btns}</div><p class="small muted" style="margin-top:22px">{esc(c["private"])}</p></div></section>'
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": fill_prices(k.get('desc') or lead, lang), "url": DOMAIN + path, "areaServed": "Bali, Indonesia", "provider": {"@type": "LocalBusiness", "@id": DOMAIN + "/#org", "name": "BaliLocal", "url": DOMAIN + "/"}}
+    if k: svc_ld["offers"] = [{"@type": "Offer", "name": p["name"], "price": str(p["price"]), "priceCurrency": "IDR"} for p in s["plans"]]
+    write(path, page(lang, 'visas', path, k.get('title') or f'{s["title"]} | BaliLocal', k.get('desc') or lead, body, alt=alt, ld=[svc_ld] + ([faq_ld(s['faq'])] if s.get('faq') else []), crumbs=[(t['home'], url('home', lang)), (h['nav'], url('visas', lang)), (s['nav'], path)], og_img=f'/helicopter/images/{"rice-terraces" if k else "islands-agung"}-l.webp', chat=(s['title'], code)))
 
 def penida(lang):
     """Nusa Penida: one page for everything the partner does on the island. Texts: _build/penida_content.py, services: section "penida"."""
@@ -1112,7 +1129,7 @@ var t=l&&l!="en"&&d.querySelector('template[data-l="'+l+'"]');if(!t)return;
 d.querySelectorAll(".hdr,#main,.ftr,.mbar").forEach(function(e){e.remove()});d.body.insertBefore(t.content,s);d.documentElement.lang=l;d.title=t.dataset.t})()</script>"""
     open('404.html', 'w').write(h[:a] + cut(h) + tpl + pick + h[b:])
 
-VERSION = '20270101v2'
+VERSION = '20270101v3'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

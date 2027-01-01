@@ -518,17 +518,88 @@
       },
       {
         "id": "kitas",
-        "active": false,
+        "active": true,
         "soon": false,
         "section": "visa",
         "page": "",
         "icon": "passport",
-        "title": "КИТАС",
-        "nav": "КИТАС",
-        "tagline": "",
+        "title": "Рабочий КИТАС на Бали",
+        "nav": "Рабочий КИТАС",
+        "tagline": "Разрешение жить и работать на год",
         "summary": "",
-        "card": "",
-        "card_image": "/helicopter/images/east-coast-s.webp"
+        "card": "Устраиваетесь на работу на Бали или нанимаете иностранца? Подготовим бумаги компании и сотрудника и подадим.",
+        "card_image": "/helicopter/images/rice-terraces-s.webp",
+        "price_from": 12000000,
+        "price_note": "за год",
+        "points": [
+          "На 1 год",
+          "Для работы в индонезийской компании",
+          "Иммиграционные сборы в цене"
+        ],
+        "plans": [
+          {
+            "name": "Рабочий КИТАС, 1 год",
+            "note": "E23, нужна компания-работодатель",
+            "price": 12000000,
+            "gov_fee": 7000000,
+            "levy": 0,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          }
+        ],
+        "documents": [
+          "Паспорт, лучше с запасом от 18 месяцев",
+          "Цветное фото, сделанное за последний год",
+          "Выписка со счёта за 3 месяца, на нём от $2 000",
+          "Диплом, резюме и подтверждение опыта от 5 лет",
+          "Трудовой договор",
+          "Документы компании: учредительные, NIB, структура, отчёт WLKP"
+        ],
+        "steps": [
+          {
+            "title": "Проверяем компанию и должность",
+            "text": "Смотрим, может ли фирма нанять иностранца на эту роль."
+          },
+          {
+            "title": "Согласуем план найма",
+            "text": "Министерство труда рассматривает заявку компании (RPTKA). Затем фирма платит DKPTKA."
+          },
+          {
+            "title": "Подаём на визу",
+            "text": "Иммиграция рассматривает заявку 4 рабочих дня после оплаты сбора."
+          },
+          {
+            "title": "Сотрудник прилетает",
+            "text": "КИТАС открывается на границе. Въехать надо в течение 90 дней после выдачи визы."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Можно получить рабочий КИТАС без компании?",
+            "a": "Нет. Заявку подаёт работодатель, он же отвечает за вас перед иммиграцией. Если работаете удалённо на зарубежную фирму, посмотрите E33G: там поручитель не нужен."
+          },
+          {
+            "q": "Что входит в §K1§ рупий, а что нет?",
+            "a": "Входят иммиграционные сборы 7 000 000 и наша работа. Отдельно компания платит государству DKPTKA, $1 200 за год. Этот сбор установлен министерством труда и одинаков у любого агентства."
+          },
+          {
+            "q": "Сколько ждать?",
+            "a": "Дольше всего идёт согласование в министерстве труда. Агентства обычно называют 4–8 недель на весь путь. Точный срок зависит от того, в порядке ли бумаги компании."
+          },
+          {
+            "q": "Можно с этим КИТАС подрабатывать в другом месте?",
+            "a": "Нет. Он привязан к одной компании и одной должности. Меняете работу, значит новая компания подаёт заявку заново."
+          },
+          {
+            "q": "Вы гарантируете одобрение?",
+            "a": "Нет. Решают министерство труда и иммиграция. Мы проверяем бумаги до подачи и говорим прямо, если чего-то не хватает."
+          },
+          {
+            "q": "А через год?",
+            "a": "Рабочий КИТАС можно продлить, пока работодатель подтверждает вашу должность. DKPTKA за новый срок он платит снова."
+          }
+        ]
       },
       {
         "id": "long-stay",
@@ -1155,17 +1226,88 @@
       },
       {
         "id": "kitas",
-        "active": false,
+        "active": true,
         "soon": false,
         "section": "visa",
         "page": "",
         "icon": "passport",
-        "title": "KITAS",
-        "nav": "KITAS",
-        "tagline": "",
+        "title": "Work KITAS in Bali",
+        "nav": "Work KITAS",
+        "tagline": "Live and work in Bali for a year",
         "summary": "",
-        "card": "",
-        "card_image": "/helicopter/images/east-coast-s.webp"
+        "card": "Taking a job in Bali or hiring from abroad? We prepare the company and employee papers and file the application.",
+        "card_image": "/helicopter/images/rice-terraces-s.webp",
+        "price_from": 12000000,
+        "price_note": "for a year",
+        "points": [
+          "Valid for 1 year",
+          "For a job with an Indonesian company",
+          "Immigration fees included"
+        ],
+        "plans": [
+          {
+            "name": "Work KITAS, 1 year",
+            "note": "E23, needs an Indonesian employer",
+            "price": 12000000,
+            "gov_fee": 7000000,
+            "levy": 0,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          }
+        ],
+        "documents": [
+          "Passport, ideally with 18 months or more left",
+          "Colour photo taken within the last year",
+          "3 months of bank statements with USD 2,000 or more",
+          "Diploma, CV and proof of 5 years’ experience",
+          "Signed or draft employment contract",
+          "Company papers: incorporation, NIB, org chart, WLKP report"
+        ],
+        "steps": [
+          {
+            "title": "Company and role check",
+            "text": "We look at whether this company can hire a foreigner for this role."
+          },
+          {
+            "title": "Manpower approval",
+            "text": "The Ministry of Manpower reviews the hiring plan (RPTKA). Then the company pays DKPTKA."
+          },
+          {
+            "title": "Visa application",
+            "text": "Immigration takes 4 working days once its fee is paid."
+          },
+          {
+            "title": "Arrival",
+            "text": "The permit starts at the border, within 90 days of the visa date."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Can I get a work KITAS without an employer?",
+            "a": "No. The company applies and answers for you as guarantor. If you work remotely for a business abroad, look at the E33G instead, which needs no guarantor."
+          },
+          {
+            "q": "Is the USD 1,200 levy in your price?",
+            "a": "No. DKPTKA goes from the employer straight to the state and is the same whoever files for you. Our IDR §K1§ covers the immigration fees of IDR 7,000,000 and our work."
+          },
+          {
+            "q": "Can I freelance on the side?",
+            "a": "No. The permit is tied to one company and one position. A new job means a new application from the new employer."
+          },
+          {
+            "q": "How long does it take?",
+            "a": "Agencies usually quote 4 to 8 weeks from a full set of papers. Most of that is the manpower approval. Gaps in the company’s paperwork are the usual cause of delay."
+          },
+          {
+            "q": "I own the company. Do I need this one?",
+            "a": "If your own shares are worth IDR 10 billion or more, the investor KITAS (E28A) fits and there’s no manpower levy. Below that, immigration asks directors to hold a work visa for their position."
+          },
+          {
+            "q": "Is approval guaranteed?",
+            "a": "No. The ministry and immigration decide. We check the papers before filing and tell you if something won’t pass."
+          }
+        ]
       },
       {
         "id": "long-stay",
@@ -1792,17 +1934,88 @@
       },
       {
         "id": "kitas",
-        "active": false,
+        "active": true,
         "soon": false,
         "section": "visa",
         "page": "",
         "icon": "passport",
-        "title": "КІТАС",
-        "nav": "КІТАС",
-        "tagline": "",
+        "title": "Робочий КІТАС на Балі",
+        "nav": "Робочий КІТАС",
+        "tagline": "Посвідка для роботи на рік",
         "summary": "",
-        "card": "",
-        "card_image": "/helicopter/images/east-coast-s.webp"
+        "card": "Компанія на Балі бере вас на роботу? Підготуємо документи для дозволу й посвідки на рік і подамо заявку.",
+        "card_image": "/helicopter/images/rice-terraces-s.webp",
+        "price_from": 12000000,
+        "price_note": "за рік",
+        "points": [
+          "На 1 рік",
+          "Для роботи в місцевій компанії",
+          "Імміграційні збори в ціні"
+        ],
+        "plans": [
+          {
+            "name": "Робочий КІТАС, 1 рік",
+            "note": "E23, потрібен роботодавець в Індонезії",
+            "price": 12000000,
+            "gov_fee": 7000000,
+            "levy": 0,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          }
+        ],
+        "documents": [
+          "Закордонний паспорт, бажано чинний ще від 18 місяців",
+          "Кольорове фото, не старше року",
+          "Виписка за 3 місяці із залишком від $2 000",
+          "Диплом, резюме, підтвердження 5 років досвіду",
+          "Трудовий договір",
+          "Від компанії: статут, NIB, структура, звіт WLKP"
+        ],
+        "steps": [
+          {
+            "title": "Дивимося на вакансію",
+            "text": "Чи може ця компанія взяти іноземця саме на цю посаду."
+          },
+          {
+            "title": "Дозвіл на найм",
+            "text": "Міністерство праці погоджує план RPTKA, після цього компанія сплачує DKPTKA."
+          },
+          {
+            "title": "Заявка на візу",
+            "text": "Імміграція розглядає її 4 робочі дні після сплати збору."
+          },
+          {
+            "title": "Приїзд",
+            "text": "КІТАС починає діяти на кордоні. В’їхати треба за 90 днів від видачі візи."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Хто платить за КІТАС, я чи компанія?",
+            "a": "DKPTKA, $1 200 на рік, за законом сплачує роботодавець. Про §K1§ рупій за оформлення домовляєтеся між собою, зазвичай це теж витрати компанії."
+          },
+          {
+            "q": "Чи можна працювати за туристичною візою, поки чекаю?",
+            "a": "Ні. За це штрафують і депортують. Починати роботу можна після отримання дозволу."
+          },
+          {
+            "q": "Я працюю на українську чи європейську фірму. Це теж сюди?",
+            "a": "Ні, для віддаленої роботи є E33G. Там потрібні договір з іноземною компанією та дохід від $60 000 на рік, а поручителя не треба."
+          },
+          {
+            "q": "Скільки чекати?",
+            "a": "Агентства зазвичай називають 4–8 тижнів. Найдовший етап припадає на міністерство праці."
+          },
+          {
+            "q": "Чи можуть відмовити?",
+            "a": "Так. Рішення за міністерством та імміграцією, тому гарантій не даємо. Перед подачею перевіряємо документи й кажемо, чого бракує."
+          },
+          {
+            "q": "Якщо зміню роботу?",
+            "a": "Посвідка діє лише для компанії й посади, на які її видали. Новий роботодавець подає нову заявку."
+          }
+        ]
       },
       {
         "id": "long-stay",
@@ -2425,17 +2638,88 @@
       },
       {
         "id": "kitas",
-        "active": false,
+        "active": true,
         "soon": false,
         "section": "visa",
         "page": "",
         "icon": "passport",
-        "title": "KITAS",
-        "nav": "KITAS",
-        "tagline": "",
+        "title": "KITAS kerja untuk TKA di Bali",
+        "nav": "KITAS kerja",
+        "tagline": "RPTKA dan KITAS untuk karyawan asing",
         "summary": "",
-        "card": "",
-        "card_image": "/helicopter/images/east-coast-s.webp"
+        "card": "Perusahaan mau merekrut tenaga kerja asing? Kami siapkan RPTKA, e-Visa dan berkas karyawannya.",
+        "card_image": "/helicopter/images/rice-terraces-s.webp",
+        "price_from": 12000000,
+        "price_note": "per tahun",
+        "points": [
+          "Berlaku 1 tahun",
+          "Untuk perusahaan PT dan PT PMA",
+          "Termasuk PNBP imigrasi"
+        ],
+        "plans": [
+          {
+            "name": "KITAS kerja, 1 tahun",
+            "note": "E23, perusahaan sebagai penjamin",
+            "price": 12000000,
+            "gov_fee": 7000000,
+            "levy": 0,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          }
+        ],
+        "documents": [
+          "Paspor TKA, sebaiknya berlaku 18 bulan atau lebih",
+          "Pasfoto berwarna terbaru",
+          "Rekening koran 3 bulan, saldo minimal US$2.000",
+          "Ijazah, CV dan bukti pengalaman 5 tahun",
+          "Perjanjian kerja",
+          "Akta dan SK pengesahan, NIB, struktur organisasi, bukti WLKP"
+        ],
+        "steps": [
+          {
+            "title": "Cek perusahaan dan jabatan",
+            "text": "Kami lihat kelengkapan perusahaan dan apakah jabatannya terbuka untuk TKA."
+          },
+          {
+            "title": "RPTKA dan DKPTKA",
+            "text": "Kemnaker menilai rencana penggunaan TKA. Setelah itu perusahaan membayar DKPTKA."
+          },
+          {
+            "title": "Pengajuan visa",
+            "text": "Imigrasi memproses 4 hari kerja setelah PNBP dibayar."
+          },
+          {
+            "title": "Karyawan masuk",
+            "text": "ITAS terbit otomatis di pemeriksaan imigrasi, paling lambat 90 hari sejak visa terbit."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Apakah DKPTKA termasuk dalam Rp§K1§?",
+            "a": "Belum. Harga kami mencakup PNBP imigrasi Rp7.000.000 dan jasa. DKPTKA US$1.200 per tahun dibayar perusahaan langsung ke kas negara atau daerah."
+          },
+          {
+            "q": "Apakah PT lokal bisa menjadi penjamin?",
+            "a": "Bisa, tidak harus PT PMA. Perusahaan perlu NIB, akta yang sah dan laporan ketenagakerjaan (WLKP) yang aktif."
+          },
+          {
+            "q": "Perlu tenaga kerja pendamping?",
+            "a": "Perlu. Permenaker 8/2021 mewajibkan alih keahlian kepada tenaga kerja Indonesia pendamping TKA."
+          },
+          {
+            "q": "Berapa lama prosesnya?",
+            "a": "Umumnya agen menyebut 4–8 minggu sejak berkas lengkap. Penilaian RPTKA memakan waktu paling lama."
+          },
+          {
+            "q": "Apakah pasti disetujui?",
+            "a": "Tidak bisa dijamin. Kemnaker dan Imigrasi yang memutuskan. Kami periksa berkas sebelum diajukan supaya kekurangan ketahuan lebih awal."
+          },
+          {
+            "q": "Bagaimana kalau karyawan pindah perusahaan?",
+            "a": "KITAS kerja melekat pada perusahaan dan jabatan. Perusahaan baru harus mengajukan dari awal."
+          }
+        ]
       },
       {
         "id": "long-stay",
@@ -3079,17 +3363,88 @@
       },
       {
         "id": "kitas",
-        "active": false,
+        "active": true,
         "soon": false,
         "section": "visa",
         "page": "",
         "icon": "passport",
-        "title": "KITAS",
-        "nav": "KITAS",
-        "tagline": "",
+        "title": "Bali’de çalışma KITAS’ı",
+        "nav": "Çalışma izni",
+        "tagline": "Bir yıllık çalışma ve oturum izni",
         "summary": "",
-        "card": "",
-        "card_image": "/helicopter/images/east-coast-s.webp"
+        "card": "Bali’de iş teklifi mi aldınız, yoksa yabancı eleman mı arıyorsunuz? İki tarafın belgelerini hazırlayıp başvururuz.",
+        "card_image": "/helicopter/images/rice-terraces-s.webp",
+        "price_from": 12000000,
+        "price_note": "1 yıl",
+        "points": [
+          "1 yıl geçerli",
+          "Endonezya şirketinde çalışmak için",
+          "Göçmenlik harçları dahil"
+        ],
+        "plans": [
+          {
+            "name": "Çalışma KITAS’ı, 1 yıl",
+            "note": "E23, Endonezya’da işveren şart",
+            "price": 12000000,
+            "gov_fee": 7000000,
+            "levy": 0,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          }
+        ],
+        "documents": [
+          "Pasaport, tercihen 18 ay ve üzeri geçerli",
+          "Son bir yılda çekilmiş renkli fotoğraf",
+          "3 aylık banka dökümü, en az 2.000 dolar",
+          "Diploma, özgeçmiş, 5 yıllık deneyim belgesi",
+          "İş sözleşmesi",
+          "Şirketten: kuruluş belgeleri, NIB, organizasyon şeması, WLKP"
+        ],
+        "steps": [
+          {
+            "title": "Ön kontrol",
+            "text": "Şirket bu görev için yabancı alabiliyor mu, ona bakarız."
+          },
+          {
+            "title": "Çalışma Bakanlığı onayı",
+            "text": "RPTKA planı incelenir, ardından şirket DKPTKA öder."
+          },
+          {
+            "title": "Vize başvurusu",
+            "text": "Harç yatınca göçmenlik idaresi 4 iş gününde işler."
+          },
+          {
+            "title": "Giriş",
+            "text": "İzin sınırda başlar. Vize çıktıktan sonra 90 gün içinde gelinmeli."
+          }
+        ],
+        "faq": [
+          {
+            "q": "İş bulmadan başvurabilir miyim?",
+            "a": "Hayır. Başvuruyu şirket yapar ve kefiliniz olur. Önce iş teklifi gerekir."
+          },
+          {
+            "q": "Diplomam Türkçe, sorun olur mu?",
+            "a": "Çeviri gerekebilir. Diplomanın fotoğrafını gönderin, başvurudan önce nasıl bir çeviri istendiğini söyleyelim."
+          },
+          {
+            "q": "1.200 doları kim öder?",
+            "a": "İşveren. DKPTKA kanunen şirketin borcudur ve §K1§ rupilik fiyatımızın içinde değildir."
+          },
+          {
+            "q": "Ne kadar sürer?",
+            "a": "Ajanslar genelde 4–8 hafta diyor. En uzun bölüm Çalışma Bakanlığı’nın onayı."
+          },
+          {
+            "q": "Ailem de gelebilir mi?",
+            "a": "Eşiniz ve çocuklarınız E31 aile izniyle gelebilir. Her kişi için ayrı başvuru yapılır."
+          },
+          {
+            "q": "Onay kesin mi?",
+            "a": "Söz veremeyiz, karar bakanlığın ve göçmenlik idaresinindir. Eksik gördüğümüzü başvurudan önce söyleriz."
+          }
+        ]
       },
       {
         "id": "long-stay",
@@ -3704,17 +4059,88 @@
       },
       {
         "id": "kitas",
-        "active": false,
+        "active": true,
         "soon": false,
         "section": "visa",
         "page": "",
         "icon": "passport",
-        "title": "KITAS 居留许可",
-        "nav": "KITAS 居留许可",
-        "tagline": "",
+        "title": "巴厘岛工作 KITAS",
+        "nav": "工作 KITAS",
+        "tagline": "一年期工作居留",
         "summary": "",
-        "card": "",
-        "card_image": "/helicopter/images/east-coast-s.webp"
+        "card": "公司要聘外籍员工，或者你拿到了当地工作？公司和个人材料一起整理，我们来递交。",
+        "card_image": "/helicopter/images/rice-terraces-s.webp",
+        "price_from": 12000000,
+        "price_note": "一年",
+        "points": [
+          "有效期 1 年",
+          "适用于受雇印尼公司",
+          "移民局规费已含"
+        ],
+        "plans": [
+          {
+            "name": "工作 KITAS，一年",
+            "note": "E23，需要印尼雇主",
+            "price": 12000000,
+            "gov_fee": 7000000,
+            "levy": 0,
+            "old_price": 0,
+            "highlight": false,
+            "features": []
+          }
+        ],
+        "documents": [
+          "护照，最好还有 18 个月以上有效期",
+          "一年内拍的彩色照片",
+          "近 3 个月银行流水，余额不少于 2,000 美元",
+          "学历证书、简历、5 年工作经验证明",
+          "劳动合同",
+          "公司材料：注册文件、NIB、组织架构图、WLKP 申报"
+        ],
+        "steps": [
+          {
+            "title": "核对公司和职位",
+            "text": "看公司能否为这个职位聘用外国人。"
+          },
+          {
+            "title": "劳工部审批",
+            "text": "审核外劳使用计划 RPTKA，通过后公司缴纳 DKPTKA。"
+          },
+          {
+            "title": "递交签证",
+            "text": "缴纳规费后，移民局处理需 4 个工作日。"
+          },
+          {
+            "title": "员工入境",
+            "text": "签证签发后 90 天内入境，居留许可在口岸自动生效。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "没有雇主，能自己办工作 KITAS 吗？",
+            "a": "不能。申请人是公司，公司也是担保人。如果你为印尼境外的公司远程工作，可以看 E33G，不需要担保人。"
+          },
+          {
+            "q": "DKPTKA 包含在 §K1§ 印尼盾里吗？",
+            "a": "不包含。这笔钱由雇主直接交给政府，每年 1,200 美元，找谁代办都一样。我们的价格包含移民局规费 7,000,000 和服务费。"
+          },
+          {
+            "q": "我自己开公司，也要办这个吗？",
+            "a": "本人持股达到 100 亿印尼盾，可以走投资类 E28A。不到这个数又担任董事或监事，移民局要求按职位办理工作签证。"
+          },
+          {
+            "q": "要等多久？",
+            "a": "代办机构一般给的时间是 4 到 8 周，劳工部审批占了大部分。"
+          },
+          {
+            "q": "拿着它能去别家兼职吗？",
+            "a": "不能，只限获批的公司和职位。换公司要由新雇主重新申请。"
+          },
+          {
+            "q": "能保证获批吗？",
+            "a": "不能，由劳工部和移民局决定。我们会在递交前把缺的材料指出来。"
+          }
+        ]
       },
       {
         "id": "long-stay",
