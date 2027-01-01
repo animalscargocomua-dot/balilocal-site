@@ -1,0 +1,75 @@
+/* Licence page, variant based on Open UI references (see _build/open-ui.md).
+   Only works together with openui.js; without the script the page stays as it was. */
+
+/* 1. One price card with a switch instead of three cards (1775320981, 1365871322) */
+.ou-price{background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:14px}
+.ou-seg{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);background:#e9edf1;border-radius:14px;padding:4px;margin:0;border:0;min-width:0}
+.ou-seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n));border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(15,23,32,.18);transform:translateX(calc(var(--i)*100%));transition:transform .32s cubic-bezier(.3,1.15,.5,1)}
+.ou-seg label{position:relative;display:grid;place-content:center;min-height:50px;text-align:center;font:500 16px/1.2 var(--text);color:var(--muted);cursor:pointer;transition:color .2s;-webkit-tap-highlight-color:transparent}
+.ou-seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ou-seg label:has(:checked){color:var(--ink)}
+.ou-seg label:has(:focus-visible){outline:3px solid var(--red);outline-offset:1px;border-radius:11px}
+.ou-sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:18px 6px 0;font:400 34px/1.1 var(--text);letter-spacing:-.02em}
+.ou-sum small{font:500 15px/1 var(--text);color:var(--muted);letter-spacing:0;margin-left:6px}
+.ou-sum [data-idr]{font:600 16px/1 var(--text);letter-spacing:0}
+.ou-note{margin:6px 6px 0;color:var(--muted);font-size:16px;line-height:1.4}
+.ou-swap{animation:ou-in .26s var(--ease)}
+@keyframes ou-in{from{opacity:0;transform:translateY(7px)}}
+.ou-facts{list-style:none;margin:14px 6px 0;padding:0;border-top:1px solid var(--line)}
+.ou-facts li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35}
+.ou-facts li>:first-child{color:var(--muted)}
+.ou-price .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ou-price .btn{width:100%;min-height:50px;padding:0 10px}
+
+/* 2. Small print under the price folds into rows (1191553532) */
+.ou-more{margin-top:10px}
+.ou-more .incl{margin:0;font-size:16px;line-height:1.5}
+.ou-more .incl+.incl{margin-top:10px}
+.ou-more>.incl{padding:4px 0 10px}
+
+/* 3. Steps on one line that fills in while you scroll (1487478210) */
+.ou-path{position:relative;display:block!important;background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px 18px 6px!important}
+.ou-path::before,.ou-path::after{content:"";position:absolute;left:32px;top:34px;height:var(--len,0px);width:2px;background:var(--line)}
+.ou-path::after{background:var(--red);transform-origin:top;transform:scaleY(var(--p,0))}
+.ou-path li{position:relative;z-index:1;background:none;box-shadow:none;border-radius:0;padding:0 0 18px 44px;opacity:1;transform:none}
+.ou-path li::before{position:absolute;left:0;top:0;width:30px;height:30px;margin:0;border-radius:50%;display:grid;place-items:center;content:counter(s);font:600 14px/1 var(--text);letter-spacing:0;background:var(--paper);color:var(--muted);box-shadow:inset 0 0 0 2px var(--line);transition:background-color .25s,color .25s,box-shadow .25s}
+.ou-path li.on::before{background:var(--red);color:#fff;box-shadow:none}
+.ou-path h3{font-size:17px;margin:0 0 3px;padding-top:4px}
+.ou-path p{line-height:1.45}
+
+/* 4. Questions as one list, six first (1191553532) */
+.ou-list{background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:2px 18px}
+.ou-list details{background:none;box-shadow:none;border-radius:0;margin:0;padding:0;border-bottom:1px solid var(--line);opacity:1;transform:none}
+.ou-list details:last-of-type{border-bottom:0}
+.ou-list summary{padding:13px 0;font-size:17px;line-height:1.3;align-items:center}
+.ou-list summary h2{letter-spacing:0;line-height:1.3}
+.ou-list summary::after{width:24px;height:24px;border:0}
+.ou-list .a{padding-bottom:14px;font-size:16px;line-height:1.5}
+.ou-list details[open] .a{animation:ou-in .26s var(--ease)}
+.ou-list:not(.all) details:nth-of-type(n+7){display:none}
+.ou-all{width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:none;font:600 16px/1 var(--text);color:var(--red-ink);cursor:pointer}
+
+/* 5. Bottom bar remembers the choice, steps aside when buttons are already on screen (1294438621) */
+.mbar.ou{grid-template-columns:minmax(0,1fr) auto 48px;align-items:center;gap:8px;padding-top:8px}
+.ou-pick{font:400 14px/1.3 var(--text);color:var(--muted);white-space:nowrap}
+.ou-pick b{display:block;font-weight:600;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mbar.ou .btn{width:auto;padding:0 16px}
+.mbar.ou .btn.tg{width:48px;padding:0}
+.mbar.ou .btn.tg span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mbar.ou.near{transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s .3s}
+
+@media (max-width:1060px){.ou-on .proc .aside{display:none}}
+@media (max-width:900px){
+  .ou-on .sec{padding:26px 0}.ou-on .sec.tight{padding-top:0}
+  .ou-on .shead{margin-bottom:14px;gap:6px}
+  .ou-on .phead{margin-bottom:26px}
+  .ou-on .lnote{display:flex;gap:14px;margin-top:10px}.ou-on .lnote .photo{flex:0 0 110px;align-self:stretch;aspect-ratio:auto}.ou-on .lnote p{padding:12px 14px 12px 0;font-size:16px;line-height:1.4}
+  .ou-on .countries{gap:6px;margin:14px 0}.ou-on .countries span{padding:6px 11px}
+}
+@media (min-width:901px){
+  .ou-price{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;padding:20px 24px;align-items:center}
+  .ou-seg{grid-column:1/-1}
+  .ou-facts{display:none}
+  .ou-note{grid-column:1}.ou-price .btns{grid-column:2;grid-row:2/span 2;margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.ou-seg i,.ou-path li::before,.mbar.ou.near{transition:none}.ou-swap,.ou-list details[open] .a{animation:none}}
