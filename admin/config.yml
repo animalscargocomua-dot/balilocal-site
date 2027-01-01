@@ -178,6 +178,17 @@ collections:
           - { name: clarity_id, label: "Microsoft Clarity, ID проекта", widget: string, required: false, i18n: duplicate }
           - { name: yandex_verification, label: "Яндекс Вебмастер, код подтверждения (meta)", widget: string, required: false, i18n: duplicate }
           - { name: bing_verification, label: "Bing Webmaster, код подтверждения (msvalidate.01)", widget: string, required: false, i18n: duplicate }
+      - name: exchange
+        label: "Обмен USDT: проценты и лимиты (страница /test/)"
+        file: data/exchange.json
+        format: json
+        fields:
+          - { name: fee_self, label: "Процент, если клиент приезжает сам (например 2 или 2.5)", widget: number, value_type: float, min: 0, max: 30, step: 0.1 }
+          - { name: fee_courier, label: "Процент с курьером (например 3.5)", widget: number, value_type: float, min: 0, max: 30, step: 0.1 }
+          - { name: market_rate, label: "Рыночный курс: сколько рупий за 1 USDT. Сам не обновляется, проценты вычитаются из него", widget: number, value_type: int, min: 1000, max: 100000 }
+          - { name: min_usdt, label: "Минимальная сумма обмена, USDT", widget: number, value_type: int, min: 1 }
+          - { name: max_courier, label: "Сколько максимум возит курьер, USDT (не меньше минимальной суммы)", widget: number, value_type: int, min: 1 }
+          - { name: max_meeting, label: "Максимум за одну встречу, USDT", widget: number, value_type: int, min: 1 }
       - name: stats
         label: Цели статистики
         file: data/stats.json
