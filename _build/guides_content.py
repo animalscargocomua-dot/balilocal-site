@@ -147,8 +147,8 @@ G = [
    ("p","SIM C or SIM A: IDR §P1§. Both: IDR §P2§. Government fee, medical check, psych test and our escort included."),
   ]),
  dict(slug="bali-riding-without-licence", lang="en", alt=None, published="2026-12-19",
-  title="Riding Without a Licence in Bali: Fines, Police Checks and Insurance (2026)",
-  desc="The legal maximum fines for riding a scooter in Bali without the right licence, an IDP or a helmet, where police checks happen, and why insurance is the bigger risk.",
+  title="Bali Scooter Fine Without a Licence: Up to IDR 1,000,000 (2027 Rules)",
+  desc="Stopped in Bali without a valid licence? The law allows a fine of up to IDR 1,000,000 or 4 months; no helmet up to 250,000. What police check, and why insurance is the bigger risk.",
   h1="Riding a scooter in Bali without a licence: what it can cost",
   lead="The fine itself is rarely the expensive part. Here are the numbers from Indonesia’s traffic law, and the risk most travellers only discover after a crash.",
   body=[
