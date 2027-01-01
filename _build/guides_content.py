@@ -490,6 +490,8 @@ exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'ho
 G = HOWTO + G
 exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'renew_content.py')).read())
 G = G + RENEW
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'check_content.py')).read())
+G = G + CHECK
 GROUP = {
  "prava-bali-turistu": "tourist", "bali-driving-licence-tourist": "tourist", "prava-bali-turystu": "tourist", "sim-bali-visa-turis": "tourist",
  "shtrafy-bez-prav-bali": "fines", "bali-riding-without-licence": "fines", "shtrafy-bez-prav-na-bali": "fines", "denda-tanpa-sim-bali": "fines",
@@ -506,6 +508,7 @@ GROUP = {
  "prodlenie-vizy-na-bali-kak-ustroeno": "ruvisaext",
  "viza-na-bali-dlya-rossiyan-2027": "ruvisa",
  "how-to-get-driving-licence-bali": "howto", "kak-poluchit-prava-na-bali": "howto", "yak-otrymaty-prava-na-bali": "howto", "cara-buat-sim-wna-bali": "howto",
+ "check-licence-agency-bali": "check", "kak-proverit-agentstvo-prava-bali": "check",
  "renew-indonesian-licence-bali": "renew", "kak-prodlit-indoneziyskie-prava": "renew", "perpanjang-sim-wna-bali": "renew", "zh-renew": "renew",
 }
 for g in G: g["group"] = GROUP[g["slug"]]
