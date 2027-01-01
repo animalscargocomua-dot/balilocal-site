@@ -319,6 +319,10 @@
             "a": "Заранее не скажет никто: все учатся с разной скоростью. Начните с одного, а после него решите, брать ли ещё."
           },
           {
+            "q": "Насколько это безопасно для новичка?",
+            "a": "Урок частный, инструктор занимается только с вами. Начинаем на закрытой площадке без машин и выезжаем на дорогу, только когда вы сами готовы. Скутер, шлем и защиту выдаём, своё ничего не нужно."
+          },
+          {
             "q": "Я ни разу не сидел на скутере. Можно?",
             "a": "Да, начинаем с самых основ. Условие одно: нужно уметь ездить на велосипеде, иначе с балансом будет тяжело."
           },
@@ -402,6 +406,10 @@
         ],
         "faq": [
           {
+            "q": "Как не переплатить и не попасть на обман с визой?",
+            "a": "Госсбор одинаковый у всех: 500 000 рупий за 30 дней и 1 000 000 за 60 (постановление PP 45/2024), плюс туристический сбор Бали 150 000. Всё, что сверху, это работа агентства, и у нас она видна в цене отдельной строкой. Визу выдаёт иммиграция Индонезии, поэтому тот, кто обещает «гарантированное одобрение», говорит за чужое решение."
+          },
+          {
             "q": "Что входит в §V1§ рупий?",
             "a": "Госсбор за визу 500 000, туристический сбор Бали 150 000 и наша работа. За визу на 60 дней сбор 1 000 000, поэтому она стоит §V2§."
           },
@@ -482,6 +490,10 @@
           }
         ],
         "faq": [
+          {
+            "q": "Как понять, что с продлением не обманывают?",
+            "a": "Проверьте две вещи. Госсбор: 500 000 рупий за e-VOA и 1 000 000 за C1, у всех одинаковый, остальное работа агентства. И визит: с 29 мая 2025 года каждый турист сам приходит в иммиграцию на фото и интервью, так что «продление без вашего визита» должно насторожить. Решение о продлении принимает иммиграция."
+          },
           {
             "q": "Сколько стоит продлить визу?",
             "a": "e-VOA §V3§ рупий: 500 000 госсбор, остальное наша работа. C1 §V4§, там госсбор 1 000 000."
@@ -944,6 +956,10 @@
             "a": "It depends on you. Take one, see how you feel, then decide. Some people are fine after the first, others prefer two or three."
           },
           {
+            "q": "How safe is it for a total beginner?",
+            "a": "It's a private lesson, so the instructor watches only you. You start in a closed lot with no traffic and go out on the road only when you feel ready. The scooter, helmet and pads are provided."
+          },
+          {
             "q": "Can a complete beginner join?",
             "a": "Yes, the lessons are made for that. There is one condition: you should already be able to ride a bicycle, because balance is the base for everything else."
           },
@@ -1027,6 +1043,10 @@
         ],
         "faq": [
           {
+            "q": "How do I avoid overpaying or getting scammed on a visa?",
+            "a": "The state fee is the same for everyone: IDR 500,000 for 30 days and 1,000,000 for 60 (government regulation PP 45/2024), plus the IDR 150,000 Bali tourist levy. Anything above that is the agency's fee, and ours is shown as its own line in the price. Indonesian immigration issues the visa, so nobody can honestly promise a guaranteed approval."
+          },
+          {
             "q": "What does the price cover?",
             "a": "The visa fee (IDR 500,000 for 30 days, 1,000,000 for 60), the IDR 150,000 Bali tourist levy and our work. That makes IDR §V1§ or IDR §V2§."
           },
@@ -1107,6 +1127,10 @@
           }
         ],
         "faq": [
+          {
+            "q": "How can I tell an extension offer is honest?",
+            "a": "Check two things. The fee: IDR 500,000 for an e-VOA and 1,000,000 for a C1 is the same everywhere, and the rest is the agency's work. And the visit: since 29 May 2025 every tourist goes to immigration in person for the photo and interview, so an \"extension without any visit\" is a warning sign. Immigration makes the decision."
+          },
           {
             "q": "How much is a Bali visa extension?",
             "a": "IDR §V3§ for an e-VOA, of which 500,000 is the state fee. IDR §V4§ for a C1, with a state fee of 1,000,000. The rest is our work."
@@ -1569,6 +1593,10 @@
             "a": "Це індивідуально. Радимо взяти один, оцінити відчуття і тоді вирішувати щодо наступних."
           },
           {
+            "q": "Наскільки це безпечно для новачка?",
+            "a": "Урок індивідуальний, інструктор стежить тільки за вами. Починаємо на закритому майданчику без машин, на дорогу виїжджаємо лише тоді, коли ви готові. Скутер, шолом і захист даємо ми."
+          },
+          {
             "q": "Чи підійде тим, хто ніколи не їздив?",
             "a": "Так. Єдина вимога: ви вже вмієте кататися на велосипеді."
           },
@@ -1652,6 +1680,10 @@
         ],
         "faq": [
           {
+            "q": "Як не переплатити і не натрапити на шахраїв із візою?",
+            "a": "Державний збір однаковий для всіх: 500 000 рупій за 30 днів і 1 000 000 за 60 (постанова PP 45/2024), а ще туристичний збір Балі 150 000. Решта в ціні будь-якої агенції — це її робота; у нас вона показана окремим рядком. Візу видає імміграція Індонезії, тож «гарантоване схвалення» не може пообіцяти ніхто."
+          },
+          {
             "q": "Українцям потрібна віза на Балі?",
             "a": "Так. Для громадян України доступна e-VOA на 30 днів або C1 на 60."
           },
@@ -1732,6 +1764,10 @@
           }
         ],
         "faq": [
+          {
+            "q": "Як зрозуміти, що з продовженням не обманюють?",
+            "a": "Дивіться на дві речі. Збір: 500 000 рупій за e-VOA та 1 000 000 за C1, однаковий усюди, решта — робота агенції. І візит: з 29 травня 2025 року кожен турист особисто приходить до імміграції на фото та співбесіду, тож «продовження без візиту» — тривожний знак. Рішення ухвалює імміграція."
+          },
           {
             "q": "Яка ціна продовження?",
             "a": "§V3§ рупій за e-VOA, з них 500 000 держзбір. За C1 §V4§, там держзбір 1 000 000. Решта наша робота."
@@ -2190,6 +2226,10 @@
             "a": "Tergantung murid. Sebaiknya coba satu kali dulu, lalu putuskan perlu tambah atau tidak."
           },
           {
+            "q": "Seberapa aman untuk pemula?",
+            "a": "Les privat, jadi instruktur hanya memperhatikan Anda. Mulai di area tertutup tanpa lalu lintas, baru ke jalan kalau Anda sudah siap. Motor, helm dan pelindung sudah disediakan."
+          },
+          {
             "q": "Apa syarat ikut les?",
             "a": "Murid harus sudah bisa naik sepeda. Pengalaman naik motor tidak diperlukan."
           },
@@ -2273,6 +2313,10 @@
         ],
         "faq": [
           {
+            "q": "Bagaimana supaya tidak kemahalan atau tertipu saat urus visa?",
+            "a": "Biaya negara sama untuk semua: Rp500.000 untuk 30 hari dan Rp1.000.000 untuk 60 hari (PP 45/2024), ditambah pungutan wisatawan Bali Rp150.000. Selebihnya adalah jasa agen, dan jasa kami ditulis terpisah di rincian harga. Visa diterbitkan Imigrasi Indonesia, jadi janji \"pasti disetujui\" tidak bisa dipegang."
+          },
+          {
             "q": "Apa saja isi harganya?",
             "a": "PNBP visa (Rp500.000 untuk 30 hari, Rp1.000.000 untuk 60 hari), pungutan wisatawan Bali Rp150.000 dan jasa kami. Totalnya Rp§V1§ atau Rp§V2§."
           },
@@ -2353,6 +2397,10 @@
           }
         ],
         "faq": [
+          {
+            "q": "Bagaimana tahu tawaran perpanjangan itu jujur?",
+            "a": "Cek dua hal. Biaya negara: Rp500.000 untuk e-VOA dan Rp1.000.000 untuk C1, sama di mana pun, selebihnya jasa agen. Lalu kehadiran: sejak 29 Mei 2025 setiap wisatawan datang sendiri ke imigrasi untuk foto dan wawancara, jadi tawaran \"perpanjang tanpa datang\" patut dicurigai. Keputusannya ada di imigrasi."
+          },
           {
             "q": "Berapa biaya perpanjangan VOA?",
             "a": "Rp§V3§, terdiri dari PNBP Rp500.000 dan jasa kami. Untuk C1 Rp§V4§ dengan PNBP Rp1.000.000."
@@ -2836,6 +2884,10 @@
             "a": "Kişiye göre değişir. Önce bir ders alın, sonra karar verin. Kimine bir ders yetiyor, kimi iki üç ders istiyor."
           },
           {
+            "q": "Yeni başlayan biri için ne kadar güvenli?",
+            "a": "Ders birebir, eğitmen yalnızca sizinle ilgilenir. Trafiğe kapalı bir alanda başlarsınız, yola ancak kendinizi hazır hissettiğinizde çıkarsınız. Scooter, kask ve koruyucular bizden."
+          },
+          {
             "q": "Araba kullanıyorum ama motora hiç binmedim, olur mu?",
             "a": "Olur, dersler tam bunun için. Tek şart bisiklete binebilmek, çünkü her şeyin temeli denge."
           },
@@ -2919,6 +2971,10 @@
         ],
         "faq": [
           {
+            "q": "Vizede fazla ödememek ve dolandırılmamak için neye bakmalı?",
+            "a": "Devlet harcı herkes için aynı: 30 gün için 500.000, 60 gün için 1.000.000 rupi (PP 45/2024 yönetmeliği), üstüne 150.000 rupi Bali turist vergisi. Bunun üstündeki tutar ajansın ücretidir; bizde fiyatta ayrı satır olarak görünür. Vizeyi Endonezya göçmenlik idaresi verir, bu yüzden \"kesin onay\" vaadine güvenmeyin."
+          },
+          {
             "q": "Türk vatandaşıyım, vizeye ihtiyacım var mı?",
             "a": "30 güne kadar tatil için hayır, vizesiz giriyorsunuz. Daha uzun kalmak istiyorsanız vizeyi uçmadan önce ayarlamak gerekir."
           },
@@ -2995,6 +3051,10 @@
           }
         ],
         "faq": [
+          {
+            "q": "Uzatma teklifinin dürüst olduğunu nasıl anlarım?",
+            "a": "İki şeye bakın. Harç: e-VOA için 500.000, C1 için 1.000.000 rupi, her yerde aynı; gerisi ajansın ücreti. Ve ziyaret: 29 Mayıs 2025'ten beri her turist fotoğraf ve görüşme için göçmenlik ofisine bizzat gidiyor, yani \"hiç gitmeden uzatma\" teklifi şüphelidir. Kararı göçmenlik idaresi verir."
+          },
           {
             "q": "Uzatma kaç para?",
             "a": "e-VOA için §V3§ rupi, bunun 500.000’i devlet harcı. C1 için §V4§ rupi, harcı 1.000.000."
@@ -3453,6 +3513,10 @@
             "a": "因人而异。建议先上一节，看看感觉再决定。有人一节就够，有人需要两三节。"
           },
           {
+            "q": "零基础学安全吗？",
+            "a": "一对一私教，教练只盯你一个人。先在没有车的封闭场地练，你觉得准备好了才上路。踏板车、头盔和护具都由我们提供。"
+          },
+          {
             "q": "在国内只骑过电动车，跟得上吗？",
             "a": "完全可以，这门课本来就是给新手准备的。唯一的要求是会骑自行车，因为平衡感是基础。"
           },
@@ -3536,6 +3600,10 @@
         ],
         "faq": [
           {
+            "q": "办签证怎么避免多花钱、被骗？",
+            "a": "政府费用人人一样：30 天 50 万印尼盾，60 天 100 万（PP 45/2024 规定），另加巴厘岛旅游税 15 万。超出的部分是中介的服务费，我们在价格里单独列出。签证由印尼移民局签发，谁承诺“保证批准”都不可信。"
+          },
+          {
             "q": "中国护照能办落地签吗？",
             "a": "可以。提前在网上办好电子落地签，停留 30 天，之后可延期一次。"
           },
@@ -3612,6 +3680,10 @@
           }
         ],
         "faq": [
+          {
+            "q": "怎么判断延期服务靠不靠谱？",
+            "a": "看两点。费用：e-VOA 政府费 50 万印尼盾，C1 100 万，哪里都一样，其余是中介服务费。到场：2025 年 5 月 29 日起，每位游客都要本人去移民局拍照和面谈，所以“不用去就能延期”要当心。批不批由移民局决定。"
+          },
           {
             "q": "延期要多少钱？",
             "a": "e-VOA 延期 §V3§ 印尼盾，其中规费 500,000。C1 延期 §V4§ 印尼盾，其中规费 1,000,000。其余是服务费。"
