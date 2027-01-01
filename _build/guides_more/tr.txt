@@ -1,0 +1,281 @@
+@@ homelic
+T: Yabancı Ehliyetle Bali’de Araç Kullanmak: Ülke Ülke Durum
+D: Almanya, İngiltere, ABD ya da başka bir ülkenin ehliyetiyle Bali’ye geliyorsanız: hangi uluslararası belge geçer, motosiklet sınıfı neden şart, resmî kaynaklar ne diyor.
+H: Başka ülkenin ehliyetiyle Bali’de araç kullanmak
+L: Türk pasaportu taşıyıp Alman, İngiliz ya da Amerikan ehliyeti kullanan çok kişi var. Bali’de önemli olan pasaportunuz değil, ehliyeti hangi ülkenin verdiği.
+## Endonezya neye bakıyor
+Polis yönetmeliği Perpol 5/2021, yurt dışında 1968 Viyana Sözleşmesi’ne göre verilmiş uluslararası belgeyi tanıyor. Ulusal ehliyetin adı geçmiyor. Yani ya ehliyet ile uluslararası belge birlikte, ya da Endonezya’nın kendi ehliyeti: SIM.
+## Resmî kaynaklara göre
+| Ehliyet | Ne söyleniyor
+| İngiltere | Ehliyet tek başına yetmez, 1968 tipi belge gerekir
+| ABD, Avustralya | Ulusal ehliyet tek başına geçmez. Belgeleri 1949 tipi
+| Hindistan | Bali’deki konsolosluk: ulusal ehliyet geçerli değil
+| Çin (anakara) | Uluslararası belge verilmiyor
+| Türkiye | Büyükelçilik turistlere ilk 30 gün izin olduğunu yazıyor, Endonezya metninde bu yok
+1949 tipi belgenin yol kontrolünde kabul edilip edilmediğini açıklayan resmî bir kaynak bulamadık. Tabloda olmayan bir ülke için ehliyeti veren kuruma sorun: hangi sözleşmeye göre belge veriyor, motosiklet sınıfı var mı?
+## Asıl eleyici soru
+Ehliyetinizde motosiklet var mı? Uluslararası belge yeni bir hak vermez, var olanı başka dilde tekrar eder. Yalnız otomobil sınıfı varsa scooter’da ehliyetsiz sayılırsınız. Cezası 1.000.000 rupiye kadar çıkar, kazada sigortanın ödememesi ise bunun çok üstüne.
+## Bali’den başvurulmuyor
+Belgeyi ehliyeti veren ülke düzenler. İnternette “bir günde uluslararası ehliyet” satanlar size çeviri gönderir.
+## Elinizde uygun belge yoksa
+SIM C (motosiklet) ya da SIM A (otomobil) Endonezya polisinin verdiği, 5 yıl geçerli ehliyettir. Önceki ehliyetinize bakılmaz. Polres Badung’da yanınızdayız, ödemeyi kartı alınca yaparsınız. [Fiyat ve adımlar](/tr/license/).
+Ehliyetiniz Türkiye’den mi? O konu ayrı: [Türk ehliyeti Bali’de geçerli mi](/tr/guides/turkish-licence-in-bali/).
+Bilgiler Aralık 2026’da kontrol edildi.
+? Avrupa ehliyetiyle Bali’de scooter kullanılır mı?
+= Motosiklet sınıfınız ve ehliyeti veren ülkeden alınmış uluslararası belgeniz varsa. Otomobil sınıfı yetmez.
+? Uluslararası belgeyi Bali’de alabilir miyim?
+= Hayır, yalnızca ehliyetinizi veren ülkeden alınır.
+
+@@ visa
+T: Türklere Bali Vizesi 2027: Vizesiz 30 Gün mü, e-VOA mı, C1 mi?
+D: Türk vatandaşları Bali’ye 30 gün vizesiz girer, ama bu süre uzatılamaz. 30 günden uzun kalacaklar için e-VOA ve C1, harçlar, kapıda istenenler ve turist vergisi.
+H: Türk pasaportuyla Bali: vize gerekir mi?
+L: Kısa bir tatil için hayır. Ama “gidelim, beğenirsek uzatırız” diyorsanız vizesiz giriş size göre değil.
+## 3 Temmuz 2025’ten beri
+Türk vatandaşları Endonezya’ya turistik amaçla 30 güne kadar vizesiz giriyor. Gözden kaçan kısım şu: bu süre uzatılamıyor ve başka bir oturum türüne çevrilemiyor. 30. günden önce ülkeden çıkmanız gerekiyor.
+## Kaç gün kalacaksınız?
+| Plan | Uygun yol | Devlet harcı
+| 30 güne kadar, kesin dönüş | Vizesiz giriş | Yok
+| 30 ile 60 gün arası | e-VOA, bir kez uzatılır | 500.000 rupi, uzatma için bir o kadar daha
+| 60 günden uzun | C1, toplam 180 güne kadar | 1.000.000 rupi
+| Henüz belli değil | e-VOA. Uzatma kapısı açık kalır | 500.000 rupi
+Hiçbiri çalışma izni vermez.
+## Pasaport kontrolünde
+- Pasaportunuz giriş gününden itibaren en az 6 ay geçerli olsun. Büyükelçilik sınırda kalmamayı, bir gün fazlasını öneriyor.
+- Endonezya’dan çıkış biletiniz hazır olsun.
+- All Indonesia beyanını doldurun. Ücretsiz, varıştan üç gün önce açılıyor.
+- Turist vergisi 150.000 rupi, her gelişte bir kez. Vizesiz girenler de öder.
+C1 için ayrıca üç aylık banka dökümü istenir, en az 2.000 dolar görünmeli.
+## Başvuru adresi
+Tek resmî site evisa.imigrasi.go.id. Adresin sonu imigrasi.go.id değilse kart bilgilerinizi yazmayın.
+## Formu biz dolduralım
+Pasaportunuzu, biletinizi ve Bali adresinizi sohbete gönderin. Harç ve vergi dahil tek fiyat ödersiniz. [Bali turist vizesi](/tr/tourist-visa/).
+Adada scooter kullanacaksanız vizesiz girişle de Endonezya ehliyeti alabiliyorsunuz. [Bali’de ehliyet](/tr/license/).
+BaliLocal özel bir hizmettir, kararı Endonezya göçmenlik idaresi verir. Bilgiler 1 Ocak 2027’de kontrol edildi.
+S: Anadolu Ajansı (3.07.2025): Indonesia grants visa-free entry to Turkish citizens | https://www.aa.com.tr/en/asia-pacific/indonesia-grants-visa-free-entry-to-turkish-citizens/3620893
+S: T.C. Cakarta Büyükelçiliği: Endonezya’ya gelecek vatandaşlar için duyuru | https://konsolosluk.gov.tr/Home/ShowAnnouncement/412117
+? Bali Türklere vizesiz mi?
+= Evet, turistik amaçla 30 güne kadar. Süre uzatılamıyor.
+? Vizesiz girdim, içeride vize alabilir miyim?
+= Hayır. Daha uzun kalmak için çıkıp vizeyle yeniden girmek gerekir.
+? Bali turist vergisi ne kadar?
+= Kişi başı 150.000 rupi, her gelişte bir kez.
+
+@@ visaext
+T: Bali’de Vize Uzatma Rehberi: Takvim, Harç ve Ofis Ziyareti
+D: e-VOA ve C1 Bali’de nasıl uzatılır, başvuru hangi gün açılır, göçmenlik ofisine neden siz gidersiniz ve geç kalmanın günlük cezası. Vizesiz girenler için önemli not.
+H: Bali’de vize nasıl uzatılır?
+L: Önce kötü haber: Türk pasaportuyla vizesiz girdiyseniz uzatılacak bir şey yok. e-VOA ya da C1 ile girdiyseniz devam edin.
+## Girişinize göre
+- Vizesiz: uzatılmaz. 30 gün dolmadan çıkış.
+- e-VOA: bir kez 30 gün, harç 500.000 rupi.
+- C1: her seferinde 60 gün, toplam 180 güne kadar, harç 1.000.000 rupi.
+Rakamlar PP 45/2024 sayılı harç tarifesinden. Turist vergisi uzatmada yeniden alınmaz.
+## Dar bir pencere var
+Ngurah Rai göçmenlik ofisi başvuruyu bitişe 14 gün kala açıyor ve 7 gün kalana kadar yapılmasını istiyor. Yani rahat çalışabileceğiniz tam bir hafta var. Takviminize bitiş tarihini değil, 14 gün öncesini yazın.
+## Ofise kendiniz gidersiniz
+29 Mayıs 2025’ten beri kural bu: fotoğraf ve kısa görüşme için başvuran kişi şahsen gelir. Formu başkası doldurabilir. Güney Bali’de adres Jimbaran’daki Ngurah Rai ofisi. Kabul sabah 8:00 ile 11:00 arası, ödemeden sonraki üç gün içinde beklenirsiniz.
+Gili ya da Lombok planınız varsa fotoğraftan sonraya koyun.
+## Geç kalırsanız
+Her gün için 1.000.000 rupi. Üç gün unutmak, e-VOA uzatmasının altı katı.
+## Evrakla uğraşmayın
+Tarihi kontrol eder, başvuruyu doldurur, harcı yatırır ve hangi sabah gideceğinizi söyleriz. [Vize uzatma fiyatı](/tr/visa-extension/).
+Kararı Endonezya göçmenlik idaresi verir. Bilgiler Aralık 2026’da kontrol edildi.
+? Vizesiz giriş Bali’de uzatılabilir mi?
+= Hayır. 30 günden uzun kalacaksanız baştan e-VOA ya da C1 alın.
+? Vize uzatma tamamen internetten olur mu?
+= Başvuru internetten, fotoğraf ve görüşme ofiste.
+? Bir gün geç çıkarsam ne olur?
+= 1.000.000 rupi ceza ödersiniz.
+
+@@ check
+T: Bali’de Ehliyet Dolandırıcılığı: Parayı Vermeden Önce 6 Soru
+D: Ehliyeti otele getiren, kaporayı peşin isteyen, polis biriminin adını söylemeyen: uzak durun. Bali’de ehliyet hizmeti seçerken sorulacaklar ve bizim cevaplarımız.
+H: Bali’de ehliyet hizmetini nasıl kontrol edersiniz?
+L: Telegram’da “gelmenize gerek yok, kargoyla yollarız” yazan biri size ehliyet değil, plastik satıyor. Gerçeğini ayırt etmek zor değil.
+## Gerçek ehliyetin izlediği yol
+SIM’i polis basar. Basmadan önce fotoğrafınızı ve parmak izinizi alır. Bunlar Satpas denen birimde olur ve sizin orada olmanız gerekir. Bu cümleye uymayan her teklif elenir.
+## Sorular ve iyi cevaplar
+| Soru | İyi cevap | Kötü cevap
+| Hangi Satpas’a gidiyorum? | “Polres Badung, 10:00” | “Siz merak etmeyin”
+| Ne zaman öderim? | Kart elinizdeyken | “Yarısı şimdi”
+| Fiyatta ne var? | Harç, sağlık kontrolü, psikolojik test ve hizmet | “Hepsi dahil” deyip geçmek
+| Hangi belgeler? | Kısa ve net liste | Sürekli yeni belge istemek
+| Gelemezsem? | Yeni gün | “Kapora yanar”
+| Yorumlar nerede? | Kendi adlarına Google kaydı | Ekran görüntüsü
+Resmî harç SIM C için 100.000, SIM A için 120.000 rupi (PP 76/2020). Gerisi hizmet bedelidir ve bunu saklamak için sebep yoktur.
+## “İçeride adamımız var”
+Temmuz 2026’da Denpasar polisi, usul dışı ehliyet verildiğini gösteren bir video üzerine kendi memurunu incelemeye aldı. Böyle alınan kart, kazadan sonra sigortanın ilk soracağı şey olur.
+## Turistler için ayrıca
+Perpol 5/2021’de yabancıların belgeleri arasında KITAS ve KITAP sayılıyor. Biz ve başka hizmetler turist vizesiyle, VOA ile ve vizesiz girişle de başvuru yapıyoruz. Kararı polis verir. Bu yüzden kart çıkmadan para ödememek sizi korur.
+## Bizim cevaplarımız
+Polres Badung, Mengwi. Hafta içi 10:00, cumartesi 9:00. Pasaport ve vizenin, vizesiz girdiyseniz giriş damgasının fotoğrafı. Ödeme kartı alınca. Gelemezseniz ücretsiz erteleme. Yorumlar [Google Haritalar kaydımızda](https://www.google.com/maps?cid=13628499257821980070).
+Uygunsa [fiyat ve adımlara](/tr/license/) bakın.
+? Bali’de ehliyet için kapora normal mi?
+= İsteyenler var. Daha güvenlisi, polis kartı size verdikten sonra ödemek.
+? Ehliyeti benim yerime başkası alabilir mi?
+= Hayır. Fotoğraf, parmak izi ve imza sizden alınır.
+
+@@ learn
+T: Bali’de Scooter Öğrenmek: Hiç Kullanmayanlar İçin İlk 5 Gün
+D: Trafik soldan, yollar dar, scooter otomatik. Bali’de sıfırdan scooter öğrenirken nereden başlanır, neye dikkat edilir, ders ve ehliyet ne zaman gelir.
+H: Bali’de scooter kullanmayı öğrenmek
+L: İstanbul trafiğinde araba kullanan birinin gözü kolay korkmaz. Yine de Bali’de ilk sabahınızı boş bir alanda geçirin, çünkü burada iki şey aynı anda yeni: araç ve yön.
+## Sol taraf meselesi
+Trafik soldan akıyor. Düz yolda alışırsınız. Sorun dönüşlerde çıkar: sağa dönerken karşı şeridi geçersiniz, kavşaktan çıkarken eliniz eski alışkanlıkla sağ şeride gider. İlk günler gidonun üstüne küçük bir ok yapıştırın, gülmeyin, işe yarıyor.
+## Beş günlük plan
++ Boş alan. Gazı yumuşak açmak, iki freni birlikte sıkmak, yürüme hızında dönmek.
++ Aynı alan, daha az düşünerek. Ani duruş ve dar U dönüşü ekleyin.
++ Sabah erken, ara sokaklar. Sola dönüşlerle başlayın.
++ Sağa dönüş, kavşak, yokuşta kalkış.
++ Gündüz, normal yol. Arkanıza kimseyi almayın.
+## Burada düşüren şeyler
+- Virajdaki kum ve yağmurdan sonraki yaprak.
+- Terlikle sürmek.
+- Telefonu gidonda sürekli kurcalamak.
+- Yavaş gidene kızıp kamyon sollamak.
+## Eğitmenle çalışmak isterseniz
+Derslerimiz birebir ve iki saat. Scooter, kask, dizlik, dirseklik ve su bizden. Canggu, Pererenan ve Umalas’tan ücretsiz alırız. Ders İngilizce yapılır, tek şart bisiklete binebilmek. [Scooter dersi ve fiyatı](/tr/scooter-lessons/).
+## Öğrendikten sonra
+Ders sizi sürücü yapar, ehliyetli yapmaz. Türkiye’deki B sınıfı Bali’de scooter’ı kapsamaz. SIM C için yaş sınırı 17. Ehliyetsiz sürmenin cezası 1.000.000 rupiye, kasksız sürmenin 250.000 rupiye kadar çıkar. [Endonezya ehliyeti nasıl alınır](/tr/license/).
+Bilgiler Aralık 2026’da kontrol edildi.
+? Hiç binmeden Bali’de scooter öğrenilir mi?
+= Öğrenilir. Bisiklete binebiliyorsanız denge hazır, gerisi kapalı alanda sabır.
+? Otomatik scooter mı, vitesli mi?
+= Başlangıç için otomatik. Kiralıkların çoğu zaten öyle.
+
+@@ nyepi
+T: Nyepi 2027: Bali’de Sessizlik Günü ve Ramazan Bayramı Aynı Hafta
+D: Nyepi 8 Mart 2027 Pazartesi. Havalimanı, sokaklar ve market kapalı. Aynı hafta Ramazan Bayramı da var. Uçuş, yemek, scooter ve resmî işler için plan.
+H: Nyepi 2027: Bali’nin durduğu gün
+L: Mart 2027’de Bali’ye bayram tatiline gelmeyi düşünüyorsanız takvime dikkat. Adanın en sessiz günü, bayramdan hemen önceye denk geliyor.
+## O hafta ne var
+| Gün | Ne oluyor
+| 7 Mart, Pazar | Akşam ogoh-ogoh alayları, yollar kapanır
+| 8 Mart, Pazartesi | Nyepi. Ada 24 saat durur
+| 9 Mart, Salı | Hayat başlar, resmî köprü izni
+| 10 ve 11 Mart | Endonezya’da Ramazan Bayramı, resmî tatil
+| 12 ve 15 Mart | Köprü izinleri
+## 8 Mart’ta ne yapamazsınız
+Sokağa çıkamazsınız. Scooter, taksi, yürüyüş, plaj: hiçbiri. Pecalang denen mahalle görevlileri nazikçe geri çevirir. Akşam perdeler kapalı, ışıklar kısık. Market, restoran ve kurye çalışmaz. Otelin içinde serbestsiniz.
+## Uçuş
+Önceki yıllarda Ngurah Rai havalimanı bu 24 saat boyunca kapandı. 2027 duyurusu tarihe yakın çıkar. İstanbul aktarmalı uzun bir yolculukta risk almayın, gelişi 7 Mart öğlene ya da 9 Mart’a koyun.
+## Oruç tutuyorsanız
+Endonezya takvimine göre Nyepi, Ramazan’ın son günlerine rastlıyor. Dışarıda açık yer olmayacağı için 8 Mart akşamının iftarını ve ertesi sahuru pazar gününden hazırlayın. Otelinize hafif ışıkla yemek yenip yenemeyeceğini önceden sorun.
+## Resmî işleri öne alın
+O hafta dairelerin çoğu kapalı olabilir. Ehliyet ya da vize uzatma işiniz varsa 6 Mart’tan önce ya da 15 Mart’tan sonra planlayın. [Ehliyet için gün seçin](/tr/license/).
+Tarihler 1 Ocak 2027’de kontrol edildi.
+? Nyepi 2027 ne zaman?
+= 8 Mart 2027, Pazartesi.
+? Nyepi’de turistler dışarı çıkabilir mi?
+= Hayır, kural herkes için aynı. Otel sınırları içinde kalınır.
+
+@@ rufast
+T: Bali’de Bir Günde Ehliyet: Yasal mı, Tuzak mı?
+D: Endonezya ehliyeti bir ziyarette çıkar, bu normal. Satılık ehliyetten farkı, Denpasar’daki 2026 incelemesi, cumartesi başvurusu ve Tayland ehliyetinin Bali’de geçerliliği.
+H: Bali’de bir günde ehliyet almak yasal mı?
+L: Türkiye’de kurs, yazılı, direksiyon derken aylar geçer. “Bir saatte ehliyet” duyunca şüphelenmeniz doğal. Cevap, o bir saatin nerede geçtiğine bağlı.
+## Poliste geçiyorsa yasal
+Satpas Polres Badung’da işlemlerin tamamı tek binada yapılır ve kart orada basılır. Formlarınızı önceden hazırladığımız için ziyaret 1 ile 1,5 saat sürer. Kart, Endonezyalıların taşıdığının aynısıdır ve 5 yıl geçerlidir.
+## Telefonda geçiyorsa değil
+- Selfie gönderip kart beklemek.
+- Kuryeye ödeme yapmak.
+- “Garantili” sonuç için peşin para.
+- “Sırayı atlatırız” sözü.
+Temmuz 2026’da Denpasar polisinin kendi memurunu incelemesi, bu işin iki tarafı da yaktığını gösterdi. Böyle bir kart ilk ciddi kontrolde sorgulanabilir.
+## Cumartesi olur mu?
+Olur. Cumartesi 9:00’da, hafta içi 10:00’da gidiyoruz. Pazar ve resmî tatillerde gitmiyoruz.
+## Tayland ehliyetim var
+Endonezya ve Tayland, ASEAN’ın 1985 tarihli ehliyet tanıma anlaşmasına taraf. Geçici olarak Bali’deyseniz Tayland ehliyetiyle kendi sınıfınızda araç kullanabilirsiniz. Anlaşmada vatandaşlık şartı yazmıyor. Dikkat edilecekler:
++ Scooter için Tayland’ın motosiklet ehliyeti gerekir.
++ Kart İngilizce değilse onaylı çeviri istenir.
++ Bali’de yerleşik olanlar için düşünülmemiş.
+Yolda nasıl uygulandığına dair resmî bir açıklama görmedik.
+## Başlamak için
+Pasaport ve vize, vizesiz girdiyseniz giriş damgası. Ödeme kart elinize geçince. [Fiyat ve adımlar](/tr/license/).
+Hizmet seçerken [sorulacak altı soruya](/tr/guides/check-licence-agency/) da göz atın.
+Bilgiler Aralık 2026’da kontrol edildi.
+? Bir günde alınan Endonezya ehliyeti gerçek mi?
+= Siz polisteyken basılıp size verildiyse gerçektir.
+? Tayland ehliyetiyle Bali’de scooter kullanılır mı?
+= Motosiklet sınıfıysa ve geçici olarak bulunuyorsanız ASEAN anlaşması buna izin verir.
+
+@@ rulic
+T: Rus Ehliyeti Bali’de Geçerli mi? M Sınıfı Yanılgısı
+D: Rusya’dan alınmış ehliyetle Bali’ye gidenler için: uluslararası belge nereden alınır, B ve M sınıfları scooter’ı neden kapsamaz, Türkiye’de yaşayanların seçenekleri.
+H: Rus ehliyeti Bali’de geçerli mi?
+L: Türkiye’de yaşayan pek çok Rus vatandaşı ve Rusya’da okumuş pek çok Türk hâlâ Rus ehliyeti taşıyor. Bali’de bu kart tek başına yeterli sayılmıyor.
+## Gereken ikinci belge
+Endonezya yönetmeliği yurt dışında verilmiş uluslararası belgeyi arıyor. Rusya bunu 1968 Sözleşmesi’ne göre veriyor, yani Endonezya’nın andığı tipte. Ancak başvuru yalnız Rusya’da ve şahsen yapılıyor. Harcı 3.200 ruble, geçerliliği en fazla üç yıl.
+## M harfi sizi kurtarmaz
+Rusya’da B sınıfı alanlara moped için M de verilir. Uluslararası belgede M diye bir sınıf bulunmaz. Endonezya ise mopedi motosiklet sayar.
+| Rus ehliyeti | Bali’de scooter
+| B ve M | Hayır
+| A1 ya da A | Uluslararası belgeyle evet
+## Türkiye’den çıkıyorsanız
+Rus ehliyetinizi Türk ehliyetine çevirdiyseniz artık [Türk ehliyetinin kuralları](/tr/guides/turkish-licence-in-bali/) geçerli.
+Çevirmediyseniz ve Rusya’ya uğramayacaksanız geriye Endonezya ehliyeti kalıyor. Eski ehliyetin sınıfı sorulmaz, ziyaret 1 ile 1,5 saat sürer, ekibimiz Rusça ve İngilizce konuşur. [Endonezya ehliyeti](/tr/license/).
+Bilgiler Aralık 2026’da kontrol edildi.
+? Rus uluslararası belgesi Türkiye’den alınabilir mi?
+= Hayır, yalnızca Rusya’da şahsen başvuruyla verilir.
+
+@@ cnlic
+T: Çin Ehliyeti Bali’de Neden Geçmiyor?
+D: Çin’de yaşayıp Çin ehliyeti alan Türkler için: anakara Çin uluslararası sürücü belgesi vermiyor. Büyükelçilik rehberi, C1 sınıfı ve Bali’de yapılabilecekler.
+H: Çin ehliyetiyle Bali’de sürmek
+L: Guangzhou’da çalışırken aldığınız ehliyet Çin’de hayat kurtarır. Bali’de ise arkasını dolduracak belge yok.
+## Sorunun kaynağı
+Çin’in Endonezya Büyükelçiliği, Temmuz 2024 rehberinde turistlerin hem uluslararası belgeyi hem de ulusal ehliyetin aslını taşıması gerektiğini yazıyor. Çin BM karayolu trafiği sözleşmesine katılmadığı için anakara ehliyetine bu belge verilmiyor. Hong Kong, Makao ve Tayvan ehliyetlerinde durum farklı, belgeyi kendi makamları düzenliyor.
+## İnternette satılan kitapçık
+Birkaç dolara gelen “uluslararası ehliyet” bir çeviridir. Kiralama dükkânı kabul edebilir. Polisin ve sigortanın ölçüsü başka.
+## Elinizde Türk ehliyeti de varsa
+O zaman asıl bakılacak kart o. Motosiklet sınıfınız varsa Türkiye’den alacağınız uluslararası belgeyle ilerleyebilirsiniz: [Türk ehliyeti rehberi](/tr/guides/turkish-licence-in-bali/).
+## Yoksa
+Endonezya ehliyeti, hangi ülkenin ehliyetini taşıdığınıza bakmadan verilir. 5 yıl geçerlidir, ödemesi kart çıktıktan sonra. [Adımlar ve fiyat](/tr/license/).
+Çin’deki C1 otomobil sınıfıdır, Endonezya’daki SIM C ise motosiklet. Harf aynı, anlam farklı, karıştırmayın.
+Bilgiler Aralık 2026’da kontrol edildi.
+? Çin ehliyetine uluslararası belge alınır mı?
+= Anakara Çin ehliyetine alınamaz. Hong Kong, Makao ve Tayvan ehliyetlerine alınabilir.
+
+@@ india
+T: Hindistan Ehliyeti Bali’de Geçerli mi? MCWG ve LMV Ne Demek?
+D: Hindistan’da çalışıp oradan ehliyet alanlar için: konsolosluğun cevabı, RTO’dan alınan uluslararası belge, kartın üstündeki kısaltmalar ve Bali’de scooter.
+H: Hindistan ehliyetiyle Bali’de sürmek
+L: Hindistan’da yıllarca scooter kullanmış olabilirsiniz. Trafik zaten soldan, kalabalığa da alışkınsınız. Bali’de eksik kalan şey kâğıt.
+## Konsolosluk net konuşuyor
+Hindistan’ın Bali Başkonsolosluğu, Hint ehliyetinin Endonezya’da geçerli olmadığını ve kiralık scooter için uluslararası belge gerektiğini yazıyor. Bir de uyarısı var: kiralık motorların çoğu sigortasız, kazada masraf sürücüye kalabilir.
+## Kartınızdaki kısaltma
+- LMV: hafif araç, yani otomobil. Scooter yok.
+- MCWOG: vitessiz motosiklet. Bali’deki otomatik scooter’a karşılık gelir.
+- MCWG: vitesli motosiklet. O da uyar.
+## Belgeyi Hindistan’dan çıkmadan alın
+RTO ofisi Form 4A ile veriyor. Delhi’de harç 1.000 Hindistan rupisi, geçerlilik bir yıl. Ülkeden ayrıldıktan sonra çıkarmanın yolu yok. Belge 1949 tipi, Endonezya yönetmeliği 1968’i anıyor ve bu farkın yolda sorun olup olmadığı resmen açıklanmamış.
+## Zaten Bali’deyseniz
+Endonezya ehliyeti için Hindistan’daki sınıfınız sorulmaz. Polres Badung’da bir ziyaret, ödeme kartı alınca. [Bali’de ehliyet](/tr/license/).
+Türk ehliyetiniz de varsa [onun Bali’deki durumuna](/tr/guides/turkish-licence-in-bali/) da bakın.
+Bilgiler Aralık 2026’da kontrol edildi.
+? Hint ehliyeti Bali’de tek başına geçer mi?
+= Hayır. Hindistan’ın Bali Başkonsolosluğu uluslararası belge gerektiğini yazıyor.
+
+@@ usdt
+T: Bali’de USDT Bozdurmak: Göndermeden Önce Kontrol Listesi
+D: USDT’yi Bali’de nakit rupiye çevirirken parayı kim önce verir, ağ ve adres nasıl kontrol edilir, sahte teklif nasıl anlaşılır. Kısa ve uygulanabilir liste.
+H: Bali’de USDT bozdururken nelere bakmalı?
+L: Kapalıçarşı’da döviz bozdururken parayı sayıp cebe koyarsınız. USDT’de de mantık aynı, yalnız geri dönüşü yok.
+## Sıra değişmez
+Rupi gelir, siz sayarsınız, sonra USDT gider. “Önce küçük bir deneme”, “yarısını at, kurye yolda” gibi her cümle sırayı bozar. Bozuluyorsa vazgeçin.
+## Göndermeden önce üç bakış
++ Ağ: TRC20, BEP20, ERC20. Karşı taraf hangisini bekliyorsa cüzdanda o seçili olmalı.
++ Adres: yapıştırdıktan sonra ilk ve son altı karakteri okuyun. Panodaki adresi değiştiren yazılımlar var.
++ Ağ ücreti: cüzdan onaydan önce gösterir, sürpriz olmasın.
+## Nakdi sayarken
+Rupide sıfır çoktur. 1.000 dolar, on milyonlarca rupi demektir. Hesap makinesini açık tutun, banknotları değerine göre ayırın. 50.000 ve 100.000’likler boyca birbirine yakın, renklerine bakın. Şüphelendiğiniz banknotun değiştirilmesini isteyin.
+## Kur gerçekçi mi?
+Google’daki dolar/rupi kurunu alın, söylenen komisyonu düşün. Sonuç teklife yakınsa sorun yok. Piyasanın üstünde kur vaat eden ve size özelden yazan kişi, kurla para kazanmıyordur.
+## Bizde nasıl
+Yalnız USDT’den nakit rupiye, kaporasız. Siz sayarsınız, pasaportunuzu gösterirsiniz, sonra gönderirsiniz. Her gün 9:00 ile 24:00 arası, buluşarak ya da kuryeyle, ağ fark etmez. [Hesaplayıcı ve komisyon](/tr/usdt/).
+Bunlar genel önerilerdir, yatırım tavsiyesi değildir.
+? USDT bozdururken önce kim gönderir?
+= Önce nakdi alıp sayın, sonra USDT gönderin.
+? Yanlış ağa gönderilen USDT geri gelir mi?
+= Çoğu zaman gelmez. Onaydan önce ağı iki tarafta da kontrol edin.

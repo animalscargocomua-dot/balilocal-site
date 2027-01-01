@@ -243,6 +243,7 @@ E = {
   guide=('/guides/bali-visa-extension/', 'The rules in detail: how a Bali visa extension works'),
 ),
 'uk': dict(
+  guide=('/uk/guides/bali-visa-extension/', 'Докладний календар: як продовжити візу на Балі'),
   fee="держзбір",
   title="Продовжити візу на Балі: ціна, строки | BaliLocal",
   desc="Продовжимо візу на Балі: e-VOA на 30 днів за §V3§ рупій, C1 на 60 за §V4§, держзбір у ціні. Документи готуємо ми, від вас один візит на фото.",
@@ -265,6 +266,7 @@ E = {
   cta_p="Напишіть дату й надішліть фото візи. Скажемо, чи можна її продовжити.",
 ),
 'id': dict(
+  guide=('/id/guides/bali-visa-extension/', 'Jadwal lengkap perpanjangan izin tinggal turis'),
   fee="PNBP",
   title="Perpanjang Visa Turis di Bali: Biaya & Syarat | BaliLocal",
   desc="Perpanjang izin tinggal tamu asing di Bali: e-VOA 30 hari Rp§V3§, C1 60 hari Rp§V4§, sudah termasuk PNBP. Tamu cukup datang sekali untuk foto.",
@@ -287,6 +289,7 @@ E = {
   cta_p="Kirim tanggal dan foto visanya, kami cek apakah bisa diperpanjang.",
 ),
 'tr': dict(
+  guide=('/tr/guides/bali-visa-extension/', 'Gün gün anlatım: Bali’de vize nasıl uzatılır'),
   fee="devlet harcı",
   title="Bali’de Vize Uzatma: Fiyat ve Başvuru | BaliLocal",
   desc="Bali’de vizenizi uzatıyoruz: e-VOA 30 gün §V3§ rupi, C1 60 gün §V4§ rupi, harç dahil. Belgeler bizde, sizden tek bir ofis ziyareti.",
@@ -309,6 +312,7 @@ E = {
   cta_p="Tarihi ve vizenizin fotoğrafını gönderin, uzayıp uzamadığını söyleyelim.",
 ),
 'zh': dict(
+  guide=('/zh/guides/bali-visa-extension/', '延期攻略：按天倒数，什么时候该做什么'),
   fee="政府规费",
   title="巴厘岛签证延期代办：费用与流程 | BaliLocal",
   desc="在巴厘岛办签证延期：e-VOA 加 30 天 §V3§ 印尼盾，C1 加 60 天 §V4§ 印尼盾，已含政府规费。材料我们递交，你只需去移民局拍一次照。",

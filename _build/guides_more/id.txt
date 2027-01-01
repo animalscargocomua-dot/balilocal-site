@@ -1,0 +1,349 @@
+@@ homelic
+T: SIM Luar Negeri di Bali: Berlaku atau Tidak? Panduan untuk Pemilik Usaha
+D: Tamu asing menunjukkan SIM negaranya saat menyewa motor. Mana yang sah di Indonesia, apa itu IDP, dan cara membaca golongan kendaraannya. Tabel per negara.
+H: Apakah SIM luar negeri berlaku di Bali?
+L: Kalau Anda menyewakan motor, mengelola vila atau punya pasangan WNA, pertanyaan ini pasti pernah muncul. Jawaban singkatnya: SIM asing tidak bisa berdiri sendiri.
+## Yang diakui aturan kita
+Perpol 5/2021 mengakui dua hal: SIM yang diterbitkan Polri dan SIM internasional terbitan luar negeri berdasarkan Konvensi Wina 1968. SIM nasional dari negara lain tidak disebut. Jadi tamu harus membawa SIM internasional (IDP) bersama SIM aslinya, atau memakai SIM Indonesia.
+## Kata pemerintah mereka sendiri
+| SIM dari | Penjelasan resmi
+| Inggris | SIM Inggris saja tidak cukup, perlu IDP jenis 1968
+| Australia | Perlu IDP atau SIM Indonesia. IDP Australia berjenis 1949
+| Amerika Serikat | SIM AS saja tidak diakui. IDP AS juga berjenis 1949
+| India | Konsulat Jenderal India di Bali: SIM India tidak berlaku, perlu SIM internasional
+| Tiongkok daratan | Tidak bisa mendapat IDP sama sekali
+| Turki | Kedutaannya menyebut 30 hari pertama untuk turis, Perpol tidak mengaturnya
+| Rusia | Perlu dokumen internasional atau SIM Indonesia
+Apakah IDP jenis 1949 diterima saat pemeriksaan, kami belum menemukan penjelasan resminya.
+## Cara membaca IDP dalam sepuluh detik
++ Cocokkan nama dan foto dengan paspor.
++ Lihat masa berlakunya.
++ Cari cap di kolom A. Itu sepeda motor. Cap hanya di kolom B berarti mobil saja.
++ Minta SIM aslinya. IDP tanpa SIM asli tidak berlaku.
+Cara ini tidak menggantikan pemeriksaan polisi, tetapi cukup untuk tahu apakah tamu Anda berisiko.
+## Mengapa Anda ikut berkepentingan
+Tanpa SIM yang sesuai, pengendara terancam denda hingga Rp1.000.000 (UU 22/2009 Pasal 281). Setelah kecelakaan, asuransi perjalanannya bisa menolak klaim, lalu urusan biaya kembali ke motor Anda.
+## Kalau dokumennya tidak lengkap
+IDP tidak bisa dibuat dari Bali. Jalan keluarnya SIM C atau SIM A Indonesia, termasuk untuk pemegang visa turis. Kami dampingi ke Satpas Polres Badung dan dibayar setelah SIM terbit. [Biaya dan langkah SIM WNA](/id/license/).
+Data dicek Desember 2026.
+? Apakah bule boleh naik motor pakai SIM negaranya?
+= Tidak dengan SIM itu saja. Ia perlu IDP dengan golongan A bersama SIM asli, atau SIM C Indonesia.
+? Bisakah IDP dibuat di Bali untuk WNA?
+= Tidak. IDP diterbitkan di negara yang menerbitkan SIM-nya.
+
+@@ visa
+T: Visa Turis ke Bali untuk Tamu Asing 2027: Pilih yang Mana?
+D: Mengundang keluarga, pasangan atau teman dari luar negeri? Bebas visa, e-VOA atau C1, berapa PNBP-nya, apa saja yang diperiksa, dan pungutan wisatawan Bali.
+H: Visa untuk tamu asing yang mau ke Bali
+L: Anda yang mengundang, tamu yang terbang, dan imigrasi yang memutuskan. Supaya tidak ada kejutan di bandara, mulai dari dua pertanyaan: paspor apa, dan berapa lama?
+## Tiga pintu masuk
+- Bebas visa, 30 hari. Untuk 19 negara dan wilayah, antara lain negara ASEAN, Turki, Brasil dan Kazakhstan. Tidak bisa diperpanjang.
+- e-VOA, 30 hari, bisa ditambah 30 hari satu kali. PNBP Rp500.000. Berlaku untuk puluhan negara, termasuk Eropa, Australia, AS, India, Tiongkok, Rusia dan Ukraina.
+- C1 wisata, 60 hari, bisa diperpanjang sampai total 180 hari. PNBP Rp1.000.000 dan harus terbit sebelum berangkat.
+## Contoh yang sering kami temui
+| Situasi | Pilihan
+| Mertua dari Belanda, dua minggu | e-VOA
+| Teman dari Malaysia, seminggu | Bebas visa
+| Pacar dari Turki, ingin 45 hari | e-VOA, jangan bebas visa, karena yang gratis tidak bisa diperpanjang
+| Kolega dari Jerman, tiga bulan berlibur | C1 dan perpanjangan
+Semua visa ini hanya untuk wisata. Tamu tidak boleh bekerja, termasuk membantu usaha Anda.
+## Minta tamu menyiapkan
++ Paspor yang masih berlaku minimal 6 bulan saat tiba.
++ Tiket keluar dari Indonesia.
++ Foto berwarna dan alamat menginap.
++ Khusus C1: rekening koran tiga bulan, minimal USD 2.000. Paspor tertentu perlu penjamin.
+## Dua formulir di luar visa
+Pungutan wisatawan asing Rp150.000 dibayar lewat Love Bali, sekali tiap kedatangan. Deklarasi All Indonesia gratis dan bisa diisi mulai tiga hari sebelum mendarat; Anda sendiri juga wajib mengisinya sepulang dari luar negeri.
+## Serahkan ke kami
+Kirim paspor dan rencana tamu lewat chat. Kami pilihkan visanya, isi formulir dan bayarkan PNBP. [Biaya visa turis, sudah total](/id/tourist-visa/).
+Tamu sudah di sini? [Cara memperpanjang izin tinggalnya](/id/guides/bali-visa-extension/).
+BaliLocal layanan swasta, keputusan ada di Imigrasi. Data dicek Desember 2026.
+? Apakah tamu asing harus punya sponsor untuk ke Bali?
+= Untuk bebas visa dan e-VOA tidak. Untuk C1, paspor tertentu memerlukan penjamin di Indonesia.
+? Berapa biaya VOA Bali?
+= PNBP Rp500.000 untuk 30 hari, ditambah pungutan wisatawan Bali Rp150.000.
+
+@@ visaext
+T: Perpanjang VOA di Bali: Jadwal, PNBP dan Wajib Datang Sendiri
+D: Izin tinggal tamu atau pasangan WNA hampir habis? Urutan perpanjangan e-VOA dan C1 di Bali, PNBP Rp500.000, batas pengajuan, dan denda overstay per hari.
+H: Cara memperpanjang izin tinggal turis di Bali
+L: Yang sering terlambat bukan tamunya, melainkan orang yang membantunya, karena mengira semuanya sudah online. Satu langkah tetap harus dilakukan tamu sendiri.
+## Bisa diperpanjang atau tidak?
+| Masuk dengan | Perpanjangan | PNBP
+| e-VOA / VOA | Satu kali, 30 hari | Rp500.000
+| C1 wisata | 60 hari tiap kali, total 180 hari | Rp1.000.000
+| Bebas visa | Tidak bisa | -
+Angka ini dari PP 45/2024. Kalau ada yang menyebut Rp2 juta sebagai tarif resmi untuk e-VOA, mintalah kuitansinya.
+## Hitung mundur
++ Tiga minggu sebelum habis: kumpulkan paspor, visa, tiket pulang dan alamat.
++ Hari ke-14: pengajuan dibuka di evisa.imigrasi.go.id.
++ Hari ke-7: batas aman menurut Kantor Imigrasi Ngurah Rai.
++ Maksimal tiga hari setelah bayar: tamu datang untuk foto dan wawancara singkat.
+## Tidak bisa diwakilkan
+Sejak 29 Mei 2025 Ditjen Imigrasi mewajibkan WNA hadir sendiri. Anda boleh mengantar dan menerjemahkan di luar, tetapi fotonya tetap foto tamu. Di Bali selatan tempatnya Kantor Imigrasi Ngurah Rai, Jimbaran, layanan pagi pukul 08.00 sampai 11.00 WITA.
+## Kalau lewat
+Overstay didenda Rp1.000.000 per hari. Dua hari lupa sama dengan empat kali PNBP perpanjangan e-VOA. Pemilik vila yang mencatat tanggal izin tamunya sering kali menyelamatkan liburan orang.
+## Kami bantu berkasnya
+Kami cek tanggal, isi permohonan, bayar PNBP dan beri tahu kapan harus datang. [Biaya perpanjangan visa turis](/id/visa-extension/).
+Keputusan ada di Imigrasi Indonesia. Aturan dicek Desember 2026.
+? Apakah VOA bisa diperpanjang dua kali?
+= Tidak. Hanya satu kali 30 hari, jadi total 60 hari.
+? Bisakah perpanjangan visa diwakilkan agen?
+= Berkas dan pembayaran bisa, foto dan wawancara tidak.
+? Berapa denda overstay?
+= Rp1.000.000 per hari.
+
+@@ check
+T: SIM Tembak atau Resmi? Cara Mengecek Jasa SIM WNA di Bali
+D: Tamu asing Anda ditawari SIM tanpa datang ke Satpas? Ciri SIM tembak, pertanyaan untuk jasa pengurusan, tarif PNBP resmi, dan jawaban kami sendiri.
+H: Cara mengecek jasa SIM untuk WNA
+L: Nama Anda yang dipakai saat merekomendasikan jasa kepada tamu. Jadi pastikan dulu, lima menit cukup.
+## Tesnya cuma satu
+Tanyakan: "Tamu saya harus datang ke Satpas mana, hari apa?" Jasa yang benar langsung menjawab. Jasa SIM tembak akan bilang tamu tidak perlu datang. Padahal foto dan sidik jari diambil di tempat, dan kartunya dicetak di sana.
+## Ciri-ciri yang harus dihindari
+- SIM diantar kurir, pemohon tidak pernah terlihat.
+- "Ada orang dalam, pasti jadi".
+- Bayar penuh di depan untuk hasil yang dijamin.
+- Tidak mau menyebut nama Satpas.
+- Meminta dokumen macam-macam lewat chat tanpa menjelaskan gunanya.
+## Bandingkan harganya dengan benar
+PNBP SIM baru menurut PP 76/2020: Rp100.000 untuk SIM C, Rp120.000 untuk SIM A. Tes kesehatan dan psikologi dibayar terpisah. Selisihnya adalah jasa: formulir, antar-jemput, penerjemahan. Jasa yang jujur tidak menutupi angka ini.
+## Sudah ada contohnya
+Juli 2026, Polresta Denpasar memeriksa anggotanya setelah beredar video penerbitan SIM di luar prosedur (ANTARA). Pemegangnya pun ikut berisiko, karena SIM semacam itu bisa dipersoalkan kemudian.
+## Soal visa turis
+Perpol 5/2021 menyebut KITAS dan KITAP dalam daftar dokumen WNA. Kami dan jasa lain juga mengajukan pemohon dengan visa turis dan VOA; yang memutuskan tetap polisi. Karena itu pembayaran setelah SIM terbit paling adil untuk tamu.
+## Jawaban kami
+| Pertanyaan | BaliLocal
+| Satpas mana? | Polres Badung, Mengwi
+| Kapan? | Hari kerja pukul 10.00, Sabtu pukul 09.00
+| Dokumen? | Foto paspor dan visa
+| Bayar kapan? | Setelah SIM di tangan tamu
+| Batal atau terlambat? | Jadwal ulang gratis
+Ulasan ada di [profil Google Maps kami](https://www.google.com/maps?cid=13628499257821980070).
+Mau merekomendasikan kami? [Baca dulu langkah dan biayanya](/id/license/).
+? Apa itu SIM tembak?
+= Sebutan untuk SIM yang diurus di luar prosedur, biasanya tanpa pemohon menjalani tahapannya di Satpas.
+? Berapa tarif resmi SIM C baru?
+= Rp100.000 sesuai PP 76/2020, belum termasuk tes kesehatan dan psikologi.
+
+@@ learn
+T: Belajar Naik Motor Matic untuk Bule di Bali: Mulai dari Mana?
+D: Tamu atau pasangan WNA belum pernah naik motor? Tempat belajar yang aman, kesalahan yang khas, kebiasaan jalan di Bali yang perlu dijelaskan, dan kapan mengurus SIM C.
+H: Tamu asing mau belajar naik motor
+L: Kita belajar naik motor di halaman rumah sejak kecil. Tamu Anda mungkin baru pertama kali memegang gas di usia 35 tahun, di Jalan Batu Bolong, sore hari.
+## Yang wajar bagi kita, aneh bagi mereka
+- Jalan di sebelah kiri. Di kebanyakan negara asal tamu, kebalikannya.
+- Klakson pendek artinya "permisi", bukan marah.
+- Motor menyalip dari kiri dan kanan.
+- Upacara menutup jalan, dan itu harus dihormati, bukan diterobos.
+- Anjing dan ayam punya hak jalan sendiri.
+Ceritakan ini sebelum mereka menyalakan mesin. Gratis dan sangat membantu.
+## Urutan belajar yang masuk akal
++ Lahan kosong: gas halus, dua rem bersamaan, berhenti tepat di garis.
++ Putar balik dan belok sempit dengan kecepatan jalan kaki.
++ Gang sepi di pagi hari.
++ Jalan ramai, dengan pendamping di depan.
+Jangan mengajari sambil membonceng. Beratnya berubah, dua-duanya jatuh.
+## Kapan lebih baik pakai instruktur
+Saat tamu takut, saat Anda tidak sabar, atau saat motornya milik usaha Anda. Instruktur kami mengajar satu lawan satu selama dua jam dalam bahasa Inggris, membawa motor, helm dan pelindung, serta menjemput gratis di Canggu, Pererenan dan Umalas. Syaratnya hanya bisa naik sepeda. [Les motor matic untuk WNA](/id/scooter-lessons/).
+## Setelah bisa, urus SIM
+Usia minimal SIM C dan SIM A 17 tahun (Perpol 5/2021). Mengendara tanpa SIM: denda hingga Rp1.000.000. Tanpa helm SNI: hingga Rp250.000, berlaku juga untuk penumpang.
+WNA dengan visa turis pun bisa kami dampingi ke Satpas, dibayar setelah SIM jadi. [SIM C untuk WNA](/id/license/).
+Data dicek Desember 2026.
+? Berapa lama WNA bisa belajar motor matic?
+= Dasar-dasarnya sering dikuasai dalam satu sesi dua jam. Untuk lalu lintas ramai, tiap orang berbeda.
+? Apakah les motor sudah termasuk SIM?
+= Tidak. SIM diterbitkan Polri dan diurus terpisah.
+
+@@ nyepi
+T: Nyepi 2027 Tanggal Berapa? Panduan Menyiapkan Tamu Asing di Bali
+D: Nyepi Tahun Baru Saka 1949 jatuh Senin, 8 Maret 2027, berdekatan dengan Lebaran. Cara menjelaskan catur brata kepada tamu asing, daftar persiapan vila, dan jadwal layanan.
+H: Nyepi 2027: menyiapkan tamu asing
+L: Tamu Anda akan bertanya tiga hal: boleh ke pantai? boleh pesan makan? dan kenapa? Lebih baik dijawab sebelum hari H.
+## Tanggalnya
+Senin, 8 Maret 2027, Tahun Baru Saka 1949. Tahun ini dekat sekali dengan Idul Fitri pada 10 dan 11 Maret, dengan cuti bersama 9, 12 dan 15 Maret. Artinya banyak layanan berhenti sekitar sepekan.
+## Empat larangan dalam bahasa tamu
+| Catur brata | Cara menjelaskannya
+| Amati geni | No fire, no bright lights. Tutup gorden setelah gelap
+| Amati karya | No work. Staf vila juga libur
+| Amati lelungan | No travel, even on foot outside the gate
+| Amati lelanguan | No parties, no loud music
+Tambahkan satu kalimat: pecalang berjaga di jalan dan akan meminta siapa pun kembali.
+## Daftar untuk vila dan homestay
++ Kabari tamu sebelum mereka memesan tiket. Tahun-tahun lalu Bandara Ngurah Rai tutup 24 jam; pengumuman 2027 biasanya keluar mendekati harinya.
++ Siapkan makanan untuk Senin dan sarapan Selasa.
++ Cek lampu luar yang menyala otomatis.
++ Sepakati dengan staf siapa yang tinggal.
++ Parkirkan motor sewaan paling lambat Minggu sore.
+## Malam pengerupukan
+Minggu, 7 Maret, ogoh-ogoh diarak. Ajak tamu menonton dengan berjalan kaki dari banjar terdekat. Membawa motor ke sana hanya menambah macet.
+## SIM dan izin tinggal
+Kantor tutup saat hari libur nasional, dan pada cuti bersama jadwalnya bisa berubah. Kalau tamu perlu SIM atau perpanjangan visa di bulan Maret, jadwalkan sebelum tanggal 6 atau setelah tanggal 15. [Jadwal dan biaya SIM WNA](/id/license/).
+Tanggal dicek 1 Januari 2027 dari SKB 3 Menteri.
+? Nyepi 2027 jatuh pada hari apa?
+= Senin, 8 Maret 2027.
+? Apakah turis asing wajib ikut Nyepi?
+= Ya, semua orang di Bali tinggal di dalam tempat menginap. Di hotel, tamu tetap boleh berada di area hotel.
+
+@@ rufast
+T: SIM Jadi Satu Hari untuk WNA: Resmi atau SIM Tembak?
+D: SIM yang selesai dalam satu kunjungan itu normal, SIM tanpa kunjungan itu masalah. Bedanya, kasus Denpasar Juli 2026, layanan hari Sabtu, dan SIM Thailand di Bali.
+H: SIM satu hari, apakah resmi?
+L: Kata "cepat" sering dicurigai. Padahal kartu SIM memang dicetak hari itu juga. Yang membedakan resmi dan tembak bukan jamnya, tetapi prosesnya.
+## Cepat karena satu atap
+Di Satpas Polres Badung semua loket ada di satu tempat. Formulir tamu sudah kami isi sebelumnya, jadi waktunya tidak habis untuk menulis dan menerjemahkan. Rata-rata selesai dalam 1 sampai 1,5 jam.
+## Garis batasnya
+- Resmi: pemohon hadir, foto dan sidik jari diambil di Satpas, petugas menyerahkan kartu.
+- Tembak: pemohon tidak hadir atau tahapannya dilewati dengan uang.
+Juli 2026 Polresta Denpasar memeriksa anggotanya karena SIM yang terbit di luar prosedur, dan mengimbau warga mengikuti tahapan resmi saja.
+## Bagi WNA risikonya lebih besar
+WNI yang SIM-nya bermasalah bisa mengurus ulang besok. WNA sedang berlibur, punya asuransi dari negara asal, dan perusahaan asuransi itu akan memeriksa dokumennya kalau terjadi kecelakaan. SIM yang diragukan bisa jadi alasan menolak klaim.
+## Hari apa saja
+Kami berangkat pada hari kerja pukul 10.00 dan Sabtu pukul 09.00. Minggu dan tanggal merah tidak.
+## Tamu punya SIM Thailand?
+Indonesia dan Thailand sama-sama ikut Perjanjian ASEAN 1985 tentang pengakuan SIM. Untuk kunjungan sementara, SIM Thailand bisa dipakai sesuai golongannya. SIM mobil Thailand tetap tidak berlaku untuk motor, dan SIM yang tidak berbahasa Inggris perlu terjemahan resmi. Perjanjian ini bukan untuk WNA yang menetap.
+## Urus dengan benar
+Tamu cukup membawa paspor dan visa, pembayaran setelah SIM terbit. [Langkah dan biaya SIM WNA](/id/license/).
+Belum yakin memilih jasa? [Cara mengecek jasa SIM](/id/guides/check-licence-agency/).
+Data dicek Desember 2026.
+? Apakah SIM bisa jadi dalam satu hari?
+= Bisa. Kartu dicetak di Satpas pada hari yang sama setelah seluruh tahapan selesai.
+? Apakah SIM WNA bisa diwakilkan?
+= Tidak. Foto, sidik jari dan tanda tangan diambil langsung dari pemohon.
+
+@@ rental
+T: Menyewakan Motor ke Bule Tanpa SIM: Risiko bagi Pemilik Rental
+D: Apa yang terjadi kalau penyewa asing tidak punya SIM motor: tilang, asuransi, motor rusak. Pernyataan Pemprov Bali, daftar cek serah terima, dan solusi SIM C untuk WNA.
+H: Sewa motor ke WNA tanpa SIM, amankah?
+L: Motor Anda keluar pagi dengan penyewa yang tersenyum. Pertanyaan soal SIM baru terasa penting kalau siangnya ada telepon.
+## Siapa menanggung apa
+| Kejadian | Penyewa | Anda
+| Razia | Denda hingga Rp1.000.000 tanpa SIM yang sesuai | Motor bisa tertahan, penyewa berikutnya menunggu
+| STNK tidak dibawa | Denda hingga Rp500.000 | Komplain, karena STNK dari Anda
+| Kecelakaan | Asuransi bisa menolak klaimnya | Menagih biaya perbaikan dari orang yang akan pulang
+| Knalpot bising | Ditilang | Polisi memanggil pemiliknya juga
+Yang terakhir bukan teori. Pada November 2026 polisi di Badung menyita 61 motor berknalpot bising, 25 pengendaranya WNA, dan menyatakan akan memanggil pemilik rental.
+## Arah kebijakan
+Gubernur Koster pada Maret 2023 menyatakan wisman tidak lagi menyewa motor. Pada Maret 2025 kantornya menyebut sedang menyiapkan peraturan daerah. Sampai Desember 2026 kami belum menemukan larangan umum yang diundangkan. Rental yang sejak sekarang rapi dokumennya akan lebih siap kalau aturan berubah.
+## Kebiasaan yang melindungi kedua pihak
++ Foto SIM asli, IDP dan paspor penyewa. Cari golongan A, bukan hanya B.
++ Video motor bersama penyewa sebelum jalan.
++ Tulis biaya kerusakan di perjanjian, dalam bahasa Inggris.
++ Beri dua helm SNI yang pas.
++ Jangan menahan paspor asli. Pakai deposit uang dan fotokopi.
+## Kalau penyewa tidak punya SIM motor
+Jangan langsung ditolak, tawarkan jalan. SIM C untuk WNA bisa selesai dalam satu kunjungan ke Polres Badung, dengan visa turis juga. Ia membayar setelah SIM terbit. [Kirimkan halaman ini ke penyewa](/license/), versinya dalam bahasa Inggris.
+Penyewa belum bisa naik motor? [Les dengan instruktur](/id/scooter-lessons/) lebih murah daripada satu set bodi.
+Data dicek Desember 2026.
+S: 20detik (4.12.2026): 25 WNA terjaring razia knalpot bising di Bali | https://20.detik.com/detikupdate/20261204-261204061/video-25-wna-terjaring-razia-knalpot-bising-di-bali-mayoritas-dari-rusia
+? Apakah WNA wajib punya SIM untuk sewa motor di Bali?
+= Untuk mengendarainya di jalan, ya: IDP golongan A bersama SIM asli, atau SIM C Indonesia.
+? Bolehkah rental menahan paspor penyewa?
+= Sebaiknya tidak. Deposit uang dan fotokopi paspor lebih aman untuk kedua pihak.
+
+@@ cnlic
+T: SIM Tiongkok di Bali: Kenapa Tamu China Tidak Punya IDP
+D: Tamu dari China menunjukkan buku "SIM internasional"? Kemungkinan besar itu terjemahan. Penjelasan Kedutaan Tiongkok, beda Hong Kong dan Taiwan, serta solusi SIM Indonesia.
+H: SIM Tiongkok di Bali
+L: Tamu dari Tiongkok datang semakin banyak, dan hampir semuanya bertanya soal motor. Dokumen yang mereka bawa sering terlihat meyakinkan, tetapi tidak berlaku.
+## Kenapa bisa begitu
+Tiongkok daratan bukan peserta konvensi lalu lintas jalan PBB, jadi SIM-nya tidak bisa dibuatkan IDP. Panduan Kedutaan Besar Tiongkok di Indonesia (Juli 2024) menulis bahwa turis wajib membawa IDP dan SIM asli bersamaan. Tamu tidak bisa memenuhi syarat pertama, walaupun niatnya baik.
+## Kenali tiga jenis dokumen
+| Yang ditunjukkan | Artinya
+| Buku atau kartu "International Driver's License" dari toko online | Terjemahan buatan swasta
+| IDP dari Hong Kong, Makau atau Taiwan | IDP sungguhan, periksa golongan motornya
+| SIM C atau SIM A Indonesia | Berlaku, diterbitkan Polri
+Golongan C1 di SIM Tiongkok artinya mobil kecil, bukan motor. Huruf C-nya sama dengan SIM C kita, dan di sinilah banyak rental keliru.
+## Apa yang bisa Anda sarankan
+SIM Indonesia. Tidak bergantung pada SIM asal, berlaku 5 tahun, dan tamu dengan VOA pun kami layani di Polres Badung. Pertanyaan bisa diajukan dalam bahasa Mandarin lewat chat. [Halaman SIM dalam bahasa Mandarin](/zh/license/) bisa langsung Anda kirim.
+Untuk Anda sendiri: [langkah dan biaya dalam bahasa Indonesia](/id/license/).
+Data dicek Desember 2026.
+? Apakah C1 di SIM Tiongkok sama dengan SIM C?
+= Tidak. C1 Tiongkok untuk mobil kecil. Untuk motor di Indonesia perlu SIM C.
+? Apakah terjemahan SIM Tiongkok berlaku saat razia?
+= Terjemahan tidak menggantikan IDP atau SIM Indonesia.
+
+@@ india
+T: SIM India di Bali: Arti MCWG, LMV dan Aturan Konsulat
+D: Wisatawan India termasuk tamu terbanyak di Bali. Cara membaca SIM India, kapan IDP-nya mencakup motor matic, dan apa kata Konsulat Jenderal India di Bali.
+H: SIM India di Bali
+L: Tamu dari India biasanya sudah terbiasa naik motor dan berkendara di kiri. Yang kurang bukan keterampilannya, melainkan dokumennya.
+## Pernyataan konsulat
+Konsulat Jenderal India di Bali menulis bahwa SIM India tidak berlaku untuk mengemudi di Indonesia. Untuk motor sewaan warganya diminta membawa SIM internasional. Konsulat juga mengingatkan bahwa banyak motor sewaan tidak diasuransikan, sebuah catatan yang layak dibaca pemilik rental.
+## Arti singkatan di SIM India
+- LMV: mobil. Tidak berlaku untuk motor.
+- MCWOG: motor tanpa gigi, cocok dengan matic.
+- MCWG: motor bergigi, juga mencakup matic.
+IDP India menyalin golongan ini. Masa berlakunya satu tahun dan hanya bisa dibuat di India, di kantor RTO.
+## Catatan soal jenis IDP
+IDP India mengikuti Konvensi 1949, sedangkan Perpol 5/2021 menyebut Konvensi 1968. Bagaimana polisi di jalan memperlakukannya, belum ada penjelasan resmi yang kami temukan.
+## Kalau tamu hanya punya LMV
+Ia butuh SIM C Indonesia. Kami dampingi ke Polres Badung dalam bahasa Inggris, dibayar setelah SIM terbit. [Panduan bahasa Inggris untuk tamu India](/guides/indian-driving-licence-bali/) bisa Anda teruskan.
+Biaya dan langkahnya dalam bahasa Indonesia ada di [halaman SIM WNA](/id/license/).
+Data dicek Desember 2026.
+? Apakah SIM India berlaku di Indonesia?
+= Tidak dengan sendirinya, menurut Konsulat Jenderal India di Bali. Perlu IDP atau SIM Indonesia.
+
+@@ rulic
+T: SIM Rusia di Bali: Golongan B, M dan IDP yang Perlu Diperiksa
+D: Banyak tamu Rusia menyewa motor bulanan dengan SIM mobil. Apa arti golongan M, kapan IDP-nya mencakup motor, dan solusi kalau mereka tidak pulang ke Rusia.
+H: SIM Rusia di Bali
+L: Tamu Rusia sering tinggal berbulan-bulan dan menyewa motor sejak hari pertama. SIM mereka plastik, modern, ada huruf Latinnya. Sayangnya, bukan itu yang dinilai.
+## Huruf M yang menyesatkan
+Hampir semua pemegang SIM mobil Rusia punya golongan M. Di sana artinya moped. Indonesia menganggap moped sebagai sepeda motor, dan dalam IDP Rusia golongan M tidak ada.
+| Di SIM Rusia | Di IDP | Boleh naik matic?
+| B, M | Hanya B | Tidak
+| A atau A1 | A | Ya, bersama SIM asli
+## Soal IDP
+IDP Rusia mengikuti Konvensi 1968, sesuai yang disebut Perpol 5/2021. Dokumen ini hanya dibuat di Rusia, harus datang sendiri, dan berlaku paling lama tiga tahun. Tamu yang sudah di Bali tidak bisa mengurusnya dari sini.
+## Yang praktis
+SIM C Indonesia berlaku 5 tahun, jadi cocok untuk tamu yang kembali tiap musim. Tim kami berbahasa Rusia di Satpas, sehingga Anda tidak perlu menjadi penerjemah. [Halaman SIM dalam bahasa Rusia](/ru/license/) bisa Anda kirim ke tamu.
+Ringkasan untuk Anda: [SIM WNA, biaya dan langkah](/id/license/).
+Data dicek Desember 2026.
+? Apakah golongan M di SIM Rusia berlaku untuk motor matic?
+= Tidak. Untuk motor matic di Indonesia perlu golongan sepeda motor atau SIM C.
+
+@@ trlic
+T: SIM Turki di Bali: Bebas Visa, tetapi SIM-nya Bagaimana?
+D: Wisatawan Turki masuk tanpa visa 30 hari. Kedutaannya menyebut SIM Turki boleh dipakai 30 hari, Perpol tidak. Penjelasan golongan B, A1 dan SIM Indonesia untuk tamu Turki.
+H: SIM Turki di Bali
+L: Sejak Juli 2025 warga Turki masuk Indonesia tanpa visa, dan jumlah pertanyaan soal motor ikut naik. Kasusnya sedikit lebih rumit daripada negara lain.
+## Dua sumber, dua jawaban
+Kedutaan Besar Turki di Jakarta memberi tahu warganya bahwa turis boleh memakai SIM Turki selama 30 hari pertama. Perpol 5/2021 hanya mengenal IDP dan SIM Indonesia. Polisi di jalan memakai Perpol, jadi jangan menjanjikan tamu bahwa SIM-nya pasti diterima.
+## Golongan motor
+- B: mobil. Di Turki sebagian pemegang B boleh naik motor sampai 125 cc, tetapi hanya di wilayah Turki.
+- A1: sampai 125 cc. Scoopy bisa, NMAX 155 tidak.
+- A2 dan A: motor lebih besar.
+IDP dari klub otomotif Turing berlaku satu tahun dan hanya dikirim ke alamat di Turki dan Siprus Utara.
+## SIM Indonesia untuk tamu bebas visa
+Tamu Turki tidak punya visa, jadi sebagai gantinya cukup foto cap masuk di paspor. Sisanya sama: satu kunjungan ke Polres Badung, bayar setelah SIM terbit. [Halaman dalam bahasa Turki dengan harga untuk warga Turki](/tr/license/).
+Mau tahu alurnya dulu? [Langkah SIM WNA](/id/license/).
+Data dicek Desember 2026.
+? Bisakah WNA yang masuk bebas visa membuat SIM?
+= Tamu dari Turki yang masuk bebas visa kami layani. Foto cap masuk menggantikan visa.
+
+@@ usdt
+T: Tukar USDT ke Rupiah Tunai di Bali: Daftar Cek Sebelum Kirim
+D: Cara aman menukar USDT jadi rupiah tunai di Bali: urutan serah terima, alamat dan jaringan, menghitung uang, dan tanda penipuan di grup chat.
+H: Tukar USDT ke rupiah: yang perlu dicek
+L: Transfer bank yang salah masih bisa diadukan ke bank. Transfer kripto tidak punya loket pengaduan. Karena itu pengecekannya dilakukan sebelum, bukan sesudah.
+## Aturan nomor satu
+Uang dulu, kripto kemudian. Anda menerima rupiah, menghitungnya sampai selesai, baru menekan kirim. Kalau diminta mengirim "sebagian dulu" atau "tes dulu", hentikan.
+## Empat hal di layar ponsel
+| Cek | Caranya
+| Jaringan | TRC20, BEP20, ERC20 atau lainnya harus sama di kedua sisi
+| Alamat | Bandingkan enam karakter awal dan akhir setelah ditempel
+| Biaya jaringan | Lihat di dompet sebelum konfirmasi
+| Jumlah | Baca sekali lagi, termasuk komanya
+Alamat dicek setelah ditempel karena ada malware yang menggantinya di clipboard.
+## Menghitung uang
+Seratus juta dalam pecahan seratus ribu berarti sepuluh ikat. Buka ikatannya, hitung di depan pemberi, dan periksa dengan dilihat, diraba, diterawang. Uang yang meragukan minta diganti saat itu juga.
+## Kurs yang masuk akal
+Ambil kurs dolar ke rupiah hari itu, kurangi biaya yang disebutkan. Tawaran di atas kurs pasar dari akun tak dikenal di grup Telegram biasanya umpan.
+## Cara kami
+Hanya USDT ke rupiah tunai, tanpa uang muka. Anda menghitung, menunjukkan paspor, lalu mengirim. Bisa datang atau panggil kurir, setiap hari pukul 09.00 sampai 24.00, jaringan apa pun. [Kalkulator dan biaya tukar USDT](/id/usdt/).
+Ini panduan umum, bukan nasihat keuangan.
+? Siapa yang mengirim lebih dulu saat tukar USDT tunai?
+= Anda terima dan hitung uangnya dulu, baru kirim USDT.
+? Bagaimana kalau salah jaringan?
+= USDT bisa hilang dan sering tidak dapat dikembalikan. Samakan jaringan sebelum mengirim.

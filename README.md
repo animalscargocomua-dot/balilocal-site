@@ -4,6 +4,8 @@
 - `data/services.json` — услуги, цены, шаги, вопросы (RU и EN);
 - `data/site.json` — бренд, WhatsApp и Telegram, аналитика;
 - `_build/guides_content.py` — тексты статей; `_build/guides_zh.py` — статьи на китайском; `_build/guides_tr.py` — на турецком;
+- `_build/guides_more/<язык>.txt` — остальные статьи до полного набора на 6 языках (формат описан в `_build/guides_more.py`). Новая тема = текст на всех шести языках;
+- `_build/usdt_content.py` (EN, RU) и `_build/usdt_more.py` (UK, ID, TR, ZH) — страница обмена USDT, вместе с текстами калькулятора;
 - `_build/news_content.py` — новости (`/news/<slug>/` на 6 языках, у каждого свой текст, только факты с источником).
 
 Дизайн: `assets/site.css`, поведение (меню, появление блоков): `assets/site.js`, фото: `assets/photos/`.
