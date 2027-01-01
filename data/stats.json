@@ -5,12 +5,15 @@
     { "name": "Написал в Telegram", "event": "tg", "match": "", "main": true },
     { "name": "Заявка на вертолёт", "event": "form", "match": "/helicopter/", "main": true },
     { "name": "Написал на почту", "event": "mail", "match": "", "main": true },
-    { "name": "Открыл отзывы школы в Google", "event": "rev", "match": "", "main": false }
+    { "name": "Открыл отзывы школы в Google", "event": "rev", "match": "", "main": false },
+    { "name": "Обмен USDT: написал в WhatsApp", "event": "wa", "match": "/usdt/", "main": false },
+    { "name": "Обмен USDT: написал в Telegram", "event": "tg", "match": "/usdt/", "main": false }
   ],
   "funnels": [
     { "name": "Водительские права", "pages": ["/license/"] },
     { "name": "Уроки скутера", "pages": ["/scooter-lessons/"] },
     { "name": "Полёты на вертолёте", "pages": ["/helicopter/"] },
-    { "name": "Нуса-Пенида", "pages": ["/nusa-penida/"] }
+    { "name": "Нуса-Пенида", "pages": ["/nusa-penida/"] },
+    { "name": "Обмен USDT", "pages": ["/usdt/"] }
   ]
 }
