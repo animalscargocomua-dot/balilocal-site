@@ -534,7 +534,7 @@ a.choice.soon-c::before{background:linear-gradient(180deg,rgba(8,13,19,.5) 0%,rg
 .dark .checks li{border-color:var(--night-line)}
 
 /* tourist visa page */
-.ph-visa h1,.plan:has(.split-sum) h3{hyphens:none}
+.ph-visa h1,.ph-kitas h1,.plan:has(.split-sum) h3{hyphens:none}
 .ph-visaext h1,.plan:has(.split-sum) h3{hyphens:none}
 .vpick a{display:flex;flex-direction:column;gap:6px;background:var(--paper);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
 .vpick .pr{margin-top:auto;padding-top:10px;font-weight:600}
@@ -552,8 +552,10 @@ a.choice.soon-c::before{background:linear-gradient(180deg,rgba(8,13,19,.5) 0%,rg
 .split-sum li:last-child{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;color:var(--ink)}
 @media (min-width:901px){.plan:has(.split-sum){grid-template-columns:.8fr 1.7fr auto auto}}
 .phead.ph-visa{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.7) 45%,rgba(12,19,27,.15) 100%),url(/helicopter/images/islands-agung-l.webp) center 45%/cover var(--night)}
+.ph-kitas{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.7) 45%,rgba(12,19,27,.15) 100%),url(/helicopter/images/rice-terraces-l.webp) center 45%/cover var(--night)}
 .phead.ph-visaext{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.7) 45%,rgba(12,19,27,.15) 100%),url(/helicopter/images/beach-cliffs-l.webp) center 45%/cover var(--night)}
-@media (max-width:900px){.phead.ph-visa{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/helicopter/images/islands-agung-s.webp) center/cover var(--night)}}
+@media (max-width:900px){.phead.ph-visa{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/helicopter/images/islands-agung-s.webp) center/cover var(--night)}
+.ph-kitas{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/helicopter/images/rice-terraces-s.webp) center/cover var(--night)}}
 @media (max-width:900px){.phead.ph-visaext{background:linear-gradient(180deg,rgba(12,19,27,.72),rgba(12,19,27,.93)),url(/helicopter/images/beach-cliffs-s.webp) center/cover var(--night)}}
 
 /* Chinese: system CJK fonts (Onest has no Chinese glyphs), no negative tracking, looser lines */
