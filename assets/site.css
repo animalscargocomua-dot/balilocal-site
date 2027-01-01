@@ -617,3 +617,9 @@ html:lang(zh) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap
 .phead.nf .btn.ghost{color:#fff}
 .phead.nf .btn.ghost:hover{background:#fff;color:var(--ink)}
 html:lang(zh) .phead.nf h1{font-size:clamp(56px,9vw,112px)}
+.phead.ph-villa{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.7) 45%,rgba(12,19,27,.15) 100%),url(/helicopter/images/cove-l.webp) center 45%/cover var(--night)}
+@media (max-width:900px){.phead.ph-villa{background:linear-gradient(180deg,rgba(12,19,27,.6),rgba(12,19,27,.93)),url(/helicopter/images/cove-s.webp) center/cover var(--night)}}
+.phead.ph-company{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.7) 45%,rgba(12,19,27,.15) 100%),url(/helicopter/images/east-coast-l.webp) center 45%/cover var(--night)}
+@media (max-width:900px){.phead.ph-company{background:linear-gradient(180deg,rgba(12,19,27,.6),rgba(12,19,27,.93)),url(/helicopter/images/east-coast-s.webp) center/cover var(--night)}}
+.phead.ph-wedding{background:linear-gradient(90deg,rgba(12,19,27,.95) 0%,rgba(12,19,27,.7) 45%,rgba(12,19,27,.15) 100%),url(/helicopter/images/waves-l.webp) center 45%/cover var(--night)}
+@media (max-width:900px){.phead.ph-wedding{background:linear-gradient(180deg,rgba(12,19,27,.6),rgba(12,19,27,.93)),url(/helicopter/images/waves-s.webp) center/cover var(--night)}}

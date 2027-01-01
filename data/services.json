@@ -591,6 +591,60 @@
         "price_exact": true
       },
       {
+        "id": "villa",
+        "active": false,
+        "soon": false,
+        "page": "/ru/villa-rental/",
+        "icon": "home",
+        "title": "Вилла на год",
+        "nav": "Вилла на год",
+        "tagline": "",
+        "summary": "",
+        "card": "Дом для жизни, а не на отпуск: подбор по району и бюджету, просмотр, договор.",
+        "points": [
+          "Чангу, Убуд, Санур и другие районы",
+          "Договор на год",
+          "Подбор ведёт агентство"
+        ],
+        "card_image": "/helicopter/images/cove-s.webp"
+      },
+      {
+        "id": "company",
+        "active": false,
+        "soon": false,
+        "page": "/ru/company-setup/",
+        "icon": "document",
+        "title": "Компания PT PMA",
+        "nav": "Компания PT PMA",
+        "tagline": "",
+        "summary": "",
+        "card": "PT PMA для иностранца: проверка идеи, смета, регистрация через консультанта и нотариуса.",
+        "points": [
+          "Проверка вида деятельности",
+          "Смета до начала работы",
+          "Регистрация у нотариуса"
+        ],
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "wedding",
+        "active": false,
+        "soon": false,
+        "page": "/ru/weddings/",
+        "icon": "document",
+        "title": "Свадьба на Бали",
+        "nav": "Свадьба на Бали",
+        "tagline": "",
+        "summary": "",
+        "card": "Церемония вдвоём или праздник с гостями: площадка, декор и документы через организатора.",
+        "points": [
+          "Символическая или официальная",
+          "Берег, вилла, сад",
+          "Смета под ваших гостей"
+        ],
+        "card_image": "/helicopter/images/waves-s.webp"
+      },
+      {
         "id": "usdt",
         "active": true,
         "soon": true,
@@ -1226,6 +1280,60 @@
         "price_from": 150000,
         "price_note": "per day",
         "price_exact": true
+      },
+      {
+        "id": "villa",
+        "active": false,
+        "soon": false,
+        "page": "/villa-rental/",
+        "icon": "home",
+        "title": "Yearly villa rental",
+        "nav": "Yearly villa rental",
+        "tagline": "",
+        "summary": "",
+        "card": "A home rather than a holiday let: search by area and budget, viewings, lease.",
+        "points": [
+          "Canggu, Ubud, Sanur and beyond",
+          "One-year lease",
+          "Search run by an agency"
+        ],
+        "card_image": "/helicopter/images/cove-s.webp"
+      },
+      {
+        "id": "company",
+        "active": false,
+        "soon": false,
+        "page": "/company-setup/",
+        "icon": "document",
+        "title": "PT PMA company setup",
+        "nav": "PT PMA company setup",
+        "tagline": "",
+        "summary": "",
+        "card": "A foreign-owned PT PMA: idea check, quote, and registration by a consultant and notary.",
+        "points": [
+          "Activity code check",
+          "Quote before work starts",
+          "Notary registration"
+        ],
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "wedding",
+        "active": false,
+        "soon": false,
+        "page": "/weddings/",
+        "icon": "document",
+        "title": "Wedding in Bali",
+        "nav": "Wedding in Bali",
+        "tagline": "",
+        "summary": "",
+        "card": "Just the two of you or a full guest list: venue, styling and papers through a planner.",
+        "points": [
+          "Symbolic or legal",
+          "Beach, villa or garden",
+          "Priced for your guest list"
+        ],
+        "card_image": "/helicopter/images/waves-s.webp"
       },
       {
         "id": "usdt",
@@ -1865,6 +1973,48 @@
         "price_exact": true
       },
       {
+        "id": "villa",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "home",
+        "title": "Вілла на рік",
+        "nav": "Вілла на рік",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/cove-s.webp"
+      },
+      {
+        "id": "company",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "document",
+        "title": "Компанія PT PMA",
+        "nav": "Компанія PT PMA",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "wedding",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "document",
+        "title": "Весілля на Балі",
+        "nav": "Весілля на Балі",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/waves-s.webp"
+      },
+      {
         "id": "usdt",
         "active": true,
         "soon": true,
@@ -2496,6 +2646,48 @@
         "price_from": 150000,
         "price_note": "per hari",
         "price_exact": true
+      },
+      {
+        "id": "villa",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "home",
+        "title": "Sewa vila tahunan",
+        "nav": "Sewa vila tahunan",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/cove-s.webp"
+      },
+      {
+        "id": "company",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "document",
+        "title": "Pendirian PT PMA",
+        "nav": "Pendirian PT PMA",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "wedding",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "document",
+        "title": "Pernikahan di Bali",
+        "nav": "Pernikahan di Bali",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/waves-s.webp"
       },
       {
         "id": "usdt",
@@ -3152,6 +3344,48 @@
         "price_exact": true
       },
       {
+        "id": "villa",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "home",
+        "title": "Yıllık villa kiralama",
+        "nav": "Yıllık villa kiralama",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/cove-s.webp"
+      },
+      {
+        "id": "company",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "document",
+        "title": "PT PMA şirket kuruluşu",
+        "nav": "PT PMA şirket kuruluşu",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "wedding",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "document",
+        "title": "Bali’de düğün",
+        "nav": "Bali’de düğün",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/waves-s.webp"
+      },
+      {
         "id": "usdt",
         "active": true,
         "soon": true,
@@ -3775,6 +4009,48 @@
         "price_from": 150000,
         "price_note": "每天",
         "price_exact": true
+      },
+      {
+        "id": "villa",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "home",
+        "title": "别墅年租",
+        "nav": "别墅年租",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/cove-s.webp"
+      },
+      {
+        "id": "company",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "document",
+        "title": "注册 PT PMA 公司",
+        "nav": "注册 PT PMA 公司",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/east-coast-s.webp"
+      },
+      {
+        "id": "wedding",
+        "active": false,
+        "soon": false,
+        "page": "",
+        "icon": "document",
+        "title": "巴厘岛婚礼",
+        "nav": "巴厘岛婚礼",
+        "tagline": "",
+        "summary": "",
+        "card": "",
+        "points": [],
+        "card_image": "/helicopter/images/waves-s.webp"
       },
       {
         "id": "usdt",
