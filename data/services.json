@@ -579,6 +579,17 @@
         "price_exact": true
       },
       {
+        "id": "usdt",
+        "active": true,
+        "soon": true,
+        "page": "/usdt/",
+        "icon": "document",
+        "title": "Обмен USDT",
+        "tagline": "Наличные рупии за USDT: приехать самому или вызвать курьера",
+        "summary": "",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp"
+      },
+      {
         "id": "bike",
         "active": true,
         "soon": true,
@@ -1191,6 +1202,17 @@
         "price_from": 150000,
         "price_note": "per day",
         "price_exact": true
+      },
+      {
+        "id": "usdt",
+        "active": true,
+        "soon": true,
+        "page": "/usdt/?l=en",
+        "icon": "document",
+        "title": "USDT to cash rupiah",
+        "tagline": "Swap USDT for cash, in person or by courier",
+        "summary": "",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp"
       },
       {
         "id": "bike",
@@ -1807,6 +1829,17 @@
         "price_exact": true
       },
       {
+        "id": "usdt",
+        "active": true,
+        "soon": true,
+        "page": "/usdt/?l=en",
+        "icon": "document",
+        "title": "Обмін USDT",
+        "tagline": "Готівкові рупії за USDT, зустріч або кур’єр",
+        "summary": "",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp"
+      },
+      {
         "id": "bike",
         "active": true,
         "soon": true,
@@ -2415,6 +2448,17 @@
         "price_from": 150000,
         "price_note": "per hari",
         "price_exact": true
+      },
+      {
+        "id": "usdt",
+        "active": true,
+        "soon": true,
+        "page": "/usdt/?l=en",
+        "icon": "document",
+        "title": "Tukar USDT",
+        "tagline": "USDT ke rupiah tunai, datang langsung atau lewat kurir",
+        "summary": "",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp"
       },
       {
         "id": "bike",
@@ -3048,6 +3092,17 @@
         "price_exact": true
       },
       {
+        "id": "usdt",
+        "active": true,
+        "soon": true,
+        "page": "/usdt/?l=en",
+        "icon": "document",
+        "title": "USDT bozdurma",
+        "tagline": "USDT’nizi nakit rupiye çevirin: buluşarak ya da kuryeyle",
+        "summary": "",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp"
+      },
+      {
         "id": "bike",
         "active": true,
         "soon": true,
@@ -3648,6 +3703,17 @@
         "price_from": 150000,
         "price_note": "每天",
         "price_exact": true
+      },
+      {
+        "id": "usdt",
+        "active": true,
+        "soon": true,
+        "page": "/usdt/?l=en",
+        "icon": "document",
+        "title": "USDT 换印尼盾",
+        "tagline": "用 USDT 换现金印尼盾，可面交或由专人送达",
+        "summary": "",
+        "card_image": "/helicopter/images/beach-cliffs-s.webp"
       },
       {
         "id": "bike",
