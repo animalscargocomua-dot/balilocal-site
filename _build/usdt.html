@@ -145,10 +145,10 @@ ${S.way==='self'?'I’ll come to you.':where()}`);
  const net=c.nets?'\n'+T('Сеть: ','Network: ')+(S.net==='?'?T('не знаю, подскажите','not sure, please advise'):S.net==='other'?S.net2.trim()||T('другая, напишу в чате','another one, I’ll send it in chat'):S.net):'';
  return T(`Здравствуйте! Хочу поменять ${an(amount())} ${u} на наличные рупии.
 На сайте в ${now()}: ${rp(out())} на руки, курс ${nf(rate(S.way))}.
-${S.way==='self'?'Приеду на место встречи.':where()}
+${S.way==='self'?'Приеду сам, в Санур.':where()}
 Когда удобно: ${when()}.${net}`,`Hi! I’d like to change ${an(amount())} ${u} into cash rupiah.
 Your site at ${now()}: ${rp(out())} in hand, rate ${nf(rate(S.way))}.
-${S.way==='self'?'I’ll come to the meeting point.':where()}
+${S.way==='self'?'I’ll come to you in Sanur.':where()}
 When: ${when()}.${net}`)}
 
 function sums(){ // обновляет числа, не трогая поле, в котором печатают
@@ -174,16 +174,16 @@ function card(){
  <label class="fld"><span>${T('Получаете на руки','You get in cash')}</span><div><input class="big" id="f-to" inputmode="numeric" autocomplete="off"><em>Rp</em></div></label></div>
  <div class="chips">${c.pre.map(n=>`<button type="button" data-pre="${n}">${nf(n)}</button>`).join('')}</div>
  <fieldset class="ways"><legend>${T('Как удобнее?','How would you like it?')}</legend>
- ${[['self',T('Приеду сам','I’ll come'),rate('self')>rate('cour')?T('Курс выгоднее','Better rate'):T('На место встречи','At the meeting point')],['cour',T('Курьер','Courier'),T('Отель или кафе','Hotel or café')]].map(([w,t,n])=>`<label class="way"><input type="radio" name="way" value="${w}"${S.way===w?' checked':''}><b>${t}</b><span class="num sum" id="sum-${w}"></span><small>${n}</small><span class="num rt" id="rt-${w}"></span></label>`).join('')}</fieldset>
+ ${[['self',T('Приеду сам','I’ll come'),T('Санур, Денпасар','Sanur, Denpasar')],['cour',T('Курьер','Courier'),T('Отель или кафе','Hotel or café')]].map(([w,t,n])=>`<label class="way"><input type="radio" name="way" value="${w}"${S.way===w?' checked':''}><b>${t}</b><span class="num sum" id="sum-${w}"></span><small>${n}</small><span class="num rt" id="rt-${w}"></span></label>`).join('')}</fieldset>
  <p class="fee" id="fee"></p>
  <div class="pair">${S.way==='cour'?`<label class="fld full"><span>${T('Ваш район или отель','Your area or hotel')}</span><div><input id="f-area" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="${T('Напишите, куда приехать','Where should we come?')}" value="${esc(area())}"></div></label>
  <div class="chips full areas" role="group" aria-label="${T('Популярные районы','Popular areas')}">${AREAS.map(a=>`<button type="button" data-area="${esc(P(a))}">${esc(P(a))}</button>`).join('')}</div>`:''}
- ${OPEN&&c.nets?`<label class="fld full"><span>${T('В какой сети ваши USDT?','Which network is your USDT on?')}</span><select id="f-net">${opt('?',T('Не знаю','Not sure'),S.net)}${c.nets.map(n=>opt(n,n,S.net)).join('')}${opt('other',T('Другая сеть','Another network'),S.net)}</select></label>${S.net==='other'?`<label class="fld full"><span>${T('Какая сеть?','Which one?')}</span><div><input id="f-net2" maxlength="40" autocomplete="off" enterkeyhint="done" value="${esc(S.net2)}"></div></label>`:''}<p class="note full" style="margin:0 0 6px">${T('Принимаем любую. Адрес для вашей сети пришлём в чате. Переводите только в ней, иначе деньги могут потеряться.','We take any network. We send the address for yours in chat. Use only that network, or the money may be lost.')}</p>`:''}
+ ${OPEN&&c.nets?`<label class="fld full"><span>${T('В какой сети ваши USDT?','Which network is your USDT on?')}</span><select id="f-net">${opt('?',T('Не знаю','Not sure'),S.net)}${c.nets.map(n=>opt(n,n,S.net)).join('')}${opt('other',T('Другая сеть','Another network'),S.net)}</select></label>${S.net==='other'?`<label class="fld full"><span>${T('Какая сеть?','Which one?')}</span><div><input id="f-net2" maxlength="40" autocomplete="off" enterkeyhint="done" value="${esc(S.net2)}"></div></label>`:''}<p class="note full" style="margin:0 0 6px">${T('Принимаем любую. Адрес кошелька для вашей сети пришлём в чате. Переводите только в ней, иначе деньги могут потеряться.','We take any network. We send the wallet address for yours in chat. Use only that network, or the money may be lost.')}</p>`:''}
  ${OPEN?`<label class="fld"><span>${T('Удобный день','Best day')}</span><select id="f-day">${days.map(d=>opt(d,dayName(d),S.day)).join('')}${opt('any',T('Пока не знаю','Not sure yet'),S.day)}</select></label>
  <label class="fld"><span>${T('Время','Time')}</span><select id="f-win"${S.day==='any'?' disabled':''}>${opt('any',T('Любое','Any'),S.win)}${WIN.map((_,i)=>winOpen(S.day,i)?opt(i,wt(i),S.win):'').join('')}</select></label>`:''}</div>
  <p class="err" id="err" role="alert" style="margin:0 0 10px"></p>
  <div class="pair" id="send" style="margin:0"><a class="btn wa" data-app="wa" target="_blank" rel="noopener" href="${CHAT.wa}">${ICON.wa}WhatsApp</a><a class="btn tg" data-app="tg" target="_blank" rel="noopener" href="${CHAT.tg}">${ICON.tg}Telegram</a></div>
- <p class="note">${OPEN?T('Работаем каждый день с 9:00 до 24:00. Место, точное время и итоговую сумму подтвердим в чате. Нужен паспорт, предоплаты нет.','Open every day, 9 am to midnight. We confirm the place, exact time and final amount in chat. Bring your passport. No deposit.'):T('Откроется чат с готовым сообщением. Платить сейчас ничего не нужно.','Opens a chat with your message ready. There is nothing to pay now.')}</p>`;
+ <p class="note">${OPEN?T(`Работаем каждый день с 9:00 до 24:00. ${S.way==='self'?'Встречаемся в Сануре, точный адрес и точку на карте пришлём в чате после записи.':'Курьер приедет к вам.'} Точное время и итоговую сумму подтвердим в чате. Нужен паспорт, предоплаты нет.`,`Open every day, 9 am to midnight. ${S.way==='self'?'We meet in Sanur and send the exact address and map pin in chat once you’ve booked.':'The courier comes to you.'} We confirm the exact time and final amount in chat. Bring your passport. No deposit.`):T('Откроется чат с готовым сообщением. Платить сейчас ничего не нужно.','Opens a chat with your message ready. There is nothing to pay now.')}</p>`;
  $('card').innerHTML=h;areaOn();sums();watch()}
 
 function paper(){const m=S.mode,a=amount(),o=out(),g=gross();
