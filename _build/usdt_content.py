@@ -1,0 +1,46 @@
+"""USDT exchange page (/usdt/ and /ru/usdt/): fixed texts. Calculator and layout: _build/usdt.html. Numbers: data/exchange.json.
+{min} = minimum, {fs}/{fc} = fee without/with a courier, {date} = date of the rate, {ss}/{sc} = cash for the minimum amount."""
+P = {
+'ru': {
+ 'title': 'Обмен USDT на рупии на Бали: наличные, курьер | BaliLocal', 'name': 'Обмен USDT',
+ 'desc': 'Меняем USDT на наличные рупии на Бали от {min} USDT. Комиссия {fs}, если приедете сами, и {fc} с курьером. Считаете рупии до перевода, предоплаты нет.',
+ 'steps': [('Пишете нам', 'Сообщение с суммой уже готово. В ответ приходят время, место и код встречи.'),
+  ('Встречаетесь', 'Вы приезжаете на место или курьер едет к вам. Вам называют ваш код, вы показываете паспорт.'),
+  ('Считаете рупии', 'Купюры пересчитывают при вас. Не торопитесь, можно дважды.'),
+  ('Переводите USDT', 'Адрес кошелька покажут на месте. Сверяете его с адресом из чата и отправляете со своего телефона. Получаете чек.')],
+ 'do': ['<b>Код встречи.</b> Знаете только вы и тот, кто приедет.', '<b>Место и время заранее.</b> Договариваемся в чате до встречи.', '<b>Сначала рупии.</b> Пересчитываете всю сумму и только потом переводите USDT.', '<b>Паспорт при встрече.</b> Просим показать каждого клиента.'],
+ 'dont': ['<b>Перевести USDT заранее.</b> Ни предоплаты, ни «проверочного платежа».', '<b>Seed-фразу или пароль от кошелька.</b> Они не нужны никому, кроме вас.', '<b>Перевести на другой адрес.</b> Верен тот, что есть и в чате, и у сотрудника. Не совпал: не переводите.', '<b>Написать на другой номер.</b> Настоящий чат открывается только кнопками на этой странице.'],
+ 'faq': [
+  ('По какому курсу меняете?', 'Берём рыночный курс доллара к рупии и вычитаем {fs}, если приедете сами, или {fc}, если нужен курьер. По курсу на {date} за {min} USDT выходит {ss} или {sc} с курьером. Других сборов с нашей стороны нет.'),
+  ('Почему с курьером курс ниже?', 'В него входит дорога и время курьера. Отдельно за выезд вы не платите, разница видна в рупиях сразу.'),
+  ('Сколько можно поменять?', 'Минимум {min} USDT. Крупную сумму сначала обсудим в чате. Сумму на руки округляем до 10 000 Rp в вашу пользу.'),
+  ('Паспорт обязателен?', 'Да, возьмите его на встречу. Фото паспорта в чат присылать не нужно.'),
+  ('Как проверить, что рупии настоящие?', 'Посмотрите, потрогайте, поднесите к свету. На настоящей купюре портрет и номинал выпуклые на ощупь, а на просвет виден водяной знак. Сомневаетесь: попросите заменить купюру до оплаты.'),
+  ('Курс может измениться до встречи?', 'Да, курс доллара обновляется каждый день. Итоговую сумму подтвердим в чате до встречи, и если она не подойдёт, можно отказаться.'),
+  ('Какую сеть выбрать?', 'Укажите ту, в которой лежат ваши USDT, и мы подтвердим в чате, подходит ли она. Комиссию сети платите вы, её покажет ваш кошелёк.'),
+  ('Сколько ждать перевод?', 'Зависит от сети, обычно несколько минут. Встреча заканчивается, когда перевод подтверждён и у вас на руках рупии и чек.'),
+  ('Меняете ли наличные доллары?', 'Нет, только USDT на наличные рупии.'),
+  ('Как отменить или перенести?', 'Напишите в тот же чат. Предоплаты нет, поэтому возвращать нечего.'),
+  ('А если что-то не сошлось?', 'Скажите сразу, на месте. Если не сошлось до перевода, просто не отправляйте USDT. После обмена пишите в тот же чат и пришлите фото чека.')]},
+'en': {
+ 'title': 'USDT to cash rupiah in Bali: meet up or courier | BaliLocal', 'name': 'USDT exchange',
+ 'desc': 'Change USDT to cash rupiah in Bali, from {min} USDT. The fee is {fs} if you come to us, {fc} with a courier. Count the cash before you send. No deposit.',
+ 'steps': [('Message us', 'Your message is already written. We reply with a time, a place and a meeting code.'),
+  ('Meet up', 'You come to the meeting point, or a courier comes to you. They tell you your code, you show your passport.'),
+  ('Count the rupiah', 'The notes are counted in front of you. Take your time, count twice.'),
+  ('Send the USDT', 'You are shown the wallet address on the spot. Check it against the address in our chat, then send from your own phone. You get a receipt.')],
+ 'do': ['<b>A meeting code.</b> Only you and the person meeting you know it.', '<b>Place and time agreed first.</b> We settle both in the chat before we meet.', '<b>Rupiah first.</b> You count the full amount, and only then send the USDT.', '<b>Passport at the meeting.</b> We ask every client to show it.'],
+ 'dont': ['<b>USDT up front.</b> No deposit and no “test payment”.', '<b>Your seed phrase or wallet password.</b> Nobody but you needs them.', '<b>A transfer to some other address.</b> The chat and the person in front of you must show the same one. If not, don’t send.', '<b>To switch to another number.</b> Our real chat opens only from the buttons on this page.'],
+ 'faq': [
+  ('What rate do I get?', 'We take the market dollar-to-rupiah rate and deduct {fs} if you come to us, or {fc} if you want a courier. At the rate of {date}, {min} USDT gives you {ss}, or {sc} with a courier. We add no other charges.'),
+  ('Why is the courier rate lower?', 'It covers the courier’s ride and time. There is no separate delivery charge, and you see the gap in rupiah right away.'),
+  ('How much can I change?', 'The minimum is {min} USDT. For a large amount, check with us in the chat first. We round your cash up to the nearest 10,000 Rp.'),
+  ('Do I need my passport?', 'Yes, bring it to the meeting. There’s no need to send a photo of it in the chat.'),
+  ('How do I check the rupiah is genuine?', 'Look, feel, hold it to the light. On a real note the portrait and value feel raised, and a watermark shows against the light. If one looks off, ask for another before you pay.'),
+  ('Can the rate change before we meet?', 'Yes, the dollar rate is updated daily. We confirm the final amount in the chat before we meet, and you can say no.'),
+  ('Which network should I use?', 'Tell us which one your USDT is on, and we’ll confirm in the chat whether it works. You pay the network fee, and your wallet shows it before you send.'),
+  ('How long does the transfer take?', 'It depends on the network, usually a few minutes. We’re done when the transfer is confirmed and you hold both the rupiah and the receipt.'),
+  ('Do you change cash dollars?', 'No, only USDT to cash rupiah.'),
+  ('How do I cancel or reschedule?', 'Write in the same chat. There’s no deposit, so nothing to refund.'),
+  ('What if something doesn’t match?', 'Say so on the spot. If it’s before the transfer, just don’t send the USDT. After the exchange, write in the same chat with a photo of the receipt.')]},
+}
