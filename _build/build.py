@@ -2,7 +2,7 @@
 Reads data/site.json, data/services.json and _build/guides_content.py, writes every page as plain HTML.
 Run from the repo root:  python3 _build/build.py
 GitHub Actions runs it on every push, so edits made in /admin go live without manual steps."""
-import json, html, os, re, sys, urllib.parse
+import json, html, os, re, sys, time, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 import guides_content as GC
 import guides_zh, guides_tr
@@ -12,6 +12,7 @@ import visa_content as VC
 import penida_content as NP
 import deals_content as DC
 import helicopter_content as HC
+import usdt_content as UC
 from details import DETAILS, PRIVACY
 
 DOMAIN = 'https://gobalilocal.com'
@@ -220,7 +221,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
     if alt is None: alt = {l: url(key, l) for l in LANGS} if key in R else {lang: path}
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{p}">' for l, p in alt.items())
     if 'en' in alt or 'ru' in alt: alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{alt.get("en") or alt["ru"]}">'
-    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key in ("services", "prava", "lessons", "visa", "visaext", "visas", "penida", "deal") else ""}>{esc(dict(t["nav"])["services"])}</a>'
+    nav = f'<a href="{url("services", lang)}"{" aria-current=page" if key in ("services", "prava", "lessons", "visa", "visaext", "visas", "penida", "usdt", "deal") else ""}>{esc(dict(t["nav"])["services"])}</a>'
     nav += ''.join(f'<a href="{url(k, lang)}"{" aria-current=page" if k == key else ""}>{esc(n)}</a>' for k, n in t['nav'] if k not in ('services', 'prava'))
     langs = ''.join(f'<a href="{alt.get(l, url("home", l))}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{LANG_NAME[l]}</a>' for l in LANGS)
     lds = list(ld)
@@ -228,7 +229,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": DOMAIN + u} for i, (n, u) in enumerate(crumbs)]})
     ldtxt = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     credits = ', '.join(f'{PHOTOS[k][1]}' for k in PHOTOS if have(k) and PHOTOS[k][1])
-    ft_links = lambda keys: ''.join(f'<li><a href="{svc_href(lang, svc_by_id(lang, k)) if k == "helicopter" else url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else svc_by_id(lang, k)["nav" if k != "lessons" else "title"] if k in ("lessons", "visa", "visaext", "helicopter") else VC.H[lang]["nav"] if k == "visas" else NP.P[lang]["nav"] if k == "penida" else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys if (sec_services(lang, 'penida') if k == 'penida' else k not in ('lessons', 'visa', 'visaext', 'helicopter') or svc_by_id(lang, k)))
+    ft_links = lambda keys: ''.join(f'<li><a href="{svc_href(lang, svc_by_id(lang, k)) if k in ("helicopter", "usdt") else url(k, lang)}">{esc(NEWS_L[lang] if k == "news" else svc_by_id(lang, k)["nav" if k != "lessons" else "title"] if k in ("lessons", "visa", "visaext", "helicopter", "usdt") else VC.H[lang]["nav"] if k == "visas" else NP.P[lang]["nav"] if k == "penida" else dict(t["nav"]).get(k, t["home"]))}</a></li>' for k in keys if (sec_services(lang, 'penida') if k == 'penida' else k not in ('lessons', 'visa', 'visaext', 'helicopter', 'usdt') or svc_by_id(lang, k)))
     crumb_html = ''
     if crumbs and len(crumbs) > 1:
         crumb_html = '<nav class="crumbs" aria-label="' + (tr('Навигация', 'Breadcrumb')) + '">' + '<span>/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page" style="margin:0">{esc(n)}</span>' for i, (n, u) in enumerate(crumbs)) + '</nav>'
@@ -281,7 +282,7 @@ def page(lang, key, path, title, desc, body, alt=None, ld=(), crumbs=None, og_im
 <footer class="ftr"><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="{url("home", lang)}"><i></i>BaliLocal</a><p style="margin-top:16px;max-width:36ch">{esc(t["footer_note"])}</p></div>
-<div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "lessons", "visas", "visa", "visaext", "helicopter", "penida", "services"])}</ul></div>
+<div><h4>{t["services"]}</h4><ul>{ft_links(["prava", "lessons", "visas", "visa", "visaext", "helicopter", "penida", "usdt", "services"])}</ul></div>
 <div><h4>{t["learn"]}</h4><ul>{ft_links(["guides", "news", "faq"])}</ul></div>
 <div><h4 lang="en">BaliLocal</h4><ul>{ft_links(["about", "contact"])}</ul></div>
 </div>
@@ -360,6 +361,36 @@ def faq_html(lang, items):
     return '<div class="faq">' + ''.join(f'<details data-reveal><summary>{esc(f["q"])}</summary><div class="a">{esc(f["a"])}</div></details>' for f in items) + '</div>'
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in items]}
+
+# ---------- USDT exchange: /usdt/ (English) and /ru/usdt/ ----------
+def usdt_nums(lang):
+    """Figures for the texts, counted the same way as in the calculator (_build/usdt.html)."""
+    d = json.load(open('data/exchange.json')); mk, mn = d['market_rate'], d['min_usdt']
+    pct = lambda n: f'{n:g}%'.replace('.', ',' if lang == 'ru' else '.')
+    def cash(fee): return money(-(-mn * int(mk * (1 - fee / 100) + .5) // 10000) * 10000, lang).replace(' ', '\u00a0') + '\u00a0Rp'
+    rd = d.get('rate_date') or ''
+    if not d.get('rate_auto', True) or not re.fullmatch(r'\d{4}-\d\d-\d\d', rd): rd = time.strftime('%Y-%m-%d', time.gmtime(time.time() + 8 * 3600))  # rate set by hand: the day of the build, Bali time
+    y, m, day = rd.split('-')
+    month = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'en': 'January February March April May June July August September October November December'}[lang].split()[int(m) - 1]
+    return {'min': money(mn, lang), 'fs': pct(d['fee_self']), 'fc': pct(d['fee_courier']), 'ss': cash(d['fee_self']), 'sc': cash(d['fee_courier']), 'date': f'{int(day)} {month}'}
+def usdt(lang):
+    t = T[lang]; c = UC.P[lang]; path = USDT[lang]; LASTMOD[path] = '2027-01-01'; n = usdt_nums(lang)
+    faq = [{'q': q, 'a': a.format(**n)} for q, a in c['faq']]; li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
+    btns = lambda sm=False: re.sub('data-contact="(whatsapp|telegram)"', lambda m: f'data-app="{"wa" if m[1] == "whatsapp" else "tg"}" {m[0]}', chat_buttons(lang, svc=c['name'], code='usdt', sm=sm, payload=f'usdt_{lang}'))
+    style, body = open('_build/usdt.html').read().split('\n<!--BODY-->\n')
+    # texts sit side by side in the template: Russian inside the tag, English in data-en
+    body = re.sub(r'<(\w+)([^<>]*?) data-en="([^"]*)"([^>]*)>(.*?)</\1>', lambda m: f'<{m[1]}{m[2]}{m[4]}>{m[3] if lang == "en" else m[5]}</{m[1]}>', body, flags=re.S)
+    for k, v in (('STEPS', ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in c['steps'])), ('DO', li(c['do'])), ('DONT', li(c['dont'])), ('BTNS', btns()),
+                 ('FAQ', ''.join(f'<details><summary>{esc(f["q"])}</summary><div class="a">{esc(f["a"])}</div></details>' for f in faq))):
+        body = body.replace('{{' + k + '}}', v)
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": c['name'], "serviceType": c['name'], "description": c['desc'].format(**n), "url": DOMAIN + path, "areaServed": {"@type": "AdministrativeArea", "name": "Bali"}, "provider": {"@type": "Organization", "name": "BaliLocal", "url": DOMAIN + '/'}}, faq_ld(faq)]
+    h = page(lang, 'usdt', path, c['title'], c['desc'].format(**n), body, alt=USDT, ld=ld, crumbs=[(t['home'], url('home', lang)), (dict(t['nav'])['services'], url('services', lang)), (c['name'], path)], og_img='/helicopter/images/beach-cliffs-l.webp')
+    a = h.index('<div class="btns">', h.index('class="mobile-extra"')); b = h.index('</div>', a)  # menu and phone bar: the message comes from the calculator
+    h = h[:a] + '<div class="btns">' + btns() + h[b:]
+    a = h.index('<div class="mbar'); b = h.index('</div>', a)
+    h = h[:a] + '<div class="xbar" id="bar">' + btns(True) + h[b:]
+    write(path, h.replace('class="btn red sm" href="#chat"', 'class="btn red sm" href="#card"').replace('</head>', style + '\n</head>', 1))
+USDT = {'en': '/usdt/', 'ru': '/ru/usdt/'}
 
 def guides_of(lang): return [g for g in GC.G if g['lang'] == lang]
 def articles_html(lang):
@@ -452,6 +483,7 @@ def portal_items(lang, sec=None):
             items.append({**first, 'id': 'visas', 'title': re.sub('<[^>]+>', '', h['h1']), 'nav': h['nav'], 'card': h['card'], 'points': h['points'], 'page': url('visas', lang), 'price_from': min(prices) if prices else 0})
     return items
 def price_txt(lang, x):
+    if x.get('price_text'): return esc(x['price_text'])  # not a price in rupiah (USDT: the minimum amount)
     pf = x.get('price_from') or 0
     if not pf: return tr("Цена по запросу в чате", "Ask for the price in chat")
     return (('' if x.get('price_exact') else tr("от", "from") + ' ') + f'{money(pf, lang)} IDR' + (f' {usd(pf)}' if usd(pf) else '') + (f' <small>{esc(x["price_note"])}</small>' if x.get('price_note') else ''))
@@ -484,7 +516,7 @@ def home_faq(lang):
     out += [f for f in s['faq'][2:] if f not in out][:max(0, 5 - len(out))]
     return out[:5]
 
-TILE_ORDER = ['sim', 'visas', 'lessons', 'helicopter', 'penida']
+TILE_ORDER = ['sim', 'visas', 'lessons', 'helicopter', 'penida', 'usdt']
 def home(lang):
     s = svc_of(lang); t = T[lang]
     items = portal_items(lang); soon = soon_services(lang)
@@ -1151,11 +1183,12 @@ if __name__ == '__main__':
             if lang in n: news_item(n, lang)
     for g in GC.G:
         CUR = g['lang']; guide(g)
+    for l in USDT: CUR = l; usdt(l)
     CUR = 'en'; notfound()
     old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G if g['lang'] not in ('tr', 'zh')}  # these languages never had old addresses
     for old, new in list({o: url(k, l) for o, (k, l) in OLD.items()}.items()) + list(old_guides.items()):
         redirect(old, new)
-    open('llms.txt', 'w').write(fill_prices(open('_build/llms.template.txt').read().replace('§T1§', money(lic_price('tr')[0], 'en')).replace('§T2§', money(lic_price('tr')[1] or 2 * lic_price('tr')[0], 'en')), 'en'))
+    open('llms.txt', 'w').write(fill_prices(re.sub('§U_(\\w+)§', lambda m: usdt_nums('en')[m[1]], open('_build/llms.template.txt').read()).replace('§T1§', money(lic_price('tr')[0], 'en')).replace('§T2§', money(lic_price('tr')[1] or 2 * lic_price('tr')[0], 'en')), 'en'))
     open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{DOMAIN}{p}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>\n' for p in SITEMAP) + '</urlset>\n')
     print('built', len(SITEMAP), 'pages')
