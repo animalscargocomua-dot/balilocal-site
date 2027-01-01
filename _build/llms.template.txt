@@ -30,6 +30,7 @@ Key facts about the licence (checked 30 December 2026; prices can change, see th
 - [Extend a visa in Bali](https://gobalilocal.com/visa-extension/): 30-day e-VOA extension IDR §V3§, 60-day C1 extension IDR §V4§; totals = state fee (IDR 500,000 or 1,000,000) + our work, no levy; one personal visit to immigration for a photo and interview; apply from 14 days before the stay ends. Visas and extensions are issued by Indonesian immigration, BaliLocal is a private service
 - [Bali work KITAS (E23)](https://gobalilocal.com/visas/kitas/): one-year work permit and residence for a job with an Indonesian company, IDR §K1§ per person = immigration fees IDR 7,000,000 + our work. NOT included: the DKPTKA levy, USD 1,200 a year, which the employer pays to the state. The employer is the guarantor. The page also compares the official conditions of E33G, E31, E33F and E28A. The Ministry of Manpower and immigration decide
 - [Nusa Penida](https://gobalilocal.com/nusa-penida/): snorkelling with manta rays and scooter rental on the island, for people already there or getting there on their own (no transfer from Bali); snorkelling IDR §M1§ per person, scooter IDR §B1§ per day, dates on WhatsApp; notes on boats, sea season and roads
+- [USDT to cash rupiah in Bali](https://gobalilocal.com/usdt/): minimum §U_min§ USDT; market dollar rate minus §U_fs§ if the client comes to Sanur (Denpasar), minus §U_fc§ with a courier; at the rate of §U_date§, §U_min§ USDT = §U_ss§ or §U_sc§ with a courier. The client counts the rupiah first and then sends the USDT; no deposit; open every day 9:00 to 24:00 Bali time; USDT on any network (TRC20, ERC20, BEP20, TON, Solana and others); passport shown at the meeting; exact address in Sanur, time and final amount are confirmed in WhatsApp or Telegram. USDT only, no cash dollars. In Russian: https://gobalilocal.com/ru/usdt/
 - [Services](https://gobalilocal.com/services/): everything on one page
 - [FAQ](https://gobalilocal.com/faq/): driving licence, visas and extensions, scooter lessons, helicopter flights, Nusa Penida
 - [Contact](https://gobalilocal.com/contact/)
@@ -47,6 +48,8 @@ Key facts about the licence (checked 30 December 2026; prices can change, see th
 - [Bali visa extension: e-VOA and C1, IDR 500,000 fee, office visit, deadlines](https://gobalilocal.com/guides/bali-visa-extension/)
 - [Продление визы на Бали: госсбор 500 000, личный визит на фото, сроки подачи](https://gobalilocal.com/ru/guides/visa-extension-bali/)
 - [Виза на Бали для россиян 2027: e-VOA или C1, госсборы, условия въезда](https://gobalilocal.com/ru/guides/visa-bali-russians/)
+- [Selling USDT for cash in Bali: checklist before you send](https://gobalilocal.com/guides/sell-usdt-cash-bali/)
+- [Обмен USDT на рупии на Бали: что проверить до перевода](https://gobalilocal.com/ru/guides/usdt-exchange-bali/)
 
 - [Российские права на Бали: действуют ли, нужно ли МВУ (RU)](https://gobalilocal.com/ru/guides/russian-licence-in-bali/)
 - [Как научиться ездить на байке на Бали (RU)](https://gobalilocal.com/ru/guides/learn-to-ride-scooter-bali/)

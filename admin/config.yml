@@ -65,6 +65,7 @@ collections:
               - { name: points, label: "Короткие пункты на карточке (2–3 штуки)", widget: list, required: false, field: { name: item, label: Пункт, widget: string } }
               - { name: price_exact, label: "Точная цена (без слова «от»)", widget: boolean, default: false, required: false }
               - { name: price_note, label: "Подпись к цене на карточке (например «за место»)", widget: string, required: false }
+              - { name: price_text, label: "Текст вместо цены в рупиях (например «от 1 000 USDT»)", widget: string, required: false }
               - { name: tagline, label: Главный заголовок страницы услуги, widget: string }
               - { name: summary, label: Короткое описание, widget: text }
               - { name: price_from, label: "Цена «от» для карточки, IDR", widget: number, value_type: int, required: false }
@@ -179,7 +180,7 @@ collections:
           - { name: yandex_verification, label: "Яндекс Вебмастер, код подтверждения (meta)", widget: string, required: false, i18n: duplicate }
           - { name: bing_verification, label: "Bing Webmaster, код подтверждения (msvalidate.01)", widget: string, required: false, i18n: duplicate }
       - name: exchange
-        label: "Обмен USDT: проценты и лимиты (страница /usdt/)"
+        label: "Обмен USDT: проценты и лимиты (страницы /usdt/ и /ru/usdt/)"
         file: data/exchange.json
         format: json
         fields:
@@ -189,8 +190,8 @@ collections:
           - { name: market_rate, label: "Курс: сколько рупий за 1 USDT. Проценты вычитаются из него", widget: number, value_type: int, min: 1000, max: 100000 }
           - { name: rate_date, label: "Дата курса (ставится сама)", widget: string, readonly: true, required: false }
           - { name: min_usdt, label: "Минимальная сумма обмена, USDT", widget: number, value_type: int, min: 1 }
-          - { name: max_courier, label: "Сколько максимум возит курьер, USDT (не меньше минимальной суммы)", widget: number, value_type: int, min: 1 }
-          - { name: max_meeting, label: "Максимум за одну встречу, USDT", widget: number, value_type: int, min: 1 }
+          - { name: max_courier, label: "Сколько максимум возит курьер, USDT (0 — лимита нет)", widget: number, value_type: int, min: 0 }
+          - { name: max_meeting, label: "Максимум за одну встречу, USDT (0 — лимита нет)", widget: number, value_type: int, min: 0 }
       - name: stats
         label: Цели статистики
         file: data/stats.json
