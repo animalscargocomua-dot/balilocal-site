@@ -1161,7 +1161,7 @@ var t=l&&l!="en"&&d.querySelector('template[data-l="'+l+'"]');if(!t)return;
 d.querySelectorAll(".hdr,#main,.ftr,.mbar").forEach(function(e){e.remove()});d.body.insertBefore(t.content,s);d.documentElement.lang=l;d.title=t.dataset.t})()</script>"""
     open('404.html', 'w').write(h[:a] + cut(h) + tpl + pick + h[b:])
 
-VERSION = '20270101v3'
+VERSION = '20270101v4'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
