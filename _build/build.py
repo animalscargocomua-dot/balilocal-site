@@ -1083,11 +1083,36 @@ def redirect(old, new):
     os.makedirs(os.path.dirname(f) or '.', exist_ok=True)
     open(f, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>BaliLocal</title><meta name="robots" content="noindex"><link rel="canonical" href="{DOMAIN}{new}"><meta http-equiv="refresh" content="0; url={new}"><script>location.replace("{new}"+location.hash)</script></head><body><a href="{new}">{DOMAIN}{new}</a></body></html>')
 
+# One 404.html serves every address, so it carries all languages: English in the page, the others in <template>, picked in the browser.
+NF = {  # title, lead, home button, services button, document title
+    'en': ('Oops!', 'This page doesn’t exist. Looks like a wrong turn.', 'Home page', 'Our services', 'Page not found'),
+    'ru': ('Упс!', 'Такой страницы нет. Похоже, свернули не туда.', 'На главную', 'Услуги', 'Страница не найдена'),
+    'uk': ('Ой!', 'Такої сторінки немає. Мабуть, не той поворот.', 'На головну', 'Послуги', 'Сторінку не знайдено'),
+    'id': ('Ups!', 'Halaman ini tidak ada. Sepertinya salah belok.', 'Ke beranda', 'Layanan', 'Halaman tidak ditemukan'),
+    'tr': ('Hay aksi!', 'Böyle bir sayfa yok. Galiba yanlış yola saptık.', 'Ana sayfa', 'Hizmetler', 'Sayfa bulunamadı'),
+    'zh': ('哎呀！', '这个页面不存在，好像走错路了。', '返回首页', '查看服务', '页面不存在')}
+NF_SIGN = ('<svg class="nf-sign" viewBox="0 0 340 380" aria-hidden="true"><ellipse cx="170" cy="368" rx="78" ry="8" fill="#000" opacity=".35"/><rect x="163" y="14" width="14" height="354" rx="5" fill="#c9d1d9"/>'
+    '<path d="M62 40h206l34 32-34 32H62z" fill="#fff"/><path d="M278 124H72l-34 32 34 32h206z" fill="#fff"/><g class="nf-loose"><path d="M62 212h206l34 36-34 36H62z" fill="#c3121f"/><circle cx="76" cy="248" r="4" fill="#fff"/></g>'
+    '<g font-family="Onest,Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" fill="#0c131b"><text x="172" y="82">Canggu</text><text x="168" y="166">Ubud</text></g><text class="nf-loose" x="174" y="262" font-family="Unbounded,Onest,Arial,sans-serif" font-size="38" font-weight="600" text-anchor="middle" fill="#fff">404</text></svg>')
 def notfound():
-    body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
-    open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
+    global CUR
+    cut = lambda h: h[h.index('<header class="hdr">'):h.index('<script src="/assets/site.js')].replace('href="/404.html" hreflang="en"', 'href="/" hreflang="en"')
+    parts = {}
+    for lang in LANGS:
+        CUR = lang; h1, lead, home_, serv, title = NF[lang]
+        body = (f'<section class="phead nf"><div class="wrap"><div><h1>{h1}</h1><p class="lead">{lead}</p><div class="btns"><a class="btn red" href="{url("home", lang)}">{home_}</a><a class="btn ghost" href="{url("services", lang)}">{serv}</a></div>'
+                f'<div class="btns" id="chat">{chat_buttons(lang, svc="*", code="404")}</div></div>{NF_SIGN}</div></section>')
+        parts[lang] = fill_prices(page(lang, '404', '/404.html', f'{title} | BaliLocal', title, body, alt={'en': '/404.html'}), lang)
+    CUR = 'en'; h = parts['en']; a = h.index('<header class="hdr">'); b = h.index('<script src="/assets/site.js')
+    tpl = ''.join(f'<template data-l="{l}" data-t="{NF[l][4]} | BaliLocal">{cut(parts[l])}</template>' for l in LANGS if l != 'en')
+    pick = """<script>(function(){var d=document,L=["ru","uk","id","tr","zh"],l=(location.pathname.match(/^\\/(ru|uk|id|tr|zh)(\\/|$)/)||[])[1],s=d.currentScript;
+try{l=l||localStorage.getItem("lang")}catch(e){}
+if(!l)l=(navigator.languages||[navigator.language||""]).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return x=="en"||L.indexOf(x)>=0})[0];
+var t=l&&l!="en"&&d.querySelector('template[data-l="'+l+'"]');if(!t)return;
+d.querySelectorAll(".hdr,#main,.ftr,.mbar").forEach(function(e){e.remove()});d.body.insertBefore(t.content,s);d.documentElement.lang=l;d.title=t.dataset.t})()</script>"""
+    open('404.html', 'w').write(h[:a] + cut(h) + tpl + pick + h[b:])
 
-VERSION = '20270101v1'
+VERSION = '20270101v2'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:
