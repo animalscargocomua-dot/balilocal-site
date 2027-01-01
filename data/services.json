@@ -593,13 +593,21 @@
       {
         "id": "usdt",
         "active": true,
-        "soon": true,
-        "page": "/usdt/",
+        "soon": false,
+        "page": "/ru/usdt/",
         "icon": "document",
         "title": "Обмен USDT",
         "tagline": "Наличные рупии за USDT: приехать самому или вызвать курьера",
         "summary": "",
-        "card_image": "/helicopter/images/beach-cliffs-s.webp"
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "nav": "Обмен USDT",
+        "card": "Меняем USDT на наличные рупии. Приезжаете сами или вызываете курьера, рупии считаете до перевода.",
+        "points": [
+          "Сначала рупии, потом перевод",
+          "Курьер к отелю или кафе",
+          "Чек с курсом и комиссией"
+        ],
+        "price_text": "от 1 000 USDT"
       },
       {
         "id": "bike",
@@ -1230,13 +1238,21 @@
       {
         "id": "usdt",
         "active": true,
-        "soon": true,
-        "page": "/usdt/?l=en",
+        "soon": false,
+        "page": "/usdt/",
         "icon": "document",
         "title": "USDT to cash rupiah",
         "tagline": "Swap USDT for cash, in person or by courier",
         "summary": "",
-        "card_image": "/helicopter/images/beach-cliffs-s.webp"
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "nav": "USDT exchange",
+        "card": "Turn USDT into cash rupiah. Meet us or have a courier come to you, and count the notes before you send anything.",
+        "points": [
+          "Count first, send after",
+          "Courier to your hotel or café",
+          "Receipt with rate and fee"
+        ],
+        "price_text": "from 1,000 USDT"
       },
       {
         "id": "bike",
@@ -1867,13 +1883,21 @@
       {
         "id": "usdt",
         "active": true,
-        "soon": true,
-        "page": "/usdt/?l=en",
+        "soon": false,
+        "page": "/usdt/",
         "icon": "document",
         "title": "Обмін USDT",
         "tagline": "Готівкові рупії за USDT, зустріч або кур’єр",
         "summary": "",
-        "card_image": "/helicopter/images/beach-cliffs-s.webp"
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "nav": "Обмін USDT",
+        "card": "Міняємо USDT на готівкові рупії: зустріч або кур’єр до вас. Переказуєте тільки тоді, коли перерахували гроші.",
+        "points": [
+          "Спершу рупії, потім переказ",
+          "Кур’єр до готелю чи кафе",
+          "Чек із курсом і комісією"
+        ],
+        "price_text": "від 1 000 USDT"
       },
       {
         "id": "bike",
@@ -2500,13 +2524,21 @@
       {
         "id": "usdt",
         "active": true,
-        "soon": true,
-        "page": "/usdt/?l=en",
+        "soon": false,
+        "page": "/usdt/",
         "icon": "document",
         "title": "Tukar USDT",
         "tagline": "USDT ke rupiah tunai, datang langsung atau lewat kurir",
         "summary": "",
-        "card_image": "/helicopter/images/beach-cliffs-s.webp"
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "nav": "Tukar USDT",
+        "card": "Tukar USDT jadi rupiah tunai. Datang langsung atau panggil kurir, hitung uangnya dulu, baru kirim USDT.",
+        "points": [
+          "Hitung dulu, baru kirim",
+          "Kurir ke hotel atau kafe",
+          "Ada tanda terima, kurs dan biaya jelas"
+        ],
+        "price_text": "mulai 1.000 USDT"
       },
       {
         "id": "bike",
@@ -3154,13 +3186,21 @@
       {
         "id": "usdt",
         "active": true,
-        "soon": true,
-        "page": "/usdt/?l=en",
+        "soon": false,
+        "page": "/usdt/",
         "icon": "document",
         "title": "USDT bozdurma",
         "tagline": "USDT’nizi nakit rupiye çevirin: buluşarak ya da kuryeyle",
         "summary": "",
-        "card_image": "/helicopter/images/beach-cliffs-s.webp"
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "nav": "USDT bozdurma",
+        "card": "USDT’nizi nakit rupiye çevirin. Buluşalım ya da kurye gelsin; parayı saymadan transfer yapmazsınız.",
+        "points": [
+          "Önce sayın, sonra gönderin",
+          "Otele ya da kafeye kurye",
+          "Kur ve komisyon yazılı fiş"
+        ],
+        "price_text": "en az 1.000 USDT"
       },
       {
         "id": "bike",
@@ -3779,13 +3819,21 @@
       {
         "id": "usdt",
         "active": true,
-        "soon": true,
-        "page": "/usdt/?l=en",
+        "soon": false,
+        "page": "/usdt/",
         "icon": "document",
         "title": "USDT 换印尼盾",
         "tagline": "用 USDT 换现金印尼盾，可面交或由专人送达",
         "summary": "",
-        "card_image": "/helicopter/images/beach-cliffs-s.webp"
+        "card_image": "/helicopter/images/beach-cliffs-s.webp",
+        "nav": "USDT 兑换",
+        "card": "用 USDT 换现金印尼盾。可以当面交易，也可以让专人送来，点清现金后再转账。",
+        "points": [
+          "先点钞，后转账",
+          "送到酒店或咖啡馆",
+          "收据写明汇率和手续费"
+        ],
+        "price_text": "1,000 USDT 起"
       },
       {
         "id": "bike",
