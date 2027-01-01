@@ -183,9 +183,11 @@ collections:
         file: data/exchange.json
         format: json
         fields:
-          - { name: fee_self, label: "Процент, если клиент приезжает сам (например 2 или 2.5)", widget: number, value_type: float, min: 0, max: 30, step: 0.1 }
-          - { name: fee_courier, label: "Процент с курьером (например 3.5)", widget: number, value_type: float, min: 0, max: 30, step: 0.1 }
-          - { name: market_rate, label: "Рыночный курс: сколько рупий за 1 USDT. Сам не обновляется, проценты вычитаются из него", widget: number, value_type: int, min: 1000, max: 100000 }
+          - { name: fee_self, label: "Процент, если клиент приезжает сам (например 2.5)", widget: number, value_type: float, min: 0, max: 30, step: 0.1 }
+          - { name: fee_courier, label: "Процент с курьером (например 4)", widget: number, value_type: float, min: 0, max: 30, step: 0.1 }
+          - { name: rate_auto, label: "Обновлять курс самому, раз в день (курс доллара к рупии). Выключите, чтобы поставить свой", widget: boolean, default: true, required: false }
+          - { name: market_rate, label: "Курс: сколько рупий за 1 USDT. Проценты вычитаются из него", widget: number, value_type: int, min: 1000, max: 100000 }
+          - { name: rate_date, label: "Дата курса (ставится сама)", widget: string, readonly: true, required: false }
           - { name: min_usdt, label: "Минимальная сумма обмена, USDT", widget: number, value_type: int, min: 1 }
           - { name: max_courier, label: "Сколько максимум возит курьер, USDT (не меньше минимальной суммы)", widget: number, value_type: int, min: 1 }
           - { name: max_meeting, label: "Максимум за одну встречу, USDT", widget: number, value_type: int, min: 1 }

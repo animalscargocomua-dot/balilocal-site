@@ -94,7 +94,7 @@
 
 <section class="sec tight" id="receipt"><div class="wrap split" style="align-items:center">
 <div data-reveal><h2 data-en="A receipt that <b>adds up</b>" style="margin-bottom:20px">Чек, по которому <b>всё понятно</b></h2>
-<ul class="checks" data-en="<li>The page, the chat and the receipt show the same numbers</li><li>The fee has its own line, next to the market rate</li><li>It is issued by the company, not the courier</li>"><li>На странице, в чате и в чеке одни и те же цифры</li><li>Комиссия отдельной строкой, рядом с рыночным курсом</li><li>Чек выдаёт компания, а не курьер</li></ul></div>
+<ul class="checks" data-en="<li>The page, the chat and the receipt show the same numbers</li><li>The fee has its own line, next to the dollar rate</li><li>It is issued by the company, not the courier</li>"><li>На странице, в чате и в чеке одни и те же цифры</li><li>Комиссия отдельной строкой, рядом с курсом доллара</li><li>Чек выдаёт компания, а не курьер</li></ul></div>
 <div class="paper" id="paper"></div></div></section>
 
 <section class="sec dark" id="safe"><div class="wrap"><div class="shead" data-reveal><h2 data-en="Safe for <b>both sides</b>">Безопасно <b>для обеих сторон</b></h2></div>
@@ -127,7 +127,7 @@ const rp=n=>nf(n)+'\u00a0Rp';
 const an=n=>(Math.round(n*100)/100).toLocaleString(loc(),{maximumFractionDigits:2});
 const pct=n=>an(n)+'%';
 
-// Курс, проценты и лимиты: data/exchange.json (меняются в /admin, «Обмен USDT»)
+// Курс, проценты и лимиты: data/exchange.json (меняются в /admin, «Обмен USDT»; курс раз в день обновляет _build/update_rate.py)
 const M={
  usdt:{from:['USDT','USDT'],unit:'USDT',mkName:'Рыночный курс, 1 USDT',
   pay:['Переводите USDT','Send the USDT'],payTxt:['Адрес кошелька компании показывают на месте. Сверяете его с адресом из чата и отправляете со своего телефона.','You are shown the company wallet on the spot. Check it against the address in our chat, then send from your own phone.'],
@@ -192,7 +192,7 @@ function sums(){ // обновляет числа, не трогая поле, �
    $('rt-'+w).textContent=`1 ${c.unit} = ${nf(rate(w))}`}
   const more=rate('self')>rate('cour');
   const gap=S.edit==='from'?rp(out('self')-out('cour')):an(amount('cour')-amount('self'))+' '+c.unit;
-  $('fee').innerHTML=amount()?T(`Рынок: ${rp(gross())}. Наша комиссия ${pct(S.rate[S.mode][S.way])}: <b class="num">${rp(gross()-out())}</b>, уже вычли.${more?` Курьер дороже на ${gap}.`:''}`,`Market: ${rp(gross())}. Our ${pct(S.rate[S.mode][S.way])} fee, <b class="num">${rp(gross()-out())}</b>, is already taken off.${more?` A courier costs ${gap} more.`:''}`):'';
+  $('fee').innerHTML=amount()?T(`По курсу доллара: ${rp(gross())}. Наша комиссия ${pct(S.rate[S.mode][S.way])}: <b class="num">${rp(gross()-out())}</b>, уже вычли.${more?` Курьер дороже на ${gap}.`:''}`,`At the dollar rate: ${rp(gross())}. Our ${pct(S.rate[S.mode][S.way])} fee, <b class="num">${rp(gross()-out())}</b>, is already taken off.${more?` A courier costs ${gap} more.`:''}`):'';
   $('err').textContent=S.err||(amount()?p:'');
   document.querySelectorAll('[data-pre]').forEach(b=>b.setAttribute('aria-pressed',S.edit==='from'&&S.amt===+b.dataset.pre));
  }
@@ -218,7 +218,7 @@ function card(){
  $('card').innerHTML=h;sums();watch()}
 
 function paper(){const m=S.mode,a=amount(),o=out(),g=gross();
- $('paper').innerHTML=`<h3>${T('Чек об обмене','Exchange receipt')} <span>${T('образец','sample')}</span></h3><dl>${[[T('Компания','Company'),T('название и данные','name and details')],[T('Номер чека','Receipt no.'),'000000'],[T('Принято','Received'),an(a)+' '+M[m].unit],[T('По рыночному курсу','At market rate'),rp(g)],[T('Комиссия','Fee'),'−\u00a0'+rp(g-o)],...(m==='usdt'?[[T('Номер перевода','Transfer ID'),T('из блокчейна','from the blockchain')]]:[])].map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}<div class="tot"><dt>${T('Выдано','Paid out')}</dt><dd class="num">${rp(o)}</dd></div></dl>`}
+ $('paper').innerHTML=`<h3>${T('Чек об обмене','Exchange receipt')} <span>${T('образец','sample')}</span></h3><dl>${[[T('Компания','Company'),T('название и данные','name and details')],[T('Номер чека','Receipt no.'),'000000'],[T('Принято','Received'),an(a)+' '+M[m].unit],[T('По курсу доллара','At the dollar rate'),rp(g)],[T('Комиссия','Fee'),'−\u00a0'+rp(g-o)],...(m==='usdt'?[[T('Номер перевода','Transfer ID'),T('из блокчейна','from the blockchain')]]:[])].map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}<div class="tot"><dt>${T('Выдано','Paid out')}</dt><dd class="num">${rp(o)}</dd></div></dl>`}
 
 function texts(){const c=cfg(),w=S.way,li=a=>a.map(x=>`<li>${P(x)}</li>`).join('');
  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.ru??=e.innerHTML;e.innerHTML=T(e.dataset.ru,e.dataset.en)});
