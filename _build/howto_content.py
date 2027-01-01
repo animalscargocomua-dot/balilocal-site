@@ -1,6 +1,6 @@
 HOWTO = [
  dict(slug="how-to-get-driving-licence-bali", lang="en", alt=None, published="2026-12-21",
-  title="How and Where to Get a Driving Licence in Bali (2026): Price, Time, Steps",
+  title="How and Where to Get a Driving Licence in Bali (2027): Price, Time, Steps",
   desc="Where foreigners get an Indonesian driving licence in Bali, what it costs (IDR §P1§ per category with BaliLocal), how long it takes (1–1.5 hours, card the same day) and what to bring.",
   h1="How to get a driving licence in Bali, and where",
   lead="Short answer: foreigners get an Indonesian licence at the police licensing office (Satpas) of Polres Badung. With BaliLocal it costs IDR §P1§ per category, takes 1 to 1.5 hours at the station, and you leave with the card the same day.",
