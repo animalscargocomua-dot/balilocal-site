@@ -55,6 +55,7 @@
 .hdr.open ~ .xbar{display:none}
 }
 @media(max-width:560px){.calc{padding:16px}.chips button{padding:0 12px}.way{column-gap:10px}.way small{white-space:nowrap}.cta .btns .btn{flex:1 1 100%}}
+@media(max-width:400px){.calc{padding:14px}.fld{padding-inline:12px}.fld select{font-size:16px;padding-right:14px}.way{column-gap:8px;padding-inline:12px}.way .sum{font-size:17.5px}.calc .way small,.calc .way .rt{font-size:13px}.chips:not(.areas){gap:6px}.chips:not(.areas) button{padding:0 10px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.xbar{transition:none}}
 </style>
 <!--BODY-->
@@ -178,7 +179,7 @@ function card(){
  <div class="pair">${S.way==='cour'?`<label class="fld full"><span>${T('Ваш район или отель','Your area or hotel')}</span><div><input id="f-area" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="${T('Напишите, куда приехать','Where should we come?')}" value="${esc(area())}"></div></label>
  <div class="chips full areas" role="group" aria-label="${T('Популярные районы','Popular areas')}">${AREAS.map(a=>`<button type="button" data-area="${esc(P(a))}">${esc(P(a))}</button>`).join('')}</div>`:''}
  ${OPEN&&c.nets?`<label class="fld full"><span>${T('В какой сети ваши USDT?','Which network is your USDT on?')}</span><select id="f-net">${opt('?',T('Не знаю','Not sure'),S.net)}${c.nets.map(n=>opt(n,n,S.net)).join('')}${opt('other',T('Другая сеть','Another network'),S.net)}</select></label>${S.net==='other'?`<label class="fld full"><span>${T('Какая сеть?','Which one?')}</span><div><input id="f-net2" maxlength="40" autocomplete="off" enterkeyhint="done" value="${esc(S.net2)}"></div></label>`:''}<p class="note full" style="margin:0 0 6px">${T('Принимаем любую. Адрес для вашей сети пришлём в чате. Переводите только в ней, иначе деньги могут потеряться.','We take any network. We send the address for yours in chat. Use only that network, or the money may be lost.')}</p>`:''}
- ${OPEN?`<label class="fld"><span>${T('Удобный день','Day that suits you')}</span><select id="f-day">${days.map(d=>opt(d,dayName(d),S.day)).join('')}${opt('any',T('Пока не знаю','Not sure yet'),S.day)}</select></label>
+ ${OPEN?`<label class="fld"><span>${T('Удобный день','Best day')}</span><select id="f-day">${days.map(d=>opt(d,dayName(d),S.day)).join('')}${opt('any',T('Пока не знаю','Not sure yet'),S.day)}</select></label>
  <label class="fld"><span>${T('Время','Time')}</span><select id="f-win"${S.day==='any'?' disabled':''}>${opt('any',T('Любое','Any'),S.win)}${WIN.map((_,i)=>winOpen(S.day,i)?opt(i,wt(i),S.win):'').join('')}</select></label>`:''}</div>
  <p class="err" id="err" role="alert" style="margin:0 0 10px"></p>
  <div class="pair" id="send" style="margin:0"><a class="btn wa" data-app="wa" target="_blank" rel="noopener" href="${CHAT.wa}">${ICON.wa}WhatsApp</a><a class="btn tg" data-app="tg" target="_blank" rel="noopener" href="${CHAT.tg}">${ICON.tg}Telegram</a></div>
