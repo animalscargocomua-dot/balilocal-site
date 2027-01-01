@@ -80,7 +80,7 @@ legend,.lbl{font-weight:500;font-size:16px;padding:0;margin-bottom:8px;display:b
 .calc div{display:flex;justify-content:space-between;gap:14px;padding:5px 0}
 .calc dt{color:var(--muted)}
 .calc .tot{border-top:1px solid var(--line);margin-top:5px;padding-top:10px;font-weight:600;font-size:18px}.calc .tot dt{color:var(--ink)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:17px;padding:0 24px;transition:background-color .2s,transform .15s}
+.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:17px;padding:0 24px;transition:background-color .2s,transform .15s}
 .btn:hover{background:#a10f1a}.btn:active{transform:scale(.985)}
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn.line:hover{border-color:var(--ink)}
 .note{font-size:14.5px;color:var(--muted);margin-top:10px}
@@ -162,7 +162,7 @@ legend,.lbl{font-weight:500;font-size:16px;padding:0;margin-bottom:8px;display:b
 </head>
 <body>
 <main id="v-client">
-<p class="test" role="note" data-en="<b>Test page.</b> The USDT exchange is not open yet. All figures are samples and no messages are sent."><b>Тестовая страница.</b> Обмен USDT пока не работает. Все цифры для примера, сообщения не отправляются.</p>
+<p class="test" role="note" data-en="<b>Test page.</b> The USDT exchange is not open yet and the figures are samples. The buttons open a real chat."><b>Тестовая страница.</b> Обмен USDT пока не работает, цифры для примера. Кнопки открывают настоящий чат.</p>
 <div class="hdr"><div class="wrap"><a class="logo" href="/"><img src="/assets/favicon.svg" alt="">BaliLocal</a><nav aria-label="По странице"><a href="#how" data-en="How it works">Как проходит</a><a href="#receipt" data-en="Receipt">Чек</a><a href="#safe" data-en="Safety">Безопасность</a><a href="#faq" data-en="FAQ">Вопросы</a></nav><div class="lg" id="langs" role="group" aria-label="Язык"><button data-l="ru" lang="ru">RU</button><button data-l="en" lang="en">EN</button></div></div></div>
 <section class="hero"><div class="wrap">
 <div><h1 id="h1"></h1>
@@ -199,9 +199,9 @@ const rp=n=>nf(n)+'\u00a0Rp';
 const an=n=>(Math.round(n*100)/100).toLocaleString(loc(),{maximumFractionDigits:2});
 const pct=n=>an(n)+'%';
 
-// Условия обмена (для примера)
+// Курс, проценты и лимиты: data/exchange.json (меняются в /admin, «Обмен USDT»)
 const M={
- usdt:{from:['USDT','USDT'],unit:'USDT',mk:18500,self:2,cour:3.5,min:1000,maxC:2000,max:5000,pre:[1000,1500,2000,3000],mkName:'Рыночный курс, 1 USDT',
+ usdt:{from:['USDT','USDT'],unit:'USDT',mkName:'Рыночный курс, 1 USDT',
   pay:['Переводите USDT','Send the USDT'],payTxt:['Адрес кошелька компании показывают на месте. Сверяете его с адресом из чата и отправляете со своего телефона.','You are shown the company wallet on the spot. Check it against the address in our chat, then send from your own phone.'],
   nets:['TRC20','BEP20','ERC20'],
   no:[['<b>Перевести USDT заранее.</b> Ни предоплаты, ни «проверочного платежа».','<b>USDT up front.</b> No deposit and no “test payment”.'],['<b>Seed-фразу или пароль от кошелька.</b> Они не нужны никому, кроме вас.','<b>Your seed phrase or wallet password.</b> Nobody but you needs them.'],['<b>Перевести на другой адрес.</b> Верен тот, что есть и в чате, и у сотрудника. Не совпал: не переводите.','<b>A transfer to some other address.</b> The chat and the person in front of you must show the same one. If not, don’t send.'],['<b>Написать на другой номер.</b> Настоящий чат открывается только кнопками на этой странице.','<b>To switch to another number.</b> Our real chat opens only from the buttons on this page.']],
@@ -210,11 +210,12 @@ const M={
 const AREAS=[['Чангу','Canggu'],['Семиньяк','Seminyak'],['Убуд','Ubud'],['Улувату','Uluwatu'],['Санур','Sanur'],['Нуса-Дуа','Nusa Dua']];
 const WIN=[[10,12],[12,15],[15,18]];
 const ICON={wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.78a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41"/></svg>', tg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.4 1.2 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.7z"/></svg>'};
-const fresh=()=>({lang:'ru',net:'?',mode:'usdt',edit:'from',amt:1000,want:0,way:'self',day:'1',win:'any',area:0,err:'',sent:'',
- rate:{usdt:{mk:M.usdt.mk,self:M.usdt.self,cour:M.usdt.cour}}});
+const fresh=()=>({lang:'ru',net:'?',mode:'usdt',edit:'from',amt:1000,want:0,way:'self',day:'1',win:'any',area:0,err:'',
+ rate:{usdt:{}}});
 let S=fresh();
 
 // --- расчёт ---
+const CHAT={wa:'https://wa.me/6287768992943',tg:'https://t.me/gobalilocal'};
 const cfg=()=>M[S.mode];
 const rate=w=>Math.round(S.rate[S.mode].mk*(1-S.rate[S.mode][w]/100));
 const amount=(w=S.way)=>S.edit==='from'?S.amt:Math.ceil(S.want/rate(w)*100)/100;
@@ -240,10 +241,10 @@ const area=()=>P(AREAS[S.area]);
 const opt=(v,t,on)=>`<option value="${esc(v)}"${String(v)===String(on)?' selected':''}>${esc(t)}</option>`;
 
 function text(){const c=cfg(),u=c.unit;const net=c.nets?'\n'+T('Сеть: ','Network: ')+(S.net==='?'?T('не знаю, подскажите','not sure, please advise'):S.net):'';
- return T(`Здравствуйте! Хочу поменять ${an(amount())} ${u} на наличные рупии.
+ return T(`Тест. Здравствуйте! Хочу поменять ${an(amount())} ${u} на наличные рупии.
 На сайте в ${now()}: ${rp(out())} на руки, курс ${nf(rate(S.way))}.
 ${S.way==='self'?'Приеду на место встречи.':'Нужен курьер, район: '+area()+'.'}
-Когда удобно: ${when()}.${net}`,`Hi! I’d like to change ${an(amount())} ${u} into cash rupiah.
+Когда удобно: ${when()}.${net}`,`Test. Hi! I’d like to change ${an(amount())} ${u} into cash rupiah.
 Your site at ${now()}: ${rp(out())} in hand, rate ${nf(rate(S.way))}.
 ${S.way==='self'?'I’ll come to the meeting point.':'I need a courier in '+area()+'.'}
 When: ${when()}.${net}`)}
@@ -255,36 +256,31 @@ function sums(){ // обновляет числа, не трогая поле, �
   for(const w of['self','cour']){
    $('sum-'+w).textContent=S.edit==='from'?rp(out(w)):an(amount(w))+'\u00a0'+c.unit;
    $('rt-'+w).textContent=`1 ${c.unit} = ${nf(rate(w))}`}
+  const more=rate('self')>rate('cour');
   const gap=S.edit==='from'?rp(out('self')-out('cour')):an(amount('cour')-amount('self'))+' '+c.unit;
-  $('fee').innerHTML=amount()?T(`Рынок: ${rp(gross())}. Наша комиссия ${pct(S.rate[S.mode][S.way])}: <b class="num">${rp(gross()-out())}</b>, уже вычли. Курьер дороже на ${gap}.`,`Market: ${rp(gross())}. Our ${pct(S.rate[S.mode][S.way])} fee, <b class="num">${rp(gross()-out())}</b>, is already taken off. A courier costs ${gap} more.`):'';
+  $('fee').innerHTML=amount()?T(`Рынок: ${rp(gross())}. Наша комиссия ${pct(S.rate[S.mode][S.way])}: <b class="num">${rp(gross()-out())}</b>, уже вычли.${more?` Курьер дороже на ${gap}.`:''}`,`Market: ${rp(gross())}. Our ${pct(S.rate[S.mode][S.way])} fee, <b class="num">${rp(gross()-out())}</b>, is already taken off.${more?` A courier costs ${gap} more.`:''}`):'';
   $('err').textContent=S.err||(amount()?p:'');
   document.querySelectorAll('[data-pre]').forEach(b=>b.setAttribute('aria-pressed',S.edit==='from'&&S.amt===+b.dataset.pre));
  }
- $('barsum').textContent=rp(out()); if($('prev'))$('prev').textContent=S.msg;paper()}
+ $('barsum').textContent=rp(out());paper()}
 
 function card(){
  const c=cfg();let h='';
- if(S.sent){const wa=S.sent==='WhatsApp';h=`<div class="top"><button type="button" class="back" data-back="1">${T('Назад','Back')}</button><h2 id="ct" tabindex="-1" style="outline:0;margin-right:auto">${T('Откроется','Opens')} ${S.sent}</h2></div>
- <div class="chat${wa?'':' t'}"><p class="r" id="prev"></p></div>
- <p class="box">${T('Вот такое сообщение откроется в чате. Его можно поправить перед отправкой.','This is the message that will open in the chat. You can edit it before sending.')}</p>
- <div class="two"><button type="button" class="btn line" data-back="1">${T('Изменить сумму или время','Change the amount or time')}</button></div>
- <p class="note">${T('Это тест: чат пока не открывается.','This is a test: no chat opens yet.')}</p>`}
- else{
  const days=[0,1,2,3,4].filter(d=>d||WIN.some((_,i)=>winOpen(0,i)));
  if(S.win!=='any'&&S.day!=='any'&&!winOpen(S.day,+S.win))S.win='any';
- h=`<div class="top"><h2 id="ct" tabindex="-1" style="outline:0">${T('Сумма','How much?')}</h2><span>${T('курс на','rate at')} ${now()}, ${T('пример','sample')}</span></div><div class="two"><label class="fld"><span>${T('Отдаёте, от','You give, from')} ${nf(c.min)} ${c.unit}</span><div><input class="big" id="f-from" inputmode="decimal" autocomplete="off"><em>${c.unit}</em></div></label>
+ h=`<div class="top"><h2 id="ct" tabindex="-1" style="outline:0">${T('Сумма','How much?')}</h2><span>${T('курс для примера','sample rate')}</span></div><div class="two"><label class="fld"><span>${T('Отдаёте, от','You give, from')} ${nf(c.min)} ${c.unit}</span><div><input class="big" id="f-from" inputmode="decimal" autocomplete="off"><em>${c.unit}</em></div></label>
  <label class="fld"><span>${T('Получаете на руки','You get in cash')}</span><div><input class="big" id="f-to" inputmode="numeric" autocomplete="off"><em>Rp</em></div></label></div>
  <div class="chips">${c.pre.map(n=>`<button type="button" class="chip" data-pre="${n}">${nf(n)}</button>`).join('')}</div>
  <fieldset class="ways"><legend>${T('Как удобнее?','How would you like it?')}</legend>
- ${[['self',T('Приеду сам','I’ll come'),T('Курс выгоднее','Better rate')],['cour',T('Курьер','Courier'),T('Отель или кафе','Hotel or café')]].map(([w,t,n])=>`<label class="way"><input type="radio" name="way" value="${w}"${S.way===w?' checked':''}><b>${t}</b><span class="num sum" id="sum-${w}"></span><small>${n}</small><span class="num rt" id="rt-${w}"></span></label>`).join('')}</fieldset>
+ ${[['self',T('Приеду сам','I’ll come'),rate('self')>rate('cour')?T('Курс выгоднее','Better rate'):T('На место встречи','At the meeting point')],['cour',T('Курьер','Courier'),T('Отель или кафе','Hotel or café')]].map(([w,t,n])=>`<label class="way"><input type="radio" name="way" value="${w}"${S.way===w?' checked':''}><b>${t}</b><span class="num sum" id="sum-${w}"></span><small>${n}</small><span class="num rt" id="rt-${w}"></span></label>`).join('')}</fieldset>
  <p class="fee" id="fee"></p>
  <div class="pair">${S.way==='cour'?`<label class="fld${c.nets?'':' full'}"><span>${T('Район','Area')}</span><select id="f-area">${AREAS.map((a,i)=>opt(i,P(a),S.area)).join('')}</select></label>`:''}
  ${c.nets?`<label class="fld${S.way==='cour'?'':' full'}"><span>${T('Сеть USDT','USDT network')}</span><select id="f-net">${opt('?',T('Не знаю','Not sure'),S.net)}${c.nets.map(n=>opt(n,n,S.net)).join('')}</select></label>`:''}
  <label class="fld"><span>${T('День','Day')}</span><select id="f-day">${days.map(d=>opt(d,dayName(d),S.day)).join('')}${opt('any',T('Пока не знаю','Not sure yet'),S.day)}</select></label>
  <label class="fld"><span>${T('Время','Time')}</span><select id="f-win"${S.day==='any'?' disabled':''}>${opt('any',T('Любое','Any'),S.win)}${WIN.map((_,i)=>winOpen(S.day,i)?opt(i,wt(i),S.win):'').join('')}</select></label></div>
  <p class="err" id="err" role="alert" style="margin:0 0 10px"></p>
- <div class="pair" id="send" style="margin:0"><button type="button" class="btn wa" data-app="WhatsApp">${ICON.wa}WhatsApp</button><button type="button" class="btn tg" data-app="Telegram">${ICON.tg}Telegram</button></div>
- <p class="note">${T('Текст сообщения подставим сами. Для обмена нужен паспорт, предоплаты нет.','We fill in the message for you. Bring your passport. No deposit.')}</p>`}
+ <div class="pair" id="send" style="margin:0"><a class="btn wa" data-app="wa" target="_blank" rel="noopener" href="${CHAT.wa}">${ICON.wa}WhatsApp</a><a class="btn tg" data-app="tg" target="_blank" rel="noopener" href="${CHAT.tg}">${ICON.tg}Telegram</a></div>
+ <p class="note">${T('Текст сообщения подставим сами. Для обмена нужен паспорт, предоплаты нет.','We fill in the message for you. Bring your passport. No deposit.')}</p>`;
  $('card').innerHTML=h;sums();watch()}
 
 function paper(){const m=S.mode,a=amount(),o=out(),g=gross();
@@ -317,12 +313,12 @@ function toCard(){const y=$('card').getBoundingClientRect().top;if(y<0||y>innerH
 
 const parse=v=>{v=v.replace(/[\s\u00a0\u202f]/g,'');v=lang()==='en'?v.replace(/,/g,''):v.replace(',','.');return Math.min(1e12,parseFloat(v.replace(/[^\d.]/g,''))||0)};
 document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-app]');
+ if(a){S.err=problem();sums();if(S.err)e.preventDefault();else a.href=CHAT[a.dataset.app]+'?text='+encodeURIComponent(text());return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(b.id==='bargo'){const e=$('send')||$('card');e.scrollIntoView({block:'center'});(e.querySelector('button')||e).focus({preventScroll:true});return}
- if(d.l){S.lang=d.l;S.sent='';show();document.querySelector(`[data-l=${d.l}]`).focus()}
+ if(b.id==='bargo'){const e=$('send')||$('card');e.scrollIntoView({block:'center'});(e.querySelector('a')||e).focus({preventScroll:true});return}
+ if(d.l){S.lang=d.l;show();document.querySelector(`[data-l=${d.l}]`).focus()}
  else if(d.pre){S.edit='from';S.amt=+d.pre;S.err='';sums()}
- else if(d.app){S.err=problem();if(S.err){sums();return}S.sent=d.app;S.msg=text();card();$('ct').focus({preventScroll:true});toCard()}
- else if(d.back){S.sent='';card();$('ct').focus({preventScroll:true});toCard()}
 });
 document.addEventListener('input',e=>{const t=e.target,v=t.value;
  if(t.id==='f-from'){S.edit='from';S.amt=parse(v);S.err='';sums()}
@@ -335,7 +331,17 @@ document.addEventListener('focusout',e=>{if(e.target.id==='f-from'||e.target.id=
 // на телефоне панель с суммой видна, пока кнопки чата не на экране
 let eye;function watch(){eye?.disconnect();const el=$('send')||$('card');eye=new IntersectionObserver(x=>$('bar').classList.toggle('on',!x[0].isIntersecting));eye.observe(el)}
 
-show();
+async function load(){
+ const get=async()=>{const q=await fetch('/data/exchange.json?t='+Math.floor(Date.now()/6e4));if(!q.ok)throw 0;return q.json()};
+ let d;try{d=await get().catch(get)}catch{}
+ const n=k=>Number(d?.[k]),c=M.usdt;
+ if(!d||!(n('market_rate')>0&&n('min_usdt')>0&&n('max_courier')>0&&n('max_meeting')>=n('min_usdt'))||!['fee_self','fee_courier'].every(k=>d[k]!=null&&n(k)>=0&&n(k)<100)){
+  $('card').innerHTML='<p>Не удалось загрузить курс. Обновите страницу.</p><p lang="en">The rate didn’t load. Please refresh the page.</p>';return}
+ c.min=n('min_usdt');c.max=n('max_meeting');c.maxC=Math.min(n('max_courier'),c.max);
+ c.pre=[1,1.5,2,3].map(k=>Math.round(c.min*k)).filter(x=>x<=c.max);
+ S.rate.usdt={mk:n('market_rate'),self:n('fee_self'),cour:n('fee_courier')};S.amt=c.min;
+ show()}
+load();
 }
 </script>
 </body>
