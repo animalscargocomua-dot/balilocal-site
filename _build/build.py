@@ -71,7 +71,7 @@ T = {
  'ru': dict(nav=[('prava', 'Права'), ('services', 'Услуги'), ('guides', 'Статьи'), ('faq', 'Вопросы'), ('about', 'О нас'), ('contact', 'Контакты')],
    write='Написать', skip='К содержанию', menu='Меню', home='Главная',
    wa='Написать в WhatsApp', tg='Написать в Telegram',
-   soon='Скоро', ask='Спросить в чате', all_faq='Все вопросы', all_guides='Все статьи',
+   soon='Скоро', more='Подробнее', ask='Спросить в чате', all_faq='Все вопросы', all_guides='Все статьи',
    footer_note='Права выдаёт полиция Индонезии (POLRI), визы — иммиграция. BaliLocal готовит документы, записывает и сопровождает.',
    credits='Фото', updated='Обновлено', by='Автор: команда BaliLocal, оформляем права иностранцам 6 лет.',
    sources='Источники', guides='Статьи', services='Услуги', learn='Полезное', mainmenu='Главное меню', sample='образец прав',
@@ -79,7 +79,7 @@ T = {
  'en': dict(nav=[('prava', 'Licence'), ('services', 'Services'), ('guides', 'Guides'), ('faq', 'FAQ'), ('about', 'About'), ('contact', 'Contact')],
    write='Message us', skip='Skip to content', menu='Menu', home='Home',
    wa='Message on WhatsApp', tg='Message on Telegram',
-   soon='Coming soon', ask='Ask in chat', all_faq='All questions', all_guides='All guides',
+   soon='Coming soon', more='Take a look', ask='Ask in chat', all_faq='All questions', all_guides='All guides',
    footer_note='Licences are issued by the Indonesian police (POLRI), visas by immigration. BaliLocal is a private service that handles the paperwork and bookings.',
    credits='Photos', updated='Updated', by='By the BaliLocal team, 6 years of getting foreigners licences.',
    sources='Sources', guides='Guides', services='Services', learn='Learn', mainmenu='Main menu', sample='licence sample',
@@ -87,7 +87,7 @@ T = {
  'uk': dict(nav=[('prava', 'Права'), ('services', 'Послуги'), ('guides', 'Статті'), ('faq', 'Питання'), ('about', 'Про нас'), ('contact', 'Контакти')],
    write='Написати', skip='До змісту', menu='Меню', home='Головна',
    wa='Написати у WhatsApp', tg='Написати в Telegram',
-   soon='Незабаром', ask='Запитати в чаті', all_faq='Усі питання', all_guides='Усі статті',
+   soon='Незабаром', more='Докладніше', ask='Запитати в чаті', all_faq='Усі питання', all_guides='Усі статті',
    footer_note='Права видає поліція Індонезії (POLRI), візи — імміграція. BaliLocal готує документи, записує й супроводжує.',
    credits='Фото', updated='Оновлено', by='Автор: команда BaliLocal, оформлюємо права іноземцям 6 років.',
    sources='Джерела', guides='Статті', services='Послуги', learn='Корисне', mainmenu='Головне меню', sample='зразок прав',
@@ -95,7 +95,7 @@ T = {
  'id': dict(nav=[('prava', 'SIM'), ('services', 'Layanan'), ('guides', 'Artikel'), ('faq', 'FAQ'), ('about', 'Tentang'), ('contact', 'Kontak')],
    write='Hubungi kami', skip='Ke konten', menu='Menu', home='Beranda',
    wa='Chat di WhatsApp', tg='Chat di Telegram',
-   soon='Segera hadir', ask='Tanya di chat', all_faq='Semua pertanyaan', all_guides='Semua artikel',
+   soon='Segera hadir', more='Selengkapnya', ask='Tanya di chat', all_faq='Semua pertanyaan', all_guides='Semua artikel',
    footer_note='SIM diterbitkan oleh Kepolisian Indonesia (POLRI), visa oleh Imigrasi. BaliLocal menyiapkan dokumen, mendaftarkan dan mendampingi Anda.',
    credits='Foto', updated='Diperbarui', by='Penulis: tim BaliLocal, 6 tahun mengurus SIM untuk warga asing.',
    sources='Sumber', guides='Artikel', services='Layanan', learn='Info', mainmenu='Menu utama', sample='contoh SIM',
@@ -103,7 +103,7 @@ T = {
  'tr': dict(nav=[('prava', 'Ehliyet'), ('services', 'Hizmetler'), ('guides', 'Rehber'), ('faq', 'Sorular'), ('about', 'Hakkımızda'), ('contact', 'İletişim')],
    write='Bize yazın', skip='İçeriğe geç', menu='Menü', home='Ana sayfa',
    wa='WhatsApp’tan yazın', tg='Telegram’dan yazın',
-   soon='Yakında', ask='Sohbette sorun', all_faq='Tüm sorular', all_guides='Tüm rehberler',
+   soon='Yakında', more='Ayrıntılar', ask='Sohbette sorun', all_faq='Tüm sorular', all_guides='Tüm rehberler',
    footer_note='Ehliyeti Endonezya polisi (POLRI), vizeyi göçmenlik idaresi verir. BaliLocal evrakı hazırlar, randevuyu ayarlar ve size yol gösterir.',
    credits='Fotoğraflar', updated='Güncelleme:', by='Yazan: BaliLocal ekibi, 6 yıldır yabancılara Endonezya ehliyeti aldırıyoruz.',
    sources='Kaynaklar', guides='Rehber', services='Hizmetler', learn='Faydalı bilgiler', mainmenu='Ana menü', sample='ehliyet örneği',
@@ -111,7 +111,7 @@ T = {
  'zh': dict(nav=[('prava', '驾照'), ('services', '服务'), ('guides', '指南'), ('faq', '常见问题'), ('about', '关于我们'), ('contact', '联系')],
    write='发消息', skip='跳到正文', menu='菜单', home='首页',
    wa='WhatsApp 联系', tg='Telegram 联系',
-   soon='即将推出', ask='在线咨询', all_faq='全部问题', all_guides='全部指南',
+   soon='即将推出', more='了解更多', ask='在线咨询', all_faq='全部问题', all_guides='全部指南',
    footer_note='驾照由印尼国家警察（POLRI）签发，签证由移民局签发。BaliLocal 负责准备材料、预约和协助办理。',
    credits='图片', updated='更新于', by='作者：BaliLocal 团队，为外国人办理印尼驾照 6 年。',
    sources='资料来源', guides='指南', services='服务', learn='实用信息', mainmenu='主菜单', sample='驾照样本',
@@ -370,7 +370,9 @@ def soon_html(lang, sec=None):
     for x in soon_services(lang):
         if (x.get('section') or None) != sec: continue
         img = card_img(x) or f'<span style="position:absolute;right:22px;top:22px;width:56px;opacity:.6">{ICONS.get(x.get("icon"), ICONS["document"])}</span>'
-        out += f'<div class="choice soon-c" data-reveal>{img}<div class="in"><span class="chip">{t["soon"]}</span><h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("tagline") or "")}</p></div></div>'
+        h = (x.get('page') or '').strip()  # a "soon" service can already have a page (USDT): then the card is a link
+        tag, go = (f'a href="{esc(h)}" rel="nofollow"', f'<div class="row"><b>{t["more"]}</b><span class="go">{GO_SVG}</span></div>') if h else ('div', '')
+        out += f'<{tag} class="choice soon-c" data-reveal>{img}<div class="in"><span class="chip">{t["soon"]}</span><h3>{esc(x["title"])}</h3><p>{esc(x.get("card") or x.get("tagline") or "")}</p>{go}</div></{tag.split()[0]}>'
     return f'<div class="soonrow">{out}</div>' if out else ''
 
 def cta_html(lang, general=False):
@@ -1085,7 +1087,7 @@ def notfound():
     body = """<section class="phead"><div class="wrap"><h1>Page not found</h1><p class="lead">This page has moved or no longer exists. Страница не найдена.</p><div class="btns"><a class="btn red" href="/">Home</a><a class="btn ghost" href="/ru/">Русский</a><a class="btn ghost" href="/uk/">Українська</a><a class="btn ghost" href="/id/">Indonesia</a><a class="btn ghost" href="/tr/">Türkçe</a><a class="btn ghost" href="/zh/">中文</a></div></div></section>"""
     open('404.html', 'w').write(fill_prices(page('en', '404', '/404.html', 'Page not found — BaliLocal', 'Page not found', body, alt={'en': '/404.html'}), 'en'))
 
-VERSION = '20261230v3'
+VERSION = '20270101v1'
 SITEMAP = []
 if __name__ == '__main__':
     for lang in LANGS:

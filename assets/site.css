@@ -463,6 +463,8 @@ a.choice:hover img{transform:scale(1.05)}
 .choice .go svg{width:22px;height:22px}
 a.choice:hover .go{transform:rotate(-45deg);background:var(--red);color:#fff}
 .soonrow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+@media (min-width:901px){.soonrow:has(> :nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+a.choice.soon-c::before{background:linear-gradient(180deg,rgba(8,13,19,.5) 0%,rgba(8,13,19,.78) 45%,rgba(8,13,19,.92) 100%)}a.choice.soon-c .row{margin-top:16px}
 .choice.soon-c{min-height:clamp(220px,22vw,280px);box-shadow:none}
 .choice.soon-c img{filter:saturate(.55)}
 .choice.soon-c h3{font-size:clamp(23px,2.1vw,28px);margin:12px 0 6px}
