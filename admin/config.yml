@@ -180,7 +180,7 @@ collections:
           - { name: yandex_verification, label: "Яндекс Вебмастер, код подтверждения (meta)", widget: string, required: false, i18n: duplicate }
           - { name: bing_verification, label: "Bing Webmaster, код подтверждения (msvalidate.01)", widget: string, required: false, i18n: duplicate }
       - name: exchange
-        label: "Обмен USDT: проценты и лимиты (страницы /usdt/ и /ru/usdt/)"
+        label: "Обмен USDT: проценты и лимиты (страница /usdt/ на всех языках)"
         file: data/exchange.json
         format: json
         fields:

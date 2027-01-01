@@ -5,13 +5,13 @@ GitHub Actions runs it on every push, so edits made in /admin go live without ma
 import json, html, os, re, sys, time, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 import guides_content as GC
-import guides_zh, guides_tr
+import guides_zh, guides_tr, guides_more
 import news_content as NC
 import lessons_content as LC
 import visa_content as VC
 import penida_content as NP
 import helicopter_content as HC
-import usdt_content as UC
+import usdt_content as UC, usdt_more as UM, js_tr
 from details import DETAILS, PRIVACY
 
 DOMAIN = 'https://gobalilocal.com'
@@ -29,7 +29,8 @@ for _l in V:
             _p1, _p2 = lic_price(_l); _x['price_from'] = _p1
             for _i, _pl in enumerate(_x.get('plans', [])): _pl['price'] = _p2 if (_i == 2 or '+' in _pl.get('name', '')) else _p1
 esc = lambda s: html.escape(str(s or ''), quote=True)
-GC.G += guides_zh.G + guides_tr.G
+GC.G += guides_zh.G + guides_tr.G + guides_more.G
+UC.P.update(UM.P)
 LANGS = ('en', 'ru', 'uk', 'id', 'tr', 'zh')
 UPDATED = '2026-12-19'
 LASTMOD = {}
@@ -45,7 +46,9 @@ LANG_NAME = {'ru': 'RU', 'en': 'EN', 'uk': 'UA', 'id': 'ID', 'tr': 'TR', 'zh': '
 PFX = {'en': '', 'ru': '/ru', 'uk': '/uk', 'id': '/id', 'tr': '/tr', 'zh': '/zh'}
 SLUG = {'home': '/', 'prava': '/license/', 'services': '/services/', 'about': '/about/', 'faq': '/faq/', 'contact': '/contact/', 'guides': '/guides/', 'news': '/news/', 'privacy': '/privacy/', 'lessons': '/scooter-lessons/', 'visa': '/tourist-visa/', 'visaext': '/visa-extension/', 'visas': '/visas/', 'penida': '/nusa-penida/'}
 R = {k: {l: PFX[l] + v for l in PFX} for k, v in SLUG.items()}
-GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence', 'cnlic': 'chinese-licence-in-bali', 'trlic': 'turkish-licence-in-bali', 'learn': 'learn-to-ride-scooter', 'rulearn': 'learn-to-ride-scooter-bali', 'renew': 'renew-indonesian-licence', 'rufast': 'one-day-licence-legal', 'india': 'indian-driving-licence-bali', 'nyepi': 'nyepi-2027', 'visaext': 'bali-visa-extension', 'ruvisaext': 'visa-extension-bali', 'ruvisa': 'visa-bali-russians', 'check': 'check-licence-agency', 'ruusdt': 'usdt-exchange-bali', 'usdt': 'sell-usdt-cash-bali'}
+GSLUG = {'tourist': 'tourist-visa-licence', 'fines': 'fines-without-licence', 'asean': 'asean-countries', 'homelic': 'home-licence-valid-in-bali', 'rulic': 'russian-licence-in-bali', 'howto': 'how-to-get-driving-licence', 'rental': 'rent-scooter-without-licence', 'cnlic': 'chinese-licence-in-bali', 'trlic': 'turkish-licence-in-bali', 'learn': 'learn-to-ride-scooter', 'rulearn': 'learn-to-ride-scooter-bali', 'renew': 'renew-indonesian-licence', 'rufast': 'one-day-licence-legal', 'india': 'indian-driving-licence-bali', 'nyepi': 'nyepi-2027', 'visaext': 'bali-visa-extension', 'ruvisaext': 'visa-extension-bali', 'ruvisa': 'visa-bali-russians', 'check': 'check-licence-agency', 'ruusdt': 'usdt-exchange-bali', 'usdt': 'sell-usdt-cash-bali', 'visa': 'which-bali-visa'}
+TOPIC = {'ruvisa': 'visa', 'ruvisaext': 'visaext', 'rulearn': 'learn', 'ruusdt': 'usdt'}  # the same topic under a separate Russian address: the pages point to each other as language versions
+topic = lambda g: TOPIC.get(g['group'], g['group'])
 def npath(n, lang): return f"{PFX[lang]}/news/{n['slug']}/"
 NEWS_L = {'ru': 'Новости', 'en': 'News', 'uk': 'Новини', 'id': 'Berita', 'tr': 'Haberler', 'zh': '资讯'}
 MONTHS = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня', 'en': 'January February March April May June July August September October November December', 'id': 'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember', 'tr': 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'}
@@ -356,24 +359,30 @@ def faq_html(lang, items):
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in items]}
 
-# ---------- USDT exchange: /usdt/ (English) and /ru/usdt/ ----------
+# ---------- USDT exchange: /usdt/ in six languages; texts: usdt_content.py (en, ru), usdt_more.py (the rest) ----------
 def usdt_nums(lang):
     """Figures for the texts, counted the same way as in the calculator (_build/usdt.html)."""
     d = json.load(open('data/exchange.json')); mk, mn = d['market_rate'], d['min_usdt']
-    pct = lambda n: f'{n:g}%'.replace('.', ',' if lang == 'ru' else '.')
+    pct = lambda n: (lambda x: '%' + x if lang == 'tr' else x + '%')(f'{n:g}'.replace('.', '.' if lang in ('en', 'zh') else ','))
     def cash(fee): return money(-(-mn * int(mk * (1 - fee / 100) + .5) // 10000) * 10000, lang).replace(' ', '\u00a0') + '\u00a0Rp'
     rd = d.get('rate_date') or ''
     if not d.get('rate_auto', True) or not re.fullmatch(r'\d{4}-\d\d-\d\d', rd): rd = time.strftime('%Y-%m-%d', time.gmtime(time.time() + 8 * 3600))  # rate set by hand: the day of the build, Bali time
     y, m, day = rd.split('-')
-    month = {'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря', 'en': 'January February March April May June July August September October November December'}[lang].split()[int(m) - 1]
-    return {'min': money(mn, lang), 'fs': pct(d['fee_self']), 'fc': pct(d['fee_courier']), 'ss': cash(d['fee_self']), 'sc': cash(d['fee_courier']), 'date': f'{int(day)} {month}'}
+    date = f'{int(m)} 月 {int(day)} 日' if lang == 'zh' else f'{int(day)} {MONTHS[lang].split()[int(m) - 1]}'
+    return {'min': money(mn, lang), 'fs': pct(d['fee_self']), 'fc': pct(d['fee_courier']), 'ss': cash(d['fee_self']), 'sc': cash(d['fee_courier']), 'date': date}
 def usdt(lang):
     t = T[lang]; c = UC.P[lang]; path = USDT[lang]; LASTMOD[path] = '2027-01-01'; n = usdt_nums(lang)
     faq = [{'q': q, 'a': a.format(**n)} for q, a in c['faq']]; li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
     btns = lambda sm=False: re.sub('data-contact="(whatsapp|telegram)"', lambda m: f'data-app="{"wa" if m[1] == "whatsapp" else "tg"}" {m[0]}', chat_buttons(lang, svc=c['name'], code='usdt', sm=sm, payload=f'usdt_{lang}'))
     style, body = open('_build/usdt.html').read().split('\n<!--BODY-->\n')
+    if lang not in ('ru', 'en'):
+        ui = {k: v[lang] for k, v in UM.UI.items()}; miss = []
+        body = js_tr.translate(body, ui, miss)
+        body = re.sub(r'data-en="([^"]*)"', lambda m: f'data-en="{ui[m[1]]}"' if m[1] in ui else miss.append(m[1]) or m[0], body)
+        for ru_a, a in zip(UM.AREAS.get(lang, []), re.findall(r"\['[^']+','([^']+)'\]", body[body.index('const AREAS='):body.index('const WIN=')])): body = body.replace(f"','{a}']", f"','{ru_a}']", 1)
+        for k in miss: print('WARNING: no', lang, 'text in usdt_more.py for:', k[:90])
     # texts sit side by side in the template: Russian inside the tag, English in data-en
-    body = re.sub(r'<(\w+)([^<>]*?) data-en="([^"]*)"([^>]*)>(.*?)</\1>', lambda m: f'<{m[1]}{m[2]}{m[4]}>{m[3] if lang == "en" else m[5]}</{m[1]}>', body, flags=re.S)
+    body = re.sub(r'<(\w+)([^<>]*?) data-en="([^"]*)"([^>]*)>(.*?)</\1>', lambda m: f'<{m[1]}{m[2]}{m[4]}>{m[5] if lang == "ru" else m[3]}</{m[1]}>', body, flags=re.S)
     for k, v in (('STEPS', ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in c['steps'])), ('DO', li(c['do'])), ('DONT', li(c['dont'])), ('BTNS', btns()),
                  ('FAQ', ''.join(f'<details><summary>{esc(f["q"])}</summary><div class="a">{esc(f["a"])}</div></details>' for f in faq))):
         body = body.replace('{{' + k + '}}', v)
@@ -384,7 +393,7 @@ def usdt(lang):
     a = h.index('<div class="mbar'); b = h.index('</div>', a)
     h = h[:a] + '<div class="xbar" id="bar">' + btns(True) + h[b:]
     write(path, h.replace('class="btn red sm" href="#chat"', 'class="btn red sm" href="#card"').replace('</head>', style + '\n</head>', 1))
-USDT = {'en': '/usdt/', 'ru': '/ru/usdt/'}
+USDT = {l: PFX[l] + '/usdt/' for l in LANGS}
 
 def guides_of(lang): return [g for g in GC.G if g['lang'] == lang]
 def articles_html(lang):
@@ -956,6 +965,7 @@ def contact(lang):
     write(url('contact', lang), page(lang, 'contact', url('contact', lang), tr('Контакты — BaliLocal', 'Contact BaliLocal: WhatsApp & Telegram'),
           tr('Напишите BaliLocal в WhatsApp или Telegram. Оформление прав в полиции Бадунга (Менгви).', 'Message us to book your Bali licence. Applications are handled at Polres Badung, Jl. Raya Mengwi, Mengwitani.'), body, crumbs=crumbs))
 
+guides_zh_src = lambda grp: next(g["src"] for g in guides_zh.G + guides_tr.G if g["group"] == grp)
 BALICOM = ("bali.com: International driving license for Bali", "https://bali.com/bali/travel-guide/transportation-guide/international-driving-license-for-bali/")
 TEMPO = ("Tempo: Indonesian Driver's License Can Be Used in 8 Countries Starting June 2025", "https://en.tempo.co/read/1874805/indonesian-drivers-license-can-be-used-in-8-countries-starting-june-2025")
 DETIK = ("detikOto: denda tidak punya SIM dan tidak bawa SIM (UU 22/2009)", "https://oto.detik.com/berita/d-6222264/ditilang-bayar-berapa-segini-denda-tak-ada-sim-tak-pakai-helm-dan-jalan-kepelanan")
@@ -992,7 +1002,7 @@ LOVEBALI = ("Love Bali: Bali tourist levy", "https://lovebali.baliprov.go.id/")
 IMI_RU22 = ("Ditjen Imigrasi (30 Mei 2022): Rusia dan Ukraina masuk daftar subjek VoA khusus wisata", "https://www.imigrasi.go.id/siaran_pers/2022/05/30/siaran-pers-rusia-dan-ukraina-masuk-daftar-12-negara-yang-ditambahkan-ke-dalam-subjek-voa-khusus-wisata")
 DETIK_VOA97 = ("detikNews: Daftar 97 negara penerima Visa on Arrival Indonesia", "https://news.detik.com/berita/d-8322745/daftar-97-negara-penerima-visa-on-arrival-indonesia")
 IMI_C1 = ("Kantor Imigrasi Jakarta Pusat: C1 visa wisata", "https://jakartapusat.imigrasi.go.id/layanan/warga-negara-asing-wna/visa-republik-indonesia/c1-visa-wisata")
-SRC = {"check": [PP76, HUKUM, ANTARA_PUNGLI], "ruvisa": [IMI_RU22, DETIK_VOA97, IMI_C1, PP45, LOVEBALI], "ruvisaext": [IMI_NGR, IMI_PR25, PP45, LOVEBALI], "visaext": [IMI_NGR, IMI_PR25, PP45, LOVEBALI], "nyepi": [KEMENKO_2027, SBS_NYEPI], "india": [CGIBALI, DELHI_IDP, UNTC68, HUKUM_EN, DETIK], "rufast": [ANTARA_PUNGLI, ASEAN85, ASEAN85_ST, HUKUM], "renew": [PP76, CNN_RENEW, DETIK_DEAD, HUKUM], "rulearn": [KDMID, DETIK_AGE, DETIK], "learn": [DETIK_AGE, DETIK, HUKUM], "rental": [ANTARA_RENT, COCO_RENT, SBS_RENT, DETIK, NRMA], "howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
+SRC = {"visa": [IMI_RU22, DETIK_VOA97, IMI_C1, PP45, LOVEBALI], "cnlic": guides_zh_src("cnlic"), "trlic": guides_zh_src("trlic"), "check": [PP76, HUKUM, ANTARA_PUNGLI], "ruvisa": [IMI_RU22, DETIK_VOA97, IMI_C1, PP45, LOVEBALI], "ruvisaext": [IMI_NGR, IMI_PR25, PP45, LOVEBALI], "visaext": [IMI_NGR, IMI_PR25, PP45, LOVEBALI], "nyepi": [KEMENKO_2027, SBS_NYEPI], "india": [CGIBALI, DELHI_IDP, UNTC68, HUKUM_EN, DETIK], "rufast": [ANTARA_PUNGLI, ASEAN85, ASEAN85_ST, HUKUM], "renew": [PP76, CNN_RENEW, DETIK_DEAD, HUKUM], "rulearn": [KDMID, DETIK_AGE, DETIK], "learn": [DETIK_AGE, DETIK, HUKUM], "rental": [ANTARA_RENT, COCO_RENT, SBS_RENT, DETIK, NRMA], "howto": [PP76, HUKUM, DETIK], "rulic": [KDMID, UNTC68, HUKUM, BALICOM, PDD_FEE, PDD_TERM, DETIK], "homelic": [HUKUM_EN, GOVUK_IDP, GOVUK_ID, SMART, STATEGOV, AAAIDP, CGIBALI], "tourist": [BALICOM, HUKUM, NRMA], "fines": [DETIK, NRMA, BALICOM], "asean": [TEMPO]}
 def block_raw(kind, v):
     if kind == 'h2': return f'<h2>{esc(v)}</h2>'
     if kind == 'p': return f'<p>{esc(v)}</p>'
@@ -1016,13 +1026,13 @@ def accordion(blocks):
     if cur is not None: out.append(cur + '</div></details>')
     return ''.join(out)
 
-GUIDE_SVC = {'visaext': 'visaext', 'ruvisaext': 'visaext', 'learn': 'lessons', 'rulearn': 'lessons'}  # guide group -> service offered in it (others: licence)
+GUIDE_SVC = {'visa': 'visa', 'ruvisa': 'visa', 'visaext': 'visaext', 'ruvisaext': 'visaext', 'learn': 'lessons', 'rulearn': 'lessons'}  # guide group -> service offered in it (others: licence)
 def guide(g):
     lang = g['lang']; ru = lang == 'ru'; t = T[lang]; path = gpath(g)
     mod = max(UPDATED, g.get('published', UPDATED)); LASTMOD[path] = mod
     crumbs = [(t['home'], url('home', lang)), (t['guides'], url('guides', lang)), (g['h1'], path)]
-    alt = {x['lang']: gpath(x) for x in GC.G if x['group'] == g['group']}
-    src = g.get('src') or SRC.get(g['group'], [])
+    alt = {x['lang']: gpath(x) for x in GC.G if topic(x) == topic(g)}
+    src = g.get('src') or g.get('src_more', []) + SRC.get(g['group'], [])
     others = [x for x in guides_of(lang) if x['slug'] != g['slug']]
     sv = svc_by_id(lang, GUIDE_SVC.get(g['group'], '')); chat = (sv['title'], sv['id']) if sv else None  # a visa guide sells the visa, not a licence
     if sv: cta = f'<div class="side-cta" id="chat"><h2>{esc(sv["title"])}</h2><p>{price_txt(lang, sv)}</p><div class="btns">{chat_buttons(lang, svc=sv["title"], code=sv["id"], sm=True, payload=f"{sv['id']}_{lang}")}</div><p style="margin-top:12px"><a class="link arrow" href="{esc(svc_href(lang, sv))}">{tr("Цены и шаги", "Prices and steps")}</a></p></div>'
@@ -1156,7 +1166,7 @@ if __name__ == '__main__':
         CUR = g['lang']; guide(g)
     for l in USDT: CUR = l; usdt(l)
     CUR = 'en'; notfound()
-    old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G if g['lang'] not in ('tr', 'zh')}  # these languages never had old addresses
+    old_guides = {f"/guides/{g['slug']}.html": gpath(g) for g in GC.G if g['lang'] not in ('tr', 'zh') and '-more-' not in g['slug']}  # these languages never had old addresses
     for old, new in list({o: url(k, l) for o, (k, l) in OLD.items()}.items()) + list(old_guides.items()):
         redirect(old, new)
     open('llms.txt', 'w').write(fill_prices(re.sub('§U_(\\w+)§', lambda m: usdt_nums('en')[m[1]], open('_build/llms.template.txt').read()).replace('§T1§', money(lic_price('tr')[0], 'en')).replace('§T2§', money(lic_price('tr')[1] or 2 * lic_price('tr')[0], 'en')), 'en'))

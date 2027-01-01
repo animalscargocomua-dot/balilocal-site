@@ -1,0 +1,144 @@
+@@ visa
+T: Which Bali Visa Do You Need in 2027? Visa-Free, e-VOA or C1
+D: Pick a Bali visa by passport and trip length: visa-free 30 days, e-VOA 30 + 30 days or C1 from 60 days. Government fees, the Bali levy, the arrival card and the one official site.
+H: Which Bali visa do you need in 2027?
+L: Two things decide it: the passport you hold and how long you want to stay. The price difference is smaller than most people expect, and the wrong choice is hard to fix after landing.
+## Start with your passport
+Citizens of 19 countries and territories, mostly ASEAN members plus places such as Brazil, Türkiye, Kazakhstan and Hong Kong, enter without a visa for 30 days. Everyone from the UK, Australia, the US, Canada, India, China, the EU and dozens of other countries uses a visa on arrival, bought online in advance as an e-VOA.
+## Then count the days
+| | Visa-free | e-VOA (B1) | C1 tourist visa
+| First stay | 30 days | 30 days | 60 days
+| Extension | Not possible | Once, 30 more days | 60 days at a time, 180 in total
+| When to get it | Nothing to apply for | Before the flight or at the airport | Only before the flight
+| Government fee | None | IDR 500,000 | IDR 1,000,000
+A visa-free passport holder who might stay a fifth week should buy the e-VOA anyway. The free entry can't be extended or turned into another permit once you are in.
+## What the officer will look at
+- At least six months left on your passport on the day you land.
+- A ticket out of Indonesia, home or to a third country.
+- A tourist purpose. None of these visas lets you work.
+- For the C1, three months of bank statements showing at least USD 2,000. Some passports also need a local guarantor.
+## Two things people forget
+The Bali tourist levy is IDR 150,000 per arrival and is separate from the visa. The All Indonesia arrival declaration is free and is filled in online from three days before you land, by foreigners and Indonesians alike.
+## Use the real site
+Electronic visas come from evisa.imigrasi.go.id. Lookalike sites show up in search next to it, so read the domain: it must end in imigrasi.go.id.
+## Rather not fill in forms?
+We apply for the e-VOA and C1, pay the fee and the levy, and send you the finished visa in chat. [Bali visa prices and what is included](/tourist-visa/).
+Already here with a date coming up? [How a Bali visa extension works](/guides/bali-visa-extension/).
+Planning to ride a scooter? A tourist visa is enough for us to arrange the local licence. [Driving licence in Bali](/license/).
+BaliLocal is a private service; Indonesian immigration decides on every visa. Fees and country lists were checked in December 2026.
+S: Kantor Imigrasi Batam: All Indonesia arrival declaration | https://batam.imigrasi.go.id/berita/2025/09/arrival-passengers-at-three-international-airports-and-ports-in-batam-are-required-to-declare-their-arrival-through-the-all-indonesia-application
+? Can I get a Bali visa at the airport?
+= Yes, if your country is on the visa-on-arrival list. Buying the e-VOA online before the flight saves one queue. The C1 can't be bought on arrival.
+? Is the Bali tourist levy part of the visa?
+= No. It is a separate IDR 150,000 payment to the province, made once per arrival.
+? Can I switch from visa-free entry to a longer visa inside Bali?
+= No. Visa-free entry can't be extended or converted, so you would have to leave Indonesia and come back on another visa.
+
+@@ rulic
+T: Driving in Bali With a Russian Licence: IDP Rules and Category A
+D: Is a Russian driving licence accepted in Bali? What the Russian foreign ministry says, which IDP Russia issues, why a category B licence fails on a scooter, and what to do if you are already in Bali.
+H: Driving in Bali with a Russian licence
+L: Many people who hold a Russian licence no longer live in Russia, and that is exactly where the problem starts: the permit you need can only be made there.
+## What is clear and what is not
+The Russian foreign ministry's consular portal says drivers in Indonesia need a Russian licence "of international format" or an Indonesian one. That phrase can be read two ways. Indonesian police rules (Perpol 5/2021) are more specific: they recognise an international driving permit issued abroad. We found no official statement that the plastic Russian card alone passes a roadside check.
+Russia is party to the 1968 Convention, the same type Indonesia's rules name. On that point a Russian IDP is a better match than the 1949-type permits issued in the US or Australia.
+## The category decides everything
+| Russian licence | What the IDP will show | Automatic scooter in Bali
+| B | B only | Not covered
+| B and M | B only, because M has no place in the IDP | Not covered
+| A or A1 | A or A1 | Covered, with both documents on you
+Indonesia treats even a small scooter as a motorcycle. The moped category M that comes free with a Russian B licence does not help here. Riding without the right category can cost up to IDR 1,000,000 (Law 22/2009, Art. 281), and an insurer has a reason to refuse the hospital bill.
+## Getting the Russian IDP
+- It is issued only in Russia and only in person. Nobody can order it from Bali.
+- The state fee has been 3,200 roubles since 1 September 2025.
+- It lasts three years, but never longer than the licence behind it.
+- It works only together with the national licence, so carry both.
+## Living abroad or already on the island?
+Flying back to Russia for a booklet rarely makes sense. An Indonesian SIM C or SIM A is a police licence valid for five years and takes no account of your Russian categories. You go to Polres Badung with us, spend 1 to 1.5 hours there and pay once the card is in your hand. [Licence prices and steps](/license/).
+Comparing with another passport in the family? [Is my home licence valid in Bali](/guides/home-licence-valid-in-bali/) covers the UK, Australia, the US and India.
+Facts checked in December 2026.
+? Is a Russian licence enough to ride a scooter in Bali?
+= Not in practice. You need an international permit that shows category A, together with the licence, or an Indonesian SIM C.
+? Can I get a Russian IDP from outside Russia?
+= No. It is issued in person in Russia.
+
+@@ trlic
+T: Driving in Bali With a Turkish Licence: 30-Day Rule and 125 cc
+D: The Turkish embassy says tourists may drive on a Turkish licence for 30 days, Indonesian police rules ask for an international permit. What that means for cars and scooters in Bali.
+H: Driving in Bali with a Turkish licence
+L: You moved to Türkiye, swapped your old licence for a Turkish one, and now you are off to Bali. For a car the answer is debatable. For a scooter it usually isn't.
+## Two official answers that don't match
+The Turkish embassy in Jakarta tells its citizens that tourists can use a Turkish licence for the first 30 days without any extra paper, and that anyone staying longer must move to an Indonesian licence. Indonesia's police regulation, Perpol 5/2021, mentions only international permits based on the 1968 Convention. The officer at a checkpoint follows the Indonesian text, so keep a copy of the embassy notice but don't treat it as a guarantee.
+## Why category B won't cover a scooter
+Since February 2024 Türkiye has let some B holders ride up to 125 cc after extra training. The regulation limits that right to Turkish territory. In Bali a scooter is a motorcycle from the first cubic centimetre.
+| Your Turkish licence | Car in Bali | Scooter in Bali
+| B | With an international permit, or SIM A | No, you need SIM C
+| B with the 125 cc right | Same | No, the right stops at the Turkish border
+| A1 | Only if you also hold B | Up to 125 cc, so an NMAX 155 is out
+| A2 or A | Only if you also hold B | Yes, with an international permit
+## The Turkish international permit
+It comes from the Turkish Touring and Automobile Club (Turing), costs 7,800 TL for a first application and lasts one year. Online orders are posted only to addresses in Türkiye and Northern Cyprus, so sort it out before you fly. Note that Turing issues the 1949 type while Indonesia's rules name the 1968 one; whether that matters at a checkpoint is not stated anywhere official.
+## The local alternative
+An Indonesian licence doesn't depend on the card you hold now. We arrange SIM C and SIM A at Polres Badung for tourists too, including people who entered visa-free, and payment comes after the card. [See how the licence works](/license/).
+Never been on two wheels? [Book a private scooter lesson](/scooter-lessons/) before you rent anything.
+Facts checked in December 2026.
+? Does the Turkish 125 cc rule apply in Bali?
+= No. The right to ride up to 125 cc on a category B licence is valid only inside Türkiye.
+? I entered Indonesia without a visa. Can I still get a SIM?
+= Yes, we take visa-free visitors. A photo of the entry stamp replaces the visa.
+
+@@ cnlic
+T: Chinese Driving Licence in Bali: Why There Is No IDP and What Works
+D: Mainland China does not issue a Convention IDP, so a mainland licence can't be made valid for Bali. What the Chinese embassy says, where Hong Kong, Macau and Taiwan differ, and the local option.
+H: Can you drive in Bali with a Chinese licence?
+L: With a mainland Chinese licence, no, and there is no form you can fill in at home to change that. Expats who passed their test in Shanghai run into this as often as Chinese tourists do.
+## Where it breaks
+The guide for drivers published by the Chinese embassy in Indonesia in July 2024 says a short-term visitor needs two things together: a valid international driving permit and the original national licence. China has not joined the UN road traffic convention, so a mainland licence can't be turned into that permit.
+| Licence issued in | International permit | What to do for Bali
+| Mainland China | Not available | Get an Indonesian SIM
+| Hong Kong, Macau, Taiwan | Available from the local authority | Get it before you fly and check the motorcycle class
+| Another country you lived in | Ask the issuing country | Same, while you are still there
+Permits from Hong Kong, Macau and Taiwan are mostly the 1949 type, while Indonesian police rules name the 1968 one. No official source we found says how that is handled on the road.
+## The documents sold online
+Chinese marketplaces sell an "international driver's document" for the price of a lunch. It is a translation in a booklet. A rental shop may accept it because the shop only wants a customer. A police officer or an insurance assessor asks for something else: a licence for that vehicle.
+## C1 does not mean motorcycle
+The common Chinese class C1 covers small cars. Motorcycles need D, E or F. Indonesia also splits them: SIM A for cars, SIM C for anything from a 110 cc scooter up.
+## What works
+The Indonesian licence is issued by the police, lasts five years and doesn't ask which licence you have at home. We go with you to Polres Badung, translate into English and take payment after the card is printed. [Prices and steps](/license/).
+Travelling with Chinese-speaking friends? [This page in Chinese](/zh/guides/chinese-licence-in-bali/) is written for them.
+Facts checked in December 2026.
+? Is a notarised translation of a Chinese licence valid in Bali?
+= No. A translation explains your licence but doesn't replace an international permit or an Indonesian SIM.
+? I have a Chinese licence and a second one from Europe. Which one counts?
+= The one that can be backed by an international permit from the country that issued it, with the right class for your vehicle.
+
+@@ rufast
+T: Bali Driving Licence in One Day: Legal, or a Shortcut?
+D: A Bali licence in one visit is normal procedure. How to tell it from a bought card, what happened in Denpasar in July 2026, and whether a Thai licence works in Bali under the ASEAN agreement.
+H: Is a one-day driving licence in Bali legal?
+L: Back home a licence takes months, so "done by lunch" sounds like a scam. In Indonesia the speed is ordinary. What matters is who was in the room.
+## Why it can be this quick
+All the desks are in one building. At Satpas Polres Badung in Mengwi the police register you, go through their checks, take your photo and fingerprints and print the card on site. With the forms prepared in advance, our clients are usually finished in 1 to 1.5 hours.
+## Where the line is
+| A normal one-day licence | A shortcut
+| You go to the police station yourself | "Just send your passport, we'll deliver it"
+| Photo and fingerprints taken there | A card made from a selfie
+| The police hand you the card | A courier or a "friend inside" does
+| You pay once you hold it | Money first, for a guaranteed result
+This isn't theory. In July 2026 Polresta Denpasar investigated one of its own officers after a video showed a licence being issued outside the procedure, and reminded applicants to follow the official steps only. A card obtained like that can be questioned later, usually after an accident.
+## Can it be done at the weekend?
+On Saturday, yes: we go at 9:00. On weekdays we start at 10:00. Sunday is out, and so are public holidays.
+## What if you already have a Thai licence?
+Indonesia and Thailand both signed the 1985 ASEAN agreement on recognising each other's licences. During a temporary stay it lets you drive on a Thai licence within its own classes, whatever passport you hold. Three conditions spoil it for many people:
+- A Thai car licence does not cover a scooter. You need the motorcycle one.
+- If the licence isn't in English, the agreement asks for a certified translation.
+- It is meant for visitors, not for people who have settled in Bali.
+How officers in Bali treat Thai cards in practice is not stated officially.
+## Doing it properly in a morning
+Bring your passport and visa; the rest is on us, and you pay after the card is issued. [How a visit works and what it costs](/license/).
+Choosing between agencies? [Six questions to ask before you pay](/guides/check-licence-agency/).
+Facts checked in December 2026.
+? Is a licence issued in one day a real licence?
+= Yes, if you were at the police station yourself and the police printed it there. It is the same five-year SIM that Indonesians carry.
+? Can someone collect a Bali licence for me?
+= No. The photo and fingerprints are taken from you in person.
