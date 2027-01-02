@@ -1,6 +1,6 @@
 HOWTO = [
  dict(slug="how-to-get-driving-licence-bali", lang="en", alt=None, published="2026-12-21",
-  title="How and Where to Get a Driving Licence in Bali (2027): Price, Time, Steps",
+  title="Get a Bali Driving Licence in 1–1.5 Hours: Price, Steps, Passport + Visa (2027)",
   desc="Where foreigners get an Indonesian driving licence in Bali, what it costs (IDR §P1§ per category with BaliLocal), how long it takes (1–1.5 hours, card the same day) and what to bring.",
   h1="How to get a driving licence in Bali, and where",
   lead="Short answer: foreigners get an Indonesian licence at the police licensing office (Satpas) of Polres Badung. With BaliLocal it costs IDR §P1§ per category, takes 1 to 1.5 hours at the station, and you leave with the card the same day.",
@@ -45,7 +45,7 @@ HOWTO = [
        ("How long is an Indonesian licence valid?","5 years, the same term for foreigners as for Indonesians."),
        ("Do I pay before getting the licence?","No. With BaliLocal you pay only after the licence is issued.")]),
  dict(slug="kak-poluchit-prava-na-bali", lang="ru", alt=None, published="2026-12-21",
-  title="Как и где получить права на Бали в 2026: цена, сроки, шаги",
+  title="Как и где получить права на Бали в 2027: цена, сроки, шаги",
   desc="Где иностранцу сделать индонезийские права на Бали, сколько это стоит (§P1§ IDR за категорию), сколько времени займёт (1–1,5 часа, права в тот же день) и что взять с собой.",
   h1="Как получить права на Бали и где их оформить",
   lead="Коротко: права делают в отделе выдачи прав (Satpas) полиции Бадунга (Менгви). С нами это §P1§ IDR за категорию, 1–1,5 часа в полиции, и в тот же день права у вас на руках.",
