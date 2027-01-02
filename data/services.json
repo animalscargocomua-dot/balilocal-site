@@ -529,7 +529,7 @@
         "summary": "",
         "card": "Хотите жить на Бали год, а не до конца визы. Проверим, какой КИТАС вам подходит, и подадим заявку.",
         "card_image": "/helicopter/images/rice-terraces-s.webp",
-        "price_from": 12000000,
+        "price_from": 8500000,
         "price_note": "за год, с госсборами",
         "points": [
           "На 1 год",
@@ -540,7 +540,7 @@
           {
             "name": "Удалённая работа",
             "note": "E33G, доход от $60 000 в год",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -550,7 +550,7 @@
           {
             "name": "Семья",
             "note": "E31, супруг, дети или родители",
-            "price": 12000000,
+            "price": 8500000,
             "gov_fee": 6000000,
             "levy": 0,
             "old_price": 0,
@@ -560,7 +560,7 @@
           {
             "name": "55 лет и старше",
             "note": "E33F, доход от $3 000 в месяц",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -570,7 +570,7 @@
           {
             "name": "Инвестор",
             "note": "E28A, доля от 10 млрд рупий",
-            "price": 12000000,
+            "price": 11250000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -605,7 +605,7 @@
         ],
         "faq": [
           {
-            "q": "Что входит в §K1§ рупий?",
+            "q": "Что входит в цену?",
             "a": "Госсборы за визу, КИТАС и повторный въезд плюс наша работа. У семейного КИТАС сборы 6 000 000 рупий за год, у остальных трёх видов 7 000 000."
           },
           {
@@ -1274,7 +1274,7 @@
         "summary": "",
         "card": "For people who are moving to Bali, not just visiting. We find the residence permit you qualify for and file it.",
         "card_image": "/helicopter/images/rice-terraces-s.webp",
-        "price_from": 12000000,
+        "price_from": 8500000,
         "price_note": "for a year, state fees included",
         "points": [
           "Valid for 1 year",
@@ -1285,7 +1285,7 @@
           {
             "name": "Remote worker",
             "note": "E33G, income from USD 60,000 a year",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -1295,7 +1295,7 @@
           {
             "name": "Retirement, 55+",
             "note": "E33F, income from USD 3,000 a month",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -1305,7 +1305,7 @@
           {
             "name": "Family",
             "note": "E31, spouse, child or parent",
-            "price": 12000000,
+            "price": 8500000,
             "gov_fee": 6000000,
             "levy": 0,
             "old_price": 0,
@@ -1315,7 +1315,7 @@
           {
             "name": "Investor",
             "note": "E28A, shares from IDR 10 billion",
-            "price": 12000000,
+            "price": 11250000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -1354,8 +1354,8 @@
             "a": "Yes. The E33G is a one-year KITAS for people employed by a company outside Indonesia. You need to show at least USD 60,000 a year, and there is no guarantor to find."
           },
           {
-            "q": "What does IDR §K1§ cover?",
-            "a": "The visa, the one-year permit, the re-entry permit and our work. State fees make up IDR 7,000,000 of it, or 6,000,000 for a family KITAS."
+            "q": "What does the price cover?",
+            "a": "The visa, the one-year permit, the re-entry permit and our work. State fees are IDR 7,000,000 of it, or 6,000,000 for a family KITAS."
           },
           {
             "q": "Is approval guaranteed?",
@@ -2019,7 +2019,7 @@
         "summary": "",
         "card": "Переїжджаєте на Балі надовго? Оформимо посвідку на рік: підкажемо вид, перевіримо папери й подамо.",
         "card_image": "/helicopter/images/rice-terraces-s.webp",
-        "price_from": 12000000,
+        "price_from": 8500000,
         "price_note": "за рік, із держзборами",
         "points": [
           "На 1 рік",
@@ -2030,7 +2030,7 @@
           {
             "name": "Віддалена робота",
             "note": "E33G, дохід від $60 000 на рік",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -2040,7 +2040,7 @@
           {
             "name": "Родина",
             "note": "E31, подружжя, діти, батьки",
-            "price": 12000000,
+            "price": 8500000,
             "gov_fee": 6000000,
             "levy": 0,
             "old_price": 0,
@@ -2050,7 +2050,7 @@
           {
             "name": "Інвестор",
             "note": "E28A, частка від 10 млрд рупій",
-            "price": 12000000,
+            "price": 11250000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -2060,7 +2060,7 @@
           {
             "name": "Від 55 років",
             "note": "E33F, дохід від $3 000 на місяць",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -2099,7 +2099,7 @@
             "a": "Туристичну C1 можна продовжувати лише до 180 днів. КІТАС одразу дає рік, і з ним можна виїжджати та повертатися без нової візи."
           },
           {
-            "q": "За що я плачу §K1§ рупій?",
+            "q": "За що я плачу?",
             "a": "7 000 000 забирає держава (за сімейний КІТАС 6 000 000), решта — наша робота. Доплат за повторний в’їзд немає, він уже всередині."
           },
           {
@@ -2760,7 +2760,7 @@
         "summary": "",
         "card": "Untuk WNA yang mau menetap di Bali: pasangan WNI, investor, pekerja jarak jauh atau pensiunan. Kami siapkan dan ajukan.",
         "card_image": "/helicopter/images/rice-terraces-s.webp",
-        "price_from": 12000000,
+        "price_from": 8500000,
         "price_note": "per tahun, termasuk PNBP",
         "points": [
           "Berlaku 1 tahun",
@@ -2771,7 +2771,7 @@
           {
             "name": "Keluarga",
             "note": "E31, suami/istri, anak, orang tua",
-            "price": 12000000,
+            "price": 8500000,
             "gov_fee": 6000000,
             "levy": 0,
             "old_price": 0,
@@ -2781,7 +2781,7 @@
           {
             "name": "Investor",
             "note": "E28A, saham minimal Rp10 miliar",
-            "price": 12000000,
+            "price": 11250000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -2791,7 +2791,7 @@
           {
             "name": "Pekerja jarak jauh",
             "note": "E33G, penghasilan US$60.000 per tahun",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -2801,7 +2801,7 @@
           {
             "name": "Lansia 55+",
             "note": "E33F, penghasilan US$3.000 per bulan",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -2844,7 +2844,7 @@
             "a": "ITAS adalah izin tinggal terbatasnya, KITAS sebutan untuk kartunya. Sekarang izin terbit secara elektronik, tetapi orang tetap menyebutnya KITAS."
           },
           {
-            "q": "Biaya Rp§K1§ sudah termasuk apa?",
+            "q": "Biayanya sudah termasuk apa?",
             "a": "Visa, ITAS 1 tahun, izin masuk kembali dan jasa kami. PNBP untuk keluarga Rp6.000.000, jenis lain Rp7.000.000."
           },
           {
@@ -3522,7 +3522,7 @@
         "summary": "",
         "card": "Bali’ye taşınmayı düşünenler için bir yıllık oturum izni. Uygun türü bulur, belgeleri kontrol eder, başvururuz.",
         "card_image": "/helicopter/images/rice-terraces-s.webp",
-        "price_from": 12000000,
+        "price_from": 8500000,
         "price_note": "1 yıl, harçlar dahil",
         "points": [
           "1 yıl geçerli",
@@ -3533,7 +3533,7 @@
           {
             "name": "Uzaktan çalışan",
             "note": "E33G, yıllık 60.000 dolar gelir",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -3543,7 +3543,7 @@
           {
             "name": "Yatırımcı",
             "note": "E28A, en az 10 milyar rupi hisse",
-            "price": 12000000,
+            "price": 11250000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -3553,7 +3553,7 @@
           {
             "name": "Aile",
             "note": "E31, eş, çocuk, anne baba",
-            "price": 12000000,
+            "price": 8500000,
             "gov_fee": 6000000,
             "levy": 0,
             "old_price": 0,
@@ -3563,7 +3563,7 @@
           {
             "name": "55 yaş ve üstü",
             "note": "E33F, aylık 3.000 dolar gelir",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -3602,7 +3602,7 @@
             "a": "Buna güvenmeyin. Vizesiz giriş 30 günlüktür ve uzatılamaz. En rahatı, KITAS vizesini Türkiye’deyken alıp onunla gelmek."
           },
           {
-            "q": "§K1§ rupiye ne dahil?",
+            "q": "Fiyata ne dahil?",
             "a": "Vize, bir yıllık izin, yeniden giriş izni ve bizim emeğimiz. Bunun 7.000.000 rupisi devlete gider, aile türünde 6.000.000."
           },
           {
@@ -4255,7 +4255,7 @@
         "summary": "",
         "card": "打算在巴厘岛长住？投资、退休、家庭团聚或远程办公，我们帮你选对类别并递交申请。",
         "card_image": "/helicopter/images/rice-terraces-s.webp",
-        "price_from": 12000000,
+        "price_from": 8500000,
         "price_note": "一年，含政府规费",
         "points": [
           "有效期 1 年",
@@ -4266,7 +4266,7 @@
           {
             "name": "投资类",
             "note": "E28A，持股 100 亿印尼盾起",
-            "price": 12000000,
+            "price": 11250000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -4276,7 +4276,7 @@
           {
             "name": "退休类，55 岁以上",
             "note": "E33F，月收入 3,000 美元起",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -4286,7 +4286,7 @@
           {
             "name": "家庭类",
             "note": "E31，配偶、子女、父母",
-            "price": 12000000,
+            "price": 8500000,
             "gov_fee": 6000000,
             "levy": 0,
             "old_price": 0,
@@ -4296,7 +4296,7 @@
           {
             "name": "远程办公类",
             "note": "E33G，年收入 60,000 美元起",
-            "price": 12000000,
+            "price": 10000000,
             "gov_fee": 7000000,
             "levy": 0,
             "old_price": 0,
@@ -4335,7 +4335,7 @@
             "a": "这里的四类都不是凭买别墅申请的。投资类看的是你在印尼外资公司的持股，至少 100 亿印尼盾。"
           },
           {
-            "q": "§K1§ 印尼盾包含什么？",
+            "q": "价格包含什么？",
             "a": "签证、一年居留许可、再入境许可和我们的服务。其中政府规费 7,000,000，家庭类是 6,000,000。"
           },
           {
