@@ -1,5 +1,5 @@
 """KITAS page texts (/visas/kitas/). Title, prices, client documents, steps and questions: data/services.json (id "kitas", /admin).
-Each language has its own text, not a translation. Token: §K1§ = price of a one-year KITAS (first plan).
+Each language has its own text, not a translation. Token: §K1§ = the lowest price of a one-year KITAS; §KE33G§, §KE31§, §KE33F§, §KE28A§ = price of each type.
 Checked 1 Jan 2027 on imigrasi.go.id, pages E28A, E31A, E31B, E31C, E31E, E31H, E33, E33E, E33F, E33G, E23: fees, income and share minimums, guarantor, 5 working days.
 The 55+ age limit is stated on the E33E page; the E33F page only says "lansia" (elderly). Extension: photo + interview (imigrasi.go.id, izin tinggal terbatas).
 Work KITAS: the DKPTKA levy, USD 100 per month per position and person, is paid by the employer in advance for the whole permit, and RPTKA needs education + 5 years of experience: Permenaker 8/2021, articles 4, 35, 36. We do not sell it (owner, 1 Jan 2027); it is only mentioned in "other". A cost outside the price can be shown with the key "extra".
@@ -10,7 +10,7 @@ K = {
   price_h="Цена <b>с госсборами</b>",
   faq_h="Вопросы <b>о КИТАС</b>",
   title="КИТАС на Бали на год: виды, условия, цена | BaliLocal",
-  desc="Годовой КИТАС на Бали за §K1§ рупий с госсборами: для удалёнщиков, семьи, 55+ и инвесторов. Условия и документы по данным иммиграции.",
+  desc="Годовой КИТАС на Бали от §K1§ рупий с госсборами: для удалёнщиков, семьи, 55+ и инвесторов. Условия и документы по данным иммиграции.",
   h1="КИТАС на Бали <b>на год</b>",
   lead="Вид на жительство вместо виз по 30 и 60 дней. Живёте на острове год, выезжаете и возвращаетесь когда удобно. Проверим, какой КИТАС вам подходит, и подадим заявку.",
   price_p="Рядом видно, сколько уходит государству, а сколько стоит наша работа.",
@@ -32,10 +32,10 @@ K = {
          ["E33F, для тех, кому 55+", "Живёте на пенсию, ренту или накопления и не работаете.", ["Доход или пенсия от $3 000 в месяц", "Нужен поручитель в Индонезии"], "7 000 000 рупий за год.", "Справку о пенсии или другом постоянном доходе."],
          ["E28A, для инвестора", "Вы совладелец компании PT PMA в Индонезии.", ["Ваша доля от 10 млрд рупий", "Поручитель: сама компания", "Можно быть директором или комиссаром"], "7 000 000 рупий за год, 9 500 000 за два.", "Документы компании, подтверждение доли и выписку по счёту фирмы за 2 месяца."]]),
 'en': dict(
-  price_h="One price, <b>fees included</b>",
+  price_h="Prices, <b>fees included</b>",
   faq_h="KITAS <b>questions</b>",
   title="Bali KITAS for One Year: Types, Requirements, Price | BaliLocal",
-  desc="One-year Bali KITAS for IDR §K1§, state fees included. Remote worker, family, retirement and investor permits compared, with income rules.",
+  desc="One-year Bali KITAS from IDR §K1§, state fees included. Remote worker, family, retirement and investor permits compared, with income rules.",
   h1="One-year <b>Bali KITAS</b>",
   lead="A KITAS is Indonesia’s temporary residence permit. It gives you a full year on the island, and you can leave and come back. We check which type you qualify for, then file it.",
   price_p="The state fee is listed on its own line, so you can see what goes where.",
@@ -60,7 +60,7 @@ K = {
   price_h="Скільки <b>коштує</b>",
   faq_h="Питання <b>про КІТАС</b>",
   title="КІТАС на Балі: посвідка на рік, умови та ціна | BaliLocal",
-  desc="КІТАС на Балі на рік за §K1§ рупій разом із держзборами. Хто може отримати, який потрібен дохід і документи, пояснюємо українською.",
+  desc="КІТАС на Балі на рік від §K1§ рупій разом із держзборами. Хто може отримати, який потрібен дохід і документи, пояснюємо українською.",
   h1="КІТАС: <b>рік на Балі</b>",
   lead="Якщо Балі для вас уже не відпустка, а дім, потрібна посвідка на проживання. З нею не треба рахувати дні й продовжувати туристичну візу. Підберемо вид і подамо документи.",
   price_p="Це повна сума. Окремим рядком показуємо, що йде державі.",
@@ -85,7 +85,7 @@ K = {
   price_h="Biaya <b>termasuk PNBP</b>",
   faq_h="Tanya jawab <b>KITAS</b>",
   title="Jasa Urus KITAS 1 Tahun di Bali: Syarat dan Biaya | BaliLocal",
-  desc="Urus KITAS 1 tahun untuk WNA di Bali, Rp§K1§ sudah termasuk PNBP. Syarat KITAS suami/istri WNI, pekerja jarak jauh, lansia dan investor.",
+  desc="Urus KITAS 1 tahun untuk WNA di Bali, mulai Rp§K1§ sudah termasuk PNBP. Syarat KITAS suami/istri WNI, pekerja jarak jauh, lansia dan investor.",
   h1="Urus KITAS <b>1 tahun di Bali</b>",
   lead="Suami, istri atau rekan bisnis Anda WNA dan mau menetap? Kami cek jenis KITAS yang cocok, siapkan berkas, lalu ajukan lewat sistem e-Visa imigrasi.",
   price_p="Harga total. PNBP kami tulis terpisah supaya jelas.",
@@ -110,7 +110,7 @@ K = {
   price_h="Harçlar dahil <b>fiyat</b>",
   faq_h="KITAS <b>soruları</b>",
   title="Bali’de 1 Yıllık Oturum İzni (KITAS): Şartlar, Fiyat | BaliLocal",
-  desc="Bali’de bir yıl yaşamak için KITAS: devlet harçları dahil §K1§ rupi. Uzaktan çalışan, aile, 55 yaş üstü ve yatırımcı için şartlar.",
+  desc="Bali’de bir yıl yaşamak için KITAS: devlet harçları dahil §K1§ rupiden başlar. Uzaktan çalışan, aile, 55 yaş üstü ve yatırımcı için şartlar.",
   h1="Bali’de <b>1 yıllık oturum</b>",
   lead="Vizesiz giriş 30 günde biter ve uzamaz. Bir yıl kalmak istiyorsanız KITAS, yani geçici oturum izni gerekir. Hangi türe uyduğunuza bakar, başvurunuzu yaparız.",
   price_p="Yazan tutar toplamdır. Devlete giden kısım altında ayrıca duruyor.",
@@ -135,7 +135,7 @@ K = {
   price_h="总价<b>已含规费</b>",
   faq_h="KITAS <b>常见问题</b>",
   title="巴厘岛 KITAS 一年居留许可：种类、条件、费用 | BaliLocal",
-  desc="巴厘岛一年期 KITAS §K1§ 印尼盾，含政府规费。投资、退休、家庭团聚、远程办公四类条件和材料说明，中文沟通。",
+  desc="巴厘岛一年期 KITAS §K1§ 印尼盾起，含政府规费。投资、退休、家庭团聚、远程办公四类条件和材料说明，中文沟通。",
   h1="办理 KITAS，<b>在巴厘岛住一年</b>",
   lead="KITAS 是印尼的临时居留许可。拿到后可以住满一年，期间自由出入境，不用再一次次延旅游签。我们先看你符合哪一类，再准备材料递交。",
   price_p="标的是总价，政府规费单独列出。",

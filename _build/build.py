@@ -298,7 +298,9 @@ def fill_prices(text, lang):
     r = int(S['ru'].get('usd_rate') or 0) or 18400
     lp = [p['price'] for p in (svc_by_id(lang, 'lessons') or {}).get('plans', [])]
     visa_p = {f'V{i + k}': p['price'] for sid, k in (('visa', 1), ('visaext', 3)) for i, p in enumerate((svc_by_id(lang, sid) or {}).get('plans', [])[:2])}
-    visa_p['K1'] = ((svc_by_id(lang, 'kitas') or {}).get('plans') or [{'price': 0}])[0]['price']
+    kp = (svc_by_id(lang, 'kitas') or {}).get('plans') or []
+    visa_p['K1'] = min([p['price'] for p in kp] or [0])
+    visa_p.update({'K' + p['note'][:4].strip(' ,，'): p['price'] for p in kp})
     p1, p2 = lic_price(lang)
     if p2 is None and '§P2' in text: raise ValueError(f'{lang}: a text uses §P2§ but licence_price_both_{lang} is not set')
     for k, n in [('P1', p1), ('P2', p2 or 0)] + [(f'L{i + 1}', p) for i, p in enumerate(lp)] + list(visa_p.items()) + [('B1', (svc_by_id(lang, 'penida-scooter') or {}).get('price_from') or 0), ('M1', (svc_by_id(lang, 'manta') or {}).get('price_from') or 0)]:
@@ -828,7 +830,7 @@ def visa_sub(lang, s):
     """Page of a visa service filled in /admin: summary, prices, documents, steps, questions. KITAS has more texts of its own in _build/kitas_content.py."""
     k = KC.K[lang] if s['id'] == 'kitas' else {}
     t = T[lang]; c = {**VC.L[lang], **k}; h = VC.H[lang]; path = sec_path(lang, s)
-    if k: LASTMOD[path] = '2027-01-01'
+    if k: LASTMOD[path] = '2027-01-02'
     alt = {l: sec_path(l, s) for l in LANGS if any(x['id'] == s['id'] and sec_has_page(x) and not (x.get('page') or '').strip() for x in sec_services(l, 'visa'))}
     code = re.sub(r'[^a-z0-9]', '', s['id']); btns = chat_buttons(lang, svc=s['title'], code=code, payload=f'{code}_{lang}')
     sec = lambda head, inner, p='', cls='sec tight', sid='': f'<section class="{cls}"{f' id="{sid}"' if sid else ""}><div class="wrap"><div class="shead" data-reveal><h2>{head}</h2>{f"<p>{esc(p)}</p>" if p else ""}</div>{inner}</div></section>'
